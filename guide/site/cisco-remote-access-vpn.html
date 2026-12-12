@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Remote access VPN | Data#3 Security Hardening Guides</title>
 <meta name="description" content="ASA and FTD remote access VPN headends with Cisco Secure Client (formerly AnyConnect). Where you can, replace the VPN with zero trust access (Cisco Secure Access).">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Remote access VPN</nav><h1>Remote access VPN</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Remote access VPN</nav><div class="page-head__row"><h1>Remote access VPN</h1><a class="print-link" href="print-cisco-remote-access-vpn.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>ASA and FTD remote access VPN headends with Cisco Secure Client (formerly AnyConnect). Where you can, replace the VPN with zero trust access (<a href="add-ons-cisco.html#secure-access">Cisco Secure Access</a>).</p>
 <div class="warning">
@@ -41,7 +41,7 @@
 <li id="patch-c2"><strong>Run a release with VPN threat detection; replace hardware that can’t.</strong> ASA 9.16(4)67, 9.17(1)45, 9.18(4)40, 9.19(1)37, 9.20(3), 9.22(1.1) or later; FTD 7.0.6.3, 7.2.9, 7.4.2.1, 7.6.0 or later (not FTD 7.1 or 7.3). ASA 5512-X, 5515-X and 5585-X stop at 9.12; 5525-X, 5545-X and 5555-X at 9.14.</li>
 <li id="patch-c3"><strong>ASA 9.17+; disable VPN services you don’t need.</strong> Clientless SSL VPN portal removed in ASA 9.17(1); FTD never had it. Disable SSL VPN and IKEv2 client services on interfaces that don’t need them.</li>
 <li id="patch-c4"><strong>Control-plane ACL to block known bad sources from VPN services.</strong> FTD needs FlexConfig. Syntax: <a href="cisco-firewall.html">firewall checklist</a>.</li>
-<li id="patch-c5"><strong>Hide the connection profile list.</strong> Group URLs instead of group aliases: <code>no group-alias &lt;name&gt;</code>, <code>group-url https://&lt;fqdn&gt;/&lt;name&gt; enable</code>. ASA: <code>no tunnel-group-list enable</code>.</li>
+<li id="patch-c5"><strong>Hide the connection profile list.</strong> Group URLs instead of group aliases. ASA, under <code>tunnel-group &lt;name&gt; webvpn-attributes</code>: <code>no group-alias &lt;name&gt;</code>, <code>group-url https://&lt;fqdn&gt;/&lt;name&gt; enable</code>; under <code>webvpn</code>: <code>no tunnel-group-list enable</code>. FTD: connection profile Aliases tab.</li>
 <li id="patch-c6"><strong>Keep Cisco Secure Client current on every endpoint.</strong> Update it with the headend.</li>
 </ul>
 </div>

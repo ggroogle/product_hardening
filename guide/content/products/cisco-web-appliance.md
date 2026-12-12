@@ -31,7 +31,7 @@ Secure Web Appliance (formerly WSA), hardware or virtual. It sees all web traffi
 
 ::: checklist
 - **Require user authentication; never run an open proxy.** Ties every request to a user for policy and logs.
-- **Kerberos preferred; never basic auth without credential encryption.** NTLM can stay as fallback for non-domain-joined devices.
+- **Kerberos preferred; never basic auth without credential encryption.**
 - **Decrypt HTTPS; pass through only trusted sites.** `Security Services > HTTPS Proxy`. Keep the pass-through list short.
 - **Generate the decryption key on the appliance; sign its CSR with your enterprise CA.** Never move the key off the appliance; no self-signed root.
 - **Invalid server certificates: at least Decrypt, never Monitor; drop revoked.** Decrypt shows users a block page and logs the error.

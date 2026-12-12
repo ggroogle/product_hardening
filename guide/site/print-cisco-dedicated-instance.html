@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Webex Calling Dedicated Instance (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Collaboration › Cisco</p>
+  <h1>Webex Calling Dedicated Instance</h1>
+</header>
+<main>
+<p>Unified CM and related applications run by Cisco in the Webex cloud. Cisco patches the applications; you own admin access, the dial plan and anything on-premises that connects to it.</p>
+<h2 id="patch-and-ownership">Patch and ownership</h2>
+<div class="checklist">
+<ul>
+<li id="patch-and-ownership-c1"><strong>Agree which controls Cisco, your partner and you each own.</strong> Cisco patches Dedicated Instance applications and owns its vulnerability management; partners and customers aren’t permitted to scan it. You (or your managed service provider) patch the linked on-premises servers and gateways.</li>
+<li id="patch-and-ownership-c2"><strong>Respond to Cisco upgrade notices within 2–3 days.</strong> Fixed regional maintenance windows, at least 10 days’ notice. On a conflict, your partner can reschedule a UC application upgrade once, at least a week ahead, by service request. Don’t defer security upgrades; infrastructure maintenance and urgent security fixes can’t be moved.</li>
+<li id="patch-and-ownership-c3"><strong>Secure on-premises servers still linked to Dedicated Instance.</strong> Apply the <a href="cisco-unified-cm.html">Unified CM</a> and <a href="cisco-calling-edge.html">calling edge</a> checklists.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>SSO with MFA for every admin login (Cisco Duo).</strong> No shared or password-only admin accounts.</li>
+<li id="admin-access-c2"><strong>Named admin accounts with narrow roles.</strong></li>
+<li id="admin-access-c3"><strong>A few Control Hub full administrators only.</strong> Every full admin can change settings for the whole organisation.</li>
+<li id="admin-access-c4"><strong>Remove admin access the day people leave.</strong> Unified CM and Control Hub accounts.</li>
+<li id="admin-access-c5"><strong>Admin pages from management networks only.</strong> Block them from user and guest networks.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Allow only the on-premises sites and subnets that need Dedicated Instance.</strong></li>
+<li id="hardening-c2"><strong>TLS and SRTP on trunks to on-premises PSTN gateways.</strong></li>
+<li id="hardening-c3"><strong>Disable the PC port on IP desk phones where unused.</strong> Phone’s product-specific configuration in Unified CM.</li>
+</ul>
+</div>
+<h2 id="toll-fraud">Toll fraud</h2>
+<div class="checklist">
+<ul>
+<li id="toll-fraud-c1"><strong>Bar international and premium calls by default.</strong> Block 0011 (international) and 19xx (premium); allow them only for users who need them.</li>
+<li id="toll-fraud-c2"><strong>Calling search spaces per device.</strong> Each phone, line and trunk gets only the partitions it needs.</li>
+<li id="toll-fraud-c3"><strong>Block off-net to off-net transfers and conferences.</strong> System &gt; Service Parameters &gt; Cisco CallManager: <code>Block OffNet to OffNet Transfer</code> = <code>True</code> (default False); <code>Drop Ad Hoc Conference</code> = <code>When No OnNet Parties Remain in the Conference</code>. The transfer block works only once gateways and trunks are marked on-net or off-net.</li>
+<li id="toll-fraud-c4"><strong>Disable auto-registration of new phones.</strong> System &gt; Cisco Unified CM: tick <code>Auto-registration Disabled on this Cisco Unified Communications Manager</code>. Register phones deliberately.</li>
+<li id="toll-fraud-c5"><strong>Rewrite Unity Connection restriction tables for Australian dialling.</strong> Defaults assume North American dialling with access code 9 and block nothing here. Block 0011 and 19xx, set voicemail PIN rules, and restrict the rerouting and out-of-dialog REFER calling search spaces on the Unified CM trunk to Unity Connection.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>CDRs and admin audit logs to your SIEM (Splunk).</strong></li>
+<li id="monitoring-c2"><strong>Alert on international calls outside business hours.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="monitoring-c3"><strong>Alert on admin logins and dial plan changes.</strong> Especially new route patterns and calling search space changes.</li>
+<li id="monitoring-c4"><strong>Enrol for Control Hub Maintenance and Outages alerts and act on them.</strong> Cisco uses them for upgrades, maintenance and incidents.</li>
+<li id="monitoring-c5"><strong>Quarterly: review admins and the dial plan.</strong> Remove stale accounts and permissions.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a> · <a href="https://help.webex.com/en-us/article/ntqlhe1/Partner-operations-guide" rel="noopener noreferrer">Dedicated Instance Partner operations guide</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

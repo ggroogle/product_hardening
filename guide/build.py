@@ -26,6 +26,7 @@ DEPLOY = ROOT / "deploy"
 WEBROOT_CONFIGS = [".htaccess", "web.config"]
 PANDOC_MIN = (3, 1, 6)  # earlier versions have CVE-2023-35936 / CVE-2023-38745 (only with --extract-media, unused here)
 TEMPLATE = (ROOT / "template.html").read_text(encoding="utf-8")
+PRINT_TEMPLATE = (ROOT / "template-print.html").read_text(encoding="utf-8")
 
 SITE_NAME = "Data#3 Security Hardening Guides"
 EDITION = "December 2026 edition"
@@ -219,8 +220,10 @@ def main():
             head = crumbs(("Home", "index.html"), (practice_label, f"index.html?practice={p['practice']}"),
                           (sitefinder.VENDOR_LABEL[p["vendor"]], f"index.html?practice={p['practice']}&amp;vendor={p['vendor']}"),
                           (p["title"], None))
-            pagehead = f'<div class="page-head">{head}<h1>{html.escape(p["title"])}</h1></div>'
+            pagehead = (f'<div class="page-head">{head}<div class="page-head__row"><h1>{html.escape(p["title"])}</h1>'
+                        f'<a class="print-link" href="print-{p["file"]}" target="_blank" rel="noopener">Print</a></div></div>')
             description = p["summary"]
+            write_print_page(p)
         else:
             if p["toc"] and len(p["h2s"]) > 1 and not home:
                 items = "".join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in p["h2s"])
@@ -243,7 +246,7 @@ def main():
         out = re.sub(r"\{\{(\w+)\}\}", lambda m: fills[m.group(1)], TEMPLATE)
         (OUT / p["file"]).write_text(version_assets(out), encoding="utf-8")
 
-    check_links(pages)
+    check_links(pages, extra_files=[f"print-{p['file']}" for p in products])
     controls = sum(1 for e in entries if e["t"] == "control")
     print(f"Built {len(pages)} pages ({len(products)} products, {controls} controls) into {OUT}")
 
@@ -275,9 +278,23 @@ def copy_server_configs():
             shutil.copy(DEPLOY / name, OUT / name)
 
 
-def check_links(pages):
+def write_print_page(p):
+    """Plain black-on-white copy of a product checklist, opened in a new tab for printing."""
+    fills = {
+        "site": html.escape(SITE_NAME),
+        "edition": html.escape(EDITION),
+        "title": html.escape(p["title"]),
+        "meta": html.escape(f'{sitefinder.PRACTICE_LABEL[p["practice"]]} › {sitefinder.VENDOR_LABEL[p["vendor"]]}'),
+        "body": p["body"],
+    }
+    out = re.sub(r"\{\{(\w+)\}\}", lambda m: fills[m.group(1)], PRINT_TEMPLATE)
+    (OUT / f"print-{p['file']}").write_text(version_assets(out), encoding="utf-8")
+
+
+def check_links(pages, extra_files=()):
     """Warn about internal links to pages or anchors that don't exist."""
     ids = {p["file"]: set(re.findall(r'id="([^"]+)"', p["body"])) for p in pages}
+    ids.update({f: set() for f in extra_files})
     problems = 0
     for p in pages:
         for f, anchor in re.findall(r'href="([^"#:]*\.html)?(#[^"]*)?"', p["body"]):

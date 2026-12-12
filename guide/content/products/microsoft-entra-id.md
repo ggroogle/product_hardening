@@ -48,7 +48,7 @@ Your Entra ID tenant: authentication methods, Conditional Access, privileged rol
 - **Alert on every emergency access account sign-in.** Treat each as an incident; review what the account did.
 - **Alert on privileged role assignments and Global Administrator activations (Privileged Identity Management, Entra ID P2).** Review eligible and active assignments to highly privileged roles.
 - **Review risky users and risky sign-ins regularly (ID Protection, Entra ID P2).** P1 and Free tenants see only limited risk information.
-- **Review enterprise app permissions and app credentials regularly.** Look for high-privilege permissions you didn't approve. SCuBA: block app passwords or limit them to 180 days; limit app certificates to 365 days.
+- **Review enterprise app permissions and app credentials regularly.** Look for high-privilege permissions you didn't approve. SCuBA: block application passwords (client secrets) or limit them to 180 days; limit app certificates to 365 days.
 - **Assess the tenant against the CISA SCuBA Entra ID baseline.** CISA's free ScubaGear tool reports gaps; ASD's Blueprint gives Australian Conditional Access designs.
 :::
 

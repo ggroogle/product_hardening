@@ -10,7 +10,7 @@ Webex Calling organisations managed in Control Hub. Cisco patches the service; y
 ## Sign-in
 
 ::: checklist
-- **SSO with MFA for every user (Cisco Duo).** Control Hub supports mandatory MFA; enforce it at your identity provider.
+- **SSO with MFA for every user (Cisco Duo).** Enforce MFA at your identity provider; for any users not on SSO, enforce mandatory MFA in Control Hub (Management > Organization Settings).
 - **Sync users with SCIM.** Disabling a user in your directory removes Webex access the same day.
 - **Verify and claim every company domain.** Stops staff creating Webex accounts outside your organisation.
 - **Idle timeouts for Control Hub and web clients.**

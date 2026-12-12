@@ -25,7 +25,7 @@ def status(url):
 
 def main():
     where = {}
-    for md in sorted(CONTENT.glob("*.md")):
+    for md in sorted(CONTENT.rglob("*.md")):
         for url in re.findall(r"\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)", md.read_text(encoding="utf-8")):
             where.setdefault(url, set()).add(md.name)
     with ThreadPoolExecutor(max_workers=12) as pool:

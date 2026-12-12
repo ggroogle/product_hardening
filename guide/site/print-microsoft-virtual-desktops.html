@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Azure Virtual Desktop and Windows 365 (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · End User Computing › Microsoft</p>
+  <h1>Azure Virtual Desktop and Windows 365</h1>
+</header>
+<main>
+<p>Azure Virtual Desktop host pools and session hosts, and Windows 365 Cloud PCs. Microsoft runs the control plane, physical hosts, network and datacentre; you own identity, user devices, app security, the session host OS, deployment configuration and network controls. <a href="microsoft-windows-11.html">Windows 11</a> and <a href="microsoft-intune.html">Intune</a> apply too.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Patch session host images monthly and rebuild from them (session host update).</strong> Replaces session hosts from the new image in batches, after testing one host. Test on a non-production host pool. (E8: patch operating systems, patch applications)</li>
+<li id="patch-c2"><strong>Keep running session hosts and Cloud PCs current between rebuilds.</strong> Windows Update or Windows Autopatch, on the Windows 11 timeframes. Hotpatch is available for Windows 365 Enterprise Cloud PCs. (E8: patch operating systems)</li>
+<li id="patch-c3"><strong>Build anything added by hand into the image or Intune.</strong> Session host update removes manual changes to files, registry keys and certificates. Deliver them through the image, Intune or Group Policy.</li>
+<li id="patch-c4"><strong>Keep users on a current Windows App or Remote Desktop client.</strong> Screen capture protection and watermarking refuse unsupported clients. Azure Virtual Desktop doesn’t support the Remote Desktop Connection (MSTSC) client.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Require MFA for every virtual desktop connection (Microsoft Entra Conditional Access, Entra ID P1).</strong> Target the Azure Virtual Desktop app, plus Windows Cloud Login when single sign-on is on; for Windows 365 add the Windows 365 app. Don’t target the Azure Virtual Desktop Azure Resource Manager Provider app. Turn off legacy per-user MFA. (E8: multi-factor authentication)</li>
+<li id="admin-access-c2"><strong>Set a sign-in frequency that matches your risk.</strong> Align it across virtual desktop policies. <code>Every time</code> works only on the Windows Cloud Login app. A policy targeting Windows 365 also affects admin sign-ins to the Azure, Intune and Microsoft 365 portals: scope with care.</li>
+<li id="admin-access-c3"><strong>No public IP or inbound port 3389 on session hosts.</strong> Reverse connect needs no inbound ports. Direct troubleshooting: just-in-time VM access in Defender for Cloud.</li>
+<li id="admin-access-c4"><strong>No user admin rights on session hosts.</strong> If needed, a personal host pool; never in a multi-session pool, where an admin can cross into other users’ sessions. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c5"><strong>Keep Administrator protection off on session hosts and Cloud PCs.</strong> Not supported there yet; the October 2026 Security Compliance Toolkit baselines turn it on through Group Policy. Set <code>User Account Control: Configure type of Admin Approval Mode</code> = <code>Legacy Admin Approval Mode</code>.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Turn on screen capture protection for sensitive desktops.</strong> Remote Desktop Session Host &gt; Azure Virtual Desktop: <code>Enable screen capture protection</code> = <code>Block screen capture on client</code> or <code>Block screen capture on client and server</code>. iOS and Android: Intune app protection policy blocking screen capture, plus Conditional Access requiring an app protection policy. Web client: Microsoft Edge for Business with its own app protection and Conditional Access.</li>
+<li id="hardening-c2"><strong>Turn on watermarking.</strong> <code>Enable watermarking</code> (not the deprecated setting), with the connection ID in the QR code; look it up in Azure Virtual Desktop Insights or Log Analytics. Doesn’t apply to RemoteApp.</li>
+<li id="hardening-c3"><strong>Restrict drive, clipboard, printer and USB redirection.</strong> Off unless there’s a business need: <code>Do not allow drive redirection</code>, <code>Do not allow Clipboard redirection</code>, <code>Do not allow client printer redirection</code>, <code>Do not allow supported Plug and Play device redirection</code>. Clipboard needed: <code>Restrict clipboard transfer from server to client</code> and <code>Restrict clipboard transfer from client to server</code> = <code>Allow plain text</code>.</li>
+<li id="hardening-c4"><strong>Join session hosts to Microsoft Entra ID; manage them with Intune.</strong> ASD’s Blueprint uses cloud-native Entra join with Intune. Hosts joined to Microsoft Entra Domain Services can’t be managed by Intune. Group Policy reaches only hybrid-joined Cloud PCs.</li>
+<li id="hardening-c5"><strong>Apply application control on session hosts (App Control for Business, targeted at devices).</strong> RemoteApp is not a control: publishing some apps doesn’t stop users launching others. (E8: application control)</li>
+<li id="hardening-c6"><strong>Deploy session hosts as Trusted launch VMs with Secure Boot and vTPM.</strong> Default security type in the Azure portal. Windows 365 enables Secure Boot, vTPM, memory integrity and Credential Guard on Windows 11 gallery images. Confidential VMs for the most sensitive workloads.</li>
+<li id="hardening-c7"><strong>Lock idle sessions and set disconnection limits.</strong> Require authentication to unlock. Users from different organisations: separate tenants and subscriptions, not a shared multi-session pool.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Onboard session hosts to Defender for Endpoint, one entry per desktop.</strong> Non-persistent VDI onboarding script in the golden image as a startup script; don’t onboard the golden image itself. Don’t use the Defender for Endpoint security baseline on VMs (Microsoft doesn’t recommend it). See <a href="microsoft-defender-endpoint.html">Defender for Endpoint</a>.</li>
+<li id="monitoring-c2"><strong>Collect Azure, Entra ID and session host logs centrally.</strong> Azure Activity Log, Entra sign-in and audit logs, session host event logs. With Azure Virtual Desktop Insights, re-add the Azure Monitor agent after a session host update (e.g. through Azure Policy); the update doesn’t install it.</li>
+<li id="monitoring-c3"><strong>Check both Azure Virtual Desktop sign-ins in the Entra sign-in logs.</strong> With single sign-on, Azure Virtual Desktop and Windows Cloud Login should both succeed with the expected Conditional Access policy applied. A missing policy is an MFA gap.</li>
+<li id="monitoring-c4"><strong>Turn on Defender for Cloud and work through its recommendations (<a href="add-ons-microsoft.html#secure-score">Secure Score</a>).</strong> Enhanced security features for vulnerability management and compliance checks across the host pool’s Azure resources.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/security-recommendations" rel="noopener noreferrer">Security recommendations for Azure Virtual Desktop</a> · <a href="https://learn.microsoft.com/en-us/windows-365/enterprise/security" rel="noopener noreferrer">Overview of security concepts in Windows 365</a> · <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/licensing" rel="noopener noreferrer">Licensing Azure Virtual Desktop</a> · <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-mfa" rel="noopener noreferrer">Enforce Microsoft Entra multifactor authentication for Azure Virtual Desktop using Conditional Access</a> · <a href="https://learn.microsoft.com/en-us/windows-365/enterprise/set-conditional-access-policies" rel="noopener noreferrer">Set Conditional Access policies for Windows 365</a> · <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/screen-capture-protection" rel="noopener noreferrer">Screen capture protection in Azure Virtual Desktop</a> · <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/watermarking" rel="noopener noreferrer">Watermarking in Azure Virtual Desktop</a> · <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/clipboard-transfer-direction-data-types" rel="noopener noreferrer">Configure the clipboard transfer direction in Azure Virtual Desktop</a> · <a href="https://learn.microsoft.com/en-us/windows-365/enterprise/manage-rdp-device-redirections" rel="noopener noreferrer">Manage device redirections for Cloud PCs</a> · <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update" rel="noopener noreferrer">Session host update</a> · <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites" rel="noopener noreferrer">Prerequisites for Azure Virtual Desktop</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-multi-session-device" rel="noopener noreferrer">Onboard Windows devices in Azure Virtual Desktop to Defender for Endpoint</a> · <a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/" rel="noopener noreferrer">Administrator protection</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

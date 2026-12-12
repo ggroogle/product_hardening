@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Microsoft Sentinel | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Microsoft’s SIEM. It holds sensitive operational data and runs your detections: harden workspace access as carefully as its log sources.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Sentinel</nav><h1>Microsoft Sentinel</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Sentinel</nav><div class="page-head__row"><h1>Microsoft Sentinel</h1><a class="print-link" href="print-microsoft-sentinel.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Microsoft’s SIEM. It holds sensitive operational data and runs your detections: harden workspace access as carefully as its log sources.</p>
 <div class="warning">
@@ -38,7 +38,7 @@
 <div class="checklist">
 <ul>
 <li id="patch-c1"><strong>Onboard every Sentinel workspace to the Defender portal before 31 March 2027.</strong> Choose a primary workspace: only it receives Defender XDR alerts, and only its alerts are correlated with Defender data.</li>
-<li id="patch-c2"><strong>Rewrite automation rules that break after onboarding.</strong> Rules that use incident title or description, or filter on incident provider. Use analytics rule names and tags instead.</li>
+<li id="patch-c2"><strong>Rewrite automation rules that break or widen after onboarding.</strong> Incident titles can change and incidents lose their description: use analytics rule names and tags instead. Rules that filtered on incident provider now also run on Defender XDR incidents.</li>
 <li id="patch-c3"><strong>Keep Content hub solutions updated.</strong> They deliver connectors, analytics rules and parsers; review changed rules.</li>
 <li id="patch-c4"><strong>Collect Windows events with the Windows Security Events via AMA connector.</strong> Many built-in rules query its <code>SecurityEvent</code> table.</li>
 </ul>
@@ -56,8 +56,8 @@
 <h2 id="hardening">Hardening</h2>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Connect the Microsoft Defender XDR connector and turn off Microsoft incident creation rules.</strong> Avoids duplicate incidents. Enabled automatically when you onboard to the Defender portal.</li>
-<li id="hardening-c2"><strong>Connect the free Microsoft sources first.</strong> Azure Activity, Microsoft 365 (Exchange, SharePoint and Teams audit logs), Defender and Entra ID Protection alerts. Entra ID sign-in and audit logs are paid but essential.</li>
+<li id="hardening-c1"><strong>Connect the Microsoft Defender XDR connector and turn off Microsoft incident creation rules.</strong> Avoids duplicate incidents. Onboarding to the Defender portal does both automatically.</li>
+<li id="hardening-c2"><strong>Connect the free Microsoft sources first.</strong> Azure Activity, Office 365 audit logs (SharePoint, Exchange admin and Teams activity), Defender and Entra ID Protection alerts. Entra ID sign-in and audit logs are paid but essential.</li>
 <li id="hardening-c3"><strong>Collect the Common Windows security event set from domain controllers and key servers.</strong> <strong>Common</strong> keeps a full user audit trail; <strong>Minimal</strong> drops events such as sign-outs. (E8: privileged access events are centrally logged)</li>
 <li id="hardening-c4"><strong>Turn on analytics rules for every connected source.</strong> Install each source’s Content hub solution and enable its rules. In the Defender portal, Defender’s correlation engine replaces Fusion.</li>
 <li id="hardening-c5"><strong>Set retention long enough for late discoveries.</strong> Analytics-tier retention is free up to 90 days; extend total retention in the data lake (up to 12 years). ASD: some incidents take up to 18 months to discover.</li>

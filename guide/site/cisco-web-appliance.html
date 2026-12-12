@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Web appliance | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Secure Web Appliance (formerly WSA), hardware or virtual. It sees all web traffic and often holds the decryption key: lock down management and run it as an authenticated, decrypting proxy.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Web appliance</nav><h1>Web appliance</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Web appliance</nav><div class="page-head__row"><h1>Web appliance</h1><a class="print-link" href="print-cisco-web-appliance.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Secure Web Appliance (formerly WSA), hardware or virtual. It sees all web traffic and often holds the decryption key: lock down management and run it as an authenticated, decrypting proxy.</p>
 <h2 id="patch">Patch</h2>
@@ -55,7 +55,7 @@
 <div class="checklist">
 <ul>
 <li id="hardening-c1"><strong>Require user authentication; never run an open proxy.</strong> Ties every request to a user for policy and logs.</li>
-<li id="hardening-c2"><strong>Kerberos preferred; never basic auth without credential encryption.</strong> NTLM can stay as fallback for non-domain-joined devices.</li>
+<li id="hardening-c2"><strong>Kerberos preferred; never basic auth without credential encryption.</strong></li>
 <li id="hardening-c3"><strong>Decrypt HTTPS; pass through only trusted sites.</strong> <code>Security Services &gt; HTTPS Proxy</code>. Keep the pass-through list short.</li>
 <li id="hardening-c4"><strong>Generate the decryption key on the appliance; sign its CSR with your enterprise CA.</strong> Never move the key off the appliance; no self-signed root.</li>
 <li id="hardening-c5"><strong>Invalid server certificates: at least Decrypt, never Monitor; drop revoked.</strong> Decrypt shows users a block page and logs the error.</li>

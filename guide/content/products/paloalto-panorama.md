@@ -11,7 +11,7 @@ Panorama (M-Series or virtual), its Log Collectors, and Strata Cloud Manager (cl
 
 ::: checklist
 - **Patch Panorama as fast as the firewalls.** The exploited 2026 management interface and SAML flaws affect Panorama too. Fixed releases: [Current threats](current-threats-paloalto.html#cybersecurity). (E8: patch operating systems)
-- **Replace M-500; plan for M-200 and M-600.** M-500 EoL 28 Feb 2025. M-200 and M-600 stop at PAN-OS 11.2, EoL 15 Feb 2029. Replacements: M-300, M-700.
+- **Replace M-500; plan for M-200 and M-600.** M-500 EoL 28 Feb 2025. M-200 and M-600 stop at PAN-OS 11.2, supported on them until hardware EoL 15 Feb 2029. Replacements: M-300, M-700.
 - **Daily config export off Panorama.** `Panorama > Scheduled Config Export`: Panorama's running config plus every managed firewall's. SCP, not FTP. Configure on both HA peers; scheduled exports don't sync. (E8: regular backups)
 - **Record and rotate master keys across the estate.** Panorama can deploy new master keys to managed firewalls. Commit pending changes first; disable Config Sync on firewall HA pairs before deploying.
 :::

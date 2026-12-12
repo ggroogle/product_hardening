@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Meraki organisations | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Organisation-wide: admin sign-in, Dashboard API, MX/MR/MS. Apply to every organisation.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=networking">Networking</a> <span aria-hidden="true">›</span> <a href="index.html?practice=networking&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Meraki organisations</nav><h1>Meraki organisations</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=networking">Networking</a> <span aria-hidden="true">›</span> <a href="index.html?practice=networking&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Meraki organisations</nav><div class="page-head__row"><h1>Meraki organisations</h1><a class="print-link" href="print-cisco-meraki.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Organisation-wide: admin sign-in, Dashboard API, MX/MR/MS. Apply to every organisation.</p>
 <h2 id="dashboard-access">Dashboard access</h2>
@@ -46,7 +46,7 @@
 <ul>
 <li id="api-c1"><strong>API unused: issue no keys and revoke any that exist.</strong> The API is on by default, with no documented way to disable it.</li>
 <li id="api-c2"><strong>Issue keys from service accounts, not personal accounts.</strong></li>
-<li id="api-c3"><strong>Restrict API access to known IP ranges.</strong> Organisation settings: “Limit Dashboard API access to these IP ranges”. OAuth integrations bypass it.</li>
+<li id="api-c3"><strong>Restrict API access to known IP ranges.</strong> Organization &gt; Settings: Login IP ranges (Dashboard and API, or API only). OAuth integrations bypass it.</li>
 <li id="api-c4"><strong>Vault and rotate keys.</strong> Keys never expire; max two per admin.</li>
 <li id="api-c5"><strong>Quarterly: review OAuth integrations and webhooks.</strong> Minimum scopes only.</li>
 </ul>
@@ -58,7 +58,7 @@
 <li id="hardening-c2"><strong>MX: turn on intrusion prevention and malware protection.</strong> Needs Advanced Security or Secure SD-WAN Plus.</li>
 <li id="hardening-c3"><strong>WPA3-Enterprise (802.1X, Cisco ISE) on corporate SSIDs.</strong></li>
 <li id="hardening-c4"><strong>802.1X on MS switch ports (Cisco ISE).</strong></li>
-<li id="hardening-c5"><strong>Disable local status pages or set a strong password.</strong> Network-wide &gt; General. Required for networks created after 1 Aug 2025.</li>
+<li id="hardening-c5"><strong>Disable local status pages or set a strong password.</strong> Network-wide &gt; General. Password required on networks created after 1 Aug 2025.</li>
 </ul>
 </div>
 <h2 id="monitoring">Monitoring</h2>

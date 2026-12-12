@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Unified Communications Manager (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Collaboration › Cisco</p>
+  <h1>Unified Communications Manager</h1>
+</header>
+<main>
+<p>On-premises Unified CM clusters, with Unity Connection and IM and Presence. Applies to every cluster, including those your managed service provider runs.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Keep Unified CM, Unity Connection and IM and Presence on a supported SU.</strong> Every node on a release Cisco still patches; replace releases past end of software maintenance.</li>
+<li id="patch-c2"><strong>Upgrade every node to the fixed release in the latest hardening advisory.</strong> Include Engineering Special (ES) builds in the check. Fixed releases: <a href="current-threats-cisco.html#collaboration">Current threats</a>.</li>
+<li id="patch-c3"><strong>Back up every node and test a restore.</strong> Scheduled Disaster Recovery System (DRS) backups for Unified CM, Unity Connection and UCCX, or a validated backup tool such as <a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party).</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>SSO with MFA for every admin login (Cisco Duo).</strong> No shared or password-only admin accounts.</li>
+<li id="admin-access-c2"><strong>Named admin accounts with narrow roles.</strong></li>
+<li id="admin-access-c3"><strong>OS administration and CLI for named admins only.</strong> Platform administrator account is break-glass only.</li>
+<li id="admin-access-c4"><strong>Lock accounts after failed logins.</strong> Credential policies for application user passwords, end user passwords (not under LDAP authentication) and PINs: User Management &gt; User Settings &gt; Credential Policy.</li>
+<li id="admin-access-c5"><strong>Admin pages from management networks only.</strong> Block them from user and guest networks.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Encrypt signalling and media: mixed mode, or SIP OAuth for soft clients.</strong> Mixed mode (<code>utils ctl set-cluster mixed-mode</code>) needs export-controlled functionality allowed in Smart Licensing, and doesn’t encrypt calls alone: apply encrypted security profiles to phones and trunks (TLS, SRTP). SIP OAuth encrypts Jabber and Webex App without mixed mode or CAPF.</li>
+<li id="hardening-c2"><strong>Disable the PC port on IP desk phones where unused.</strong> Phone’s product-specific configuration in Unified CM.</li>
+</ul>
+</div>
+<h2 id="toll-fraud">Toll fraud</h2>
+<div class="checklist">
+<ul>
+<li id="toll-fraud-c1"><strong>Bar international and premium calls by default.</strong> Block 0011 (international) and 19xx (premium); allow them only for users who need them.</li>
+<li id="toll-fraud-c2"><strong>Calling search spaces per device.</strong> Each phone, line and trunk gets only the partitions it needs.</li>
+<li id="toll-fraud-c3"><strong>Block off-net to off-net transfers and conferences.</strong> System &gt; Service Parameters &gt; Cisco CallManager: <code>Block OffNet to OffNet Transfer</code> = <code>True</code> (default False); <code>Drop Ad Hoc Conference</code> = <code>When No OnNet Parties Remain in the Conference</code>. The transfer block works only once gateways and trunks are marked on-net or off-net.</li>
+<li id="toll-fraud-c4"><strong>Disable auto-registration of new phones.</strong> System &gt; Cisco Unified CM: tick <code>Auto-registration Disabled on this Cisco Unified Communications Manager</code>. Register phones deliberately.</li>
+<li id="toll-fraud-c5"><strong>Rewrite Unity Connection restriction tables for Australian dialling.</strong> Defaults assume North American dialling with access code 9 and block nothing here. Block 0011 and 19xx, set voicemail PIN rules, and restrict the rerouting and out-of-dialog REFER calling search spaces on the Unified CM trunk to Unity Connection.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>CDRs, audit logs and syslog to your SIEM (Splunk).</strong></li>
+<li id="monitoring-c2"><strong>Alert on international calls outside business hours.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="monitoring-c3"><strong>Alert on admin logins and dial plan changes.</strong> Especially new route patterns and calling search space changes.</li>
+<li id="monitoring-c4"><strong>Investigate unknown or unregistered devices.</strong> Any phone without a matching request.</li>
+<li id="monitoring-c5"><strong>Quarterly: review admins and the dial plan.</strong> Remove stale accounts and permissions.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a> · <a href="https://www.cisco.com/c/dam/en/us/td/docs/solutions/PA/overview/15x/clbpa15x.pdf" rel="noopener noreferrer">Preferred Architecture for Cisco Collaboration 15 On-Premises Deployments, Design Overview</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

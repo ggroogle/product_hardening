@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nexus Dashboard and ACI | Data#3 Security Hardening Guides</title>
 <meta name="description" content="The Nexus Dashboard cluster, plus the ACI fabrics and APIC controllers it manages. Treat Nexus Dashboard and APIC as tier 0 systems.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Nexus Dashboard and ACI</nav><h1>Nexus Dashboard and ACI</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Nexus Dashboard and ACI</nav><div class="page-head__row"><h1>Nexus Dashboard and ACI</h1><a class="print-link" href="print-cisco-nexus-dashboard.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>The Nexus Dashboard cluster, plus the ACI fabrics and APIC controllers it manages. Treat Nexus Dashboard and APIC as tier 0 systems.</p>
 <h2 id="patch">Patch</h2>
@@ -54,7 +54,7 @@
 <h2 id="admin-access">Admin access</h2>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Central sign-in with MFA (Cisco Duo, Cisco ISE).</strong> OIDC IdP (Okta or Microsoft Entra ID) with Duo, TACACS+ (ISE) or LDAP over SSL; map roles by AV pair. Duo is the only supported MFA client, via the OIDC IdP. APIC: Duo MFA from 5.0(1), plus TACACS+, LDAP, RADIUS, SAML and OAuth 2.0.</li>
+<li id="admin-access-c1"><strong>Central sign-in with MFA (Cisco Duo, Cisco ISE).</strong> OIDC IdP (Okta or Microsoft Entra ID) with Duo, TACACS+ (ISE), RADIUS or LDAP over SSL; map roles by AV pair. Duo is the only supported MFA client, via the OIDC IdP. APIC: Duo MFA from 5.0(1), plus TACACS+, LDAP, RADIUS, SAML and OAuth 2.0.</li>
 <li id="admin-access-c2"><strong>A security domain and narrow role per team.</strong> Scoped to the fabrics and objects they run.</li>
 <li id="admin-access-c3"><strong>Full admin for a named few only.</strong></li>
 <li id="admin-access-c4"><strong>Hold fabric credentials in a vault integration.</strong> External credential store such as CyberArk, not the cluster.</li>

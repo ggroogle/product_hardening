@@ -22,7 +22,7 @@ Organisation-wide: admin sign-in, Dashboard API, MX/MR/MS. Apply to every organi
 ::: checklist
 - **API unused: issue no keys and revoke any that exist.** The API is on by default, with no documented way to disable it.
 - **Issue keys from service accounts, not personal accounts.**
-- **Restrict API access to known IP ranges.** Organisation settings: "Limit Dashboard API access to these IP ranges". OAuth integrations bypass it.
+- **Restrict API access to known IP ranges.** Organization > Settings: Login IP ranges (Dashboard and API, or API only). OAuth integrations bypass it.
 - **Vault and rotate keys.** Keys never expire; max two per admin.
 - **Quarterly: review OAuth integrations and webhooks.** Minimum scopes only.
 :::
@@ -34,7 +34,7 @@ Organisation-wide: admin sign-in, Dashboard API, MX/MR/MS. Apply to every organi
 - **MX: turn on intrusion prevention and malware protection.** Needs Advanced Security or Secure SD-WAN Plus.
 - **WPA3-Enterprise (802.1X, Cisco ISE) on corporate SSIDs.**
 - **802.1X on MS switch ports (Cisco ISE).**
-- **Disable local status pages or set a strong password.** Network-wide > General. Required for networks created after 1 Aug 2025.
+- **Disable local status pages or set a strong password.** Network-wide > General. Password required on networks created after 1 Aug 2025.
 :::
 
 ## Monitoring

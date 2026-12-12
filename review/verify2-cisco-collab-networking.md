@@ -1,0 +1,65 @@
+# Verification 2: Cisco collaboration and networking product pages
+
+Date: 2026-12-12. Scope: the six collaboration and four networking pages in `guide/content/products/`, checked against live Cisco documentation and the pre-rewrite text (`git show 55dc9de`). Front matter and internal links are unchanged. build.py was not run.
+
+## Changes
+
+| # | File | Old → new | Reason | Evidence |
+|---|---|---|---|---|
+| 1 | cisco-catalyst-standalone.md | `show software authenticity` → `show software authenticity running` and `show software authenticity file <image>` | The bare command isn't valid without a keyword. Cisco's documents only use it with `running` or `file`. | https://sec.cloudapps.cisco.com/security/center/resources/forensic_guides/iosxe_forensic_guide.html · https://sec.cloudapps.cisco.com/security/center/resources/ios_xe_integrity_assurance.html |
+| 2 | cisco-catalyst-standalone.md | `ip dhcp snooping vlan <list>`, … → `ip dhcp snooping`, `ip dhcp snooping vlan <list>`, … | DHCP snooping also needs the global command, and DAI relies on the snooping binding database. | https://www.cisco.com/c/en/us/support/docs/ip/dynamic-host-configuration-protocol-dhcp-dhcpv6/217055-operate-and-troubleshoot-dhcp-snooping.html · https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_dynamic_arp_inspection.html |
+| 3 | cisco-catalyst-standalone.md | `spanning-tree portfast bpduguard default`. → … (applies to PortFast ports). | The global command acts only on ports in a PortFast operational state. Without this note, readers may assume it covers every access port. | https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html |
+| 4 | cisco-catalyst-standalone.md | `ntp authenticate` with `ntp trusted-key` → `ntp authenticate`, `ntp authentication-key` and `ntp trusted-key` | NTP authentication doesn't work without a defined key. The hardening guide's example uses all three commands. | https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening |
+| 5 | cisco-catalyst-center.md | "send to a secured remote server or Backup Assure (third-party)" → "…, or a validated backup tool such as Backup Assure (third-party)" | Restores the original's wording, as STYLE.md requires. The condensed line read as if Backup Assure is a destination for Catalyst Center's encrypted backups. | STYLE.md (Backup Assure rule); original 55dc9de |
+| 6 | cisco-catalyst-center.md | "One vaulted local break-glass admin. Alert on every use." → "… Only when ISE is unreachable; alert on every use." | The condensing dropped this qualifier. The original said to use the account only when ISE is unreachable. | original 55dc9de |
+| 7 | cisco-meraki.md | 'Organisation settings: "Limit Dashboard API access to these IP ranges"' → "Organization > Settings: Login IP ranges (Dashboard and API, or API only)" | That quoted label isn't on the current Organization Settings page. The API restriction is now an option of "Login IP ranges", and the OAuth bypass is still confirmed. | https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Menu/Organization_Settings |
+| 8 | cisco-meraki.md | "Required for networks created after 1 Aug 2025." → "Password required on networks created after 1 Aug 2025." | The condensed line was ambiguous: it could be read as making the status page itself required. The original said a password is required. | original 55dc9de; earlier check (cisco-verification.md) |
+| 9 | cisco-unified-cm.md | "Credential policies for admin, end user and PIN credentials" → "Credential policies for application user passwords, end user passwords (not under LDAP authentication) and PINs" | The R15 guide says credential policies cover application user passwords, end user PINs and end user passwords, but not end user passwords when LDAP authentication is on. OS and CLI admin accounts are excluded, so "admin" was misleading. The menu path is confirmed. | https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15/cucm_m_credential-policies.html |
+| 10 | cisco-webex-calling.md | "Control Hub supports mandatory MFA; enforce it at your identity provider." → "Enforce MFA at your identity provider; for any users not on SSO, enforce mandatory MFA in Control Hub (Management > Organization Settings)." | Resolves the flagged mix-up. Control Hub MFA is set under Management > Organization Settings ("Enforce mandatory MFA for your organization"). Cisco recommends Control Hub MFA for basic (non-SSO) authentication. With SSO, the IdP's authentication mechanisms decide the sign-in flow. | https://help.webex.com/en-us/article/52szeq · https://help.webex.com/en-us/article/lfu88u/Single-Sign-On-Integration-in-Control-Hub |
+| 11 | cisco-video-devices.md | "Remove credentials, certificates and configuration first." → "`xCommand SystemUnit FactoryReset` without `Keep`, so certificates, uploaded files and settings are all removed." | Resolves the flagged wording. The reset itself deletes these, unless the `Keep` parameter retains certificates, network, Webex, provisioning or other settings. | RoomOS 26.2 API Reference Guide, xCommand SystemUnit FactoryReset: https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-2602/api-reference-guide-roomos-2602.pdf |
+
+## Confirmed (no change)
+
+### Networking: added IOS XE commands
+- `username <name> privilege 15 algorithm-type scrypt secret <secret>`: verbatim in the IOS XE hardening guide. https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening
+- `ip ssh version 2` and `transport input ssh` (under line vty): both in the IOS XE hardening guide. `access-class <acl> in` in line configuration is in the Catalyst 9300 17.15 IPv4 ACL chapter. https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/sec/b_1715_sec_9300_cg/configuring_ipv4_acls.html
+- `show policy-map control-plane`, and `system-cpp-policy` created and installed by default: Catalyst 9300 CoPP chapter, plus the hardening guide. https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_control_plane_policing.html
+- `ip dhcp snooping vlan <list>` (hardening guide) and `ip arp inspection vlan <list>` (Catalyst 9300 DAI chapter).
+- `spanning-tree portfast bpduguard default` (Catalyst 9300 STP chapter).
+- `logging host <ip>` and `aaa accounting commands 15 default start-stop group tacacs+`: both verbatim in the IOS XE hardening guide.
+- `no ip http server`, `no ip http secure-server` and `no vstack` (hardening guide). The `active-session-modules` commands were confirmed in the earlier check (cisco-verification.md).
+
+### Networking: other items
+- Meraki Live Protect: path Security > Security Advisories > Live Protect Shields tab; C9350 and C9550 on IOS XE 26.2.1; included in Essentials; beta, early access (Organization > Early Access); Cloud Config only. https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide
+- cisco-sa-iosxe_infodis-6J847uEB: affects Catalyst 9200, 9300, CW9800H1 and MS390; `show meraki connect brief`; no workarounds.
+- Meraki 2FA, account lockout and idle timeout: only idle timeout applies to SAML admins. OAuth integrations bypass login IP ranges. (Organization Settings page, as above.)
+- The remaining networking items are unchanged from text that was already checked (cisco-verification.md). The meaning check against 55dc9de found no other dropped qualifiers or bad merges. The standalone page doesn't repeat the original's "Other Catalyst 9000 models are not supported yet"; "Check with Cisco for current device support" covers this.
+
+### Collaboration: added items from the rewrite log
+1. `User Management > User Settings > Credential Policy`: confirmed (R15 Credential Policies chapter). The wording was fixed in change 9.
+2. `utils ctl set-cluster mixed-mode`, plus "Allow export-controlled functionality" on the Smart Licensing token: confirmed. https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15/cucm_m_ucm-security-modes_reorg.html
+3. System > Service Parameters > Cisco CallManager, `Block OffNet to OffNet Transfer` (default False), and `Drop Ad Hoc Conference` = "When No OnNet Parties Remain in the Conference": confirmed in the R15 Feature Configuration Guide. https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/admin/cucm_b_feature-configuration-guide-for-15/cucm_mp_e7a4c89c_00_external-call-transfer-restrictions-12-0.html
+4. System > Cisco Unified CM, checkbox "Auto-registration Disabled on this Cisco Unified Communications Manager": confirmed. https://www.cisco.com/c/en/us/support/docs/unified-communications/unified-communications-manager-callmanager/200716-CUCM-Auto-registration-Process-In-Mixed.html
+   - DI caveat resolved: the DI Base Configuration article gives the Partner CCMADMIN role read/update on "Service Parameter web pages" and "CallManager web pages", so the partner can make these settings. Additions 3 and 4 are kept on the DI page. https://help.webex.com/en-us/article/2vpf1/Dedicated-Instance-for-Webex-Calling-Base-Configuration
+5–10. RoomOS `UserInterface SettingsMenu Mode: Locked`, `NetworkServices HTTP Mode` (Off/HTTPS), `NetworkServices SSH Mode` (default On), `NetworkServices SNMP Mode` (default Off), `Conference AutoAnswer Mode` (default Off) and `SIP ListenPort: Off`: all confirmed in the RoomOS 26.2 API guide. `NetworkServices HTTP Mode` now defaults to HTTPS, but HTTP+HTTPS remains on devices upgraded from before CE9.4 that haven't been factory reset, so the control still holds.
+
+### Collaboration: flagged claims
+- Video factory reset: fixed (change 11).
+- Webex Calling MFA: fixed (change 10).
+- UCM backup lists UCCX: kept. It's correct: DRS covers UCCX, and STYLE.md names UCCX as a Backup Assure target.
+- UCM and DI auto-registration default: not changed. See Unresolved.
+- Edge Patch overlap: kept. The two items aren't wrongly merged; the second item extends the check to CUBE and Local Gateway routers.
+- Edge intrusion protection path: no path added. See Unresolved.
+
+### Collaboration: other checks
+- SIP OAuth: the R15 guide says it gives secure signalling and media encryption without CAPF (Jabber from 12.5, SIP phones from 14). The earlier check confirmed it works without mixed mode.
+- Expressway X15.5: defaults to a minimum of TLS 1.2, set on Maintenance > Security > Ciphers. Upgraded systems keep their previous settings, which supports "check older settings weren't carried over". https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155/exwy_m_managing-security.html
+- CUBE: calls that fail the trust check are silently discarded by default; `ip address trusted list`; avoid catch-all `destination-pattern .T`; TLS and SRTP. Disabling UDP and TCP 5060 uses `no transport udp` and `no transport tcp` under `sip-ua`. https://www.cisco.com/c/en/us/support/docs/unified-communications/unified-border-element/220380-cisco-guide-to-harden-cisco-unified-bord.html
+- Webex Contact Center: Control Hub > Services > Contact Center > Tenant settings > Security, "Call recordings" pause and auto-resume (disabled by default); "Sensitive Data" masking on Agent Desktop only, with backend data not encrypted. https://help.webex.com/en-us/article/3srgv1
+- Meaning check against 55dc9de found no other dropped qualifiers, scope changes, missing licence or product brackets, or bad merges. The two documented merges (UCM SU and end of maintenance; Webex Calling block and allow) keep every fact. The DI scan note was folded into a control without losing anything.
+
+## Unresolved
+- **Unified CM auto-registration default.** Cisco documents from 3.x to 5.x say it's disabled by default, but I found no R14 or R15 document that says so. "Disable auto-registration" is correct either way, so I left it unchanged. If an R15 source confirms the default, it could read "Keep auto-registration disabled".
+- **Expressway automated intrusion protection menu path.** The "Managing Security" chapter of the X15.5 guide doesn't give it, and search didn't find the X15 section. No path was added. The earlier check confirmed the feature and the "Automated Protection in MRA Deployments" section exist.
+- **Contact Center "restrict chat and email attachments".** The security article has no attachment-restriction setting; it only warns that attachments may contain PII. The control was kept from the original, but no Cisco setting backs it.
+- **Webex App under SIP OAuth.** The R15 SIP OAuth chapter names Jabber and SIP phones, not Webex App. The earlier check's Jabber/SIP OAuth tech note supported the original claim. I didn't re-check it.

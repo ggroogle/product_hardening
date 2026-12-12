@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Microsoft Entra ID (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Security › Microsoft</p>
+  <h1>Microsoft Entra ID</h1>
+</header>
+<main>
+<p>Your Entra ID tenant: authentication methods, Conditional Access, privileged roles, emergency access, app consent and guest access, for cloud-only and synced users. Check it against the CISA SCuBA Entra ID baseline and ASD’s Blueprint for Secure Cloud.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Replace security defaults with Conditional Access (Entra ID P1).</strong> Microsoft: security defaults are probably not right for P1 or P2 tenants. Disable them (Entra ID &gt; Overview &gt; Properties &gt; <strong>Manage security defaults</strong>) only when replacement policies are ready.</li>
+<li id="patch-c2"><strong>Replace per-user MFA with Conditional Access (Entra ID P1).</strong> Microsoft no longer recommends per-user MFA.</li>
+<li id="patch-c3"><strong>Review Microsoft-managed Conditional Access policies before they switch on.</strong> Created in report-only mode; turned on no less than 30 days later. Exclude emergency access accounts.</li>
+<li id="patch-c4"><strong>Complete the Authentication methods policy migration.</strong> Entra ID &gt; Authentication methods &gt; Policies &gt; <strong>Manage migration</strong> &gt; <strong>Migration Complete</strong>.</li>
+<li id="patch-c5"><strong>Move automation off user accounts to workload identities.</strong> Mandatory MFA covers the Azure portal, Entra and Intune admin centers, Microsoft 365 admin center, Azure CLI, Azure PowerShell and Azure Resource Manager API. Use managed identities or service principals.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Phishing-resistant MFA for every admin role (Conditional Access, Entra ID P1).</strong> Built-in <em>Phishing-resistant MFA</em> strength: Windows Hello for Business or platform credential, FIDO2 security keys, or multifactor certificate-based authentication. (E8: multi-factor authentication)</li>
+<li id="admin-access-c2"><strong>Separate cloud-only accounts for administration.</strong> No admin roles on synced accounts or on a person’s email account. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c3"><strong>Two to eight Global Administrators; least-privileged roles for everything else.</strong> SCuBA baseline range. Use finer roles such as User Administrator or Exchange Administrator where they cover the task.</li>
+<li id="admin-access-c4"><strong>Privileged roles eligible, not permanent (Privileged Identity Management, Entra ID P2).</strong> Require approval to activate Global Administrator. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c5"><strong>At least two cloud-only emergency access accounts.</strong> <code>.onmicrosoft.com</code> domain; FIDO2 passkeys or certificate-based authentication, different from normal admin methods; permanent active Global Administrator. Exclude them only from Conditional Access policies that block or restrict sign-in.</li>
+<li id="admin-access-c6"><strong>Test emergency access accounts at least every 90 days.</strong> Confirm sign-in under current policies; update the list of people authorised to use them.</li>
+<li id="admin-access-c7"><strong>Admins sign in only from managed, compliant devices (Conditional Access with Intune).</strong> A separate privileged operating environment.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Block legacy authentication for every user (Conditional Access, Entra ID P1).</strong> All resources; client apps <em>Exchange ActiveSync clients</em> and <em>Other clients</em>; grant <em>Block access</em>. Tenants without P1: security defaults.</li>
+<li id="hardening-c2"><strong>Phishing-resistant MFA for all users (Conditional Access, Entra ID P1).</strong> Required for online services from Essential Eight Maturity Level Two. Until every user is ready, require at least MFA for everyone. (E8: multi-factor authentication)</li>
+<li id="hardening-c3"><strong>Block device code flow except where needed (Conditional Access, Entra ID P1).</strong> Abused for phishing. Scope exceptions narrowly, e.g. Teams Rooms devices.</li>
+<li id="hardening-c4"><strong>Disable SMS, voice call and email one-time passcode.</strong> In the Authentication methods policy, once users have stronger methods.</li>
+<li id="hardening-c5"><strong>Block high-risk users; require MFA for risky sign-ins (ID Protection, Entra ID P2).</strong> User risk and sign-in risk conditions in Conditional Access.</li>
+<li id="hardening-c6"><strong>Restrict user consent and app registration.</strong> Enterprise apps &gt; Consent and permissions &gt; User consent settings: <em>Allow user consent for apps from verified publishers, for selected permissions</em>, or turn user consent off. Enable the admin consent workflow. Only admins register applications.</li>
+<li id="hardening-c7"><strong>Lock down guest access.</strong> Entra ID &gt; External Identities &gt; External collaboration settings: <em>Guest user access is restricted to properties and memberships of their own directory objects (most restrictive)</em>; <em>Only users assigned to specific admin roles can invite guest users</em>; limit invitations to approved domains. Review cross-tenant access settings.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Entra sign-in and audit logs to your SIEM (Microsoft Sentinel).</strong> Diagnostic settings to a Log Analytics workspace. Centrally log successful and failed MFA events. (E8: multi-factor authentication)</li>
+<li id="monitoring-c2"><strong>Alert on every emergency access account sign-in.</strong> Treat each as an incident; review what the account did.</li>
+<li id="monitoring-c3"><strong>Alert on privileged role assignments and Global Administrator activations (Privileged Identity Management, Entra ID P2).</strong> Review eligible and active assignments to highly privileged roles.</li>
+<li id="monitoring-c4"><strong>Review risky users and risky sign-ins regularly (ID Protection, Entra ID P2).</strong> P1 and Free tenants see only limited risk information.</li>
+<li id="monitoring-c5"><strong>Review enterprise app permissions and app credentials regularly.</strong> Look for high-privilege permissions you didn’t approve. SCuBA: block application passwords (client secrets) or limit them to 180 days; limit app certificates to 365 days.</li>
+<li id="monitoring-c6"><strong>Assess the tenant against the CISA SCuBA Entra ID baseline.</strong> CISA’s free ScubaGear tool reports gaps; ASD’s Blueprint gives Australian Conditional Access designs.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html" rel="noopener noreferrer">CISA SCuBA Microsoft Entra ID baseline</a> · <a href="https://blueprint.asd.gov.au/design/platform/identity/conditional-access/" rel="noopener noreferrer">ASD’s Blueprint for Secure Cloud: Conditional Access</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication" rel="noopener noreferrer">Block legacy authentication with Conditional Access</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths" rel="noopener noreferrer">Conditional Access authentication strengths</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access" rel="noopener noreferrer">Manage emergency access admin accounts</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies" rel="noopener noreferrer">Microsoft-managed Conditional Access policies</a> · <a href="https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults" rel="noopener noreferrer">Security defaults</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication" rel="noopener noreferrer">Plan for mandatory Microsoft Entra MFA</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent" rel="noopener noreferrer">Configure how users consent to applications</a> · <a href="https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure" rel="noopener noreferrer">Configure external collaboration</a> · <a href="https://learn.microsoft.com/en-us/entra/fundamentals/licensing" rel="noopener noreferrer">Microsoft Entra licensing</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

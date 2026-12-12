@@ -16,7 +16,7 @@ Secure Firewall Threat Defense (FTD), Secure Firewall ASA, Firepower hardware an
 ::: checklist
 - **Patch every exploited ASA, FTD, FXOS and Management Center flaw.** Fixed release in the latest Cisco advisories, CISA KEV entries first: [Current threats](current-threats-cisco.html#cybersecurity).
 - **Patch Management Center as fast as the firewalls.** Three FMC web interface flaws exploited in 2026, one by Interlock ransomware. A compromised FMC can push policy to every firewall.
-- **Run Cisco's compromise checks on every firewall.** Per the [ED 25-03 advisory](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-persist-CISAED25-03); image signature checks won't find an implant below the ASA or FTD image. Reimage affected Firepower and Secure Firewall hardware as the advisory directs.
+- **Run Cisco's compromise checks on every firewall.** Per the [ED 25-03 advisory](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-persist-CISAED25-03); image signature checks alone won't find an implant below the ASA or FTD image. Reimage affected Firepower and Secure Firewall hardware as the advisory directs.
 - **Positive check: reimage and rotate every credential.** Treat the config as untrusted; rotate all passwords, certificates and keys. `reload` doesn't clear the implant; a cold power removal does.
 - **Replace every ASA 5500-X.** All models passed last date of support by 31 August 2026.
 - **Subscribe the firewall team to Cisco PSIRT alerts.** ASA, FTD, FXOS and Management Center.
@@ -30,7 +30,7 @@ Secure Firewall Threat Defense (FTD), Secure Firewall ASA, Firepower hardware an
 - **No ASDM, SSH or HTTPS management on outside interfaces.** ASA: limit the `http` and `ssh` permit commands to management subnets.
 - **Management Center web interface on the management network only.** Never internet or user networks.
 - **Disable Telnet and HTTP management; minimum TLS 1.2.**
-- **Central admin auth with MFA (Cisco ISE, Cisco Duo).** ASA: TACACS+, with accounting as a command log. FMC and FTD: LDAP or RADIUS only. Named logins; remove shared local accounts.
+- **Central admin auth with MFA (Cisco ISE, Cisco Duo).** ASA: TACACS+, with accounting as a command log. FMC web interface: SAML SSO (e.g. Duo, FMC 6.7+), LDAP or RADIUS; FTD: LDAP or RADIUS. Named logins; remove shared local accounts.
 - **One vaulted break-glass local account.** Only when central auth is unavailable.
 :::
 

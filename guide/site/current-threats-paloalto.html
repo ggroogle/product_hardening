@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Current threats: Palo Alto Networks | Data#3 Security Hardening Guides</title>
 <meta name="description" content="The Palo Alto Networks vulnerabilities being exploited now, the critical and high advisories to act on, the releases that fix them, and end-of-life dates for PAN-OS, hardware, GlobalProtect, Cortex XDR agents and Prisma SD-WAN.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--reference">
@@ -36,7 +36,7 @@
 <p><strong>This page is dated.</strong> It reflects advisories published up to 12 December 2026 and is reviewed each quarter. Palo Alto often adds hotfixes to an advisory after it’s published, so always confirm the fixed release in the linked advisory before you upgrade. To hear about new advisories as they’re published, subscribe to the <a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a> RSS feed.</p>
 </div>
 <h2 id="cybersecurity">Cybersecurity</h2>
-<p>This section covers PAN-OS on PA-Series and VM-Series firewalls, the management web interface, Panorama, GlobalProtect, Expedition, Cortex XDR agents and Cortex Cloud.</p>
+<p>This section covers PAN-OS on PA-Series and VM-Series firewalls, the management web interface, Panorama, GlobalProtect, Expedition, Cortex XDR agents, Cortex XSIAM and Cortex Cloud.</p>
 <div class="warning">
 <p><strong>PAN-OS is under sustained attack.</strong> Four PAN-OS flaws were added to the KEV catalogue in 2026, the latest on 10 December 2026. Two PHP flaws were also exploited against internet-facing PAN-OS management interfaces in October 2026. Most of the 2026 attacks needed the management interface, GlobalProtect or the User-ID Authentication Portal to be reachable from untrusted networks.</p>
 </div>
@@ -404,6 +404,59 @@
 <li><strong>Cortex XDR Broker VM:</strong> a privilege escalation flaw (<a href="https://security.paloaltonetworks.com/CVE-2026-0304" rel="noopener noreferrer">CVE-2026-0304</a>, September 2026, High) is fixed in Broker VM 32.0.52, and an information disclosure flaw (<a href="https://security.paloaltonetworks.com/CVE-2026-0231" rel="noopener noreferrer">CVE-2026-0231</a>, March 2026, High) in 30.0.49. If automatic Broker VM upgrades are on, you don’t need to do anything. If they’re off, Palo Alto recommends turning them on.</li>
 <li><strong>Cortex Cloud:</strong> Palo Alto lists Cortex Cloud as not affected by the PHP flaws above.</li>
 </ul>
+<h3 id="cortex-xsiam-marketplace-content-packs">Cortex XSIAM Marketplace content packs</h3>
+<p>These flaws are in content packs and integrations from the Marketplace that Cortex XSIAM shares with Cortex XSOAR. None is in the KEV catalogue, and Palo Alto isn’t aware of exploitation. Fix them by updating the pack from the Marketplace.</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col class="w-14">
+<col class="w-14">
+<col class="w-14">
+<col class="w-14">
+<col class="w-14">
+<col class="w-14">
+<col class="w-14">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Published</th>
+<th>Rating (CVSS 4.0)</th>
+<th>Impact</th>
+<th>Who is affected</th>
+<th>Fixed in</th>
+<th>Workaround</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://security.paloaltonetworks.com/CVE-2026-0313" rel="noopener noreferrer">CVE-2026-0313</a></td>
+<td>14 Oct 2026</td>
+<td>High 8.6</td>
+<td>Authenticated administrator runs OS commands on remote endpoints (command injection)</td>
+<td>OS Query pack before 1.0.17, where the OS Query pack and the SSH integration are installed and configured</td>
+<td>OS Query 1.0.17 or later</td>
+<td>Turn off the OSQueryBasicQuery automation</td>
+</tr>
+<tr class="even">
+<td><a href="https://security.paloaltonetworks.com/CVE-2026-0274" rel="noopener noreferrer">CVE-2026-0274</a></td>
+<td>10 Jun 2026</td>
+<td>Critical 9.3</td>
+<td>Unauthenticated attacker can access and change protected resources (improper validation of credentials)</td>
+<td>CommvaultSecurityIQ integration 1.1.0 to 1.1.9; no special configuration needed</td>
+<td>CommvaultSecurityIQ 1.2.0 or later</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td><a href="https://security.paloaltonetworks.com/CVE-2026-0234" rel="noopener noreferrer">CVE-2026-0234</a></td>
+<td>8 Apr 2026</td>
+<td>Critical 9.2</td>
+<td>Unauthenticated attacker can access and change protected resources (signature not verified)</td>
+<td>Microsoft Teams integration 1.5.0 to 1.5.51</td>
+<td>Microsoft Teams 1.5.52 or later</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="palo-altos-guidance-on-exposed-management-interfaces">Palo Alto’s guidance on exposed management interfaces</h3>
 <p>Almost every exploited PAN-OS flaw since November 2024 has needed network access to the management interface, GlobalProtect or the Authentication Portal. Palo Alto’s guidance:</p>
 <ul>

@@ -15,7 +15,7 @@ Holds credentials for every managed device. Treat it as a tier 0 system.
 - **Enforce golden images (SWIM).** One golden image per platform.
 - **3.3.1+: deploy shields (Cisco Live Protect).** Smart Switches and Catalyst 9800 on IOS XE 26.2.1+. 3.3.1 is controlled availability. Check with Cisco for current device support.
 - **Upgrade legacy devices.** They force weak management ciphers to stay enabled.
-- **Encrypted backups, stored off the appliance.** Set a backup passphrase; send to a secured remote server or [Backup Assure](add-ons-cisco.html#backup-assure) (third-party).
+- **Encrypted backups, stored off the appliance.** Set a backup passphrase; send to a secured remote server, or a validated backup tool such as [Backup Assure](add-ons-cisco.html#backup-assure) (third-party).
 - **Enable disaster recovery.**
 :::
 
@@ -34,7 +34,7 @@ Holds credentials for every managed device. Treat it as a tier 0 system.
 ::: checklist
 - **External auth via Cisco ISE (TACACS+ or RADIUS) with MFA (Cisco Duo).** Map ISE groups to Catalyst Center roles.
 - **SUPER-ADMIN-ROLE for a named few only.**
-- **One vaulted local break-glass admin.** Alert on every use.
+- **One vaulted local break-glass admin.** Only when ISE is unreachable; alert on every use.
 - **Rotate the device CLI and SNMP credentials it stores.**
 - **Least-privilege roles for API and integration accounts.**
 :::

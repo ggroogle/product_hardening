@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Catalyst in Meraki Dashboard (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Networking › Cisco</p>
+  <h1>Catalyst in Meraki Dashboard</h1>
+</header>
+<main>
+<p>Cloud Config: Dashboard holds the config. Device config: the switch keeps its CLI config, so also apply the <a href="cisco-catalyst-standalone.html">standalone checklist</a>.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Cloud Config: schedule firmware upgrades on every network.</strong></li>
+<li id="patch-c2"><strong>Device config: schedule IOS XE upgrades in Dashboard, or patch on the CLI.</strong> Install mode required. Max 50 switches per run; no ISSU, xFSU or automatic rollback.</li>
+<li id="patch-c3"><strong>Migrate switches off legacy Cloud Monitoring.</strong> It ended 31 Mar 2026. Move to device or cloud configuration.</li>
+<li id="patch-c4"><strong>Turn on Security Advisories.</strong> Early access: Organization &gt; Early Access.</li>
+<li id="patch-c5"><strong>Cloud Config Smart Switches: deploy shields (Cisco Live Protect).</strong> Security &gt; Security Advisories &gt; Live Protect Shields. C9350, C9550 on IOS XE 26.2.1+. Beta, included in Essentials; not available in device config mode. Check with Cisco for current device support.</li>
+<li id="patch-c6"><strong>Patch the Meraki tunnel information disclosure.</strong> Catalyst 9200, 9300, MS390, CW9800H1 connected to Dashboard; no workaround. Check with <code>show meraki connect brief</code>. Fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>.</li>
+</ul>
+</div>
+<h2 id="dashboard-access">Dashboard access</h2>
+<div class="checklist">
+<ul>
+<li id="dashboard-access-c1"><strong>SAML SSO with MFA (Cisco Duo).</strong></li>
+<li id="dashboard-access-c2"><strong>Two or more full organisation admins on a domain you control.</strong></li>
+<li id="dashboard-access-c3"><strong>Local accounts: enforce 2FA and login IP ranges.</strong> These settings don’t apply to SAML admins.</li>
+<li id="dashboard-access-c4"><strong>Scope admins to the networks they run.</strong></li>
+<li id="dashboard-access-c5"><strong>One vaulted local emergency admin.</strong> For SAML failure only.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Use Cloud Config where the feature set fits.</strong> Required for Live Protect. Conversion wipes the local CLI config; reverting needs Meraki Support.</li>
+<li id="hardening-c2"><strong>Device config switches: apply the <a href="cisco-catalyst-standalone.html">standalone checklist</a>.</strong></li>
+<li id="hardening-c3"><strong>802.1X access policies (Cisco ISE).</strong></li>
+<li id="hardening-c4"><strong>DHCP Guard and DAI; STP guard set to BPDU guard on access ports.</strong> DHCP Guard and DAI are network-wide (“DHCP servers &amp; ARP” page); DAI needs trusted uplinks. STP guard is per port.</li>
+<li id="hardening-c5"><strong>Shut unused ports; isolate guest and IoT ports.</strong></li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Review the Dashboard change log.</strong></li>
+<li id="monitoring-c2"><strong>Event log and syslog to a central platform (Splunk).</strong></li>
+<li id="monitoring-c3"><strong>Alert on config changes and switches going offline.</strong></li>
+<li id="monitoring-c4"><strong>Quarterly: review API keys, integrations, admins and their scope.</strong></li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Menu/Organization_Settings" rel="noopener noreferrer">Organization Settings</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide" rel="noopener noreferrer">Live Protect Configuration Guide</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe_infodis-6J847uEB" rel="noopener noreferrer">cisco-sa-iosxe_infodis-6J847uEB</a> · <a href="https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE/Operate_and_Maintain/Schedule_and_Monitor_IOS_XE_Firmware_Upgrades_for_Device_Config_Mode_Switches" rel="noopener noreferrer">IOS XE upgrades, device config mode</a> · <a href="https://documentation.meraki.com/Cloud_Monitoring_for_Catalyst/End-of-Service_for_cloud_monitoring_and_onboarding_application" rel="noopener noreferrer">Cloud Monitoring end of service</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Exchange Online | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Exchange Online mailboxes, mail flow and authentication. Microsoft patches the service; you own the settings. Follows the CISA SCuBA baseline for Exchange Online.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,13 +28,13 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Exchange Online</nav><h1>Exchange Online</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Exchange Online</nav><div class="page-head__row"><h1>Exchange Online</h1><a class="print-link" href="print-microsoft-exchange-online.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Exchange Online mailboxes, mail flow and authentication. Microsoft patches the service; you own the settings. Follows the CISA SCuBA baseline for Exchange Online.</p>
 <h2 id="legacy-access">Legacy access</h2>
 <div class="checklist">
 <ul>
-<li id="legacy-access-c1"><strong>Disable SMTP AUTH org-wide; allow it per mailbox.</strong> <code>Set-TransportConfig -SmtpClientAuthenticationDisabled $true</code>; exceptions: <code>Set-CASMailbox &lt;mailbox&gt; -SmtpClientAuthenticationDisabled $false</code> (SCuBA MS.EXO.5.1). Move exceptions to OAuth: Basic auth for SMTP AUTH goes off by default in existing tenants at end of Dec 2026.</li>
+<li id="legacy-access-c1"><strong>Disable SMTP AUTH org-wide; allow it per mailbox.</strong> <code>Set-TransportConfig -SmtpClientAuthenticationDisabled $true</code>; exceptions: <code>Set-CASMailbox &lt;mailbox&gt; -SmtpClientAuthenticationDisabled $false</code> (SCuBA MS.EXO.5.1). Move exceptions to OAuth: Basic auth for SMTP AUTH is due to go off by default in existing tenants at end of Dec 2026.</li>
 <li id="legacy-access-c2"><strong>Move apps off Exchange Web Services before 1 Apr 2027.</strong> Off by default since Oct 2026 (<code>EWSEnabled</code> <code>False</code>) unless the tenant kept it on with an app ID allow list; permanently disabled from 1 Apr 2027. If you re-enable it, allow only named app IDs.</li>
 <li id="legacy-access-c3"><strong>Block legacy authentication for every user (Microsoft Entra Conditional Access, Entra ID P1).</strong> Catches any legacy client left after Microsoft’s Basic auth removal. See <a href="microsoft-entra-id.html">Microsoft Entra ID</a>.</li>
 <li id="legacy-access-c4"><strong>Disable POP and IMAP where not needed.</strong> <code>Set-CASMailbox &lt;mailbox&gt; -PopEnabled $false -ImapEnabled $false</code>; default for newly licensed mailboxes: <code>Set-CASMailboxPlan</code>. Apps that still need them must use OAuth (Basic auth for POP and IMAP is already off).</li>
@@ -51,7 +51,7 @@
 <h2 id="hardening">Hardening</h2>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Block automatic forwarding to external recipients (outbound spam filter policy).</strong> <strong>Automatic forwarding rules</strong> = <strong>Off - Forwarding is disabled</strong>, not <strong>Automatic - System-controlled</strong> (behaviour varies by tenant) (SCuBA MS.EXO.1.1). <code>Set-HostedOutboundSpamFilterPolicy &lt;policy&gt; -AutoForwardingMode Off</code>. Exceptions: named users in a separate policy.</li>
+<li id="hardening-c1"><strong>Block automatic forwarding to external recipients (outbound spam filter policy).</strong> <strong>Automatic forwarding rules</strong> = <strong>Off - Forwarding is disabled</strong>, not <strong>Automatic - System-controlled</strong> (behaviour varies by tenant). <code>Set-HostedOutboundSpamFilterPolicy &lt;policy&gt; -AutoForwardingMode Off</code>. Exceptions: named users in a separate policy. SCuBA MS.EXO.1.1 checks remote domains instead: <strong>Mail flow &gt; Remote domains</strong> &gt; <strong>Default</strong>, clear <strong>Allow automatic forwarding</strong>.</li>
 <li id="hardening-c2"><strong>Enforce SPF, DKIM and DMARC <code>p=reject</code> on every domain.</strong> SPF fails unapproved senders; DKIM signing on; DMARC <code>p=none</code> → <code>p=quarantine</code> → <code>p=reject</code> while watching reports (SCuBA MS.EXO.2 to 4). ASD rates DMARC critical. Parked domains, and <code>*.onmicrosoft.com</code> if you don’t send from it: <code>v=DMARC1; p=reject;</code>.</li>
 <li id="hardening-c3"><strong>Tag mail from external senders.</strong> <code>Set-ExternalInOutlook -Enabled $true</code> (SCuBA MS.EXO.7.1).</li>
 <li id="hardening-c4"><strong>Reject unauthenticated Direct Send that uses your domains.</strong> <code>Set-OrganizationConfig -RejectDirectSend $true</code> (GA since Nov 2026). First give each printer or app using Direct Send a partner inbound connector, ideally matched on its TLS certificate.</li>

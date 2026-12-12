@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Azure subscriptions | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Management group and subscription structure, Azure admin access, and shared services: networking, Key Vault, Azure Backup and logging. Entra ID and Conditional Access: Identity.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Azure subscriptions</nav><h1>Azure subscriptions</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Azure subscriptions</nav><div class="page-head__row"><h1>Azure subscriptions</h1><a class="print-link" href="print-microsoft-azure.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Management group and subscription structure, Azure admin access, and shared services: networking, Key Vault, Azure Backup and logging. Entra ID and Conditional Access: <a href="microsoft-entra-id.html">Identity</a>.</p>
 <h2 id="governance-and-patch">Governance and patch</h2>
@@ -58,7 +58,7 @@
 <li id="hardening-c1"><strong>Never expose RDP or SSH to the internet (Azure Bastion).</strong> No public IP on VMs; sessions over TLS on 443. Premium adds session recording and private-only deployment. The free Developer SKU is for dev/test only.</li>
 <li id="hardening-c2"><strong>Open management ports only on request (just-in-time VM access, Defender for Servers Plan 2).</strong> Deny rules in NSGs and Azure Firewall; opens the port to the requester’s IP for a set time. Not supported on firewalls managed by Azure Firewall Manager.</li>
 <li id="hardening-c3"><strong>Reach PaaS through private endpoints; turn off public network access on each resource.</strong> A private endpoint alone doesn’t block public access. Private DNS must resolve names to the private address.</li>
-<li id="hardening-c4"><strong>Lock down Key Vault (Azure RBAC, purge protection).</strong> Azure RBAC permission model, not legacy access policies (no PIM support). Purge protection on (<code>az keyvault update --name &lt;vault&gt; --enable-purge-protection true</code>), public network access disabled, managed identities, one vault per app and environment.</li>
+<li id="hardening-c4"><strong>Lock down Key Vault (Azure RBAC, purge protection).</strong> Azure RBAC permission model, not legacy access policies (no PIM support). Purge protection on (irreversible: <code>az keyvault update --name &lt;vault&gt; --enable-purge-protection true</code>), public network access disabled, managed identities, one vault per app and environment.</li>
 <li id="hardening-c5"><strong>Make backups immutable and protect critical operations (Azure Backup).</strong> Soft delete always on in public regions: 14 days default, up to 180. Vault immutability <code>Enabled and locked</code> (irreversible). Multi-user authorisation with a Resource Guard owned by someone else. (E8: regular backups)</li>
 <li id="hardening-c6"><strong>Put Delete locks on critical shared resources.</strong> Removing a <code>CanNotDelete</code> lock needs lock permissions (e.g. Owner, User Access Administrator): keep those roles in PIM. Locks cover management operations, not data. Don’t lock the resource group Azure Backup creates for restore points; backups fail.</li>
 <li id="hardening-c7"><strong>Test restores, including cross-subscription restore away from production.</strong> (E8: regular backups)</li>
@@ -72,7 +72,7 @@
 <li id="monitoring-c3"><strong>Review Microsoft Entra sign-in logs for failed and non-MFA sign-ins.</strong> The Activity log doesn’t record requests rejected at authentication or authorisation.</li>
 <li id="monitoring-c4"><strong>Enable Defender for Cloud workload plans and act on alerts.</strong> Defender for Servers, Defender for SQL Servers on Machines, Defender for Key Vault; alerts to <a href="add-ons-microsoft.html#sentinel">Microsoft Sentinel</a>.</li>
 <li id="monitoring-c5"><strong>Alert on role assignments, lock removals and policy changes.</strong> (E8: restrict administrative privileges)</li>
-<li id="monitoring-c6"><strong>Check backup security levels.</strong> A vault rates Excellent only with irreversible immutability or soft delete and multi-user authorisation; fix any rated Fair or Poor.</li>
+<li id="monitoring-c6"><strong>Check backup security levels.</strong> A vault rates Excellent only with locked immutability or always-on soft delete, plus multi-user authorisation; fix any rated Fair or Poor.</li>
 <li id="monitoring-c7"><strong>Revalidate Azure role assignments yearly (Microsoft Entra access reviews, Entra ID P2 or Entra ID Governance).</strong> Remove access unused for 45 days. (E8: restrict administrative privileges)</li>
 </ul>
 </div>

@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Microsoft Entra Connect and Cloud Sync | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Microsoft Entra Connect Sync and Cloud Sync, which sync AD users, groups and password hashes to Entra ID. Microsoft and ASD: treat the sync server as Tier 0, alongside domain controllers.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Entra Connect and Cloud Sync</nav><h1>Microsoft Entra Connect and Cloud Sync</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Entra Connect and Cloud Sync</nav><div class="page-head__row"><h1>Microsoft Entra Connect and Cloud Sync</h1><a class="print-link" href="print-microsoft-entra-connect.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Microsoft Entra Connect Sync and Cloud Sync, which sync AD users, groups and password hashes to Entra ID. Microsoft and ASD: treat the sync server as Tier 0, alongside domain controllers.</p>
 <div class="warning">
@@ -38,7 +38,7 @@
 <div class="checklist">
 <ul>
 <li id="patch-c1"><strong>Upgrade every Entra Connect Sync server to 2.6.84.0 or later before 7 April 2027.</strong> Then run the wizard: <strong>Configure application-based authentication to Microsoft Entra ID</strong>. Upgrading alone doesn’t switch existing servers.</li>
-<li id="patch-c2"><strong>Keep upgrading after the deadline; turn on auto upgrade.</strong> Each 2.x version retires 12 months after a newer one is released. Auto upgrade needs 2.3.20.0+; check with <code>Get-ADSyncAutoUpgrade</code>, set to <em>Enabled</em> with <code>Set-ADSyncAutoUpgrade</code>. Upgrade staging servers too.</li>
+<li id="patch-c2"><strong>Keep upgrading after the deadline; turn on auto upgrade.</strong> Each 2.x version retires 12 months after a newer one is released. Auto upgrade needs 2.3.20.0+ and an Express-settings (LocalDB) install: <code>Set-ADSyncAutoUpgrade -AutoUpgradeState Enabled</code>; check with <code>Get-ADSyncAutoUpgrade</code>. Upgrade staging servers too.</li>
 <li id="patch-c3"><strong>Download Entra Connect Sync only from the Microsoft Entra admin center.</strong> Current installers are only there.</li>
 <li id="patch-c4"><strong>Run Entra Connect on Windows Server 2025 or 2022, full GUI, .NET Framework 4.7.2, TLS 1.2.</strong> Server Core isn’t supported.</li>
 <li id="patch-c5"><strong>Move to Entra Cloud Sync where it supports your scenarios.</strong> Microsoft recommends it where eligible; new sync features land there. Guided migration tool: eligible environments only (one forest, up to 2,000 in-scope objects, no custom sync rules).</li>

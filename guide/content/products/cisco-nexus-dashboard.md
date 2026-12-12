@@ -30,7 +30,7 @@ The Nexus Dashboard cluster, plus the ACI fabrics and APIC controllers it manage
 ## Admin access
 
 ::: checklist
-- **Central sign-in with MFA (Cisco Duo, Cisco ISE).** OIDC IdP (Okta or Microsoft Entra ID) with Duo, TACACS+ (ISE) or LDAP over SSL; map roles by AV pair. Duo is the only supported MFA client, via the OIDC IdP. APIC: Duo MFA from 5.0(1), plus TACACS+, LDAP, RADIUS, SAML and OAuth 2.0.
+- **Central sign-in with MFA (Cisco Duo, Cisco ISE).** OIDC IdP (Okta or Microsoft Entra ID) with Duo, TACACS+ (ISE), RADIUS or LDAP over SSL; map roles by AV pair. Duo is the only supported MFA client, via the OIDC IdP. APIC: Duo MFA from 5.0(1), plus TACACS+, LDAP, RADIUS, SAML and OAuth 2.0.
 - **A security domain and narrow role per team.** Scoped to the fabrics and objects they run.
 - **Full admin for a named few only.**
 - **Hold fabric credentials in a vault integration.** External credential store such as CyberArk, not the cluster.

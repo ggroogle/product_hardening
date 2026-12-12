@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Microsoft Purview (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Security › Microsoft</p>
+  <h1>Microsoft Purview</h1>
+</header>
+<main>
+<p>Purview controls for security operations: the Microsoft 365 audit log, sensitivity labels and data loss prevention (DLP). Records management and eDiscovery aren’t covered.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Confirm unified audit logging is on (Purview Audit (Standard)).</strong> <code>Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled</code> (Exchange Online PowerShell). Not on by default in Business Basic, Standard or Premium tenants. SCuBA requires it.</li>
+<li id="patch-c2"><strong>Confirm mailbox auditing is on by default.</strong> <code>Get-OrganizationConfig | Format-List AuditDisabled</code> returns <code>False</code>. Attack disruption relies on mailbox events such as <code>MailItemsAccessed</code> and <code>UpdateInboxRules</code>.</li>
+<li id="patch-c3"><strong>Keep the default mailbox audit actions.</strong> Customising them stops new Microsoft-managed actions being added. Restore with <code>Set-Mailbox -Identity &lt;mailbox&gt; -DefaultAuditSet Admin,Delegate,Owner</code>.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Limit the Audit Logs role to the people who need it.</strong> Holders can turn off auditing for the whole organisation. <strong>Compliance Management</strong> and <strong>Organization Management</strong> include it by default. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c2"><strong>Remove mailbox audit bypass from every account.</strong> A bypass stops all that user’s mailbox actions being logged. Check with <code>Get-MailboxAuditBypassAssociation</code>; remove with <code>Set-MailboxAuditBypassAssociation -Identity &lt;user&gt; -AuditBypassEnabled $false</code>.</li>
+<li id="admin-access-c3"><strong>Manage DLP and insider risk permissions in Purview, not Defender.</strong> Defender unified RBAC doesn’t cover them, even when opened from the Defender portal.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Keep audit logs searchable for at least 12 months (Purview Audit (Premium)).</strong> Standard keeps 180 days. Premium keeps Entra ID, Exchange, SharePoint and OneDrive records for a year by default for users with E5-level licences. SCuBA: 3 months searchable, 12 months retrievable. (E8: event logging requirements)</li>
+<li id="hardening-c2"><strong>Create audit retention policies for other high-value workloads (Purview Audit (Premium)).</strong> Other services default to 180 days. 10-year add-on only for users who need it.</li>
+<li id="hardening-c3"><strong>Copy audit logs to Sentinel for longer, protected retention.</strong> The Office 365 connector’s Exchange admin, SharePoint and Teams activity is free to ingest; keep it beyond Purview retention under separate Azure access control.</li>
+<li id="hardening-c4"><strong>Turn on sensitivity labels for SharePoint and OneDrive files.</strong> <code>Set-SPOTenant -EnableAIPIntegration $true</code>. Until then, DLP, search and eDiscovery can’t process label-encrypted files.</li>
+<li id="hardening-c5"><strong>Publish new labels to a test group first.</strong> Wait at least an hour to verify in SharePoint and OneDrive, and a day before releasing widely.</li>
+<li id="hardening-c6"><strong>Start every DLP policy in simulation mode.</strong> Tune false positives, then enforce. Exchange, SharePoint and OneDrive DLP: Microsoft 365 E3. Teams and endpoint DLP: E5-level licences.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Alert when someone turns auditing off.</strong> <code>Search-UnifiedAuditLog</code> for <code>Set-AdminAuditLogConfig</code> operations, or alert in Sentinel.</li>
+<li id="monitoring-c2"><strong>Review DLP alerts in the Defender portal incident queue.</strong> Since October 2026 a built-in alert tuning rule shows DLP signals as behaviours, not alerts: disable it in <strong>Settings</strong> &gt; <strong>Microsoft Defender XDR</strong> &gt; <strong>Alert tuning</strong>. Simulation-mode alerts stay in the simulation dashboard; check both while tuning.</li>
+<li id="monitoring-c3"><strong>Monitor sensitivity label removals and downgrades.</strong> SharePoint and OneDrive log <strong>Removed sensitivity label from file</strong> and <strong>Changed sensitivity label applied to file</strong> once labels are on.</li>
+<li id="monitoring-c4"><strong>Test that you can retrieve last year’s audit records.</strong> Search for an old event before an incident needs it.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/purview/audit-solutions-overview" rel="noopener noreferrer">Learn about auditing solutions in Microsoft Purview</a> · <a href="https://learn.microsoft.com/en-us/purview/audit-log-enable-disable" rel="noopener noreferrer">Turn auditing on or off</a> · <a href="https://learn.microsoft.com/en-us/purview/audit-mailboxes" rel="noopener noreferrer">Manage mailbox auditing</a> · <a href="https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files" rel="noopener noreferrer">Enable sensitivity labels for files in SharePoint and OneDrive</a> · <a href="https://learn.microsoft.com/en-us/purview/dlp-simulation-mode-learn" rel="noopener noreferrer">Learn about data loss prevention simulation mode</a> · <a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description" rel="noopener noreferrer">Microsoft Purview service description</a> · <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/securitysuite.md" rel="noopener noreferrer">CISA M365 Secure Configuration Security Suite Baseline</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

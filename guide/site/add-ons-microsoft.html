@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Microsoft licensing and add-ons | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Which Microsoft licences unlock the security controls in the Microsoft checklists, how Microsoft Sentinel is billed, how to track progress with Secure Score, and how to secure the security tools themselves.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--reference">
@@ -246,7 +246,7 @@
 <ul>
 <li><strong>Require phishing-resistant MFA for every Entra, Defender, Intune and Sentinel admin (Microsoft Entra Conditional Access, Entra ID P1).</strong> Target the policy at admin roles, not just named accounts, so new admins are covered automatically.</li>
 <li><strong>Make admin roles eligible, not permanent (Privileged Identity Management, Entra ID P2).</strong> Admins activate a role only when they need it (Essential Eight: restrict administrative privileges). Keep Global Administrator for emergencies only.</li>
-<li><strong>Keep at least two emergency access accounts.</strong> Make them cloud-only <code>.onmicrosoft.com</code> accounts. Protect them with passkeys (FIDO2) or certificate-based authentication, using different methods from your normal admins. Exclude them from Conditional Access policies that block sign-in, store the credentials securely, and test them at least every 90 days.</li>
+<li><strong>Keep at least two emergency access accounts.</strong> Make them cloud-only <code>.onmicrosoft.com</code> accounts. Protect them with passkeys (FIDO2) or certificate-based authentication, using different methods from your normal admins. Give them Global Administrator as a permanent active assignment, not eligible. Exclude them from Conditional Access policies that block or restrict sign-in, store the credentials securely, and test them at least every 90 days.</li>
 <li><strong>Alert on every emergency access account sign-in (Microsoft Sentinel or Azure Monitor).</strong> Investigate each use, and check that it was a planned test or a real emergency.</li>
 <li><strong>Give each team the least role it needs.</strong> In Sentinel, assign Microsoft Sentinel Responder to analysts and Microsoft Sentinel Contributor to engineers, at the resource group that holds the workspace. Use Defender unified RBAC custom roles instead of broad Entra roles.</li>
 <li><strong>Treat the Entra Connect server as a Tier 0 (control plane) asset.</strong> Restrict who can sign in to it, deny NTLM, turn off hard match takeover, and turn off soft matching if you don’t need it. Keep it on a supported version (see <a href="current-threats-microsoft.html#cybersecurity">current Microsoft threats</a>).</li>

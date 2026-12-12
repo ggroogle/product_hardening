@@ -15,7 +15,7 @@ Microsoft Entra Connect Sync and Cloud Sync, which sync AD users, groups and pas
 
 ::: checklist
 - **Upgrade every Entra Connect Sync server to 2.6.84.0 or later before 7 April 2027.** Then run the wizard: **Configure application-based authentication to Microsoft Entra ID**. Upgrading alone doesn't switch existing servers.
-- **Keep upgrading after the deadline; turn on auto upgrade.** Each 2.x version retires 12 months after a newer one is released. Auto upgrade needs 2.3.20.0+; check with `Get-ADSyncAutoUpgrade`, set to *Enabled* with `Set-ADSyncAutoUpgrade`. Upgrade staging servers too.
+- **Keep upgrading after the deadline; turn on auto upgrade.** Each 2.x version retires 12 months after a newer one is released. Auto upgrade needs 2.3.20.0+ and an Express-settings (LocalDB) install: `Set-ADSyncAutoUpgrade -AutoUpgradeState Enabled`; check with `Get-ADSyncAutoUpgrade`. Upgrade staging servers too.
 - **Download Entra Connect Sync only from the Microsoft Entra admin center.** Current installers are only there.
 - **Run Entra Connect on Windows Server 2025 or 2022, full GUI, .NET Framework 4.7.2, TLS 1.2.** Server Core isn't supported.
 - **Move to Entra Cloud Sync where it supports your scenarios.** Microsoft recommends it where eligible; new sync features land there. Guided migration tool: eligible environments only (one forest, up to 2,000 in-scope objects, no custom sync rules).

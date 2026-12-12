@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Microsoft Defender XDR portal and RBAC (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Security › Microsoft</p>
+  <h1>Microsoft Defender XDR portal and RBAC</h1>
+</header>
+<main>
+<p>The Microsoft Defender portal (security.microsoft.com): RBAC and automation for Defender for Endpoint, Office 365, Identity and Cloud Apps, Microsoft Sentinel and Exposure Management. Apply before tuning the individual products.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Check that licences cover every Defender capability you rely on.</strong> Automatic attack disruption and threat analytics need Defender for Endpoint Plan 2. <strong>Billing</strong> &gt; <strong>Licenses</strong> in the Microsoft 365 admin center.</li>
+<li id="patch-c2"><strong>Track Defender changes in the Microsoft 365 Message center.</strong> Defaults change outside your release control, e.g. unified RBAC is the default for new Defender for Office 365 Plan 2 organisations from July 2026.</li>
+<li id="patch-c3"><strong>Review threat analytics for exposed devices and outstanding mitigations (Defender for Endpoint P2).</strong> Check fixes against <a href="current-threats-microsoft.html#cybersecurity">Current threats</a>.</li>
+<li id="patch-c4"><strong>Pilot preview features on a small scope first.</strong> Previews can change or be withdrawn; don’t depend on one.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Activate unified RBAC for every workload (Microsoft Defender portal).</strong> The old permission model applies until you do. Activate Microsoft Sentinel separately for each workspace. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c2"><strong>Give analysts custom unified RBAC roles, not Microsoft Entra global roles.</strong> Security Administrators keep their rights after activation: remove standing Entra roles from custom-role holders. Global Administrator for emergencies only.</li>
+<li id="admin-access-c3"><strong>Delegate role management with the Authorization permission.</strong> A custom role with <strong>Authorization</strong> lets a named group manage Defender roles without an Entra global role.</li>
+<li id="admin-access-c4"><strong>Scope access with device groups (Defender for Endpoint) and scoped access (Defender for Identity).</strong> Regional or outsourced teams see and act on their own assets only.</li>
+<li id="admin-access-c5"><strong>Remove excess Azure (ARM) roles on Sentinel workspaces.</strong> Sentinel pages in the Defender portal still honour them. Unified RBAC doesn’t support service principals; keep those on Azure RBAC.</li>
+<li id="admin-access-c6"><strong>Phishing-resistant MFA and just-in-time elevation for security admins.</strong> See the <a href="microsoft-entra-id.html">Entra ID checklist</a>. (E8: multi-factor authentication)</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Set every device group to Full - remediate threats automatically (Defender for Endpoint P2).</strong> <strong>System</strong> &gt; <strong>Settings</strong> &gt; <strong>Endpoints</strong> &gt; <strong>Device groups</strong>. Microsoft recommends Full; <strong>Semi</strong> still lets attack disruption act without approval.</li>
+<li id="hardening-c2"><strong>Meet every automatic attack disruption prerequisite (Defender for Endpoint P2).</strong> Device discovery on <strong>Standard discovery</strong>; Defender for Identity acts through the domain controller’s local system account; Microsoft 365 connected to Defender for Cloud Apps with every option selected.</li>
+<li id="hardening-c3"><strong>Set No automated response only on a small number of devices.</strong> It removes attack disruption containment from that device group.</li>
+<li id="hardening-c4"><strong>Check that automation can’t undo containment.</strong> Scripts that re-enable disabled accounts reverse attack disruption’s user containment.</li>
+<li id="hardening-c5"><strong>Tune noisy alerts with narrow alert tuning rules, not by disabling detections.</strong> Review the built-in tuning rules too.</li>
+<li id="hardening-c6"><strong>Set Entra ID Protection alert levels deliberately.</strong> <strong>Settings</strong> &gt; <strong>Microsoft Defender XDR</strong> &gt; <strong>Alert service settings</strong>; default <strong>High-risk detections only</strong>. Use <strong>High + Medium</strong> or <strong>All detections</strong> if your team can handle the volume.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Review Microsoft Secure Score monthly (Microsoft Defender portal).</strong> Assign owners to recommended actions. Mark an action as third party or alternate mitigation only when true.</li>
+<li id="monitoring-c2"><strong>Grant Secure Score access with unified RBAC.</strong> <strong>Exposure Management (read)</strong> and <strong>Exposure Management (manage)</strong>; no Entra admin role needed.</li>
+<li id="monitoring-c3"><strong>Approve or reject pending actions in the Action center daily.</strong> Automated investigation never remediates email automatically; every email action waits for approval.</li>
+<li id="monitoring-c4"><strong>Classify every resolved alert.</strong> True positive, informational (expected activity) or false positive.</li>
+<li id="monitoring-c5"><strong>Tag critical assets (Exposure Management).</strong> Critical devices and identities are tagged automatically; add your own crown-jewel assets.</li>
+<li id="monitoring-c6"><strong>Keep Defender data beyond 30 days in Microsoft Sentinel.</strong> Advanced hunting keeps 30 days by default (90 days for supported data with Integrated Security Operations Center on Defender Suite, Microsoft 365 E5 or E7). Retention: <a href="microsoft-sentinel.html">Sentinel checklist</a>. (E8: event logging requirements)</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/defender-xdr/manage-rbac" rel="noopener noreferrer">Microsoft Defender unified role-based access control (RBAC)</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/m365d-configure-auto-investigation-response" rel="noopener noreferrer">Configure automated investigation and response capabilities in Microsoft Defender XDR</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption" rel="noopener noreferrer">Configure automatic attack disruption in Microsoft Defender XDR</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score" rel="noopener noreferrer">Microsoft Secure Score</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts" rel="noopener noreferrer">Investigate alerts in Microsoft Defender XDR</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/prerequisites" rel="noopener noreferrer">Microsoft Defender XDR prerequisites</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

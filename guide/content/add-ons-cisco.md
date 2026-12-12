@@ -45,7 +45,7 @@ Identity Services Engine is used in three ways throughout the checklists:
 
 Splunk (a Cisco company) collects logs from switches, Catalyst Center, Meraki, Nexus Dashboard, Intersight, firewalls, VPN headends, email and web appliances, Unified CM and Webex. Each checklist ends with the alerts worth building: new admins, configuration changes, unexpected reloads, failed-login bursts and unusual overseas calling.
 
-Cisco and community add-ons on Splunkbase cover most of these sources, including the [Cisco Catalyst Add-on](https://splunkbase.splunk.com/app/7538) and the [Webex Add-on](https://splunkbase.splunk.com/app/8365).
+Add-ons on Splunkbase from Cisco and Splunk cover most of these sources, including the [Cisco Enterprise Networking Add-on for Splunk](https://splunkbase.splunk.com/app/7538) and the [Webex Add-on for Splunk](https://splunkbase.splunk.com/app/8365).
 
 ## Cisco Live Protect {#live-protect}
 
@@ -89,7 +89,7 @@ It also validates each backup with application-aware checks, so you know a resto
 
 ## Cisco Secure Network Analytics {#secure-network-analytics}
 
-Secure Network Analytics (formerly Stealthwatch) analyses flow records to detect scanning, data exfiltration and unusual traffic. It can take NetFlow from Meraki MX appliances, and NetFlow, IPFIX and Encrypted Traffic Analytics records from Catalyst and Meraki MS switches.
+Secure Network Analytics (formerly Stealthwatch) analyses flow records to detect scanning, data exfiltration and unusual traffic. It can take NetFlow from Meraki MX appliances, and NetFlow, IPFIX and Encrypted Traffic Analytics records from Catalyst switches. In Meraki Dashboard, only the MS390 and Catalyst switches export flows, and only the MS390 and Catalyst 9300 export Encrypted Traffic Analytics.
 
 **Learn more:** [Secure Network Analytics](https://www.cisco.com/c/en/us/support/security/stealthwatch/series.html)
 
@@ -101,7 +101,7 @@ Secure Workload microsegments application workloads, so one compromised server c
 
 ## Cisco Hypershield {#hypershield}
 
-Hypershield enforces stateful L3/L4 segmentation in the DPU of Nexus N9300 Smart Switches (N9324C-SE1U and N9348Y2C6D-SE1U), managed from Cisco Cloud Control. It limits lateral movement between workloads at the switch. It needs Smart Switch models.
+Hypershield enforces stateful L3/L4 segmentation in the DPU of Nexus N9300 Smart Switches, managed from Cisco Cloud Control. It limits lateral movement between workloads at the switch. It needs Smart Switch models.
 
 **Learn more:** [Hypershield](https://www.cisco.com/site/us/en/products/security/hypershield/index.html) · [Release notes](https://www.cisco.com/c/en/us/td/docs/security/hypershield/release-notes/Cisco-Hypershield-Release-notes.html)
 
@@ -113,7 +113,7 @@ Secure Access is Cisco's cloud security service edge. Zero trust network access 
 
 ## Cisco Secure Email Threat Defense {#email-threat-defense}
 
-Secure Email Threat Defense protects cloud mailboxes. It scans inbound, outbound and internal Microsoft 365 mail through the Microsoft Graph API, alongside or instead of an email gateway. Its gateway mode also supports Google Workspace and on-premises Exchange.
+Secure Email Threat Defense protects cloud mailboxes. Its Essentials tier uses journaling and Microsoft APIs to detect threats in inbound and internal Microsoft 365 mail (outbound for visibility only) and remediate them, alongside or instead of an email gateway. Its Advantage tier sits in the mail flow, inspects mail before delivery, and supports any mail server, including Microsoft 365, Google Workspace and on-premises Exchange.
 
 **Learn more:** [Secure Email Threat Defense data sheet](https://www.cisco.com/c/en/us/products/collateral/security/cloud-email-security/secure-email-threat-defense-ds.html)
 

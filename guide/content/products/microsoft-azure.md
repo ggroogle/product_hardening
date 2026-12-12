@@ -35,7 +35,7 @@ Management group and subscription structure, Azure admin access, and shared serv
 - **Never expose RDP or SSH to the internet (Azure Bastion).** No public IP on VMs; sessions over TLS on 443. Premium adds session recording and private-only deployment. The free Developer SKU is for dev/test only.
 - **Open management ports only on request (just-in-time VM access, Defender for Servers Plan 2).** Deny rules in NSGs and Azure Firewall; opens the port to the requester's IP for a set time. Not supported on firewalls managed by Azure Firewall Manager.
 - **Reach PaaS through private endpoints; turn off public network access on each resource.** A private endpoint alone doesn't block public access. Private DNS must resolve names to the private address.
-- **Lock down Key Vault (Azure RBAC, purge protection).** Azure RBAC permission model, not legacy access policies (no PIM support). Purge protection on (`az keyvault update --name <vault> --enable-purge-protection true`), public network access disabled, managed identities, one vault per app and environment.
+- **Lock down Key Vault (Azure RBAC, purge protection).** Azure RBAC permission model, not legacy access policies (no PIM support). Purge protection on (irreversible: `az keyvault update --name <vault> --enable-purge-protection true`), public network access disabled, managed identities, one vault per app and environment.
 - **Make backups immutable and protect critical operations (Azure Backup).** Soft delete always on in public regions: 14 days default, up to 180. Vault immutability `Enabled and locked` (irreversible). Multi-user authorisation with a Resource Guard owned by someone else. (E8: regular backups)
 - **Put Delete locks on critical shared resources.** Removing a `CanNotDelete` lock needs lock permissions (e.g. Owner, User Access Administrator): keep those roles in PIM. Locks cover management operations, not data. Don't lock the resource group Azure Backup creates for restore points; backups fail.
 - **Test restores, including cross-subscription restore away from production.** (E8: regular backups)
@@ -49,7 +49,7 @@ Management group and subscription structure, Azure admin access, and shared serv
 - **Review Microsoft Entra sign-in logs for failed and non-MFA sign-ins.** The Activity log doesn't record requests rejected at authentication or authorisation.
 - **Enable Defender for Cloud workload plans and act on alerts.** Defender for Servers, Defender for SQL Servers on Machines, Defender for Key Vault; alerts to [Microsoft Sentinel](add-ons-microsoft.html#sentinel).
 - **Alert on role assignments, lock removals and policy changes.** (E8: restrict administrative privileges)
-- **Check backup security levels.** A vault rates Excellent only with irreversible immutability or soft delete and multi-user authorisation; fix any rated Fair or Poor.
+- **Check backup security levels.** A vault rates Excellent only with locked immutability or always-on soft delete, plus multi-user authorisation; fix any rated Fair or Poor.
 - **Revalidate Azure role assignments yearly (Microsoft Entra access reviews, Entra ID P2 or Entra ID Governance).** Remove access unused for 45 days. (E8: restrict administrative privileges)
 :::
 

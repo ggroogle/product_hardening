@@ -21,7 +21,7 @@ On-premises Unified CM clusters, with Unity Connection and IM and Presence. Appl
 - **SSO with MFA for every admin login (Cisco Duo).** No shared or password-only admin accounts.
 - **Named admin accounts with narrow roles.**
 - **OS administration and CLI for named admins only.** Platform administrator account is break-glass only.
-- **Lock accounts after failed logins.** Credential policies for admin, end user and PIN credentials: User Management > User Settings > Credential Policy.
+- **Lock accounts after failed logins.** Credential policies for application user passwords, end user passwords (not under LDAP authentication) and PINs: User Management > User Settings > Credential Policy.
 - **Admin pages from management networks only.** Block them from user and guest networks.
 :::
 

@@ -5,7 +5,7 @@ practice: security
 order: 32
 ---
 
-The Cortex XDR agent, its endpoint prevention profiles and the Cortex XDR or XSIAM tenant. XSIAM includes the agent and the same profiles (Enterprise tier and up), plus SIEM data collection and playbooks. Agent settings apply to both; automation settings to XSIAM and any Cortex tenant running playbooks.
+The Cortex XDR agent, its endpoint prevention profiles and the Cortex XDR or XSIAM tenant. XSIAM includes the agent and the same profiles (Enterprise and Premium tiers), plus SIEM data collection and playbooks. Agent settings apply to both; automation settings to XSIAM and any Cortex tenant running playbooks.
 
 ::: warning
 **Older agents are out of support.** Standard releases: 9 months; Critical Environment (CE): 24 months. 9.1 (standard) EoL 22 Nov 2026; 9.2 EoL 28 Feb 2027. Supported at Dec 2026: 9.4, 9.3, 9.2, 9.1-CE, 8.7-CE, and 7.9.103-CE (Windows 7 and Server 2008 R2 only). Check the end-of-life summary for current dates.
@@ -18,7 +18,7 @@ The Cortex XDR agent, its endpoint prevention profiles and the Cortex XDR or XSI
 - **Use Critical Environment releases on sensitive servers.** Full content updates, 24 months' support. `Settings > Configurations > General > Agent Configurations > Critical Environment Versions`.
 - **Turn on Agent Auto-Upgrade in the Agent Settings profile (off by default).** Automatic Upgrade Scope, e.g. One release before the latest one; Delayed rollout of 7 to 45 days for production. Not supported for non-persistent VDI and temporary sessions: update golden images yourself.
 - **Roll out agent upgrades in phases.** Control group, then 10%, 40%, 80%, 100%. Set Amount of Parallel Upgrades in global agent settings to suit bandwidth.
-- **Keep content updates on, including minor content updates.** Released weekly. Use Content Staging on a test group and a short production delay; don't disable or delay them.
+- **Keep content updates on, including minor content updates.** Released weekly. Use Content Staging on a test group and a short production delay rather than turning updates off.
 - **Schedule the tenant upgrade to Cortex XDR 6.x.** Instance and account administrators upgrade now or schedule; manage it in Notification Center. Tenant unavailable during upgrade. Cases and issues replace incidents and alerts: review rules, dashboards and integrations after.
 - **Apply fixed agent releases and content updates from advisories promptly.** Some agent fixes ship as content updates. [Current threats](current-threats-paloalto.html#cybersecurity).
 :::

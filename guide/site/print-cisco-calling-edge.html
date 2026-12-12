@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Calling edge: Expressway, CUBE and Local Gateway (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Collaboration › Cisco</p>
+  <h1>Calling edge: Expressway, CUBE and Local Gateway</h1>
+</header>
+<main>
+<p>Expressway (including Mobile and Remote Access), Cisco Unified Border Element (CUBE) and Webex Calling Local Gateway routers: where calling meets the internet and the PSTN. Internet-facing, so check them first.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Upgrade Expressway to a supported, fixed release.</strong> Fixed release in the latest hardening advisory: <a href="current-threats-cisco.html#collaboration">Current threats</a>.</li>
+<li id="patch-c2"><strong>Keep IOS XE on CUBE and Local Gateway routers on a release Cisco still patches.</strong></li>
+<li id="patch-c3"><strong>Check every Expressway-C, Expressway-E and router against Cisco security advisories.</strong></li>
+<li id="patch-c4"><strong>Renew CA-signed certificates before they expire.</strong> Expired certificates break TLS and tempt people to weaken settings.</li>
+<li id="patch-c5"><strong>Back up every Expressway and router config off the box; test a restore.</strong></li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Replace the default admin with named accounts.</strong></li>
+<li id="admin-access-c2"><strong>Admin pages from management networks only.</strong> Never exposed to the internet.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Open only the firewall ports Expressway needs.</strong> Close everything else on both sides of Expressway-E.</li>
+<li id="hardening-c2"><strong>Turn on automated intrusion protection.</strong> Blocks addresses that repeatedly fail authentication.</li>
+<li id="hardening-c3"><strong>Harden Mobile and Remote Access (MRA).</strong> OAuth or SSO token authorisation, minimal HTTP allow list, automated protection covering MRA (“Automated Protection in MRA Deployments”, X15.5 guide).</li>
+<li id="hardening-c4"><strong>TLS 1.2 minimum; disable unused protocols.</strong> X15.5 defaults to TLS 1.2; check older settings weren’t carried over.</li>
+</ul>
+</div>
+<h2 id="toll-fraud">Toll fraud</h2>
+<div class="checklist">
+<ul>
+<li id="toll-fraud-c1"><strong>Stop unauthenticated callers reaching PSTN or internal numbers (Expressway call policy).</strong> Call policy and search rules so calls arriving from the internet through Expressway-E can’t reach PSTN or internal number patterns.</li>
+<li id="toll-fraud-c2"><strong>Trusted list on CUBE and Local Gateway: known SIP peers only.</strong> Your carrier, Unified CM (and CVP if used) and the current Webex Calling signalling ranges.</li>
+<li id="toll-fraud-c3"><strong>Route known number ranges, not catch-all dial peers.</strong> Catch-all peers can send any call to the PSTN.</li>
+<li id="toll-fraud-c4"><strong>Keep silent-discard and IP address trust checking on.</strong> <code>silent-discard untrusted</code> and <code>ip address trusted authenticate</code> are on by default; add extra SIP peers with <code>ip address trusted list</code>.</li>
+<li id="toll-fraud-c5"><strong>TLS and SRTP on every SIP trunk leg.</strong> Disable SIP on port 5060 once TLS is in use.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Expressway and CUBE logs to your SIEM (Splunk).</strong></li>
+<li id="monitoring-c2"><strong>Alert on blocked addresses and failed logins.</strong></li>
+<li id="monitoring-c3"><strong>Alert on call spikes to international numbers.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="monitoring-c4"><strong>Alert on configuration and admin changes.</strong> Especially call policy and dial peers.</li>
+<li id="monitoring-c5"><strong>Quarterly: review call policy and dial peers.</strong> Remove rules and peers no longer needed.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/unified-communications/unified-border-element/220380-cisco-guide-to-harden-cisco-unified-bord.html" rel="noopener noreferrer">Cisco Guide to Harden Cisco Unified Border Element (CUBE) Enterprise Devices</a> · <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155.html" rel="noopener noreferrer">Cisco Expressway Administrator Guide (X15.5)</a> · <a href="https://help.webex.com/en-us/article/jr1i3r" rel="noopener noreferrer">Configure Local Gateway on IOS XE for Webex Calling</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

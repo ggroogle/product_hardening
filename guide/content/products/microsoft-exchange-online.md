@@ -10,7 +10,7 @@ Exchange Online mailboxes, mail flow and authentication. Microsoft patches the s
 ## Legacy access
 
 ::: checklist
-- **Disable SMTP AUTH org-wide; allow it per mailbox.** `Set-TransportConfig -SmtpClientAuthenticationDisabled $true`; exceptions: `Set-CASMailbox <mailbox> -SmtpClientAuthenticationDisabled $false` (SCuBA MS.EXO.5.1). Move exceptions to OAuth: Basic auth for SMTP AUTH goes off by default in existing tenants at end of Dec 2026.
+- **Disable SMTP AUTH org-wide; allow it per mailbox.** `Set-TransportConfig -SmtpClientAuthenticationDisabled $true`; exceptions: `Set-CASMailbox <mailbox> -SmtpClientAuthenticationDisabled $false` (SCuBA MS.EXO.5.1). Move exceptions to OAuth: Basic auth for SMTP AUTH is due to go off by default in existing tenants at end of Dec 2026.
 - **Move apps off Exchange Web Services before 1 Apr 2027.** Off by default since Oct 2026 (`EWSEnabled` `False`) unless the tenant kept it on with an app ID allow list; permanently disabled from 1 Apr 2027. If you re-enable it, allow only named app IDs.
 - **Block legacy authentication for every user (Microsoft Entra Conditional Access, Entra ID P1).** Catches any legacy client left after Microsoft's Basic auth removal. See [Microsoft Entra ID](microsoft-entra-id.html).
 - **Disable POP and IMAP where not needed.** `Set-CASMailbox <mailbox> -PopEnabled $false -ImapEnabled $false`; default for newly licensed mailboxes: `Set-CASMailboxPlan`. Apps that still need them must use OAuth (Basic auth for POP and IMAP is already off).
@@ -27,7 +27,7 @@ Exchange Online mailboxes, mail flow and authentication. Microsoft patches the s
 ## Hardening
 
 ::: checklist
-- **Block automatic forwarding to external recipients (outbound spam filter policy).** **Automatic forwarding rules** = **Off - Forwarding is disabled**, not **Automatic - System-controlled** (behaviour varies by tenant) (SCuBA MS.EXO.1.1). `Set-HostedOutboundSpamFilterPolicy <policy> -AutoForwardingMode Off`. Exceptions: named users in a separate policy.
+- **Block automatic forwarding to external recipients (outbound spam filter policy).** **Automatic forwarding rules** = **Off - Forwarding is disabled**, not **Automatic - System-controlled** (behaviour varies by tenant). `Set-HostedOutboundSpamFilterPolicy <policy> -AutoForwardingMode Off`. Exceptions: named users in a separate policy. SCuBA MS.EXO.1.1 checks remote domains instead: **Mail flow > Remote domains** > **Default**, clear **Allow automatic forwarding**.
 - **Enforce SPF, DKIM and DMARC `p=reject` on every domain.** SPF fails unapproved senders; DKIM signing on; DMARC `p=none` → `p=quarantine` → `p=reject` while watching reports (SCuBA MS.EXO.2 to 4). ASD rates DMARC critical. Parked domains, and `*.onmicrosoft.com` if you don't send from it: `v=DMARC1; p=reject;`.
 - **Tag mail from external senders.** `Set-ExternalInOutlook -Enabled $true` (SCuBA MS.EXO.7.1).
 - **Reject unauthenticated Direct Send that uses your domains.** `Set-OrganizationConfig -RejectDirectSend $true` (GA since Nov 2026). First give each printer or app using Direct Send a partner inbound connector, ideally matched on its TLS certificate.

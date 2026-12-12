@@ -26,7 +26,7 @@ toc: false
 | Control Hub | The Webex administration portal. |
 | CoPP | Control Plane Policing: rate-limits traffic sent to a device's CPU so it can't be overwhelmed. |
 | Cortex Cloud | Palo Alto Networks' cloud security platform (formerly Prisma Cloud) for cloud posture and workload protection. |
-| Cortex XDR / XSIAM | Palo Alto Networks' endpoint detection and response (XDR) and security operations (XSIAM) platforms. |
+| Cortex XDR / XSIAM | Palo Alto Networks' extended detection and response platform, built on its endpoint agent (XDR), and its security operations platform (XSIAM). |
 | Credential Guard | A Windows feature that isolates credentials using virtualisation-based security, so they can't be stolen from memory. |
 | CUBE | Cisco Unified Border Element, a session border controller between your phone system and a carrier. |
 | CVE | Common Vulnerabilities and Exposures: the public identifier for a vulnerability. |
@@ -70,13 +70,13 @@ toc: false
 | RoomOS | The software on Cisco Board, Desk and Room Series video devices. |
 | SAML / SSO | Single sign-on through an identity provider, usually with SAML. |
 | SASE | Secure access service edge: networking and security delivered from the cloud. |
-| SCuBA | CISA's Secure Cloud Business Applications project, which publishes secure configuration baselines for Microsoft 365. |
+| SCuBA | CISA's Secure Cloud Business Applications project, which publishes secure configuration baselines for Microsoft 365 and Google Workspace. |
 | Secure Score | Microsoft's measure of how many recommended security controls you've applied. |
 | Sentinel | Microsoft's cloud SIEM. |
 | SMB signing | Signs SMB file-sharing traffic so it can't be tampered with or relayed. |
 | SNMPv3 | The version of SNMP that supports authentication and encryption. Earlier versions send community strings in clear text. |
 | SRTP | Secure RTP: encrypted voice and video media. |
-| Strata Cloud Manager | Palo Alto Networks' cloud management and best-practice/posture platform for firewalls and Prisma Access. |
+| Strata Cloud Manager | Palo Alto Networks' cloud management and best-practice/posture platform for firewalls, Prisma Access and Prisma SD-WAN. |
 | SWIM | Software Image Management in Catalyst Center. |
 | TACACS+ | A protocol for centralised device admin login, per-command authorisation and command logging. |
 | Tier 0 | The most privileged assets, such as domain controllers, AD CS, AD FS and Entra Connect servers. Compromise of any one gives control of the whole identity system. |

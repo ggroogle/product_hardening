@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Cortex XDR and Cortex XSIAM (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Security › Palo Alto Networks</p>
+  <h1>Cortex XDR and Cortex XSIAM</h1>
+</header>
+<main>
+<p>The Cortex XDR agent, its endpoint prevention profiles and the Cortex XDR or XSIAM tenant. XSIAM includes the agent and the same profiles (Enterprise and Premium tiers), plus SIEM data collection and playbooks. Agent settings apply to both; automation settings to XSIAM and any Cortex tenant running playbooks.</p>
+<div class="warning">
+<p><strong>Older agents are out of support.</strong> Standard releases: 9 months; Critical Environment (CE): 24 months. 9.1 (standard) EoL 22 Nov 2026; 9.2 EoL 28 Feb 2027. Supported at Dec 2026: 9.4, 9.3, 9.2, 9.1-CE, 8.7-CE, and 7.9.103-CE (Windows 7 and Server 2008 R2 only). Check the end-of-life summary for current dates.</p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Keep every agent on a supported release (Cortex XDR agent).</strong> Check the Version column in <code>Inventory &gt; Endpoints &gt; All Endpoints</code> against the end-of-life summary. Unsupported agents get no fixes for their own flaws. (E8: patch applications)</li>
+<li id="patch-c2"><strong>Use Critical Environment releases on sensitive servers.</strong> Full content updates, 24 months’ support. <code>Settings &gt; Configurations &gt; General &gt; Agent Configurations &gt; Critical Environment Versions</code>.</li>
+<li id="patch-c3"><strong>Turn on Agent Auto-Upgrade in the Agent Settings profile (off by default).</strong> Automatic Upgrade Scope, e.g. One release before the latest one; Delayed rollout of 7 to 45 days for production. Not supported for non-persistent VDI and temporary sessions: update golden images yourself.</li>
+<li id="patch-c4"><strong>Roll out agent upgrades in phases.</strong> Control group, then 10%, 40%, 80%, 100%. Set Amount of Parallel Upgrades in global agent settings to suit bandwidth.</li>
+<li id="patch-c5"><strong>Keep content updates on, including minor content updates.</strong> Released weekly. Use Content Staging on a test group and a short production delay rather than turning updates off.</li>
+<li id="patch-c6"><strong>Schedule the tenant upgrade to Cortex XDR 6.x.</strong> Instance and account administrators upgrade now or schedule; manage it in Notification Center. Tenant unavailable during upgrade. Cases and issues replace incidents and alerts: review rules, dashboards and integrations after.</li>
+<li id="patch-c7"><strong>Apply fixed agent releases and content updates from advisories promptly.</strong> Some agent fixes ship as content updates. <a href="current-threats-paloalto.html#cybersecurity">Current threats</a>.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>SSO with MFA for every console user (SAML 2.0 identity provider).</strong> <code>Settings &gt; Configurations &gt; Access Management &gt; Authentication Settings</code>; MFA and conditional access in the IdP. Force Authentication to re-authenticate at the IdP. (E8: multi-factor authentication)</li>
+<li id="admin-access-c2"><strong>Read-only Default Role for SSO users.</strong> Users without an explicit role or group then can’t change security settings. One Customer Support Portal account with 2FA as IdP-outage backup; keep everyone else SSO-only by withholding the Cortex User role in Cortex Gateway.</li>
+<li id="admin-access-c3"><strong>Least-privilege custom roles, not Account Admin or Instance Administrator.</strong> Copy Investigator, Responder or Viewer and trim. Account Admin covers every tenant in the account: a few named people only. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c4"><strong>Live Terminal and high-risk scripts for named responders only.</strong> Live Terminal = None for tier-1. Agent Script Library: Run High-Risk Scripts for senior responders only; Script Configurations for engineers. Live Terminal can be disabled per endpoint; disabling script execution is reversible only by reinstalling the agent.</li>
+<li id="admin-access-c5"><strong>Scope-Based Access Control.</strong> Assign endpoint, asset, and case and issue scopes to users, groups and API keys, then Enable Scope Based Access Control in <code>Settings &gt; Configurations &gt; General &gt; Server Settings</code>. Keep some users full-scope for cross-scope cases.</li>
+<li id="admin-access-c6"><strong>Restrict console and API access to approved networks.</strong> <code>Settings &gt; Configurations &gt; General &gt; Security Settings</code>: Approved IP Ranges (including the API option), User Login Expiration (1 to 24 hours) with inactivity logout, Deactivate Inactive User, Same-Site Cookie Policy = Strict.</li>
+<li id="admin-access-c7"><strong>API keys: Advanced security level, least-privilege role, expiry.</strong> Advanced keys use a nonce and timestamp against replay. Enable Expiration Date, scope the key, role with Credentials = None unless it must read the credential store. Delete unused keys.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Replace the default uninstall password (global agent settings).</strong> Default is <code>Password1</code>; it also guards Cytool tampering. 15+ characters in <code>Settings &gt; Configurations &gt; General &gt; Agent Configurations</code>; override per Agent Settings profile where needed.</li>
+<li id="hardening-c2"><strong>XDR Agent Tampering Protection on; Anti Tampering Protection = Block.</strong> Agent Settings profile (Windows: service, process, pipe, file, registry); malware profile Anti Tampering Protection = Block; assign both to the same endpoints. Linux: turn on each protection type separately.</li>
+<li id="hardening-c3"><strong>Every malware profile module = Block.</strong> Including Global Behavioral Threat Protection Rules, Ransomware Protection, Credential Gathering Protection, Anti Webshell Protection and file examination modules. Pilot on a test group; Cortex flags profiles weaker than recommended as risky.</li>
+<li id="hardening-c4"><strong>Exploit protection = Block.</strong> Browser Exploits Protection, Logical Exploits Protection, Known Vulnerable Processes Protection, Operating System Exploit Protection. Test Exploit Protection for Additional Processes with your apps before blocking.</li>
+<li id="hardening-c5"><strong>Block execution from removable media, optical drives and untrusted network locations (restrictions profile).</strong> Removable Media Files, Optical Drive Files, Network Location Files = Block, with an allow list for trusted shares. Complements, doesn’t replace, application control. (E8: application control)</li>
+<li id="hardening-c6"><strong>Narrowest exception for false positives.</strong> IOC/BIOC exception or a Disable Prevention rule for one file or process, not modules on Report. Disable Injection and Prevention rules last at most 48 hours. Review <code>Settings &gt; Exception Configuration</code> regularly.</li>
+<li id="hardening-c7"><strong>Limit who can create automation rules and edit playbooks (Cortex XSIAM).</strong> Rules run as “system” with full scope regardless of author. Full-access users only; turn off Owners can Share objects they created (<code>Settings &gt; Configurations &gt; Access Management &gt; Objects</code>) for central control of sharing.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Weekly: check agent Operational Status.</strong> Add the column in All Endpoints; fix Partially protected or Unprotected (modules such as behavioural threat or malware protection not running). Watch for Connection Lost.</li>
+<li id="monitoring-c2"><strong>Find devices with no agent.</strong> Define internal IP ranges and domains in <code>Inventory &gt; Assets &gt; Network Configuration</code>. Compare assets, CMDB and firewall logs against All Endpoints; install the agent where missing. (E8: patch applications, automated asset discovery)</li>
+<li id="monitoring-c3"><strong>Turn on the Analytics Engine and Identity Analytics.</strong> <code>Settings &gt; Configurations &gt; Cortex XDR - Analytics</code> &gt; Enable; first baseline up to three hours. Set up the Cloud Identity Engine in the tenant’s region first; Identity Analytics rules need it.</li>
+<li id="monitoring-c4"><strong>Ingest firewall, identity and cloud logs (Data Collection add-on).</strong> NGFWs and Panorama via <code>Settings &gt; Data Sources &amp; Integrations</code>; plus Microsoft Entra ID, Okta, Active Directory and cloud audit logs. On a Strata Logging Service integration, migrate devices before that licence expires.</li>
+<li id="monitoring-c5"><strong>Alert when a data source goes quiet.</strong> Ingestion health issues in <code>Settings &gt; Health Issues</code>; correlation rule on the <code>metrics_view</code> dataset, e.g. no firewall logs for 20 minutes.</li>
+<li id="monitoring-c6"><strong>Forward management audit logs to your SIEM.</strong> <code>Settings &gt; Management Audit Logs</code>: policy, exception, API key and authentication changes and every Live Terminal command, 365 days. Forward via email, syslog or Slack; alert on profile, exception and role changes. (E8: restrict administrative privileges)</li>
+<li id="monitoring-c7"><strong>Plan retention beyond the defaults.</strong> Ingested data 31 days; cases and issues 186 days. Data Retention add-on or SIEM forwarding for longer.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary" rel="noopener noreferrer">End-of-Life Summary</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/endpoint-protection/guidelines-for-keeping-cortex-xdr-agents-and-content-updated" rel="noopener noreferrer">Guidelines for keeping Cortex XDR agents and content updated</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/protect-your-endpoints/endpoint-security/install-and-manage-endpoints/harden-endpoint-security/set-a-cortex-xdr-agent-critical-environment-version" rel="noopener noreferrer">Set a Cortex XDR agent Critical Environment version</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/configure-global-agent-settings" rel="noopener noreferrer">Configure global agent settings</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles" rel="noopener noreferrer">Set up agent settings profiles</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-malware-prevention-profiles" rel="noopener noreferrer">Set up malware prevention profiles</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-exploit-prevention-profiles" rel="noopener noreferrer">Set up exploit prevention profiles</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-restrictions-prevention-profiles" rel="noopener noreferrer">Set up restrictions prevention profiles</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/deployment-steps/set-up-authentication/authenticate-users-using-sso" rel="noopener noreferrer">Authenticate users using SSO</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/set-up-your-environment/configure-security-settings" rel="noopener noreferrer">Configure security settings</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/manage-user-roles-and-access-management/manage-user-scope" rel="noopener noreferrer">Manage user scope</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/manage-api-keys" rel="noopener noreferrer">Manage API keys</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/reference-and-developer-docs/role-based-access-control/investigation-and-response-permissions/response-permissions/live-terminal-permissions" rel="noopener noreferrer">Live Terminal permissions</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/reference-and-developer-docs/role-based-access-control/investigation-and-response-permissions/response-permissions/agent-scripts-library-permissions" rel="noopener noreferrer">Agent Scripts Library permissions</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/manage-user-roles-and-access-management/manage-access-to-objects/manage-access-to-playbooks-and-scripts" rel="noopener noreferrer">Manage access to playbooks and scripts</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/set-up-your-environment/data-and-log-forwarding/forward-logs-and-data-from-cortex-xdr-to-external-services/monitor-administrative-activity" rel="noopener noreferrer">Monitor administrative activity</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/manage-endpoint-protection/monitor-agent-operational-status" rel="noopener noreferrer">Monitor agent operational status</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/deployment-steps/configure-xdr-analytics" rel="noopener noreferrer">Configure XDR Analytics</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/configure-cortex-xdr/cortex-xdr-data-sources/palo-alto-networks-integrations/next-generation-firewall/ingest-data-from-next-generation-firewall" rel="noopener noreferrer">Ingest data from Next-Generation Firewall</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/insights-and-tips-cortex-xdr/data-and-platform-administration/data-ingestion-health" rel="noopener noreferrer">Data ingestion health</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses/data-retention" rel="noopener noreferrer">Data retention (Cortex XSIAM)</a> · <a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD Essential Eight maturity model</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

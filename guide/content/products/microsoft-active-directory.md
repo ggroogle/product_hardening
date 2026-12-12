@@ -11,7 +11,7 @@ Domain controllers, the privileged accounts that manage them, and their Kerberos
 
 ::: checklist
 - **Replace domain controllers on Windows Server 2012 / 2012 R2.** Extended support ended 10 Oct 2023: no security fixes. (E8: patch operating systems)
-- **Move domain controllers off Windows Server 2016.** Extended support ends January 2027; after that, fixes only through paid Extended Security Updates.
+- **Move domain controllers off Windows Server 2016.** Extended support ends 12 Jan 2027; after that, fixes only through paid Extended Security Updates.
 - **Patch domain controllers within Essential Eight timeframes, exploited flaws first.** Fixed releases: [Current threats](current-threats-microsoft.html#cybersecurity).
 - **Apply the Microsoft security baseline for your Windows Server release.** Compare DC GPOs with the baseline in the Security Compliance Toolkit (Policy Analyzer). The Windows Server 2025 baseline disables RC4 for Kerberos.
 - **Encrypt domain controller backups; restrict them to backup administrators.** They contain every password hash. (E8: regular backups)
@@ -36,8 +36,8 @@ Domain controllers, the privileged accounts that manage them, and their Kerberos
 - **Reset the krbtgt password twice, every six months and after any suspected compromise.** Wait at least the maximum ticket lifetime (10 hours by default) between the two resets.
 - **Require Kerberos pre-authentication; minimise SPNs on user accounts.** Blocks AS-REP roasting and reduces Kerberoasting targets. Accounts with SPNs: AES only, least privilege.
 - **Set `ms-DS-MachineAccountQuota` to 0; remove unconstrained delegation.** `Set-ADDomain -Identity <domain> -Replace @{"ms-DS-MachineAccountQuota"="0"}`. Where delegation is needed, use resource-based constrained delegation.
-- **Run only AD DS on domain controllers; protect LSASS.** No other applications. Disable Print Spooler: `Stop-Service Spooler; Set-Service Spooler -StartupType Disabled`. LSA protection: `HKLM\SYSTEM\CurrentControlSet\Control\Lsa` `RunAsPPL` = 1. Apply Microsoft's vulnerable driver blocklist.
-- **Require LDAP signing, then channel binding, on every domain controller.** *Domain controller: LDAP server signing requirements* = *Require signing* (default only on new Windows Server 2025 deployments, not earlier or upgraded domains). Find unsigned clients with events 2887 and 2889 first. Then *Domain controller: LDAP server channel binding token requirements* = *Always* once events 3039, 3074 and 3075 show clients are ready (new Windows Server 2025 deployments default to *When supported*).
+- **Run only AD DS on domain controllers; protect LSASS.** No other applications. Disable Print Spooler: `Stop-Service Spooler; Set-Service Spooler -StartupType Disabled` (also stops pruning of stale printer objects in AD). LSA protection: `HKLM\SYSTEM\CurrentControlSet\Control\Lsa` `RunAsPPL` = 1. Apply Microsoft's vulnerable driver blocklist.
+- **Require LDAP signing, then channel binding, on every domain controller.** *Domain controller: LDAP server signing requirements* = *Require signing* (Windows Server 2025 requires it by default unless an existing policy says otherwise; 2022 and earlier don't). Find unsigned clients with events 2887 and 2889 first. Then *Domain controller: LDAP server channel binding token requirements* = *Always* once events 3039, 3074 and 3075 show clients are ready (new Windows Server 2025 deployments default to *When supported*).
 - **Disable NTLMv1 and SMBv1; reduce NTLM everywhere.** *Network security: LAN Manager authentication level* = *Send NTLMv2 response only. Refuse LM & NTLM*. `Set-SmbServerConfiguration -EnableSMB1Protocol $false` (Windows Server 2019–2025 don't install SMBv1). Find NTLM use with enhanced NTLM auditing; Microsoft plans to disable network NTLM by default in the next major Windows Server release.
 :::
 

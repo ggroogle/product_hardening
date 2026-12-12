@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Cisco video devices (RoomOS) (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Collaboration › Cisco</p>
+  <h1>Cisco video devices (RoomOS)</h1>
+</header>
+<main>
+<p>Board, Desk and Room Series on RoomOS, registered to Control Hub or on-premises. Settings are RoomOS <code>xConfiguration</code> paths; live reference: <a href="https://roomos.cisco.com/xapi" rel="noopener noreferrer">roomos.cisco.com/xapi</a>.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Register devices to Control Hub for automatic updates.</strong></li>
+<li id="patch-c2"><strong>Upgrade on-premises-registered devices every quarter.</strong> They don’t update themselves.</li>
+<li id="patch-c3"><strong>Replace devices past end of software support.</strong></li>
+<li id="patch-c4"><strong>Remove unknown macros, extensions and integrations.</strong></li>
+<li id="patch-c5"><strong>Factory reset before reuse or disposal.</strong> <code>xCommand SystemUnit FactoryReset</code> without <code>Keep</code>, so certificates, uploaded files and settings are all removed.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Strong, unique admin passphrase on every device.</strong> Current RoomOS forces one at first sign-in; check older devices for blank or shared passphrases.</li>
+<li id="admin-access-c2"><strong>Lock the Settings menu behind the admin passphrase.</strong> <code>UserInterface SettingsMenu Mode: Locked</code> (default <code>Unlocked</code>).</li>
+<li id="admin-access-c3"><strong>Remove unused local user accounts.</strong></li>
+<li id="admin-access-c4"><strong>Web interface off, or HTTPS only.</strong> <code>NetworkServices HTTP Mode: Off</code> or <code>HTTPS</code>.</li>
+<li id="admin-access-c5"><strong>SSH and SNMP off unless in use.</strong> <code>NetworkServices SSH Mode: Off</code> (default <code>On</code>); <code>NetworkServices SNMP Mode: Off</code>.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Keep auto-answer off.</strong> <code>Conference AutoAnswer Mode: Off</code> is the default; check nobody turned it on.</li>
+<li id="hardening-c2"><strong>Accept SIP calls only from the registrar.</strong> <code>SIP ListenPort: Off</code>.</li>
+<li id="hardening-c3"><strong>802.1X on device switch ports; shut unused ports.</strong> RoomOS has no PC-port setting and doesn’t pass traffic between its LAN and peripheral ports, so control access at the switch. Desk phones: <a href="cisco-unified-cm.html">Unified CM</a>.</li>
+<li id="hardening-c4"><strong>Own network segment (Cisco ISE profiling).</strong> Apart from user and server networks.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Device audit logs to your SIEM (Splunk).</strong></li>
+<li id="monitoring-c2"><strong>Alert on admin logins and configuration changes.</strong></li>
+<li id="monitoring-c3"><strong>Alert when devices go offline or reset.</strong> A reset can wipe settings you rely on.</li>
+<li id="monitoring-c4"><strong>Weekly: check device health in Control Hub.</strong> Out-of-date devices and reported problems.</li>
+<li id="monitoring-c5"><strong>Quarterly: review device inventory and owners.</strong> Every device has a known location and owner.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-2602/api-reference-guide-roomos-2602.pdf" rel="noopener noreferrer">Cisco Board, Desk, and Room Series API Reference Guide (RoomOS 26.2)</a> · <a href="https://help.webex.com/en-us/article/n959q76" rel="noopener noreferrer">Add certificates on Board, Desk, and Room Series devices</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

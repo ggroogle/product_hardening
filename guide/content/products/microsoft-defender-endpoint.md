@@ -5,7 +5,7 @@ practice: security
 order: 24
 ---
 
-Defender for Endpoint and Microsoft Defender Antivirus on Windows clients and servers, with notes for macOS and Linux. Most controls need Defender Antivirus in active mode. Windows 11 settings: [Windows 11 checklist](microsoft-windows-11.html).
+Defender for Endpoint and Microsoft Defender Antivirus on Windows clients and servers. Most controls need Defender Antivirus in active mode. Windows 11 settings: [Windows 11 checklist](microsoft-windows-11.html).
 
 ## Patch
 

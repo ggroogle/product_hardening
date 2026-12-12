@@ -15,7 +15,7 @@ Root and issuing certification authorities (CAs) and their certificate templates
 
 ::: checklist
 - **Patch every online CA as quickly as domain controllers.** Some template weaknesses close only by patching the CA. See [Current threats](current-threats-microsoft.html#cybersecurity).
-- **Run every CA on a supported Windows Server release.** Windows Server 2012 R2 support has ended; Windows Server 2016 extended support ends January 2027.
+- **Run every CA on a supported Windows Server release.** Windows Server 2012 R2 support has ended; Windows Server 2016 extended support ends 12 Jan 2027.
 - **Replace a single-tier PKI with a two-tier hierarchy.** Offline root CA, online subordinate issuing CAs. With one CA, compromising it compromises the whole PKI.
 - **Encrypt CA backups; restrict them to backup administrators.** They can contain the CA private key. (E8: regular backups)
 :::

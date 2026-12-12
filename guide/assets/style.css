@@ -277,3 +277,9 @@ mark { background: var(--mark); color: inherit; padding: 0 .05em; border-radius:
 .page--product h2 { margin: 1.4rem 0 .45rem; padding-top: 0; border-top: 0; font-size: .95rem; text-transform: uppercase; letter-spacing: .04em; color: var(--brand-deep); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .page--product h2 { color: var(--accent); } }
 .page--product .page-head + p, .page--product .content > p:first-of-type { color: var(--ink-soft); }
+/* Product page: title row with print link */
+.page-head__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.print-link { flex: none; margin-top: .55rem; padding: .35rem .9rem; border: 1.5px solid var(--line); border-radius: 999px; font-size: .85rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+.print-link::before { content: "⎙ "; }
+.print-link:hover { border-color: var(--brand); color: var(--brand); }
+@media print { .print-link { display: none; } }

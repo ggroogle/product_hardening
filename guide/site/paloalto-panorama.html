@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Panorama and Strata Cloud Manager | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Panorama (M-Series or virtual), its Log Collectors, and Strata Cloud Manager (cloud management for NGFWs and Prisma Access). Both push policy to every firewall: treat them as Tier 0. Panorama runs PAN-OS, so the firewall patching, management access and authentication controls apply too.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,14 +28,14 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=paloalto">Palo Alto Networks</a> <span aria-hidden="true">›</span> Panorama and Strata Cloud Manager</nav><h1>Panorama and Strata Cloud Manager</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=paloalto">Palo Alto Networks</a> <span aria-hidden="true">›</span> Panorama and Strata Cloud Manager</nav><div class="page-head__row"><h1>Panorama and Strata Cloud Manager</h1><a class="print-link" href="print-paloalto-panorama.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Panorama (M-Series or virtual), its Log Collectors, and Strata Cloud Manager (cloud management for NGFWs and Prisma Access). Both push policy to every firewall: treat them as Tier 0. Panorama runs PAN-OS, so the <a href="paloalto-ngfw.html">firewall</a> patching, management access and authentication controls apply too.</p>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
 <li id="patch-c1"><strong>Patch Panorama as fast as the firewalls.</strong> The exploited 2026 management interface and SAML flaws affect Panorama too. Fixed releases: <a href="current-threats-paloalto.html#cybersecurity">Current threats</a>. (E8: patch operating systems)</li>
-<li id="patch-c2"><strong>Replace M-500; plan for M-200 and M-600.</strong> M-500 EoL 28 Feb 2025. M-200 and M-600 stop at PAN-OS 11.2, EoL 15 Feb 2029. Replacements: M-300, M-700.</li>
+<li id="patch-c2"><strong>Replace M-500; plan for M-200 and M-600.</strong> M-500 EoL 28 Feb 2025. M-200 and M-600 stop at PAN-OS 11.2, supported on them until hardware EoL 15 Feb 2029. Replacements: M-300, M-700.</li>
 <li id="patch-c3"><strong>Daily config export off Panorama.</strong> <code>Panorama &gt; Scheduled Config Export</code>: Panorama’s running config plus every managed firewall’s. SCP, not FTP. Configure on both HA peers; scheduled exports don’t sync. (E8: regular backups)</li>
 <li id="patch-c4"><strong>Record and rotate master keys across the estate.</strong> Panorama can deploy new master keys to managed firewalls. Commit pending changes first; disable Config Sync on firewall HA pairs before deploying.</li>
 </ul>

@@ -16,7 +16,7 @@ For Australian organisations, the Essential Eight sets the timeframe. At every m
 
 ## Cybersecurity {#cybersecurity}
 
-This section covers PAN-OS on PA-Series and VM-Series firewalls, the management web interface, Panorama, GlobalProtect, Expedition, Cortex XDR agents and Cortex Cloud.
+This section covers PAN-OS on PA-Series and VM-Series firewalls, the management web interface, Panorama, GlobalProtect, Expedition, Cortex XDR agents, Cortex XSIAM and Cortex Cloud.
 
 ::: warning
 **PAN-OS is under sustained attack.** Four PAN-OS flaws were added to the KEV catalogue in 2026, the latest on 10 December 2026. Two PHP flaws were also exploited against internet-facing PAN-OS management interfaces in October 2026. Most of the 2026 attacks needed the management interface, GlobalProtect or the User-ID Authentication Portal to be reachable from untrusted networks.
@@ -154,6 +154,16 @@ No Cortex product is in the KEV catalogue, and Palo Alto isn't aware of exploita
 - **Cortex XDR agent:** a local administrator could turn off the agent on Windows ([CVE-2026-0232](https://security.paloaltonetworks.com/CVE-2026-0232), April 2026, Medium) and macOS ([CVE-2026-0230](https://security.paloaltonetworks.com/CVE-2026-0230), March 2026, Medium). On Windows the fix is content update 2120 or later. On macOS it's agent 8.9.0, 8.7.101-CE, 8.3.102-CE or later.
 - **Cortex XDR Broker VM:** a privilege escalation flaw ([CVE-2026-0304](https://security.paloaltonetworks.com/CVE-2026-0304), September 2026, High) is fixed in Broker VM 32.0.52, and an information disclosure flaw ([CVE-2026-0231](https://security.paloaltonetworks.com/CVE-2026-0231), March 2026, High) in 30.0.49. If automatic Broker VM upgrades are on, you don't need to do anything. If they're off, Palo Alto recommends turning them on.
 - **Cortex Cloud:** Palo Alto lists Cortex Cloud as not affected by the PHP flaws above.
+
+### Cortex XSIAM Marketplace content packs
+
+These flaws are in content packs and integrations from the Marketplace that Cortex XSIAM shares with Cortex XSOAR. None is in the KEV catalogue, and Palo Alto isn't aware of exploitation. Fix them by updating the pack from the Marketplace.
+
+| Vulnerability | Published | Rating (CVSS 4.0) | Impact | Who is affected | Fixed in | Workaround |
+|---|---|---|---|---|---|---|
+| [CVE-2026-0313](https://security.paloaltonetworks.com/CVE-2026-0313) | 14 Oct 2026 | High 8.6 | Authenticated administrator runs OS commands on remote endpoints (command injection) | OS Query pack before 1.0.17, where the OS Query pack and the SSH integration are installed and configured | OS Query 1.0.17 or later | Turn off the OSQueryBasicQuery automation |
+| [CVE-2026-0274](https://security.paloaltonetworks.com/CVE-2026-0274) | 10 Jun 2026 | Critical 9.3 | Unauthenticated attacker can access and change protected resources (improper validation of credentials) | CommvaultSecurityIQ integration 1.1.0 to 1.1.9; no special configuration needed | CommvaultSecurityIQ 1.2.0 or later | None |
+| [CVE-2026-0234](https://security.paloaltonetworks.com/CVE-2026-0234) | 8 Apr 2026 | Critical 9.2 | Unauthenticated attacker can access and change protected resources (signature not verified) | Microsoft Teams integration 1.5.0 to 1.5.51 | Microsoft Teams 1.5.52 or later | None |
 
 ### Palo Alto's guidance on exposed management interfaces
 

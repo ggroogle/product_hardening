@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Microsoft Defender for Identity | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Sensors on identity servers detect attacks on on-premises Active Directory (Kerberoasting, DCSync, golden tickets) and let automatic attack disruption disable compromised accounts. A domain controller without a sensor is a blind spot. AD hardening: Active Directory checklist.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,23 +28,23 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Defender for Identity</nav><h1>Microsoft Defender for Identity</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Defender for Identity</nav><div class="page-head__row"><h1>Microsoft Defender for Identity</h1><a class="print-link" href="print-microsoft-defender-identity.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Sensors on identity servers detect attacks on on-premises Active Directory (Kerberoasting, DCSync, golden tickets) and let automatic attack disruption disable compromised accounts. A domain controller without a sensor is a blind spot. AD hardening: <a href="microsoft-active-directory.html">Active Directory checklist</a>.</p>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
 <li id="patch-c1"><strong>Move domain controllers on Windows Server 2019 or later to sensor v3.x.</strong> Activated through Defender for Endpoint onboarding (eligible servers can also onboard without it). Needs the September 2026 or later cumulative update (sensor 3.0.10 or later).</li>
-<li id="patch-c2"><strong>Keep v2.x sensors on supported versions.</strong> Act on <strong>Sensor outdated</strong> health issues at once; an outdated sensor stops communicating with the cloud service.</li>
+<li id="patch-c2"><strong>Keep v2.x sensors on supported versions.</strong> Act on <strong>Sensor outdated (v2)</strong> health issues at once; an outdated sensor stops communicating with the cloud service.</li>
 <li id="patch-c3"><strong>Replace domain controllers on Windows Server 2012 R2 or 2016.</strong> Sensors keep reporting, but OS-dependent features may not work. Windows Server 2016 extended support ends 12 January 2027.</li>
-<li id="patch-c4"><strong>Run <code>Test-MdiReadiness.ps1</code> before every deployment or upgrade.</strong> Checks auditing, permissions and connectivity. Also on <strong>Identities</strong> &gt; <strong>Tools</strong>.</li>
+<li id="patch-c4"><strong>Run <code>Test-MdiReadiness.ps1</code> before every deployment or upgrade.</strong> Checks your environment against the prerequisites. Also on <strong>Identities</strong> &gt; <strong>Tools</strong> (preview).</li>
 </ul>
 </div>
 <h2 id="admin-access">Admin access</h2>
 <div class="checklist">
 <ul>
 <li id="admin-access-c1"><strong>Keep the action account as the domain controller’s local system account.</strong> Microsoft’s recommended default and the only option on v3.x: <strong>Automatically use the sensor’s local system account</strong>.</li>
-<li id="admin-access-c2"><strong>v2.x gMSA action account: separate and scoped.</strong> Don’t reuse it as the Directory Service Account or on servers that aren’t domain controllers. Reset-password and <code>userAccountControl</code> rights only.</li>
+<li id="admin-access-c2"><strong>v2.x gMSA action account: separate and scoped.</strong> Don’t reuse it as the Directory Service Account or on servers that aren’t domain controllers. Only reset password and read/write <code>pwdLastSet</code> and <code>userAccountControl</code> on users (optionally group <code>members</code>).</li>
 <li id="admin-access-c3"><strong>Read-only gMSA as the Directory Service Account for v2.x sensors.</strong> Remove the workspace Directory Service Account once every sensor runs v3.x (local system account).</li>
 <li id="admin-access-c4"><strong>Limit who can change identity settings (unified RBAC, scoped access).</strong> Changing sensors, action accounts or exclusions can blind detection. (E8: restrict administrative privileges)</li>
 </ul>
@@ -55,7 +55,7 @@
 <li id="hardening-c1"><strong>Install a sensor on every domain controller, including read-only domain controllers.</strong></li>
 <li id="hardening-c2"><strong>Install sensors on AD FS, AD CS and Entra Connect servers.</strong> AD FS federation servers (not Web Application Proxy), online AD CS servers with the Certification Authority role, active and staging Entra Connect servers.</li>
 <li id="hardening-c3"><strong>Turn on Automatic Windows auditing configuration (v3.x).</strong> <strong>Settings</strong> &gt; <strong>Identities</strong> &gt; <strong>Advanced features</strong>. Otherwise configure by hand: advanced audit policy, NTLM auditing (event 8004), object auditing, AD FS and AD CS auditing.</li>
-<li id="hardening-c4"><strong>Grant the sensor read access to the Entra Connect (ADSync) database.</strong> Without it the sensor can’t read the Entra Connect configuration and raises a health issue.</li>
+<li id="hardening-c4"><strong>Grant v2.x sensors access to the Entra Connect (ADSync) database when it’s on an external SQL Server.</strong> Also grant execute on its stored procedures; without them the sensor can’t read the Entra Connect configuration and raises a health issue.</li>
 <li id="hardening-c5"><strong>Size sensor hosts correctly.</strong> Power plan <strong>High Performance</strong>; fully reserved memory for virtual domain controllers (no dynamic memory); disable Large Send Offload on VMware.</li>
 </ul>
 </div>

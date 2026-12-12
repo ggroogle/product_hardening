@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cisco video devices (RoomOS) | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Board, Desk and Room Series on RoomOS, registered to Control Hub or on-premises. Settings are RoomOS xConfiguration paths; live reference: roomos.cisco.com/xapi.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Cisco video devices (RoomOS)</nav><h1>Cisco video devices (RoomOS)</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Cisco video devices (RoomOS)</nav><div class="page-head__row"><h1>Cisco video devices (RoomOS)</h1><a class="print-link" href="print-cisco-video-devices.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Board, Desk and Room Series on RoomOS, registered to Control Hub or on-premises. Settings are RoomOS <code>xConfiguration</code> paths; live reference: <a href="https://roomos.cisco.com/xapi" rel="noopener noreferrer">roomos.cisco.com/xapi</a>.</p>
 <h2 id="patch">Patch</h2>
@@ -38,7 +38,7 @@
 <li id="patch-c2"><strong>Upgrade on-premises-registered devices every quarter.</strong> They don’t update themselves.</li>
 <li id="patch-c3"><strong>Replace devices past end of software support.</strong></li>
 <li id="patch-c4"><strong>Remove unknown macros, extensions and integrations.</strong></li>
-<li id="patch-c5"><strong>Factory reset before reuse or disposal.</strong> Remove credentials, certificates and configuration first.</li>
+<li id="patch-c5"><strong>Factory reset before reuse or disposal.</strong> <code>xCommand SystemUnit FactoryReset</code> without <code>Keep</code>, so certificates, uploaded files and settings are all removed.</li>
 </ul>
 </div>
 <h2 id="admin-access">Admin access</h2>

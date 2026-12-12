@@ -31,7 +31,7 @@ Webex Contact Center tenants. Protect call flows and customer data (payment and 
 
 ::: checklist
 - **Pause recording while customers give card details.** Pause and auto-resume in Tenant settings > Security (off by default).
-- **Mask card and account numbers on Agent Desktop; restrict chat and email attachments.** Masking is on screen only: it doesn't remove the data from logs or encrypt it in the backend.
+- **Mask card and account numbers on Agent Desktop; restrict chat and email attachments.** Masking is on screen only: it doesn't remove the data from logs or encrypt it in the backend. Attachments: Webex Engage › Settings › Agent console › Conversation pane › Global settings › Attachments (**Enable attachment**, per-channel size, count and formats); live chat widget: **Allow Attachments** in the Webex Connect chat asset.
 - **Restrict who can play and download recordings.**
 - **Retention periods for recordings and transcripts.**
 - **Least-privilege CRM and API integrations.** Remove integrations you no longer use.
@@ -48,5 +48,5 @@ Webex Contact Center tenants. Protect call flows and customer data (payment and 
 :::
 
 ::: sources
-**Sources:** [Set up security for Webex Contact Center](https://help.webex.com/en-us/article/3srgv1) · [Webex Contact Center Set up and Administrator's Guide](https://help.webex.com/en-us/article/n5595zd)
+**Sources:** [Set up security for Webex Contact Center](https://help.webex.com/en-us/article/3srgv1) · [Webex Contact Center Set up and Administrator's Guide](https://help.webex.com/en-us/article/n5595zd) · [Webex Engage Administration guide](https://help.webex.com/en-us/article/nma0a2v/Webex-Engage-Administration-guide)
 :::

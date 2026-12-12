@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Exchange Server (on-premises) (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Collaboration › Microsoft</p>
+  <h1>Exchange Server (on-premises)</h1>
+</header>
+<main>
+<p>On-premises Exchange Server, including servers kept only for hybrid or recipient management. ASD’s ACSC, CISA, NSA and Canada’s Cyber Centre say to treat it as “under imminent threat”.</p>
+<div class="warning">
+<p><strong>Replace Exchange 2016 and 2019.</strong> Support ended 14 Oct 2025; the ESU programme’s final updates shipped Oct 2026 and no more will follow. Exchange Server Subscription Edition (SE) is the only supported version.</p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Run Exchange Server SE on every Exchange server.</strong> In-place upgrade from 2019 CU14 or CU15 to SE RTM (low risk, per Microsoft). Older versions “should be considered permanently vulnerable”: until migrated, keep them off the internet in an isolated segment.</li>
+<li id="patch-c2"><strong>Install every CU and SU promptly.</strong> Internet-facing: within 48 hours if critical or an exploit exists, otherwise two weeks. Releases: Exchange Server build numbers page; latest in <a href="current-threats-microsoft.html#collaboration">Current threats</a>. (E8: patch applications)</li>
+<li id="patch-c3"><strong>Keep the Emergency Mitigation (EM) service on.</strong> <code>MitigationsEnabled</code> <code>True</code> (<code>Set-OrganizationConfig -MitigationsEnabled $true</code>). Allow outbound HTTPS to <code>officeclient.microsoft.com</code>, exclude it from TLS inspection, test with <code>Test-MitigationServiceConnectivity.ps1</code>. Checks hourly for interim mitigations (e.g. URL Rewrite rules); doesn’t replace SUs.</li>
+<li id="patch-c4"><strong>Run Health Checker after every update.</strong> <code>HealthChecker.ps1</code>; <code>-BuildHtmlServersReport</code> for all servers. Covers build, TLS, AMSI, certificates, known vulnerabilities and Extended Protection prerequisites.</li>
+<li id="patch-c5"><strong>Retire the last Exchange server once every mailbox is in Exchange Online.</strong> Manage recipients with the Exchange Management Tools (2019 CU12+). Clean up the hybrid configuration, then shut it down. Don’t uninstall: that removes directory information the tools need.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Allow EAC and remote PowerShell only from admin workstations (Client Access Rules).</strong> Deny <code>ExchangeAdminCenter</code> and <code>RemotePowerShell</code> except from the admin network; add host firewall rules. Create a top-priority rule keeping your own remote PowerShell access first; the first rule can take up to 24 hours to apply.</li>
+<li id="admin-access-c2"><strong>Manage Exchange with RBAC split permissions, not Domain Admins.</strong> Shared AD and Exchange admins turn an Exchange compromise into domain compromise. See <a href="microsoft-active-directory.html">Active Directory</a>. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c3"><strong>Disable remote PowerShell for non-admins.</strong> <code>Set-User &lt;identity&gt; -RemotePowerShellEnabled $false</code>. On for all accounts by default; keep it for admin and service accounts and health mailboxes that need it, or you lock yourself out.</li>
+<li id="admin-access-c4"><strong>Require modern authentication with MFA, then disable Basic auth on the virtual directories.</strong> Hybrid Modern Authentication (Microsoft Entra ID), or modern auth with AD FS (2019 CU13+, SE). (E8: multi-factor authentication)</li>
+<li id="admin-access-c5"><strong>Use the dedicated Exchange hybrid app; clean up the shared service principal.</strong> <code>ConfigureExchangeHybridApplication.ps1 -FullyConfigureExchangeHybridApplication</code>, then <code>-ResetFirstPartyServicePrincipalKeyCredentials</code>, even without free/busy. Shared-principal hybrid EWS calls blocked since 31 Oct 2025. Free/busy, MailTips or photos: install the Exchange SE update that moves hybrid calls to Microsoft Graph and add Graph permissions; only Exchange SE mailbox servers support these after Oct 2026.</li>
+<li id="admin-access-c6"><strong>Restrict the hybrid app to your Exchange servers’ IP addresses (Conditional Access for workload identities, Workload Identities Premium).</strong> Rerunning the Hybrid Configuration Wizard’s OAuth option re-uploads the certificate to the shared principal: repeat the clean-up.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Keep Extended Protection on for every server.</strong> Enabled at setup from 2019 CU14. Needs identical TLS settings on every server, no SSL offloading (SSL bridging with the same certificate works) and NTLMv2 only (<code>LmCompatibilityLevel</code> 5 recommended). Check and fix: <code>ExchangeExtendedProtectionManagement.ps1</code>.</li>
+<li id="hardening-c2"><strong>Keep AMSI on, with Microsoft Defender Antivirus as provider.</strong> Request body scanning on by default from the Aug 2025 SUs. Test with Microsoft’s <code>Test-AMSI</code> script.</li>
+<li id="hardening-c3"><strong>Apply the same TLS configuration to every server.</strong> Microsoft’s Exchange Server TLS configuration best practices; <code>SchUseStrongCrypto</code> and <code>SystemDefaultTlsVersions</code> = <code>1</code>. Restart after any TLS change.</li>
+<li id="hardening-c4"><strong>Enable HSTS and Download Domains for Outlook on the web.</strong> HSTS covers Outlook on the web and the admin center. Download Domains: CNAME and certificate name first, then <code>Set-OwaVirtualDirectory &lt;vdir&gt; -InternalDownloadHostName &lt;host&gt; -ExternalDownloadHostName &lt;host&gt;</code> and <code>Set-OrganizationConfig -EnableDownloadDomains $true</code>, then restart <code>W3SVC</code> and <code>WAS</code> on each server; keeps attachments away from the session cookie.</li>
+<li id="hardening-c5"><strong>Leave serialization payload signing and P2 FROM header detection on.</strong> Signing: default since the Nov 2023 SU; needs the same Auth Certificate on every server. P2 FROM detection (spoofed senders): default since the Nov 2024 SU.</li>
+<li id="hardening-c6"><strong>Allow inbound to Hybrid Agent-published servers only from the Hybrid Agent.</strong> No mailboxes on them; no Extended Protection on their front-end EWS virtual directory.</li>
+<li id="hardening-c7"><strong>Harden Windows on every Exchange server.</strong> Windows security baselines, ASR rule “Block Webshell creation for Servers”, App Control for Business or AppLocker, Microsoft’s Exchange antivirus exclusions. See <a href="microsoft-windows-server.html">Windows Server</a>. (E8: application control)</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Check applied and blocked emergency mitigations.</strong> <code>Get-Mitigations.ps1</code> or <code>Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</code>. Alert on event 1008, source “MSExchange Mitigation Service” (errors, e.g. can’t reach Microsoft).</li>
+<li id="monitoring-c2"><strong>Alert on AMSI detections.</strong> <code>%ExchangeInstallPath%\Logging\HttpRequestFiltering</code>, <code>ScanResult</code> = <code>Detected</code>. Only malicious requests are logged: investigate every entry.</li>
+<li id="monitoring-c3"><strong>Run EDR on every Exchange server (Microsoft Defender for Endpoint).</strong> See <a href="microsoft-defender-endpoint.html">Defender for Endpoint</a>.</li>
+<li id="monitoring-c4"><strong>Review admin changes; send Exchange logs to your SIEM (Microsoft Sentinel).</strong> <code>Search-AdminAuditLog</code> for role assignment, Client Access Rule and mitigation setting changes. See <a href="microsoft-sentinel.html">Microsoft Sentinel</a>.</li>
+<li id="monitoring-c5"><strong>Monitor sign-ins by the dedicated hybrid app.</strong> Microsoft Entra sign-in logs &gt; <strong>Service principal sign-ins</strong>; investigate unexpected IP addresses.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/sites/default/files/2025-10/Microsoft_Exchange_Server_Security_Best_Practices.pdf" rel="noopener noreferrer">Microsoft Exchange Server Security Best Practices (NSA, CISA, ASD’s ACSC, Cyber Centre)</a> · <a href="https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates" rel="noopener noreferrer">Exchange Server build numbers and release dates</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/reminder-exchange-2016-and-2019-esu-program-ends-in-october-2026/4539033" rel="noopener noreferrer">Reminder: Exchange 2016 and 2019 ESU Program Ends in October 2026</a> · <a href="https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-emergency-mitigation-service" rel="noopener noreferrer">Exchange Emergency Mitigation Service (Exchange EM Service)</a> · <a href="https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-extended-protection" rel="noopener noreferrer">Exchange Server support for Windows Extended Protection</a> · <a href="https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-download-domains" rel="noopener noreferrer">Exchange Server Download Domains feature</a> · <a href="https://learn.microsoft.com/en-us/exchange/antispam-and-antimalware/amsi-integration-with-exchange" rel="noopener noreferrer">AMSI integration with Exchange Server</a> · <a href="https://learn.microsoft.com/en-us/exchange/clients/client-access-rules/client-access-rules" rel="noopener noreferrer">Client Access Rules in Exchange 2019</a> · <a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/deploy-dedicated-hybrid-app" rel="noopener noreferrer">Deploy dedicated Exchange hybrid app</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/exchange-server-security-changes-for-hybrid-deployments/4396833" rel="noopener noreferrer">Exchange Server Security Changes for Hybrid Deployments</a> · <a href="https://learn.microsoft.com/en-us/exchange/manage-hybrid-exchange-recipients-with-management-tools" rel="noopener noreferrer">Manage recipients in Exchange Hybrid environments using Management tools</a> · <a href="https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/" rel="noopener noreferrer">HealthChecker</a> · <a href="https://learn.microsoft.com/en-us/powershell/exchange/control-remote-powershell-access-to-exchange-servers" rel="noopener noreferrer">Control remote PowerShell access to Exchange servers</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

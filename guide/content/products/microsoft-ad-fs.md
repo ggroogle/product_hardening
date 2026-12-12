@@ -12,7 +12,7 @@ AD FS and the Web Application Proxy (WAP) servers that publish it. A stolen toke
 ::: checklist
 - **Plan and fund migration from AD FS to Entra ID cloud authentication.** Microsoft recommends password hash synchronisation (PHS); use staged rollout to test before converting domains, and the AD FS application migration tooling for relying party apps. Decommission the farm once nothing authenticates through it; that removes the token-signing key as a target.
 - **Keep AD FS and WAP servers current.** Microsoft's most important AD FS recommendation. WAP is internet-facing: patch within the Essential Eight timeframes for internet-facing servers. See [Current threats](current-threats-microsoft.html#cybersecurity).
-- **Move AD FS off unsupported Windows Server releases.** Windows Server 2012 R2 support has ended; Windows Server 2016 extended support ends January 2027.
+- **Move AD FS off unsupported Windows Server releases.** Windows Server 2012 R2 support has ended; Windows Server 2016 extended support ends 12 Jan 2027.
 - **Track AD FS health and missing updates (Entra Connect Health, Entra ID P1).** Alerts when an AD FS or WAP server misses an important update.
 - **Back up the AD FS configuration with the AD FS Rapid Restore Tool.** Encrypt backups; restrict them to backup administrators.
 :::
@@ -41,7 +41,7 @@ AD FS and the Web Application Proxy (WAP) servers that publish it. A stolen toke
 ## Monitoring
 
 ::: checklist
-- **Highest AD FS logging level, sent to your SIEM (Microsoft Sentinel).** `Set-AdfsProperties -AuditLevel Verbose`. Correlate with domain controller and Entra ID sign-in logs.
+- **Highest AD FS logging level, sent to your SIEM (Microsoft Sentinel).** `Set-AdfsProperties -AuditLevel Verbose`, plus security auditing: *Generate security audits* right for the service account, `auditpol.exe /set /subcategory:"Application Generated" /failure:enable /success:enable`, and **Success audits** / **Failure audits** in the federation service properties. Correlate with domain controller and Entra ID sign-in logs.
 - **Alert on Golden SAML indicators.** Centrally log events 70, 307, 510, 1007, 1200 and 1202. Investigate 70 (certificate private key acquired) and 1007 (certificate exported) immediately. Correlate AD FS token issuance with Entra ID sign-ins to spot forged tokens.
 - **Alert on every federation settings change in Entra ID.** Audit logs to Log Analytics; alert on *Set federation settings on domain* and *Set domain authentication*. Periodically remove stale or unrecognised domains.
 - **Defender for Identity sensors on AD FS servers (Defender for Identity).** Federation servers only; WAP servers don't need them.

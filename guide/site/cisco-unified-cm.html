@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Unified Communications Manager | Data#3 Security Hardening Guides</title>
 <meta name="description" content="On-premises Unified CM clusters, with Unity Connection and IM and Presence. Applies to every cluster, including those your managed service provider runs.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Unified Communications Manager</nav><h1>Unified Communications Manager</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Unified Communications Manager</nav><div class="page-head__row"><h1>Unified Communications Manager</h1><a class="print-link" href="print-cisco-unified-cm.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>On-premises Unified CM clusters, with Unity Connection and IM and Presence. Applies to every cluster, including those your managed service provider runs.</p>
 <h2 id="patch">Patch</h2>
@@ -45,7 +45,7 @@
 <li id="admin-access-c1"><strong>SSO with MFA for every admin login (Cisco Duo).</strong> No shared or password-only admin accounts.</li>
 <li id="admin-access-c2"><strong>Named admin accounts with narrow roles.</strong></li>
 <li id="admin-access-c3"><strong>OS administration and CLI for named admins only.</strong> Platform administrator account is break-glass only.</li>
-<li id="admin-access-c4"><strong>Lock accounts after failed logins.</strong> Credential policies for admin, end user and PIN credentials: User Management &gt; User Settings &gt; Credential Policy.</li>
+<li id="admin-access-c4"><strong>Lock accounts after failed logins.</strong> Credential policies for application user passwords, end user passwords (not under LDAP authentication) and PINs: User Management &gt; User Settings &gt; Credential Policy.</li>
 <li id="admin-access-c5"><strong>Admin pages from management networks only.</strong> Block them from user and guest networks.</li>
 </ul>
 </div>

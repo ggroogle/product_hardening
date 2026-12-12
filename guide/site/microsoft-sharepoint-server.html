@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>SharePoint Server (on-premises) | Data#3 Security Hardening Guides</title>
 <meta name="description" content="On-premises SharePoint Server farms. Attackers have stolen ASP.NET machine keys from internet-facing servers to keep access after patching; SharePoint in Microsoft 365 wasn’t affected.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> SharePoint Server (on-premises)</nav><h1>SharePoint Server (on-premises)</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> SharePoint Server (on-premises)</nav><div class="page-head__row"><h1>SharePoint Server (on-premises)</h1><a class="print-link" href="print-microsoft-sharepoint-server.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>On-premises SharePoint Server farms. Attackers have stolen ASP.NET machine keys from internet-facing servers to keep access after patching; SharePoint in Microsoft 365 wasn’t affected.</p>
 <div class="warning">
@@ -53,9 +53,9 @@
 <h2 id="hardening">Hardening</h2>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Keep AMSI on; set request body scanning to Full Mode.</strong> Can’t be turned off from the Sep 2025 PU. Version 25H1+: Central Administration &gt; <strong>Security &gt; AMSI Configuration</strong> &gt; <strong>Full Mode</strong> for each web application (Microsoft’s advice during active exploitation). Provider: Microsoft Defender Antivirus or another AMSI-capable product.</li>
+<li id="hardening-c1"><strong>Keep AMSI on; set request body scanning to Full Mode.</strong> AMSI can’t be turned off from the Sep 2025 PU. Version 25H1+: Central Administration &gt; <strong>Security &gt; AMSI Configuration</strong> &gt; <strong>Full Mode</strong> for each web application (Microsoft’s advice during active exploitation). Provider: Microsoft Defender Antivirus or another AMSI-capable product.</li>
 <li id="hardening-c2"><strong>Keep SharePoint Server off the internet unless AMSI is on and the farm is patched.</strong> Microsoft: consider disconnecting servers that can’t run AMSI until patched. If they must stay reachable: VPN, authenticating proxy or authentication gateway.</li>
-<li id="hardening-c3"><strong>Rotate ASP.NET machine keys after patching an exploited flaw or any suspected compromise.</strong> <code>Set-SPMachineKey -WebApplication &lt;url&gt;</code>, <code>Update-SPMachineKey -WebApplication &lt;url&gt;</code>, or the <strong>Machine Key Rotation Job</strong> in Central Administration; then <code>iisreset</code> on every SharePoint server.</li>
+<li id="hardening-c3"><strong>Rotate ASP.NET machine keys after patching an exploited flaw or any suspected compromise.</strong> <code>Set-SPMachineKey -WebApplication &lt;url&gt;</code> then <code>Update-SPMachineKey -WebApplication &lt;url&gt;</code>, or the <strong>Machine Key Rotation Job</strong> in Central Administration; then <code>iisreset</code> on every SharePoint server.</li>
 <li id="hardening-c4"><strong>Let the Machine Key Rotation Job run on schedule.</strong> Rotates keys every Sunday by default on Version 25H1+, and on 2016 and 2019 with the Sep 2025 PU.</li>
 <li id="hardening-c5"><strong>Run EDR on every SharePoint server (Microsoft Defender for Endpoint).</strong> See <a href="microsoft-defender-endpoint.html">Defender for Endpoint</a>.</li>
 </ul>

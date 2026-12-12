@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Standalone Nexus switches (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Hybrid Cloud › Cisco</p>
+  <h1>Standalone Nexus switches</h1>
+</header>
+<main>
+<p>NX-OS Nexus switches managed one by one, not as part of an ACI fabric. Applies with or without Nexus Dashboard.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Run the recommended NX-OS release for each model.</strong> Cisco’s recommended release per platform, not the newest available.</li>
+<li id="patch-c2"><strong>Upgrade to the fixed release in the latest hardening advisory.</strong> Check each switch in the Cisco Software Checker. Oct 2026 NX-OS hardening release: no workarounds, upgrading is the fix. Fixed releases: <a href="current-threats-cisco.html#hybrid-cloud">Current threats</a>.</li>
+<li id="patch-c3"><strong>Apply shields until patched, where the model supports it (Cisco Live Protect).</strong> Built into NX-OS 10.6(1)F+; from 10.6(2)F it needs an Essentials licence or higher. 10.6(2)F list: N9300 and N9200 fixed switches with 24 GB+ RAM, N9300 Smart Switches, N9400; each shield lists its own models. Deploy from the CLI or API (<code>nxsecure</code>) or Nexus Dashboard; no reboot; each shield retires once the fix is installed. Check with Cisco for current device support.</li>
+<li id="patch-c4"><strong>Replace models past end of support.</strong> No new fixes; shields are no substitute.</li>
+<li id="patch-c5"><strong>Back up configs off the switch and test a restore.</strong> Secured server, not only switch flash.</li>
+</ul>
+</div>
+<h2 id="management-access">Management access</h2>
+<div class="checklist">
+<ul>
+<li id="management-access-c1"><strong>Management on mgmt0 in the management VRF.</strong> Separate from production traffic.</li>
+<li id="management-access-c2"><strong>TACACS+ with MFA (Cisco ISE, Cisco Duo).</strong> ISE 3.3 Patch 1+ supports Duo MFA natively for TACACS+ (push or phone only); earlier releases use the Duo Authentication Proxy over RADIUS.</li>
+<li id="management-access-c3"><strong>Least-privilege roles; remove shared logins.</strong> Every change traces to a named person.</li>
+<li id="management-access-c4"><strong>SSH and SNMP from the management subnet only.</strong></li>
+<li id="management-access-c5"><strong>One vaulted break-glass local account.</strong> Only when TACACS+ is unreachable; change its password after each use.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Keep the default strict CoPP profile; investigate unexpected drops.</strong> A tested custom copy is fine. <code>show policy-map interface control-plane</code>.</li>
+<li id="hardening-c2"><strong>Disable NX-API, Bash, Guest Shell and Telnet where unused.</strong> <code>no feature nxapi</code>, <code>no feature bash-shell</code> (off by default), <code>guestshell destroy</code>, <code>no feature telnet</code>. Guest Shell has been abused in real NX-OS intrusions: CISA <a href="https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0148" rel="noopener noreferrer">countermeasure CM0148</a>.</li>
+<li id="hardening-c3"><strong>If you need NX-API, bind it to the management VRF with TLS 1.2.</strong> <code>nxapi use-vrf management</code>; TLSv1.2 is the default. Keep it off production interfaces.</li>
+<li id="hardening-c4"><strong>SNMPv3 only; disable unused features.</strong> Remove SNMPv1 and v2c communities.</li>
+<li id="hardening-c5"><strong>Authenticate routing peers and NTP sources.</strong> Stops injected routes and clock shifts.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>NTP, and syslog to your SIEM (Splunk).</strong></li>
+<li id="monitoring-c2"><strong>Log every command via TACACS+ accounting (Cisco ISE).</strong></li>
+<li id="monitoring-c3"><strong>Alert on admin logins and config changes.</strong> Odd hours, unexpected sources, any break-glass login.</li>
+<li id="monitoring-c4"><strong>Treat shield hits as attack signals (Cisco Live Protect).</strong> <code>show nxsecure policy status</code> (Hits column), <code>show nxsecure log &lt;policy-id&gt;</code>; investigate the source.</li>
+<li id="monitoring-c5"><strong>Quarterly: review accounts and roles.</strong></li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/resources/securing_nx_os.html" rel="noopener noreferrer">Cisco NX-OS Software Hardening Guide</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x.html" rel="noopener noreferrer">Cisco Nexus 9000 Series NX-OS Security Configuration Guide, Release 10.6(x)</a> · <a href="https://www.cisco.com/c/en/us/support/switches/nexus-9000-series-switches/products-release-notes-list.html" rel="noopener noreferrer">Cisco Nexus 9000 Series release notes, including NX-OS Live Protect shield release notes</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

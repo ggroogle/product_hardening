@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Webex Calling (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Collaboration › Cisco</p>
+  <h1>Webex Calling</h1>
+</header>
+<main>
+<p>Webex Calling organisations managed in Control Hub. Cisco patches the service; you own identity, admin roles and calling permissions.</p>
+<h2 id="sign-in">Sign-in</h2>
+<div class="checklist">
+<ul>
+<li id="sign-in-c1"><strong>SSO with MFA for every user (Cisco Duo).</strong> Enforce MFA at your identity provider; for any users not on SSO, enforce mandatory MFA in Control Hub (Management &gt; Organization Settings).</li>
+<li id="sign-in-c2"><strong>Sync users with SCIM.</strong> Disabling a user in your directory removes Webex access the same day.</li>
+<li id="sign-in-c3"><strong>Verify and claim every company domain.</strong> Stops staff creating Webex accounts outside your organisation.</li>
+<li id="sign-in-c4"><strong>Idle timeouts for Control Hub and web clients.</strong></li>
+<li id="sign-in-c5"><strong>Rotate the IdP signing certificate before expiry and after any IdP advisory.</strong> If Control Hub SSO uses trust anchors, confirm the new IdP SAML certificate is uploaded. See <a href="current-threats-cisco.html#collaboration">Current threats</a>.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Two or three full administrators.</strong> Every full admin can change calling permissions for the whole organisation.</li>
+<li id="admin-access-c2"><strong>Narrow roles, e.g. User and device administrator.</strong></li>
+<li id="admin-access-c3"><strong>Location administrator roles for site staff.</strong> Limited to their own locations.</li>
+<li id="admin-access-c4"><strong>Remove admin roles on every move and leaver.</strong></li>
+<li id="admin-access-c5"><strong>API integrations with the fewest scopes.</strong> Remove integrations you no longer use.</li>
+</ul>
+</div>
+<h2 id="toll-fraud">Toll fraud</h2>
+<div class="checklist">
+<ul>
+<li id="toll-fraud-c1"><strong>Keep international and premium calls blocked; allow per user or location only where needed.</strong> Both blocked by default in outgoing call permissions; check nobody opened them at organisation or location level. Per call type: Allow, Block, Authorization Code or Auto-transfer.</li>
+<li id="toll-fraud-c2"><strong>Authorisation codes for one-off international calls.</strong> Up to 1,000 per location.</li>
+<li id="toll-fraud-c3"><strong>Block transfer and forwarding to international and premium numbers.</strong> Turn off “Allow transfer/forwards” for those call types.</li>
+<li id="toll-fraud-c4"><strong>Voicemail PIN rules.</strong> Length 6–30 digits, no repeats or sequences, PIN history and expiry. Lockout after 3 failed attempts is automatic.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Admin and sign-in audit logs to your SIEM (Splunk).</strong> The Webex Add-on for Splunk imports admin audit, sign-in audit and call history.</li>
+<li id="monitoring-c2"><strong>Alert on international call spikes and after-hours calls.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="monitoring-c3"><strong>Review call records for new countries and premium numbers.</strong></li>
+<li id="monitoring-c4"><strong>Alert on new admins and calling permission changes.</strong> Attackers widen permissions before they make calls.</li>
+<li id="monitoring-c5"><strong>Quarterly: review users, devices and permissions.</strong></li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://help.webex.com/en-us/article/q94e8c" rel="noopener noreferrer">Configure call permissions in Control Hub</a> · <a href="https://help.webex.com/en-us/article/nt2lz3d" rel="noopener noreferrer">Outgoing call permissions for Webex Calling locations</a> · <a href="https://help.webex.com/en-us/article/7uuvuz" rel="noopener noreferrer">Set up your organization in Control Hub</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

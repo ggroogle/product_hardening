@@ -15,7 +15,7 @@ Microsoft's SIEM. It holds sensitive operational data and runs your detections: 
 
 ::: checklist
 - **Onboard every Sentinel workspace to the Defender portal before 31 March 2027.** Choose a primary workspace: only it receives Defender XDR alerts, and only its alerts are correlated with Defender data.
-- **Rewrite automation rules that break after onboarding.** Rules that use incident title or description, or filter on incident provider. Use analytics rule names and tags instead.
+- **Rewrite automation rules that break or widen after onboarding.** Incident titles can change and incidents lose their description: use analytics rule names and tags instead. Rules that filtered on incident provider now also run on Defender XDR incidents.
 - **Keep Content hub solutions updated.** They deliver connectors, analytics rules and parsers; review changed rules.
 - **Collect Windows events with the Windows Security Events via AMA connector.** Many built-in rules query its `SecurityEvent` table.
 :::
@@ -33,8 +33,8 @@ Microsoft's SIEM. It holds sensitive operational data and runs your detections: 
 ## Hardening
 
 ::: checklist
-- **Connect the Microsoft Defender XDR connector and turn off Microsoft incident creation rules.** Avoids duplicate incidents. Enabled automatically when you onboard to the Defender portal.
-- **Connect the free Microsoft sources first.** Azure Activity, Microsoft 365 (Exchange, SharePoint and Teams audit logs), Defender and Entra ID Protection alerts. Entra ID sign-in and audit logs are paid but essential.
+- **Connect the Microsoft Defender XDR connector and turn off Microsoft incident creation rules.** Avoids duplicate incidents. Onboarding to the Defender portal does both automatically.
+- **Connect the free Microsoft sources first.** Azure Activity, Office 365 audit logs (SharePoint, Exchange admin and Teams activity), Defender and Entra ID Protection alerts. Entra ID sign-in and audit logs are paid but essential.
 - **Collect the Common Windows security event set from domain controllers and key servers.** **Common** keeps a full user audit trail; **Minimal** drops events such as sign-outs. (E8: privileged access events are centrally logged)
 - **Turn on analytics rules for every connected source.** Install each source's Content hub solution and enable its rules. In the Defender portal, Defender's correlation engine replaces Fusion.
 - **Set retention long enough for late discoveries.** Analytics-tier retention is free up to 90 days; extend total retention in the data lake (up to 12 years). ASD: some incidents take up to 18 months to discover.

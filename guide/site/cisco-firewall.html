@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Firewalls (Secure Firewall, ASA and Management Center) | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Secure Firewall Threat Defense (FTD), Secure Firewall ASA, Firepower hardware and Management Center (FMC), at the edge or internal. VPN headends: also use the remote access VPN checklist.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Firewalls (Secure Firewall, ASA and Management Center)</nav><h1>Firewalls (Secure Firewall, ASA and Management Center)</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Firewalls (Secure Firewall, ASA and Management Center)</nav><div class="page-head__row"><h1>Firewalls (Secure Firewall, ASA and Management Center)</h1><a class="print-link" href="print-cisco-firewall.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Secure Firewall Threat Defense (FTD), Secure Firewall ASA, Firepower hardware and Management Center (FMC), at the edge or internal. VPN headends: also use the <a href="cisco-remote-access-vpn.html">remote access VPN</a> checklist.</p>
 <div class="warning">
@@ -39,7 +39,7 @@
 <ul>
 <li id="patch-c1"><strong>Patch every exploited ASA, FTD, FXOS and Management Center flaw.</strong> Fixed release in the latest Cisco advisories, CISA KEV entries first: <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</li>
 <li id="patch-c2"><strong>Patch Management Center as fast as the firewalls.</strong> Three FMC web interface flaws exploited in 2026, one by Interlock ransomware. A compromised FMC can push policy to every firewall.</li>
-<li id="patch-c3"><strong>Run Cisco’s compromise checks on every firewall.</strong> Per the <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-persist-CISAED25-03" rel="noopener noreferrer">ED 25-03 advisory</a>; image signature checks won’t find an implant below the ASA or FTD image. Reimage affected Firepower and Secure Firewall hardware as the advisory directs.</li>
+<li id="patch-c3"><strong>Run Cisco’s compromise checks on every firewall.</strong> Per the <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-persist-CISAED25-03" rel="noopener noreferrer">ED 25-03 advisory</a>; image signature checks alone won’t find an implant below the ASA or FTD image. Reimage affected Firepower and Secure Firewall hardware as the advisory directs.</li>
 <li id="patch-c4"><strong>Positive check: reimage and rotate every credential.</strong> Treat the config as untrusted; rotate all passwords, certificates and keys. <code>reload</code> doesn’t clear the implant; a cold power removal does.</li>
 <li id="patch-c5"><strong>Replace every ASA 5500-X.</strong> All models passed last date of support by 31 August 2026.</li>
 <li id="patch-c6"><strong>Subscribe the firewall team to Cisco PSIRT alerts.</strong> ASA, FTD, FXOS and Management Center.</li>
@@ -53,7 +53,7 @@
 <li id="management-access-c2"><strong>No ASDM, SSH or HTTPS management on outside interfaces.</strong> ASA: limit the <code>http</code> and <code>ssh</code> permit commands to management subnets.</li>
 <li id="management-access-c3"><strong>Management Center web interface on the management network only.</strong> Never internet or user networks.</li>
 <li id="management-access-c4"><strong>Disable Telnet and HTTP management; minimum TLS 1.2.</strong></li>
-<li id="management-access-c5"><strong>Central admin auth with MFA (Cisco ISE, Cisco Duo).</strong> ASA: TACACS+, with accounting as a command log. FMC and FTD: LDAP or RADIUS only. Named logins; remove shared local accounts.</li>
+<li id="management-access-c5"><strong>Central admin auth with MFA (Cisco ISE, Cisco Duo).</strong> ASA: TACACS+, with accounting as a command log. FMC web interface: SAML SSO (e.g. Duo, FMC 6.7+), LDAP or RADIUS; FTD: LDAP or RADIUS. Named logins; remove shared local accounts.</li>
 <li id="management-access-c6"><strong>One vaulted break-glass local account.</strong> Only when central auth is unavailable.</li>
 </ul>
 </div>

@@ -19,16 +19,16 @@ Purview controls for security operations: the Microsoft 365 audit log, sensitivi
 
 ::: checklist
 - **Limit the Audit Logs role to the people who need it.** Holders can turn off auditing for the whole organisation. **Compliance Management** and **Organization Management** include it by default. (E8: restrict administrative privileges)
-- **Remove mailbox audit bypass from every account.** A bypass stops all that user's mailbox actions being logged. Check with `Get-MailboxAuditBypassAssociation`; remove with `Set-MailboxAuditBypassAssociation -Identity <user> -AuditByPassEnabled $false`.
+- **Remove mailbox audit bypass from every account.** A bypass stops all that user's mailbox actions being logged. Check with `Get-MailboxAuditBypassAssociation`; remove with `Set-MailboxAuditBypassAssociation -Identity <user> -AuditBypassEnabled $false`.
 - **Manage DLP and insider risk permissions in Purview, not Defender.** Defender unified RBAC doesn't cover them, even when opened from the Defender portal.
 :::
 
 ## Hardening
 
 ::: checklist
-- **Keep audit logs searchable for at least 12 months (Purview Audit (Premium)).** Standard keeps 180 days. Premium keeps Entra ID, Exchange, SharePoint and OneDrive records for a year by default. SCuBA: 3 months searchable, 12 months retrievable. (E8: event logging requirements)
+- **Keep audit logs searchable for at least 12 months (Purview Audit (Premium)).** Standard keeps 180 days. Premium keeps Entra ID, Exchange, SharePoint and OneDrive records for a year by default for users with E5-level licences. SCuBA: 3 months searchable, 12 months retrievable. (E8: event logging requirements)
 - **Create audit retention policies for other high-value workloads (Purview Audit (Premium)).** Other services default to 180 days. 10-year add-on only for users who need it.
-- **Copy audit logs to Sentinel for longer, protected retention.** Exchange, SharePoint and Teams audit data is free to ingest; keep it beyond Purview retention under separate Azure access control.
+- **Copy audit logs to Sentinel for longer, protected retention.** The Office 365 connector's Exchange admin, SharePoint and Teams activity is free to ingest; keep it beyond Purview retention under separate Azure access control.
 - **Turn on sensitivity labels for SharePoint and OneDrive files.** `Set-SPOTenant -EnableAIPIntegration $true`. Until then, DLP, search and eDiscovery can't process label-encrypted files.
 - **Publish new labels to a test group first.** Wait at least an hour to verify in SharePoint and OneDrive, and a day before releasing widely.
 - **Start every DLP policy in simulation mode.** Tune false positives, then enforce. Exchange, SharePoint and OneDrive DLP: Microsoft 365 E3. Teams and endpoint DLP: E5-level licences.
@@ -38,7 +38,7 @@ Purview controls for security operations: the Microsoft 365 audit log, sensitivi
 
 ::: checklist
 - **Alert when someone turns auditing off.** `Search-UnifiedAuditLog` for `Set-AdminAuditLogConfig` operations, or alert in Sentinel.
-- **Review DLP alerts in the Defender portal incident queue.** Simulation-mode alerts stay in the simulation dashboard; check both while tuning.
+- **Review DLP alerts in the Defender portal incident queue.** Since October 2026 a built-in alert tuning rule shows DLP signals as behaviours, not alerts: disable it in **Settings** > **Microsoft Defender XDR** > **Alert tuning**. Simulation-mode alerts stay in the simulation dashboard; check both while tuning.
 - **Monitor sensitivity label removals and downgrades.** SharePoint and OneDrive log **Removed sensitivity label from file** and **Changed sensitivity label applied to file** once labels are on.
 - **Test that you can retrieve last year's audit records.** Search for an old event before an incident needs it.
 :::

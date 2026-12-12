@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>On-premises Active Directory Domain Services (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Security › Microsoft</p>
+  <h1>On-premises Active Directory Domain Services</h1>
+</header>
+<main>
+<p>Domain controllers, the privileged accounts that manage them, and their Kerberos, NTLM and LDAP settings. Applies to on-premises and hybrid domains, including those that sync to Microsoft Entra ID.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Replace domain controllers on Windows Server 2012 / 2012 R2.</strong> Extended support ended 10 Oct 2023: no security fixes. (E8: patch operating systems)</li>
+<li id="patch-c2"><strong>Move domain controllers off Windows Server 2016.</strong> Extended support ends 12 Jan 2027; after that, fixes only through paid Extended Security Updates.</li>
+<li id="patch-c3"><strong>Patch domain controllers within Essential Eight timeframes, exploited flaws first.</strong> Fixed releases: <a href="current-threats-microsoft.html#cybersecurity">Current threats</a>.</li>
+<li id="patch-c4"><strong>Apply the Microsoft security baseline for your Windows Server release.</strong> Compare DC GPOs with the baseline in the Security Compliance Toolkit (Policy Analyzer). The Windows Server 2025 baseline disables RC4 for Kerberos.</li>
+<li id="patch-c5"><strong>Encrypt domain controller backups; restrict them to backup administrators.</strong> They contain every password hash. (E8: regular backups)</li>
+<li id="patch-c6"><strong>Keep a tested forest recovery plan; enable the AD Recycle Bin.</strong> Follow Microsoft’s AD Forest Recovery Guide; test restores in DR exercises. <code>Enable-ADOptionalFeature 'Recycle Bin Feature' -Scope ForestOrConfigurationSet -Target &lt;forest&gt;</code>.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Tiered admin model with identity servers in Tier 0.</strong> Tier 0: domain controllers, <a href="microsoft-ad-cs.html">AD CS</a>, <a href="microsoft-ad-fs.html">AD FS</a>, <a href="microsoft-entra-connect.html">Entra Connect</a>, backup servers. Never use Tier 0 credentials on lower tiers. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c2"><strong>Administer Tier 0 only from privileged access workstations or jump servers.</strong> Privileged accounts: no web browsing, no email, no sign-in to user workstations.</li>
+<li id="admin-access-c3"><strong>Minimise Domain Admins, Enterprise Admins and Administrators.</strong> Review DCSync rights every 6 months. Revalidate privileged access every 12 months; disable it after 45 days of inactivity.</li>
+<li id="admin-access-c4"><strong>Privileged users in Protected Users, marked sensitive.</strong> Set <em>Account is sensitive and cannot be delegated</em>. DC-side protections need the Windows Server 2012 R2 domain functional level or later. Never add service or computer accounts.</li>
+<li id="admin-access-c5"><strong>Windows LAPS for local administrator and DSRM passwords.</strong> Local admin, break-glass and service account credentials: long, unique, unpredictable, managed. Legacy Microsoft LAPS is deprecated: migrate to Windows LAPS with encrypted password storage.</li>
+<li id="admin-access-c6"><strong>Run services as group Managed Service Accounts (gMSAs).</strong> Long, automatically rotated passwords. Otherwise a unique managed password of 30+ characters. Keep service accounts out of privileged groups.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Move Kerberos to AES; remove RC4 dependencies.</strong> April 2026 updates set the DC default to AES-SHA1 only for accounts without an explicit setting; July 2026 updates remove the rollback setting. Find RC4 use in events 4768 and 4769 and KDCSVC events 201–209, then set <code>msDS-SupportedEncryptionTypes</code> or reset passwords on RC4-only accounts.</li>
+<li id="hardening-c2"><strong>Reset the krbtgt password twice, every six months and after any suspected compromise.</strong> Wait at least the maximum ticket lifetime (10 hours by default) between the two resets.</li>
+<li id="hardening-c3"><strong>Require Kerberos pre-authentication; minimise SPNs on user accounts.</strong> Blocks AS-REP roasting and reduces Kerberoasting targets. Accounts with SPNs: AES only, least privilege.</li>
+<li id="hardening-c4"><strong>Set <code>ms-DS-MachineAccountQuota</code> to 0; remove unconstrained delegation.</strong> <code>Set-ADDomain -Identity &lt;domain&gt; -Replace @{"ms-DS-MachineAccountQuota"="0"}</code>. Where delegation is needed, use resource-based constrained delegation.</li>
+<li id="hardening-c5"><strong>Run only AD DS on domain controllers; protect LSASS.</strong> No other applications. Disable Print Spooler: <code>Stop-Service Spooler; Set-Service Spooler -StartupType Disabled</code> (also stops pruning of stale printer objects in AD). LSA protection: <code>HKLM\SYSTEM\CurrentControlSet\Control\Lsa</code> <code>RunAsPPL</code> = 1. Apply Microsoft’s vulnerable driver blocklist.</li>
+<li id="hardening-c6"><strong>Require LDAP signing, then channel binding, on every domain controller.</strong> <em>Domain controller: LDAP server signing requirements</em> = <em>Require signing</em> (Windows Server 2025 requires it by default unless an existing policy says otherwise; 2022 and earlier don’t). Find unsigned clients with events 2887 and 2889 first. Then <em>Domain controller: LDAP server channel binding token requirements</em> = <em>Always</em> once events 3039, 3074 and 3075 show clients are ready (new Windows Server 2025 deployments default to <em>When supported</em>).</li>
+<li id="hardening-c7"><strong>Disable NTLMv1 and SMBv1; reduce NTLM everywhere.</strong> <em>Network security: LAN Manager authentication level</em> = <em>Send NTLMv2 response only. Refuse LM &amp; NTLM</em>. <code>Set-SmbServerConfiguration -EnableSMB1Protocol $false</code> (Windows Server 2019–2025 don’t install SMBv1). Find NTLM use with enhanced NTLM auditing; Microsoft plans to disable network NTLM by default in the next major Windows Server release.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Centrally log the DC events in ASD’s Appendix B; protect logs from deletion.</strong> Include 4662, 4724, 4738, 4741, 4768, 4769, 5136 and 1102, plus privileged access and group management events. (E8: restrict administrative privileges)</li>
+<li id="monitoring-c2"><strong>Defender for Identity sensor on every domain controller (Defender for Identity).</strong> v3.x sensor on Windows Server 2019 or later. Review its posture assessments in Secure Score.</li>
+<li id="monitoring-c3"><strong>Check <code>sIDHistory</code> weekly; alert on <code>msDS-KeyCredentialLink</code> changes.</strong> Unexpected values signal SID History or Shadow Credentials persistence. Enable <em>Audit Directory Service Changes</em>.</li>
+<li id="monitoring-c4"><strong>Remove Group Policy Preference passwords from SYSVOL.</strong> Scan for clear-text credentials at least monthly.</li>
+<li id="monitoring-c5"><strong>Hunt for Golden Tickets.</strong> Service ticket requests (4769) with no matching TGT request (4768), RC4 tickets, unusual ticket lifetimes.</li>
+<li id="monitoring-c6"><strong>Plant canary objects in AD.</strong> Deny read on decoy objects; alert on event 4662 for their GUIDs. Any read attempt means enumeration.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD: Detecting and mitigating Active Directory compromises</a> (last reviewed September 2026) · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model" rel="noopener noreferrer">Microsoft: Enterprise access model</a> · <a href="https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group" rel="noopener noreferrer">Protected Users security group</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" rel="noopener noreferrer">Windows LAPS overview</a> · <a href="https://www.microsoft.com/en-us/windows-server/blog/2025/12/03/beyond-rc4-for-windows-authentication" rel="noopener noreferrer">Beyond RC4 for Windows authentication</a> · <a href="https://support.microsoft.com/en-us/kb/5073381" rel="noopener noreferrer">KB5073381: Kerberos KDC usage of RC4 (CVE-2026-20833)</a> · <a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/advancing-windows-security-disabling-ntlm-by-default/4489526" rel="noopener noreferrer">Advancing Windows security: disabling NTLM by default</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing" rel="noopener noreferrer">LDAP signing overview</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding" rel="noopener noreferrer">LDAP channel binding</a> · <a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3" rel="noopener noreferrer">Detect, enable, and disable SMBv1, SMBv2, and SMBv3</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password" rel="noopener noreferrer">AD Forest Recovery: reset the krbtgt password</a> · <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10" rel="noopener noreferrer">Microsoft Security Compliance Toolkit</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

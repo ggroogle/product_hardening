@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Standalone Nexus switches | Data#3 Security Hardening Guides</title>
 <meta name="description" content="NX-OS Nexus switches managed one by one, not as part of an ACI fabric. Applies with or without Nexus Dashboard.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Standalone Nexus switches</nav><h1>Standalone Nexus switches</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Standalone Nexus switches</nav><div class="page-head__row"><h1>Standalone Nexus switches</h1><a class="print-link" href="print-cisco-nexus-standalone.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>NX-OS Nexus switches managed one by one, not as part of an ACI fabric. Applies with or without Nexus Dashboard.</p>
 <h2 id="patch">Patch</h2>
@@ -36,7 +36,7 @@
 <ul>
 <li id="patch-c1"><strong>Run the recommended NX-OS release for each model.</strong> Cisco’s recommended release per platform, not the newest available.</li>
 <li id="patch-c2"><strong>Upgrade to the fixed release in the latest hardening advisory.</strong> Check each switch in the Cisco Software Checker. Oct 2026 NX-OS hardening release: no workarounds, upgrading is the fix. Fixed releases: <a href="current-threats-cisco.html#hybrid-cloud">Current threats</a>.</li>
-<li id="patch-c3"><strong>Apply shields until patched, where the model supports it (Cisco Live Protect).</strong> Built into NX-OS 10.6(1)F+, needs an Essentials licence or higher. 10.6(2)F list: N9300 and N9200 fixed switches with 24 GB+ RAM, N9300 Smart Switches, N9400; each shield lists its own models. Deploy from the CLI or API (<code>nxsecure</code>) or Nexus Dashboard; no reboot; each shield retires once the fix is installed. Check with Cisco for current device support.</li>
+<li id="patch-c3"><strong>Apply shields until patched, where the model supports it (Cisco Live Protect).</strong> Built into NX-OS 10.6(1)F+; from 10.6(2)F it needs an Essentials licence or higher. 10.6(2)F list: N9300 and N9200 fixed switches with 24 GB+ RAM, N9300 Smart Switches, N9400; each shield lists its own models. Deploy from the CLI or API (<code>nxsecure</code>) or Nexus Dashboard; no reboot; each shield retires once the fix is installed. Check with Cisco for current device support.</li>
 <li id="patch-c4"><strong>Replace models past end of support.</strong> No new fixes; shields are no substitute.</li>
 <li id="patch-c5"><strong>Back up configs off the switch and test a restore.</strong> Secured server, not only switch flash.</li>
 </ul>
@@ -67,7 +67,7 @@
 <li id="monitoring-c1"><strong>NTP, and syslog to your SIEM (Splunk).</strong></li>
 <li id="monitoring-c2"><strong>Log every command via TACACS+ accounting (Cisco ISE).</strong></li>
 <li id="monitoring-c3"><strong>Alert on admin logins and config changes.</strong> Odd hours, unexpected sources, any break-glass login.</li>
-<li id="monitoring-c4"><strong>Treat shield hits as attack signals (Cisco Live Protect).</strong> <code>show nxsecure log</code>; investigate the source.</li>
+<li id="monitoring-c4"><strong>Treat shield hits as attack signals (Cisco Live Protect).</strong> <code>show nxsecure policy status</code> (Hits column), <code>show nxsecure log &lt;policy-id&gt;</code>; investigate the source.</li>
 <li id="monitoring-c5"><strong>Quarterly: review accounts and roles.</strong></li>
 </ul>
 </div>

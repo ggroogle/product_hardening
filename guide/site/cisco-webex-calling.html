@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Webex Calling | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Webex Calling organisations managed in Control Hub. Cisco patches the service; you own identity, admin roles and calling permissions.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,13 +28,13 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Webex Calling</nav><h1>Webex Calling</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Webex Calling</nav><div class="page-head__row"><h1>Webex Calling</h1><a class="print-link" href="print-cisco-webex-calling.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Webex Calling organisations managed in Control Hub. Cisco patches the service; you own identity, admin roles and calling permissions.</p>
 <h2 id="sign-in">Sign-in</h2>
 <div class="checklist">
 <ul>
-<li id="sign-in-c1"><strong>SSO with MFA for every user (Cisco Duo).</strong> Control Hub supports mandatory MFA; enforce it at your identity provider.</li>
+<li id="sign-in-c1"><strong>SSO with MFA for every user (Cisco Duo).</strong> Enforce MFA at your identity provider; for any users not on SSO, enforce mandatory MFA in Control Hub (Management &gt; Organization Settings).</li>
 <li id="sign-in-c2"><strong>Sync users with SCIM.</strong> Disabling a user in your directory removes Webex access the same day.</li>
 <li id="sign-in-c3"><strong>Verify and claim every company domain.</strong> Stops staff creating Webex accounts outside your organisation.</li>
 <li id="sign-in-c4"><strong>Idle timeouts for Control Hub and web clients.</strong></li>

@@ -18,7 +18,7 @@ ASA and FTD remote access VPN headends with Cisco Secure Client (formerly AnyCon
 - **Run a release with VPN threat detection; replace hardware that can't.** ASA 9.16(4)67, 9.17(1)45, 9.18(4)40, 9.19(1)37, 9.20(3), 9.22(1.1) or later; FTD 7.0.6.3, 7.2.9, 7.4.2.1, 7.6.0 or later (not FTD 7.1 or 7.3). ASA 5512-X, 5515-X and 5585-X stop at 9.12; 5525-X, 5545-X and 5555-X at 9.14.
 - **ASA 9.17+; disable VPN services you don't need.** Clientless SSL VPN portal removed in ASA 9.17(1); FTD never had it. Disable SSL VPN and IKEv2 client services on interfaces that don't need them.
 - **Control-plane ACL to block known bad sources from VPN services.** FTD needs FlexConfig. Syntax: [firewall checklist](cisco-firewall.html).
-- **Hide the connection profile list.** Group URLs instead of group aliases: `no group-alias <name>`, `group-url https://<fqdn>/<name> enable`. ASA: `no tunnel-group-list enable`.
+- **Hide the connection profile list.** Group URLs instead of group aliases. ASA, under `tunnel-group <name> webvpn-attributes`: `no group-alias <name>`, `group-url https://<fqdn>/<name> enable`; under `webvpn`: `no tunnel-group-list enable`. FTD: connection profile Aliases tab.
 - **Keep Cisco Secure Client current on every endpoint.** Update it with the headend.
 :::
 

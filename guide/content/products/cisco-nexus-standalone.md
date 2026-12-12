@@ -12,7 +12,7 @@ NX-OS Nexus switches managed one by one, not as part of an ACI fabric. Applies w
 ::: checklist
 - **Run the recommended NX-OS release for each model.** Cisco's recommended release per platform, not the newest available.
 - **Upgrade to the fixed release in the latest hardening advisory.** Check each switch in the Cisco Software Checker. Oct 2026 NX-OS hardening release: no workarounds, upgrading is the fix. Fixed releases: [Current threats](current-threats-cisco.html#hybrid-cloud).
-- **Apply shields until patched, where the model supports it (Cisco Live Protect).** Built into NX-OS 10.6(1)F+, needs an Essentials licence or higher. 10.6(2)F list: N9300 and N9200 fixed switches with 24 GB+ RAM, N9300 Smart Switches, N9400; each shield lists its own models. Deploy from the CLI or API (`nxsecure`) or Nexus Dashboard; no reboot; each shield retires once the fix is installed. Check with Cisco for current device support.
+- **Apply shields until patched, where the model supports it (Cisco Live Protect).** Built into NX-OS 10.6(1)F+; from 10.6(2)F it needs an Essentials licence or higher. 10.6(2)F list: N9300 and N9200 fixed switches with 24 GB+ RAM, N9300 Smart Switches, N9400; each shield lists its own models. Deploy from the CLI or API (`nxsecure`) or Nexus Dashboard; no reboot; each shield retires once the fix is installed. Check with Cisco for current device support.
 - **Replace models past end of support.** No new fixes; shields are no substitute.
 - **Back up configs off the switch and test a restore.** Secured server, not only switch flash.
 :::
@@ -43,7 +43,7 @@ NX-OS Nexus switches managed one by one, not as part of an ACI fabric. Applies w
 - **NTP, and syslog to your SIEM (Splunk).**
 - **Log every command via TACACS+ accounting (Cisco ISE).**
 - **Alert on admin logins and config changes.** Odd hours, unexpected sources, any break-glass login.
-- **Treat shield hits as attack signals (Cisco Live Protect).** `show nxsecure log`; investigate the source.
+- **Treat shield hits as attack signals (Cisco Live Protect).** `show nxsecure policy status` (Hits column), `show nxsecure log <policy-id>`; investigate the source.
 - **Quarterly: review accounts and roles.**
 :::
 

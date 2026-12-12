@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cisco security add-ons | Data#3 Security Hardening Guides</title>
 <meta name="description" content="What each Cisco security product adds to the hardening checklists, where it applies, and how to secure the tools themselves.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--reference">
@@ -124,7 +124,7 @@
 </ul>
 <h2 id="splunk">Splunk</h2>
 <p>Splunk (a Cisco company) collects logs from switches, Catalyst Center, Meraki, Nexus Dashboard, Intersight, firewalls, VPN headends, email and web appliances, Unified CM and Webex. Each checklist ends with the alerts worth building: new admins, configuration changes, unexpected reloads, failed-login bursts and unusual overseas calling.</p>
-<p>Cisco and community add-ons on Splunkbase cover most of these sources, including the <a href="https://splunkbase.splunk.com/app/7538" rel="noopener noreferrer">Cisco Catalyst Add-on</a> and the <a href="https://splunkbase.splunk.com/app/8365" rel="noopener noreferrer">Webex Add-on</a>.</p>
+<p>Add-ons on Splunkbase from Cisco and Splunk cover most of these sources, including the <a href="https://splunkbase.splunk.com/app/7538" rel="noopener noreferrer">Cisco Enterprise Networking Add-on for Splunk</a> and the <a href="https://splunkbase.splunk.com/app/8365" rel="noopener noreferrer">Webex Add-on for Splunk</a>.</p>
 <h2 id="live-protect">Cisco Live Protect</h2>
 <p>Live Protect applies a temporary <strong>shield</strong> that blocks exploitation of a specific vulnerability on a running device, without a reboot. Shields run in Monitor or Enforce mode. You retire a shield once the device runs a fixed release. A shield is a stop-gap that buys time to patch; it doesn’t replace patching. Shield hits are logged, so treat them as attack signals.</p>
 <p>Documented support, as at December 2026:</p>
@@ -172,19 +172,19 @@
 <p>It also validates each backup with application-aware checks, so you know a restore will work. Every checklist gives the native Cisco backup method first; Backup Assure is an option for organisations that want those backups collected and validated in one place.</p>
 <p><strong>Learn more:</strong> <a href="https://backupassure.io/" rel="noopener noreferrer">backupassure.io</a></p>
 <h2 id="secure-network-analytics">Cisco Secure Network Analytics</h2>
-<p>Secure Network Analytics (formerly Stealthwatch) analyses flow records to detect scanning, data exfiltration and unusual traffic. It can take NetFlow from Meraki MX appliances, and NetFlow, IPFIX and Encrypted Traffic Analytics records from Catalyst and Meraki MS switches.</p>
+<p>Secure Network Analytics (formerly Stealthwatch) analyses flow records to detect scanning, data exfiltration and unusual traffic. It can take NetFlow from Meraki MX appliances, and NetFlow, IPFIX and Encrypted Traffic Analytics records from Catalyst switches. In Meraki Dashboard, only the MS390 and Catalyst switches export flows, and only the MS390 and Catalyst 9300 export Encrypted Traffic Analytics.</p>
 <p><strong>Learn more:</strong> <a href="https://www.cisco.com/c/en/us/support/security/stealthwatch/series.html" rel="noopener noreferrer">Secure Network Analytics</a></p>
 <h2 id="secure-workload">Cisco Secure Workload</h2>
 <p>Secure Workload microsegments application workloads, so one compromised server can’t reach the rest.</p>
 <p><strong>Learn more:</strong> <a href="https://www.cisco.com/site/us/en/products/security/secure-workload/index.html" rel="noopener noreferrer">Secure Workload</a></p>
 <h2 id="hypershield">Cisco Hypershield</h2>
-<p>Hypershield enforces stateful L3/L4 segmentation in the DPU of Nexus N9300 Smart Switches (N9324C-SE1U and N9348Y2C6D-SE1U), managed from Cisco Cloud Control. It limits lateral movement between workloads at the switch. It needs Smart Switch models.</p>
+<p>Hypershield enforces stateful L3/L4 segmentation in the DPU of Nexus N9300 Smart Switches, managed from Cisco Cloud Control. It limits lateral movement between workloads at the switch. It needs Smart Switch models.</p>
 <p><strong>Learn more:</strong> <a href="https://www.cisco.com/site/us/en/products/security/hypershield/index.html" rel="noopener noreferrer">Hypershield</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/hypershield/release-notes/Cisco-Hypershield-Release-notes.html" rel="noopener noreferrer">Release notes</a></p>
 <h2 id="secure-access">Cisco Secure Access</h2>
 <p>Secure Access is Cisco’s cloud security service edge. Zero trust network access (ZTNA) gives users access to specific applications instead of the whole network. VPN-as-a-Service covers applications ZTNA can’t. Moving remote access to Secure Access takes the VPN off your internet-facing firewall, which is the most-attacked Cisco service of recent years.</p>
 <p><strong>Learn more:</strong> <a href="https://www.cisco.com/site/us/en/products/security/secure-access/index.html" rel="noopener noreferrer">Secure Access</a></p>
 <h2 id="email-threat-defense">Cisco Secure Email Threat Defense</h2>
-<p>Secure Email Threat Defense protects cloud mailboxes. It scans inbound, outbound and internal Microsoft 365 mail through the Microsoft Graph API, alongside or instead of an email gateway. Its gateway mode also supports Google Workspace and on-premises Exchange.</p>
+<p>Secure Email Threat Defense protects cloud mailboxes. Its Essentials tier uses journaling and Microsoft APIs to detect threats in inbound and internal Microsoft 365 mail (outbound for visibility only) and remediate them, alongside or instead of an email gateway. Its Advantage tier sits in the mail flow, inspects mail before delivery, and supports any mail server, including Microsoft 365, Google Workspace and on-premises Exchange.</p>
 <p><strong>Learn more:</strong> <a href="https://www.cisco.com/c/en/us/products/collateral/security/cloud-email-security/secure-email-threat-defense-ds.html" rel="noopener noreferrer">Secure Email Threat Defense data sheet</a></p>
 <h2 id="xdr">Cisco XDR</h2>
 <p>XDR correlates alerts from firewalls, email, endpoints, network, identity and DNS into one incident, so related activity is investigated together.</p>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>UCS servers, UCS Manager and Intersight (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Hybrid Cloud › Cisco</p>
+  <h1>UCS servers, UCS Manager and Intersight</h1>
+</header>
+<main>
+<p>UCS servers and CIMC, UCS Manager and fabric interconnects, and Intersight: standalone C-Series, UCS Manager domains and Intersight Managed Mode. Skip items for tools you don’t run.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Patch CIMC first, to the fixed release in the latest hardening advisory.</strong> Update CIMC, BIOS and firmware through Intersight. Critical CIMC flaws have given unauthenticated attackers admin access. Fixed releases: <a href="current-threats-cisco.html#hybrid-cloud">Current threats</a>.</li>
+<li id="patch-c2"><strong>Upgrade UCS Manager and fabric interconnects.</strong> NX-OS hardening advisories can cover fabric interconnects; upgrade to the fixed UCS Manager or Intersight Managed Mode release in the latest advisory.</li>
+<li id="patch-c3"><strong>Replace servers and fabric interconnects past end of support.</strong> No new firmware fixes.</li>
+<li id="patch-c4"><strong>UEFI Secure Boot on every server.</strong></li>
+<li id="patch-c5"><strong>Back up UCS Manager and Intersight policies off the system.</strong> Enough to rebuild a domain or server profile.</li>
+</ul>
+</div>
+<h2 id="management-access">Management access</h2>
+<div class="checklist">
+<ul>
+<li id="management-access-c1"><strong>Change every CIMC default password at first setup.</strong> Before CIMC is reachable from a shared network.</li>
+<li id="management-access-c2"><strong>CIMC and UCS Manager on an isolated management network.</strong> Never reachable from user or internet networks.</li>
+<li id="management-access-c3"><strong>Disable IPMI over LAN and Serial over LAN where unused.</strong> If IPMI over LAN stays, disable cipher suite 0.</li>
+<li id="management-access-c4"><strong>Disable vKVM, tunneled vKVM and virtual media where unused.</strong> Each gives console-level control.</li>
+<li id="management-access-c5"><strong>Disable HTTP, SNMPv1/v2c and other unused services.</strong></li>
+<li id="management-access-c6"><strong>Replace self-signed CIMC and UCS Manager certificates with CA-signed ones.</strong></li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Intersight: SAML SSO with MFA (Cisco Duo).</strong> Duo can also be added through the Duo Authentication Proxy.</li>
+<li id="admin-access-c2"><strong>UCS Manager and CIMC: LDAP, RADIUS or TACACS+.</strong> UCS Manager supports Duo MFA through the Duo Authentication Proxy.</li>
+<li id="admin-access-c3"><strong>A narrow Intersight role per team.</strong> Intersight RBAC scoped to the servers they run.</li>
+<li id="admin-access-c4"><strong>Lock Intersight-claimed standalone servers to Intersight-only config.</strong> Device Connector: <code>Configuration from Intersight only</code>; needs Access Mode <code>Allow Control</code>. Not for UCS Manager-managed servers; not needed in Intersight Managed Mode. Ends existing sessions and makes local admins effectively read-only.</li>
+<li id="admin-access-c5"><strong>One vaulted break-glass local admin.</strong> With <code>Configuration from Intersight only</code> on, it is for recovery and viewing, not configuration.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>CIMC, UCS Manager and Intersight logs to your SIEM (Splunk).</strong> CIMC secure remote syslog. The Intersight syslog policy forwards only the SEL; collect the rest separately.</li>
+<li id="monitoring-c2"><strong>Alert on admin logins and policy changes.</strong> Intersight audit logs plus CIMC and UCS Manager logs.</li>
+<li id="monitoring-c3"><strong>Track advisories and drift in Intersight.</strong> Fix servers that drift from their policies.</li>
+<li id="monitoring-c4"><strong>Alert on every KVM and virtual media session.</strong> From forwarded CIMC logs.</li>
+<li id="monitoring-c5"><strong>Quarterly: review accounts and roles.</strong> Remove leavers and unneeded local accounts.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-security-hardening-guide-standalone-wp.html" rel="noopener noreferrer">Cisco Compute Security Hardening Guide for Standalone Systems</a> (V2.0) · <a href="https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/intersight/compute-intersight-hardening-guide-wp.html" rel="noopener noreferrer">Cisco Compute Intersight Hardening Guide</a> (V2.2) · <a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-ucs-manager-hardening-guide.html" rel="noopener noreferrer">Cisco Compute UCS Manager Hardening Guide</a> (V2.1) · <a href="https://sec.cloudapps.cisco.com/security/center/resources/ipmi_vulnerabilities.html" rel="noopener noreferrer">IPMI Security Vulnerabilities</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

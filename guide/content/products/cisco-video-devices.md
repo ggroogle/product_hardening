@@ -14,7 +14,7 @@ Board, Desk and Room Series on RoomOS, registered to Control Hub or on-premises.
 - **Upgrade on-premises-registered devices every quarter.** They don't update themselves.
 - **Replace devices past end of software support.**
 - **Remove unknown macros, extensions and integrations.**
-- **Factory reset before reuse or disposal.** Remove credentials, certificates and configuration first.
+- **Factory reset before reuse or disposal.** `xCommand SystemUnit FactoryReset` without `Keep`, so certificates, uploaded files and settings are all removed.
 :::
 
 ## Admin access

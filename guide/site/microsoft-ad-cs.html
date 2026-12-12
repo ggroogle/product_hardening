@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Active Directory Certificate Services | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Root and issuing certification authorities (CAs) and their certificate templates. A bad template lets any domain user get a certificate that signs in as a domain admin; a stolen CA key forges certificates (“Golden Certificate”) until you rebuild the PKI.">
-<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="stylesheet" href="assets/style.css?v=0bcd63cf72">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -28,7 +28,7 @@
 
 <div class="layout">
   <main id="main" class="content">
-    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Active Directory Certificate Services</nav><h1>Active Directory Certificate Services</h1></div>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Active Directory Certificate Services</nav><div class="page-head__row"><h1>Active Directory Certificate Services</h1><a class="print-link" href="print-microsoft-ad-cs.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Root and issuing certification authorities (CAs) and their certificate templates. A bad template lets any domain user get a certificate that signs in as a domain admin; a stolen CA key forges certificates (“Golden Certificate”) until you rebuild the PKI.</p>
 <div class="warning">
@@ -38,7 +38,7 @@
 <div class="checklist">
 <ul>
 <li id="patch-c1"><strong>Patch every online CA as quickly as domain controllers.</strong> Some template weaknesses close only by patching the CA. See <a href="current-threats-microsoft.html#cybersecurity">Current threats</a>.</li>
-<li id="patch-c2"><strong>Run every CA on a supported Windows Server release.</strong> Windows Server 2012 R2 support has ended; Windows Server 2016 extended support ends January 2027.</li>
+<li id="patch-c2"><strong>Run every CA on a supported Windows Server release.</strong> Windows Server 2012 R2 support has ended; Windows Server 2016 extended support ends 12 Jan 2027.</li>
 <li id="patch-c3"><strong>Replace a single-tier PKI with a two-tier hierarchy.</strong> Offline root CA, online subordinate issuing CAs. With one CA, compromising it compromises the whole PKI.</li>
 <li id="patch-c4"><strong>Encrypt CA backups; restrict them to backup administrators.</strong> They can contain the CA private key. (E8: regular backups)</li>
 </ul>

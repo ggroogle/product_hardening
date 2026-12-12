@@ -46,7 +46,7 @@ The Microsoft Defender portal (security.microsoft.com): RBAC and automation for 
 - **Approve or reject pending actions in the Action center daily.** Automated investigation never remediates email automatically; every email action waits for approval.
 - **Classify every resolved alert.** True positive, informational (expected activity) or false positive.
 - **Tag critical assets (Exposure Management).** Critical devices and identities are tagged automatically; add your own crown-jewel assets.
-- **Keep Defender data beyond 30 days in Microsoft Sentinel.** Advanced hunting keeps 30 days by default. Retention: [Sentinel checklist](microsoft-sentinel.html). (E8: event logging requirements)
+- **Keep Defender data beyond 30 days in Microsoft Sentinel.** Advanced hunting keeps 30 days by default (90 days for supported data with Integrated Security Operations Center on Defender Suite, Microsoft 365 E5 or E7). Retention: [Sentinel checklist](microsoft-sentinel.html). (E8: event logging requirements)
 :::
 
 ::: sources

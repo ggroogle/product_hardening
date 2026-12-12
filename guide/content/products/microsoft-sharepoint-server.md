@@ -30,9 +30,9 @@ On-premises SharePoint Server farms. Attackers have stolen ASP.NET machine keys 
 ## Hardening
 
 ::: checklist
-- **Keep AMSI on; set request body scanning to Full Mode.** Can't be turned off from the Sep 2025 PU. Version 25H1+: Central Administration > **Security > AMSI Configuration** > **Full Mode** for each web application (Microsoft's advice during active exploitation). Provider: Microsoft Defender Antivirus or another AMSI-capable product.
+- **Keep AMSI on; set request body scanning to Full Mode.** AMSI can't be turned off from the Sep 2025 PU. Version 25H1+: Central Administration > **Security > AMSI Configuration** > **Full Mode** for each web application (Microsoft's advice during active exploitation). Provider: Microsoft Defender Antivirus or another AMSI-capable product.
 - **Keep SharePoint Server off the internet unless AMSI is on and the farm is patched.** Microsoft: consider disconnecting servers that can't run AMSI until patched. If they must stay reachable: VPN, authenticating proxy or authentication gateway.
-- **Rotate ASP.NET machine keys after patching an exploited flaw or any suspected compromise.** `Set-SPMachineKey -WebApplication <url>`, `Update-SPMachineKey -WebApplication <url>`, or the **Machine Key Rotation Job** in Central Administration; then `iisreset` on every SharePoint server.
+- **Rotate ASP.NET machine keys after patching an exploited flaw or any suspected compromise.** `Set-SPMachineKey -WebApplication <url>` then `Update-SPMachineKey -WebApplication <url>`, or the **Machine Key Rotation Job** in Central Administration; then `iisreset` on every SharePoint server.
 - **Let the Machine Key Rotation Job run on schedule.** Rotates keys every Sunday by default on Version 25H1+, and on 2016 and 2019 with the Sep 2025 PU.
 - **Run EDR on every SharePoint server (Microsoft Defender for Endpoint).** See [Defender for Endpoint](microsoft-defender-endpoint.html).
 :::

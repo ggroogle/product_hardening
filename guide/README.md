@@ -28,6 +28,7 @@ The build also warns if pandoc is older than 3.1.6. Older versions have publishe
    - `add-ons-*.md`, `current-threats-*.md`, `glossary.md`: reference pages, listed in `REFERENCE_PAGES` in `build.py`.
    - `sources.md`: the General section only. The rest of the page is generated from every `::: sources` block.
    - **To add a product:** add a file in `content/products/`. No other change is needed; it appears on the home page under its practice and vendor.
+   - Each product also gets a printable copy, `print-<product>.html` (black on white, `template-print.html` + `assets/print.css`), opened by the Print button on the product page.
    - **To add a vendor:** add it to `VENDORS` in `sitefinder.py`.
 2. Follow `STYLE.md`: control-first wording, no CVE numbers in checklists, the Live Protect note, and the Backup Assure (third-party) rules.
 3. Change `EDITION` at the top of `build.py` when you publish a new edition.

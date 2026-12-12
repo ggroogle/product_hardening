@@ -14,7 +14,7 @@ PA-Series and VM-Series firewalls on PAN-OS, at the edge or internal, managed lo
 ## Patch
 
 ::: checklist
-- **Patch exploited flaws on internet-facing firewalls within 48 hours; others within two weeks.** Fixed release from the latest advisory, starting with every PAN-OS flaw on CISA KEV: [Current threats](current-threats-paloalto.html#cybersecurity). (E8: patch operating systems)
+- **Patch exploited flaws on internet-facing firewalls within 48 hours; other flaws on them within two weeks.** Fixed release from the latest advisory, starting with every PAN-OS flaw on CISA KEV: [Current threats](current-threats-paloalto.html#cybersecurity). (E8: patch operating systems)
 - **Run the preferred release for your version.** [Support PAN-OS Software Release Guidance](https://live.paloaltonetworks.com/t5/Customer-Resources/Support-PAN-OS-Software-Release-Guidance/ta-p/258304). Check advisories and release notes before upgrading.
 - **Upgrade before your PAN-OS version reaches end of life.** 11.0, 10.1 and earlier: past EoL. 10.2 extended support ends 31 Mar 2027; 11.1 and 11.2 on 31 Aug 2027. 12.1 supported to 28 Aug 2029; 12.2 to 30 Jul 2030. (E8: patch operating systems)
 - **Replace firewalls that can't run a current release.** PA-220/PA-220R stop at 10.2; PA-800 and PA-3200 at 11.1; PA-5200 at 11.2. Hardware EoL: PA-220 31 Jan 2028, PA-220R 31 Jan 2030, PA-3200 and PA-5200 31 Aug 2028, PA-800 31 Aug 2029.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Microsoft Defender for Endpoint (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Security › Microsoft</p>
+  <h1>Microsoft Defender for Endpoint</h1>
+</header>
+<main>
+<p>Defender for Endpoint and Microsoft Defender Antivirus on Windows clients and servers. Most controls need Defender Antivirus in active mode. Windows 11 settings: <a href="microsoft-windows-11.html">Windows 11 checklist</a>.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Onboard every workstation and server (Defender for Endpoint).</strong> Verify each in the device inventory and run a detection test. No sensor: no EDR, attack disruption or vulnerability data.</li>
+<li id="patch-c2"><strong>License servers separately (Defender for Servers or Defender for Endpoint for Servers).</strong> Plan 1 and Plan 2 user licences don’t cover servers. Microsoft recommends Defender for Servers Plan 2 for most organisations.</li>
+<li id="patch-c3"><strong>Onboard Windows Server 2012 R2 and 2016 with the modern unified solution, not MMA.</strong> Approve KB5005292 so the sensor keeps updating.</li>
+<li id="patch-c4"><strong>Keep Defender Antivirus platform, engine and security intelligence current.</strong> <code>Get-MpComputerStatus</code>: check <code>AMProductVersion</code> and <code>AMEngineVersion</code>. Tamper protection, EDR in block mode and network protection have minimum platform versions.</li>
+<li id="patch-c5"><strong>Replace out-of-support operating systems.</strong> Windows Server 2016 extended support ends 12 January 2027. (E8: patch operating systems)</li>
+<li id="patch-c6"><strong>Find missing patches with vulnerability management (Defender for Endpoint P2).</strong> Security recommendations rank missing updates by exposure. (E8: patch applications; patch operating systems)</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Scope endpoint permissions with device groups and unified RBAC (Defender for Endpoint P1 or P2).</strong> (E8: restrict administrative privileges)</li>
+<li id="admin-access-c2"><strong>Live response for named responder roles only.</strong> Keep <strong>Allow unsigned script execution in live response</strong> off.</li>
+<li id="admin-access-c3"><strong>Use troubleshooting mode, not tamper protection off.</strong> Lifts protection on one device for a limited time.</li>
+<li id="admin-access-c4"><strong>Turn on authenticated telemetry.</strong> Stops attackers spoofing telemetry into your Defender dashboard.</li>
+<li id="admin-access-c5"><strong>Set <code>DisableLocalAdminMerge</code> to <code>true</code> on Intune-managed devices.</strong> Local admin settings, such as their own exclusions, stop merging with managed policy. Tamper protection through Intune requires it.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Turn on tamper protection tenant-wide (Defender for Endpoint).</strong> <strong>Settings</strong> &gt; <strong>Endpoints</strong> &gt; <strong>Advanced features</strong>. Protects real-time, behaviour monitoring and cloud protection, and can protect exclusions. Configuration protection (preview; Intune shows <strong>Configuration protection (Device)</strong>) extends it to the whole Defender Antivirus configuration: use one or the other, not both, and check its status before changing production policy.</li>
+<li id="hardening-c2"><strong>Turn on cloud-delivered protection on every device.</strong> Tamper protection, EDR in block mode and several ASR rules depend on it.</li>
+<li id="hardening-c3"><strong>Block the three standard protection ASR rules on every device (Defender for Endpoint P1).</strong> <strong>Block abuse of exploited vulnerable signed drivers (Device)</strong>, <strong>Block credential stealing from the Windows local security authority subsystem</strong> (not needed where LSA protection is on), <strong>Block persistence through WMI event subscription</strong>.</li>
+<li id="hardening-c4"><strong>Block Office and Adobe Reader child processes, executable content and code injection (Defender for Endpoint P1).</strong> ASR rules <strong>Block all Office applications from creating child processes</strong>, <strong>Block Adobe Reader from creating child processes</strong>, <strong>Block Office applications from creating executable content</strong>, <strong>Block Office applications from injecting code into other processes</strong>. Audit mode first. (E8: user application hardening)</li>
+<li id="hardening-c5"><strong>Block Win32 API calls from Office macros (Defender for Endpoint P1).</strong> This ASR rule meets the Maturity Level Two macro requirement. (E8: restrict Microsoft Office macros)</li>
+<li id="hardening-c6"><strong>Network protection in block mode (Defender for Endpoint P1).</strong> Custom indicators and web content filtering only work outside Edge in block mode. Windows Server: also set <code>AllowNetworkProtectionOnWinServer</code>. Turn on <strong>Convert warn verdict to block</strong>.</li>
+<li id="hardening-c7"><strong>EDR in block mode where another antivirus is primary (Defender for Endpoint P2).</strong> Defender Antivirus then runs in passive mode, where ASR rules, network protection and indicators don’t work; EDR in block mode remediates what the other product missed.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Keep device discovery in Standard mode (the default) and onboard what it finds.</strong> Attack disruption needs it to contain devices. (E8: automated asset discovery at least fortnightly)</li>
+<li id="monitoring-c2"><strong>Review ASR audit events before switching rules to block.</strong> <code>DeviceEvents</code>, <code>Asr...Audited</code> action types. Narrow exclusions for confirmed business needs only.</li>
+<li id="monitoring-c3"><strong>Alert on tampering attempts.</strong> <code>DeviceEvents</code> action type <code>TamperingAttempt</code>. Act on the <strong>Turn on Tamper Protection</strong> security recommendation.</li>
+<li id="monitoring-c4"><strong>Watch network protection blocks.</strong> Action type <code>ExploitGuardNetworkProtectionBlocked</code>. Disable QUIC and Encrypted Client Hello in non-Microsoft browsers so domain blocking works.</li>
+<li id="monitoring-c5"><strong>Check sensor health and onboarding status weekly.</strong> Inactive or misconfigured sensors drop out of detection without warning.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-overview" rel="noopener noreferrer">Tamper protection overview</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference" rel="noopener noreferrer">ASR rules reference</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/edr-in-block-mode" rel="noopener noreferrer">Endpoint detection and response in block mode</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/network-protection" rel="noopener noreferrer">Use network protection to help prevent connections to malicious or suspicious sites</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/device-discovery" rel="noopener noreferrer">Microsoft Defender for Endpoint device discovery overview</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/advanced-features" rel="noopener noreferrer">Configure Advanced Features in Microsoft Defender for Endpoint</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/onboard-server" rel="noopener noreferrer">Onboard servers to Microsoft Defender</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/secure-controlled-configuration" rel="noopener noreferrer">Configuration protection in Microsoft Defender for Endpoint</a> · <a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD Essential Eight maturity model</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>
