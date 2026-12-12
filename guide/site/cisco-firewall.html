@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Firewalls (Secure Firewall, ASA and Management Center) | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Secure Firewall Threat Defense (FTD), Secure Firewall ASA, Firepower hardware and Management Center (FMC), at the edge or internal. VPN headends: also use the remote access VPN checklist.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Firewalls (Secure Firewall, ASA and Management Center)</nav><h1>Firewalls (Secure Firewall, ASA and Management Center)</h1></div>
+
+<p>Secure Firewall Threat Defense (FTD), Secure Firewall ASA, Firepower hardware and Management Center (FMC), at the edge or internal. VPN headends: also use the <a href="cisco-remote-access-vpn.html">remote access VPN</a> checklist.</p>
+<div class="warning">
+<p><strong>Under active, sustained attack.</strong> ArcaneDoor has exploited ASA and FTD since 2024, continuing into 2025; in 2026, VPN denial-of-service flaws and three Management Center web interface flaws were exploited. The FIRESTARTER backdoor can survive the September 2025 fixes on some Firepower and Secure Firewall hardware. Fixed releases: <a href="current-threats-cisco.html#cybersecurity">Current threats</a>; history: <a href="https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks" rel="noopener noreferrer">Continued Attacks Against Cisco Firewalls</a>.</p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Patch every exploited ASA, FTD, FXOS and Management Center flaw.</strong> Fixed release in the latest Cisco advisories, CISA KEV entries first: <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</li>
+<li id="patch-c2"><strong>Patch Management Center as fast as the firewalls.</strong> Three FMC web interface flaws exploited in 2026, one by Interlock ransomware. A compromised FMC can push policy to every firewall.</li>
+<li id="patch-c3"><strong>Run Cisco’s compromise checks on every firewall.</strong> Per the <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-persist-CISAED25-03" rel="noopener noreferrer">ED 25-03 advisory</a>; image signature checks won’t find an implant below the ASA or FTD image. Reimage affected Firepower and Secure Firewall hardware as the advisory directs.</li>
+<li id="patch-c4"><strong>Positive check: reimage and rotate every credential.</strong> Treat the config as untrusted; rotate all passwords, certificates and keys. <code>reload</code> doesn’t clear the implant; a cold power removal does.</li>
+<li id="patch-c5"><strong>Replace every ASA 5500-X.</strong> All models passed last date of support by 31 August 2026.</li>
+<li id="patch-c6"><strong>Subscribe the firewall team to Cisco PSIRT alerts.</strong> ASA, FTD, FXOS and Management Center.</li>
+<li id="patch-c7"><strong>Back up Management Center off the appliance and test a restore.</strong> Scheduled backups copied to secured storage, or <a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party). The FMC hardening guide doesn’t recommend automatic remote backup storage on a hardened system: that connection can’t be secured.</li>
+</ul>
+</div>
+<h2 id="management-access">Management access</h2>
+<div class="checklist">
+<ul>
+<li id="management-access-c1"><strong>Dedicated management interface and network.</strong> Off the data interfaces and user networks.</li>
+<li id="management-access-c2"><strong>No ASDM, SSH or HTTPS management on outside interfaces.</strong> ASA: limit the <code>http</code> and <code>ssh</code> permit commands to management subnets.</li>
+<li id="management-access-c3"><strong>Management Center web interface on the management network only.</strong> Never internet or user networks.</li>
+<li id="management-access-c4"><strong>Disable Telnet and HTTP management; minimum TLS 1.2.</strong></li>
+<li id="management-access-c5"><strong>Central admin auth with MFA (Cisco ISE, Cisco Duo).</strong> ASA: TACACS+, with accounting as a command log. FMC and FTD: LDAP or RADIUS only. Named logins; remove shared local accounts.</li>
+<li id="management-access-c6"><strong>One vaulted break-glass local account.</strong> Only when central auth is unavailable.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Control-plane ACL to block known bad sources from VPN services.</strong> ASA: <code>access-group &lt;acl&gt; in interface outside control-plane</code>; FTD needs FlexConfig. Filters only traffic to the firewall itself (e.g. IKE, VPN); no implicit deny.</li>
+<li id="hardening-c2"><strong>Remove any-any and unused rules; deny by default.</strong> Every rule has an owner and business reason.</li>
+<li id="hardening-c3"><strong>Filter outbound as well as inbound.</strong></li>
+<li id="hardening-c4"><strong>SNMPv3 only; disable unused services.</strong> Remove SNMPv1 and v2c communities.</li>
+<li id="hardening-c5"><strong>Encrypt stored passwords and the failover key (ASA master passphrase).</strong> <code>key config-key password-encryption</code>, then <code>password encryption aes</code>.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Intrusion prevention, malware protection and Talos feeds on every access control policy (FTD).</strong></li>
+<li id="monitoring-c2"><strong>Enable VPN threat detection against password spraying.</strong> Releases and syslog IDs: <a href="cisco-remote-access-vpn.html">remote access VPN</a>.</li>
+<li id="monitoring-c3"><strong>NTP, and syslog to your SIEM (Splunk).</strong></li>
+<li id="monitoring-c4"><strong>Alert on admin logins, config changes and unexpected reboots.</strong> Unexpected reloads have signalled exploitation in recent attacks.</li>
+<li id="monitoring-c5"><strong>Quarterly: review rules and admin accounts.</strong> Remove stale rules and leavers’ accounts.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/threat_defense/cisco-secure-firewall-threat-defense-hardening-guide-v10.html" rel="noopener noreferrer">Cisco Secure Firewall Threat Defense Hardening Guide, Version 10.0</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/management_center/cisco-secure-firewall-management-center-hardening-guide-v10.html" rel="noopener noreferrer">Secure Firewall Management Center Hardening Guide 10.0</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/firewall_best_practices" rel="noopener noreferrer">Cisco Firewall Best Practices</a> (ASA) · <a href="https://media.defense.gov/2023/Aug/02/2003272858/-1/-1/0/CTR_CISCO_FIREPOWER_HARDENING_GUIDE.PDF" rel="noopener noreferrer">NSA Cisco Firepower Hardening Guide</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks" rel="noopener noreferrer">Continued Attacks Against Cisco Firewalls</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-persist-CISAED25-03" rel="noopener noreferrer">Cisco advisory cisco-sa-asaftd-persist-CISAED25-03</a> · <a href="https://www.cisa.gov/news-events/directives/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices" rel="noopener noreferrer">CISA ED 25-03: Identify and Mitigate Potential Compromise of Cisco Devices</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

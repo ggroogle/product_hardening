@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Active Directory Federation Services | Data#3 Security Hardening Guides</title>
+<meta name="description" content="AD FS and the Web Application Proxy (WAP) servers that publish it. A stolen token-signing key forges sign-ins as any user and bypasses MFA (“Golden SAML”). AD FS servers are Tier 0.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Active Directory Federation Services</nav><h1>Active Directory Federation Services</h1></div>
+
+<p>AD FS and the Web Application Proxy (WAP) servers that publish it. A stolen token-signing key forges sign-ins as any user and bypasses MFA (“Golden SAML”). AD FS servers are Tier 0.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Plan and fund migration from AD FS to Entra ID cloud authentication.</strong> Microsoft recommends password hash synchronisation (PHS); use staged rollout to test before converting domains, and the AD FS application migration tooling for relying party apps. Decommission the farm once nothing authenticates through it; that removes the token-signing key as a target.</li>
+<li id="patch-c2"><strong>Keep AD FS and WAP servers current.</strong> Microsoft’s most important AD FS recommendation. WAP is internet-facing: patch within the Essential Eight timeframes for internet-facing servers. See <a href="current-threats-microsoft.html#cybersecurity">Current threats</a>.</li>
+<li id="patch-c3"><strong>Move AD FS off unsupported Windows Server releases.</strong> Windows Server 2012 R2 support has ended; Windows Server 2016 extended support ends January 2027.</li>
+<li id="patch-c4"><strong>Track AD FS health and missing updates (Entra Connect Health, Entra ID P1).</strong> Alerts when an AD FS or WAP server misses an important update.</li>
+<li id="patch-c5"><strong>Back up the AD FS configuration with the AD FS Rapid Restore Tool.</strong> Encrypt backups; restrict them to backup administrators.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Treat AD FS servers as Tier 0.</strong> Administer only from secure admin workstations or jump servers. Admin rights only for the AD and AD FS administrators who need them.</li>
+<li id="admin-access-c2"><strong>Run the AD FS service as a dedicated group Managed Service Account (gMSA).</strong> AD FS only. Resists Kerberoasting; no manual password management.</li>
+<li id="admin-access-c3"><strong>Windows LAPS for AD FS local administrator passwords.</strong> Minimise local Administrators membership on every AD FS server.</li>
+<li id="admin-access-c4"><strong>Own OU and own GPOs for AD FS servers.</strong> Those GPOs apply to nothing else, so a GPO change elsewhere can’t take over AD FS.</li>
+<li id="admin-access-c5"><strong>Restrict network access with the host firewall.</strong> Farm synchronisation (port 80) only between farm members, WAP servers and the load balancer’s health probes.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Token-signing and token-decryption keys in an HSM.</strong> Never store AD FS certificates on a network share; set renewal reminders before expiry. Rotate both every 12 months (ASD), or sooner after a suspected compromise.</li>
+<li id="hardening-c2"><strong>Make Entra ID always perform MFA for federated users.</strong> <code>federatedIdpMfaBehavior</code> = <code>rejectMfaByFederatedIdp</code>: <code>Update-MgDomainFederationConfiguration -DomainId &lt;domain&gt; -InternalDomainFederationId &lt;id&gt; -FederatedIdpMfaBehavior rejectMfaByFederatedIdp</code>. Not if a third-party provider does MFA for federated users.</li>
+<li id="hardening-c3"><strong>Turn on extranet lockout.</strong> Example: <code>Set-AdfsProperties -EnableExtranetLockout $true -ExtranetLockoutThreshold 15 -ExtranetObservationWindow (New-TimeSpan -Minutes 30)</code>.</li>
+<li id="hardening-c4"><strong>Disable the WS-Trust <code>windowstransport</code> endpoints on the proxy.</strong> <code>Set-AdfsEndpoint -TargetAddressPath /adfs/services/trust/2005/windowstransport -Proxy $false</code>; repeat for <code>/adfs/services/trust/13/windowstransport</code>. Exposed, they let password attacks bypass lockout.</li>
+<li id="hardening-c5"><strong>Publish only the proxy endpoints you need.</strong> AD FS for Microsoft 365 only: Microsoft’s minimum endpoint set.</li>
+<li id="hardening-c6"><strong>Run only AD FS on AD FS servers.</strong> Remove unneeded protocols, roles and Windows features; keep endpoint protection running.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Highest AD FS logging level, sent to your SIEM (Microsoft Sentinel).</strong> <code>Set-AdfsProperties -AuditLevel Verbose</code>. Correlate with domain controller and Entra ID sign-in logs.</li>
+<li id="monitoring-c2"><strong>Alert on Golden SAML indicators.</strong> Centrally log events 70, 307, 510, 1007, 1200 and 1202. Investigate 70 (certificate private key acquired) and 1007 (certificate exported) immediately. Correlate AD FS token issuance with Entra ID sign-ins to spot forged tokens.</li>
+<li id="monitoring-c3"><strong>Alert on every federation settings change in Entra ID.</strong> Audit logs to Log Analytics; alert on <em>Set federation settings on domain</em> and <em>Set domain authentication</em>. Periodically remove stale or unrecognised domains.</li>
+<li id="monitoring-c4"><strong>Defender for Identity sensors on AD FS servers (Defender for Identity).</strong> Federation servers only; WAP servers don’t need them.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs" rel="noopener noreferrer">Best practices for securing AD FS and Web Application Proxy</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/migrate-from-federation-to-cloud-authentication" rel="noopener noreferrer">Migrate from federation to cloud authentication</a> · <a href="https://learn.microsoft.com/en-us/entra/architecture/migration-best-practices" rel="noopener noreferrer">Best practices to migrate applications and authentication to Microsoft Entra ID</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-monitor-federation-changes" rel="noopener noreferrer">Monitor changes to federation configuration</a> · <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD: Detecting and mitigating Active Directory compromises</a> (Golden SAML)</p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

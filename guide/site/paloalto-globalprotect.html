@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>GlobalProtect | Data#3 Security Hardening Guides</title>
+<meta name="description" content="GlobalProtect portals and gateways on PA-Series and VM-Series firewalls, and the app on endpoints. Moving remote access to the cloud? See Prisma Access.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=paloalto">Palo Alto Networks</a> <span aria-hidden="true">›</span> GlobalProtect</nav><h1>GlobalProtect</h1></div>
+
+<p>GlobalProtect portals and gateways on PA-Series and VM-Series firewalls, and the app on endpoints. Moving remote access to the cloud? See <a href="paloalto-prisma-access.html">Prisma Access</a>.</p>
+<div class="warning">
+<p><strong>One of the most attacked Palo Alto services.</strong> Exploited: command injection (2024, firewall takeover); authentication override cookie bypass (2026, ransomware per CISA); SAML signature validation flaw that crashes or reboots SAML portals and gateways (2026). Fixed releases and workarounds: <a href="current-threats-paloalto.html#cybersecurity">Current threats</a>.</p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Patch critical or exploited GlobalProtect flaws within 48 hours.</strong> Fixed release from the latest advisory: <a href="current-threats-paloalto.html#cybersecurity">Current threats</a>. (E8: patch operating systems)</li>
+<li id="patch-c2"><strong>Can’t patch yet? Apply the advisory’s workarounds and Threat IDs.</strong> Threat Prevention signatures are a stopgap, not a fix.</li>
+<li id="patch-c3"><strong>Keep the app on a supported version (<code>Device &gt; GlobalProtect Client</code>).</strong> 6.0 and 6.1 EoL 31 Dec 2025 (6.0 FIPS-CC mode and 6.1 on iOS, Android, ChromeOS: 31 Dec 2026). 6.2 EoL 30 Jun 2027. (E8: patch applications)</li>
+<li id="patch-c4"><strong>Auto-upgrade the app after a pilot.</strong> Portal agent config: Allow User to Upgrade GlobalProtect App = Allow Transparently.</li>
+</ul>
+</div>
+<h2 id="user-authentication">User authentication</h2>
+<div class="checklist">
+<ul>
+<li id="user-authentication-c1"><strong>MFA on every connection (SAML or RADIUS).</strong> Portals and gateways support MFA only via SAML or RADIUS, not MFA vendor APIs. (E8: multi-factor authentication)</li>
+<li id="user-authentication-c2"><strong>Device certificate plus user credentials on managed devices.</strong> Keep Allow Authentication with User Credentials OR Client Certificate at its default, No (User Credentials AND Client Certificate Required); add a certificate profile.</li>
+<li id="user-authentication-c3"><strong>Dedicated certificate for authentication override cookies, or turn them off.</strong> Never reuse the portal or gateway certificate as Certificate to Encrypt/Decrypt Cookie. Short Cookie Lifetime: typical 24 hours (gateway), 15 days (portal).</li>
+<li id="user-authentication-c4"><strong>Gateway session limits.</strong> Login Lifetime and Inactivity Logout in the gateway’s Connection Settings.</li>
+<li id="user-authentication-c5"><strong>Block quarantined devices.</strong> Gateway: Block login for quarantined devices. Quarantine lost or compromised endpoints.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Disable the portal login page if users don’t download the app from it.</strong> <code>Network &gt; GlobalProtect &gt; Portals &gt; &lt;portal&gt; &gt; General</code>: Portal Login Page = Disable. Deploy the app with your software distribution tool.</li>
+<li id="hardening-c2"><strong>Clientless VPN for one trusted app only, never multiple websites.</strong> Page rewriting bypasses the browser’s Same Origin Policy.</li>
+<li id="hardening-c3"><strong>Check device posture (Host Information Profile, GlobalProtect subscription).</strong> HIP profiles in Security rules. The gateway rechecks posture hourly.</li>
+<li id="hardening-c4"><strong>Terminate tunnels in their own zone (e.g. <code>corp-vpn</code>).</strong> Rules by user group and App-ID with best-practice security profiles.</li>
+<li id="hardening-c5"><strong>Block known malicious IPs from the portal and gateways (built-in external dynamic lists, Advanced Threat Prevention).</strong> Deny <code>Palo Alto Networks - Known malicious IP addresses</code> above the rules allowing GlobalProtect.</li>
+<li id="hardening-c6"><strong>TLS 1.2 minimum on portal and gateway (SSL/TLS service profile).</strong> Min Version TLSv1.2 in each profile they use.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>GlobalProtect and authentication logs to your SIEM.</strong> GlobalProtect events: <code>Monitor &gt; Logs &gt; GlobalProtect</code>; authentication service events stay in System logs. Forward both from <code>Device &gt; Log Settings</code>. (E8: multi-factor authentication)</li>
+<li id="monitoring-c2"><strong>Alert on bursts of failed logins.</strong> Many failures from one address, or one address trying many usernames (password spraying).</li>
+<li id="monitoring-c3"><strong>Alert on logins from unusual places or devices.</strong> New countries, unfamiliar host IDs or app versions, failed HIP checks in HIP Match logs.</li>
+<li id="monitoring-c4"><strong>Investigate unexpected reboots and maintenance mode.</strong> Repeated exploitation of the 2026 SAML flaw causes them.</li>
+<li id="monitoring-c5"><strong>Quarterly: review VPN users and portal and gateway config.</strong> Remove users who no longer need access; confirm authentication override, Clientless VPN and login page settings.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://docs.paloaltonetworks.com/globalprotect/administration" rel="noopener noreferrer">GlobalProtect Administrator’s Guide</a> (last revised March 2026) · <a href="https://docs.paloaltonetworks.com/ngfw/administration" rel="noopener noreferrer">PAN-OS Administrator’s Guide</a> · <a href="https://security.paloaltonetworks.com/CVE-2026-0257" rel="noopener noreferrer">Palo Alto advisory CVE-2026-0257: GlobalProtect Authentication Bypass</a> · <a href="https://security.paloaltonetworks.com/CVE-2026-0342" rel="noopener noreferrer">Palo Alto advisory CVE-2026-0342: Improper Signature Validation</a> · <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary" rel="noopener noreferrer">End-of-Life Summary</a> (GlobalProtect app) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

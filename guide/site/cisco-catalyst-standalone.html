@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Standalone Catalyst switches | Data#3 Security Hardening Guides</title>
+<meta name="description" content="CLI-managed Catalyst switches. Also applies to device-configured switches in Meraki Dashboard.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=networking">Networking</a> <span aria-hidden="true">›</span> <a href="index.html?practice=networking&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Standalone Catalyst switches</nav><h1>Standalone Catalyst switches</h1></div>
+
+<p>CLI-managed Catalyst switches. Also applies to device-configured switches in Meraki Dashboard.</p>
+<div class="warning">
+<p><strong>Replace Catalyst 3650 and 3850.</strong> Cisco won’t release a hardened 16.12 for them. Support ended 31 Oct 2026 (3650) and 31 Oct 2025 (3850 copper/PoE); 3850 fibre ends 30 Apr 2027.</p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Run the recommended IOS / IOS XE release.</strong> 2960-X runs classic IOS 15.x: use IOS guidance, not IOS XE advisories. Plan its replacement before support ends 31 Oct 2027.</li>
+<li id="patch-c2"><strong>Upgrade IOS XE to the fixed release in the latest hardening advisory.</strong> Aug 2026 release: Critical, no workarounds. Fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>.</li>
+<li id="patch-c3"><strong>Verify images; boot Catalyst 9000 in install mode.</strong> <code>show software authenticity</code>. Bundle mode is discontinued after IOS XE 27.01; Dashboard upgrades need install mode.</li>
+<li id="patch-c4"><strong>Run the IOS XE integrity checks.</strong> Signature checks don’t detect implants. Follow <a href="https://www.cisco.com/c/en/us/about/security-center/ios-xe-integrity-assurance.html" rel="noopener noreferrer">IOS XE Integrity Assurance</a>.</li>
+<li id="patch-c5"><strong>Smart Switches: apply shields until patched (Cisco Live Protect).</strong> C9350, C9550, C9610 on IOS XE 26.2.1+ with Network Essentials. Download from software.cisco.com, load on the CLI like an SMU, retire once patched. Check with Cisco for current device support.</li>
+<li id="patch-c6"><strong>Back up configs automatically.</strong> <code>archive</code> with <code>path</code> and <code>write-memory</code>, the Catalyst Center archive, or your NCM tool.</li>
+</ul>
+</div>
+<h2 id="management-access">Management access</h2>
+<div class="checklist">
+<ul>
+<li id="management-access-c1"><strong>AAA via TACACS+ (Cisco ISE) with MFA (Cisco Duo).</strong> One login source and command log for every switch. Remove shared local logins.</li>
+<li id="management-access-c2"><strong>One local fallback account with a type 9 (scrypt) secret.</strong> <code>username &lt;name&gt; privilege 15 algorithm-type scrypt secret &lt;secret&gt;</code>. Use only when TACACS+ is unreachable.</li>
+<li id="management-access-c3"><strong>SSHv2 only, from the management subnet.</strong> <code>ip ssh version 2</code>; under <code>line vty 0 15</code>: <code>transport input ssh</code> and <code>access-class &lt;mgmt-acl&gt; in</code>.</li>
+<li id="management-access-c4"><strong>Disable the web UI, Telnet and Smart Install.</strong> <code>no ip http server</code>, <code>no ip http secure-server</code>, <code>no vstack</code>. If ISE needs HTTP redirects: <code>ip http active-session-modules none</code>, <code>ip http secure-active-session-modules none</code>, plus an access-class ACL.</li>
+<li id="management-access-c5"><strong>SNMPv3 only, behind an ACL.</strong> Remove default communities; v1/v2c send communities in clear text.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Keep CoPP attached.</strong> Catalyst 9000 attaches <code>system-cpp-policy</code> by default; confirm with <code>show policy-map control-plane</code>.</li>
+<li id="hardening-c2"><strong>802.1X or MAB on every access port (Cisco ISE).</strong></li>
+<li id="hardening-c3"><strong>DHCP snooping and Dynamic ARP Inspection on user VLANs.</strong> <code>ip dhcp snooping vlan &lt;list&gt;</code>, <code>ip arp inspection vlan &lt;list&gt;</code>; trust uplinks only.</li>
+<li id="hardening-c4"><strong>BPDU guard and port security on access ports.</strong> <code>spanning-tree portfast bpduguard default</code>.</li>
+<li id="hardening-c5"><strong>Shut unused ports into a blackhole VLAN.</strong></li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Authenticated NTP.</strong> <code>ntp authenticate</code> with <code>ntp trusted-key</code>. Timestamps must correlate across devices.</li>
+<li id="monitoring-c2"><strong>Syslog and command accounting off the switch (Splunk).</strong> <code>logging host &lt;ip&gt;</code>; <code>aaa accounting commands 15 default start-stop group tacacs+</code>.</li>
+<li id="monitoring-c3"><strong>Alert on config changes, reloads and new admins.</strong></li>
+<li id="monitoring-c4"><strong>Export NetFlow/IPFIX (Cisco Secure Network Analytics).</strong> Detects scanning, exfiltration and unusual traffic.</li>
+<li id="monitoring-c5"><strong>Quarterly: review local accounts and port config drift.</strong></li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening" rel="noopener noreferrer">IOS XE Software Hardening Guide</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-iosxe-V8NMuMZJ" rel="noopener noreferrer">IOS XE Security Hardening Release, Aug 2026</a> · <a href="https://www.cisco.com/c/en/us/about/security-center/ios-xe-integrity-assurance.html" rel="noopener noreferrer">IOS XE Integrity Assurance</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

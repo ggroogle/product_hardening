@@ -1,0 +1,55 @@
+---
+title: Microsoft Entra Connect and Cloud Sync
+vendor: microsoft
+practice: security
+order: 21
+---
+
+Microsoft Entra Connect Sync and Cloud Sync, which sync AD users, groups and password hashes to Entra ID. Microsoft and ASD: treat the sync server as Tier 0, alongside domain controllers.
+
+::: warning
+**Entra Connect Sync stops working on 7 April 2027 unless every server runs 2.6.84.0+ with application-based authentication.** All 1.x versions are already unsupported and no longer sync.
+:::
+
+## Patch
+
+::: checklist
+- **Upgrade every Entra Connect Sync server to 2.6.84.0 or later before 7 April 2027.** Then run the wizard: **Configure application-based authentication to Microsoft Entra ID**. Upgrading alone doesn't switch existing servers.
+- **Keep upgrading after the deadline; turn on auto upgrade.** Each 2.x version retires 12 months after a newer one is released. Auto upgrade needs 2.3.20.0+; check with `Get-ADSyncAutoUpgrade`, set to *Enabled* with `Set-ADSyncAutoUpgrade`. Upgrade staging servers too.
+- **Download Entra Connect Sync only from the Microsoft Entra admin center.** Current installers are only there.
+- **Run Entra Connect on Windows Server 2025 or 2022, full GUI, .NET Framework 4.7.2, TLS 1.2.** Server Core isn't supported.
+- **Move to Entra Cloud Sync where it supports your scenarios.** Microsoft recommends it where eligible; new sync features land there. Guided migration tool: eligible environments only (one forest, up to 2,000 in-scope objects, no custom sync rules).
+:::
+
+## Admin access
+
+::: checklist
+- **Harden the sync server as Tier 0.** Administer only from privileged access workstations or jump servers, over only the ports administration needs.
+- **Admin access for domain administrators or another tightly controlled group only.** Dedicated privileged accounts that never browse the web or read email.
+- **Windows LAPS for the server's local administrator password.** Long, unique, unpredictable, managed. (E8: restrict administrative privileges)
+- **Never sync privileged accounts to Entra ID.** Separate cloud-only accounts for Entra ID administration.
+- **Use the directory synchronisation account only for sync.** Security defaults and mandatory MFA don't apply to it.
+:::
+
+## Hardening
+
+::: checklist
+- **Block soft matching.** `BlockSoftMatchEnabled` via `Update-MgDirectoryOnPremiseSynchronization`. Turn it off only while matching existing cloud accounts or completing a hybrid join, then back on.
+- **Block hard-match takeover of cloud-managed objects.** `BlockCloudObjectTakeoverThroughHardMatchEnabled`. Without it, an attacker in AD can take over a cloud account and overwrite its password hash.
+- **Deny NTLM on the sync server.** *Network security: Restrict NTLM* policies.
+- **Run only Entra Connect on the sync server.** No other applications or services.
+- **Roll over the seamless SSO Kerberos decryption key at least every 30 days.** Manual, on the `AZUREADSSO` computer account: `Update-AzureADSSOForest -OnPremCredentials $creds` (AzureADSSO module), once per forest.
+:::
+
+## Monitoring
+
+::: checklist
+- **Defender for Identity sensors on active and staging servers (Defender for Identity).** Both, not just the active server.
+- **Monitor sync with Entra Connect Health (Entra ID P1).** Act on alerts fast: stopped sync also stops disabled accounts and password changes reaching Entra ID.
+- **Centrally log the Entra Connect server events in ASD's Appendix B.** 611, 650, 651, 656, 657 and 1102.
+- **Alert on tenant domain and federation changes.** Audit events *Set federation settings on domain* and *Set domain authentication*. Remove stale or unrecognised domains.
+:::
+
+::: sources
+**Sources:** [Hardening updates for Microsoft Entra Connect Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate) · [Microsoft Entra Connect: Version release history](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history) · [Microsoft Entra Connect: Prerequisites and hardware](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites) · [Microsoft Entra Connect Sync service features](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-syncservice-features) · [What is Microsoft Entra Cloud Sync?](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync) · [ASD: Detecting and mitigating Active Directory compromises](https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises) (Microsoft Entra Connect compromise)
+:::

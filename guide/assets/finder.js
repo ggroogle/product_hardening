@@ -10,10 +10,6 @@
     PRACTICES[t.dataset.practice] = t.querySelector(".tile__name").textContent;
   });
   var VENDORS = { cisco: "Cisco", microsoft: "Microsoft", paloalto: "Palo Alto Networks" };
-  var THREATS = [];
-  root.querySelectorAll("[data-threat-vendor]").forEach(function (a) {
-    THREATS.push({ v: a.dataset.threatVendor, u: a.getAttribute("href") });
-  });
   var input = document.getElementById("q");
   var results = document.getElementById("finder-results");
   var status = document.getElementById("finder-status");
@@ -85,10 +81,10 @@
   function guideCard(g, ts) {
     return '<a class="guide-card" href="' + esc(g.u) + '">' + badge(g.v) +
       '<span class="guide-card__title">' + highlight(g.ti, ts) + "</span>" +
-      '<span class="guide-card__meta">' + g.n + " controls · " + esc(g.g) + "</span></a>";
+      '<span class="guide-card__meta">' + g.n + " controls" + (g.g ? " · " + esc(g.g) : "") + "</span></a>";
   }
   function resultItem(e, ts) {
-    var kind = { control: "Control", ref: "Reference", term: "Glossary", guide: "Guide" }[e.t];
+    var kind = { control: "Control", ref: "Reference", term: "Glossary", guide: "Guide", page: "Page" }[e.t];
     return '<li class="result"><a href="' + esc(e.u) + '">' +
       '<span class="result__title">' + highlight(e.ti, ts) + "</span>" +
       (e.s ? '<span class="result__snippet">' + highlight(e.s, ts) + "</span>" : "") +
@@ -105,6 +101,15 @@
       html += '<section class="result-group"><h2 class="result-group__title">' + esc(PRACTICES[p]) + '</h2><div class="guide-grid">' +
         gs.map(function (g) { return guideCard(g, []); }).join("") + "</div></section>";
     });
+    // Threats, licensing, sources and glossary pages (no practice, so hidden when a practice is selected)
+    var refs = INDEX.filter(function (e) { return e.t === "page" && matchesFilters(e); });
+    if (refs.length && guides.length) {
+      html += '<section class="result-group"><h2 class="result-group__title">Reference</h2><div class="guide-grid">' +
+        refs.map(function (r) {
+          return '<a class="guide-card guide-card--ref" href="' + esc(r.u) + '">' + badge(r.v) +
+            '<span class="guide-card__title">' + esc(r.ti) + "</span></a>";
+        }).join("") + "</div></section>";
+    }
     var label = [state.practice ? PRACTICES[state.practice] : "", state.vendor ? VENDORS[state.vendor] : ""].filter(Boolean).join(" · ");
     if (!guides.length) {
       html = '<p class="empty">No guides yet for ' + esc(label) + '. <button type="button" class="linklike" data-reset>Show all guides</button></p>';
@@ -134,7 +139,7 @@
     }
     var guides = scored.filter(function (x) { return x[1].t === "guide"; }).map(function (x) { return x[1]; });
     var controls = scored.filter(function (x) { return x[1].t === "control"; }).map(function (x) { return x[1]; });
-    var refs = scored.filter(function (x) { return x[1].t === "ref" || x[1].t === "term"; }).map(function (x) { return x[1]; });
+    var refs = scored.filter(function (x) { return x[1].t === "ref" || x[1].t === "term" || x[1].t === "page"; }).map(function (x) { return x[1]; });
     var html = "";
     if (guides.length) {
       html += '<section class="result-group"><h2 class="result-group__title">Guides</h2><div class="guide-grid">' +
@@ -183,11 +188,6 @@
         span.textContent = INDEX.filter(function (e) { return e.t === "guide" && e.v === v && (!state.practice || e.p === state.practice); }).length;
       }
     });
-    var links = root.querySelector(".finder__threat-links");
-    if (links) {
-      links.innerHTML = THREATS.filter(function (t) { return !state.vendor || t.v === state.vendor; })
-        .map(function (t) { return '<a href="' + esc(t.u) + '">' + esc(VENDORS[t.v]) + "</a>"; }).join(" · ");
-    }
   }
 
   function syncUrl() {

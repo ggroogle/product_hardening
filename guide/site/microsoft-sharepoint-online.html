@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SharePoint Online and OneDrive | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Organisation-level settings in the SharePoint admin center; follows the CISA SCuBA baseline. Sites can only match or tighten them; OneDrive can be stricter than SharePoint, never looser.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> SharePoint Online and OneDrive</nav><h1>SharePoint Online and OneDrive</h1></div>
+
+<p>Organisation-level settings in the SharePoint admin center; follows the CISA SCuBA baseline. Sites can only match or tighten them; OneDrive can be stricter than SharePoint, never looser.</p>
+<h2 id="sharing">Sharing</h2>
+<div class="checklist">
+<ul>
+<li id="sharing-c1"><strong>Limit external sharing to Existing guests or Only people in your organization.</strong> <strong>Policies &gt; Sharing</strong>, both SharePoint and OneDrive (SCuBA MS.SHAREPOINT.1.1 and 1.2). <code>Set-SPOTenant -SharingCapability ExistingExternalUserSharingOnly -OneDriveSharingCapability ExistingExternalUserSharingOnly</code> (or <code>Disabled</code>). <strong>New and existing guests</strong> only on individual sites that need it.</li>
+<li id="sharing-c2"><strong>Default links: Specific people, View.</strong> <strong>File and folder links</strong> (SCuBA MS.SHAREPOINT.2.1 and 2.2). <code>Set-SPOTenant -DefaultSharingLinkType Direct -DefaultLinkPermission View</code>.</li>
+<li id="sharing-c3"><strong>If you allow Anyone links, make them expire within 30 days and view only.</strong> Advanced settings for Anyone links (SCuBA MS.SHAREPOINT.3.1 and 3.2). <code>Set-SPOTenant -RequireAnonymousLinksExpireInDays 30 -FileAnonymousLinkType View -FolderAnonymousLinkType View</code>. Unmanaged-device policies don’t apply to Anyone links: turn Anyone links off on sites that use those policies.</li>
+<li id="sharing-c4"><strong>Limit external sharing to approved domains or security groups.</strong> <strong>Limit external sharing by domain</strong>; <strong>Allow only users in specific security groups to share externally</strong> (SCuBA MS.SHAREPOINT.1.3).</li>
+<li id="sharing-c5"><strong>Expire guest access; make verification-code users reauthenticate within 30 days.</strong> <strong>Guest access to a site or OneDrive will expire automatically after this many days</strong>; <strong>People who use a verification code must reauthenticate after this many days</strong> = 30 or less (SCuBA MS.SHAREPOINT.3.3). <code>Set-SPOTenant -ExternalUserExpirationRequired $true -ExternalUserExpireInDays &lt;days&gt; -EmailAttestationRequired $true -EmailAttestationReAuthDays 30</code>. With Microsoft Entra B2B integration, the Entra one-time passcode setting applies instead.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Make SharePoint admin roles eligible, not permanent (Microsoft Entra Privileged Identity Management, Entra ID P2).</strong> SharePoint Administrator and SharePoint Advanced Management Administrator (can remove permissions from content at scale). (E8: restrict administrative privileges)</li>
+<li id="admin-access-c2"><strong>Control who can invite guests (Microsoft Entra external collaboration settings).</strong> Always applies to site sharing; to file and folder sharing when Entra B2B integration is on. Review with SharePoint’s sharing settings.</li>
+<li id="admin-access-c3"><strong>Restrict who can create sites (SharePoint Advanced Management Plan 1 add-on).</strong> OneDrive and SharePoint site creation limited to security groups; restrict which non-Microsoft apps can create sites. Needs the Plan 1 add-on even if you get other SharePoint Advanced Management features with Copilot.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Limit or block access from unmanaged devices (Microsoft Entra Conditional Access, Entra ID P1).</strong> <strong>Access control &gt; Unmanaged devices</strong> &gt; <strong>Allow limited, web-only access</strong> (browser only; no download, print or sync) or <strong>Block access</strong>. <code>Set-SPOTenant -ConditionalAccessPolicy AllowLimitedAccess</code> (or <code>BlockAccess</code>). Unmanaged = not hybrid joined and not compliant in Intune.</li>
+<li id="hardening-c2"><strong>Block apps that don’t use modern authentication.</strong> <strong>Access control</strong> &gt; <strong>Apps that don’t use modern authentication</strong> &gt; <strong>Block access</strong> (<code>Set-SPOTenant -LegacyAuthProtocolsEnabled $false</code>); otherwise they bypass device-based policies. Legacy IDCRL sign-in blocked for SharePoint and OneDrive since 1 May 2026: move remaining scripts and apps to OAuth.</li>
+<li id="hardening-c3"><strong>Allow OneDrive sync only on managed devices.</strong> Domain-joined PCs: <strong>Allow syncing only on computers joined to specific domains</strong> with your AD domain GUIDs. Microsoft Entra-joined only: Conditional Access requiring a compliant device; see <a href="microsoft-intune.html">Intune</a>.</li>
+<li id="hardening-c4"><strong>Apply sensitivity labels to sensitive sites and teams (Microsoft Purview).</strong> Container labels set privacy, guest access, external sharing and unmanaged-device access per site. Enable label support for groups and sites in Microsoft Entra first. Labels can let site owners change sharing: configure only options you want owners to control.</li>
+<li id="hardening-c5"><strong>Reduce oversharing before you roll out Microsoft Copilot (SharePoint Advanced Management).</strong> Restricted content discovery keeps high-risk sites out of Copilot and organisation-wide search; restricted access control limits a site to named groups.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Run data access governance reports to find overshared sites (SharePoint Advanced Management).</strong> Permission state, sharing links and “Everyone except external users” reports. Start site access reviews so site owners fix findings.</li>
+<li id="monitoring-c2"><strong>Search the audit log for sharing and access activity (Microsoft Purview Audit).</strong> Watch for spikes in Anyone links or external sharing from one account.</li>
+<li id="monitoring-c3"><strong>Act on sensitivity label mismatch alerts.</strong> <strong>Detected document sensitivity mismatch</strong>: an upload labelled higher-priority than the site’s label.</li>
+<li id="monitoring-c4"><strong>Find and clean up inactive sites (SharePoint Advanced Management).</strong> Inactive site policies notify owners; forgotten content stays reachable by Copilot and search.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/sharepoint.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for SharePoint Online and OneDrive</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off" rel="noopener noreferrer">Manage sharing settings for SharePoint and OneDrive in Microsoft 365</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices" rel="noopener noreferrer">Control access from unmanaged devices</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/allow-syncing-only-on-specific-domains" rel="noopener noreferrer">Allow syncing only on computers joined to specific domains</a> · <a href="https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites" rel="noopener noreferrer">Use sensitivity labels to protect collaborative workspaces (groups and sites)</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/advanced-management" rel="noopener noreferrer">SharePoint Advanced Management overview</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites" rel="noopener noreferrer">Prerequisites for SharePoint Advanced Management</a> · <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing" rel="noopener noreferrer">Secure &amp; Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance</a> · <a href="https://devblogs.microsoft.com/microsoft365dev/migrating-from-idcrl-authentication-to-modern-authentication-in-sharepoint/" rel="noopener noreferrer">Migrating from IDCRL authentication to modern authentication in SharePoint</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

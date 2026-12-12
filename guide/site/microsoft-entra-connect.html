@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Microsoft Entra Connect and Cloud Sync | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Microsoft Entra Connect Sync and Cloud Sync, which sync AD users, groups and password hashes to Entra ID. Microsoft and ASD: treat the sync server as Tier 0, alongside domain controllers.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Entra Connect and Cloud Sync</nav><h1>Microsoft Entra Connect and Cloud Sync</h1></div>
+
+<p>Microsoft Entra Connect Sync and Cloud Sync, which sync AD users, groups and password hashes to Entra ID. Microsoft and ASD: treat the sync server as Tier 0, alongside domain controllers.</p>
+<div class="warning">
+<p><strong>Entra Connect Sync stops working on 7 April 2027 unless every server runs 2.6.84.0+ with application-based authentication.</strong> All 1.x versions are already unsupported and no longer sync.</p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Upgrade every Entra Connect Sync server to 2.6.84.0 or later before 7 April 2027.</strong> Then run the wizard: <strong>Configure application-based authentication to Microsoft Entra ID</strong>. Upgrading alone doesn’t switch existing servers.</li>
+<li id="patch-c2"><strong>Keep upgrading after the deadline; turn on auto upgrade.</strong> Each 2.x version retires 12 months after a newer one is released. Auto upgrade needs 2.3.20.0+; check with <code>Get-ADSyncAutoUpgrade</code>, set to <em>Enabled</em> with <code>Set-ADSyncAutoUpgrade</code>. Upgrade staging servers too.</li>
+<li id="patch-c3"><strong>Download Entra Connect Sync only from the Microsoft Entra admin center.</strong> Current installers are only there.</li>
+<li id="patch-c4"><strong>Run Entra Connect on Windows Server 2025 or 2022, full GUI, .NET Framework 4.7.2, TLS 1.2.</strong> Server Core isn’t supported.</li>
+<li id="patch-c5"><strong>Move to Entra Cloud Sync where it supports your scenarios.</strong> Microsoft recommends it where eligible; new sync features land there. Guided migration tool: eligible environments only (one forest, up to 2,000 in-scope objects, no custom sync rules).</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Harden the sync server as Tier 0.</strong> Administer only from privileged access workstations or jump servers, over only the ports administration needs.</li>
+<li id="admin-access-c2"><strong>Admin access for domain administrators or another tightly controlled group only.</strong> Dedicated privileged accounts that never browse the web or read email.</li>
+<li id="admin-access-c3"><strong>Windows LAPS for the server’s local administrator password.</strong> Long, unique, unpredictable, managed. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c4"><strong>Never sync privileged accounts to Entra ID.</strong> Separate cloud-only accounts for Entra ID administration.</li>
+<li id="admin-access-c5"><strong>Use the directory synchronisation account only for sync.</strong> Security defaults and mandatory MFA don’t apply to it.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Block soft matching.</strong> <code>BlockSoftMatchEnabled</code> via <code>Update-MgDirectoryOnPremiseSynchronization</code>. Turn it off only while matching existing cloud accounts or completing a hybrid join, then back on.</li>
+<li id="hardening-c2"><strong>Block hard-match takeover of cloud-managed objects.</strong> <code>BlockCloudObjectTakeoverThroughHardMatchEnabled</code>. Without it, an attacker in AD can take over a cloud account and overwrite its password hash.</li>
+<li id="hardening-c3"><strong>Deny NTLM on the sync server.</strong> <em>Network security: Restrict NTLM</em> policies.</li>
+<li id="hardening-c4"><strong>Run only Entra Connect on the sync server.</strong> No other applications or services.</li>
+<li id="hardening-c5"><strong>Roll over the seamless SSO Kerberos decryption key at least every 30 days.</strong> Manual, on the <code>AZUREADSSO</code> computer account: <code>Update-AzureADSSOForest -OnPremCredentials $creds</code> (AzureADSSO module), once per forest.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Defender for Identity sensors on active and staging servers (Defender for Identity).</strong> Both, not just the active server.</li>
+<li id="monitoring-c2"><strong>Monitor sync with Entra Connect Health (Entra ID P1).</strong> Act on alerts fast: stopped sync also stops disabled accounts and password changes reaching Entra ID.</li>
+<li id="monitoring-c3"><strong>Centrally log the Entra Connect server events in ASD’s Appendix B.</strong> 611, 650, 651, 656, 657 and 1102.</li>
+<li id="monitoring-c4"><strong>Alert on tenant domain and federation changes.</strong> Audit events <em>Set federation settings on domain</em> and <em>Set domain authentication</em>. Remove stale or unrecognised domains.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate" rel="noopener noreferrer">Hardening updates for Microsoft Entra Connect Sync</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history" rel="noopener noreferrer">Microsoft Entra Connect: Version release history</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites" rel="noopener noreferrer">Microsoft Entra Connect: Prerequisites and hardware</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-syncservice-features" rel="noopener noreferrer">Microsoft Entra Connect Sync service features</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync" rel="noopener noreferrer">What is Microsoft Entra Cloud Sync?</a> · <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD: Detecting and mitigating Active Directory compromises</a> (Microsoft Entra Connect compromise)</p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

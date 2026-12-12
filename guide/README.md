@@ -24,10 +24,11 @@ The build also warns if pandoc is older than 3.1.6. Older versions have publishe
 ## Update
 1. Edit the Markdown in `content/`:
    - `current-threats-cisco.md`, `current-threats-microsoft.md`: dated CVEs and fixed releases. **Review every quarter** and update the date in each `eyebrow:` line.
-   - `<practice>-<vendor>.md`: the checklists (e.g. `networking-cisco.md`, `cybersecurity-microsoft-identity.md`).
-   - `add-ons-cisco.md`, `add-ons-microsoft.md`, `index.md`, `glossary.md`.
-   - `sources.md`: the General section only. The rest of the page is generated from each checklist's `::: sources` blocks.
-   - **To add a page or vendor:** add the Markdown file, then add it to `NAV_GROUPS` in `build.py` under its Data#3 practice.
+   - `products/<vendor>-<product>.md`: one checklist per product, one page each (e.g. `products/cisco-catalyst-standalone.md`). Front matter sets `title`, `vendor` (cisco, microsoft, paloalto), `practice` (networking, hybrid-cloud, security, collaboration, euc, data-ai, apps) and `order`.
+   - `add-ons-*.md`, `current-threats-*.md`, `glossary.md`: reference pages, listed in `REFERENCE_PAGES` in `build.py`.
+   - `sources.md`: the General section only. The rest of the page is generated from every `::: sources` block.
+   - **To add a product:** add a file in `content/products/`. No other change is needed; it appears on the home page under its practice and vendor.
+   - **To add a vendor:** add it to `VENDORS` in `sitefinder.py`.
 2. Follow `STYLE.md`: control-first wording, no CVE numbers in checklists, the Live Protect note, and the Backup Assure (third-party) rules.
 3. Change `EDITION` at the top of `build.py` when you publish a new edition.
 4. Run `python3 build.py`. Optionally run `python3 check_external_links.py` to find dead external links (cisco.com and cisa.gov block automated checks, so check those by hand).
@@ -53,8 +54,8 @@ Product headings need a fixed anchor, e.g. `## Catalyst Center {#catalyst-center
 
 The home page (`content/index.md`, `layout: home`) shows the Data#3 practice framework, vendor filters and a search box. The build generates it from `<!-- FINDER -->` using `sitefinder.py`:
 
-- **Practice tiles** come from `PRACTICE_ROWS` in `sitefinder.py`. A page's practice comes from its NAV_GROUPS group (`NAV_GROUP_TO_PRACTICE`). Practices with no guides yet (Data & AI, Applications & Automation) show as "Guides coming soon".
-- **Vendor** is taken from the page slug (`-cisco`, `-microsoft`, `-paloalto`). To add a vendor, add it to `VENDORS`.
-- **Search** runs in the browser over `site/assets/search-index.js`, which the build writes. It covers every checklist control, guide section, current-threats and licensing entry, and glossary term. Each control gets a stable id (`<section>-c<n>`) so results link straight to it.
+- **Practice tiles** come from `PRACTICE_ROWS` in `sitefinder.py`; each product's practice comes from its front matter. Practices with no products show as "Guides coming soon".
+- **Vendor** comes from each product's front matter.
+- **Search** runs in the browser over `site/assets/search-index.js`, which the build writes. It covers every checklist control, guide section, current-threats and licensing entry, and glossary term. Each control gets an id (`<group>-c<n>`) so results link straight to it on its product page.
 - Filters and searches are kept in the URL (`index.html?practice=security&vendor=microsoft&q=mfa`), so they can be bookmarked or shared. The header search box on every other page goes to the same URL.
 - Without JavaScript, the home page still lists every guide by practice.

@@ -166,3 +166,13 @@ Use the same four groups as Microsoft: Patch and lifecycle · Lock down administ
 
 Use `## Subscriptions and licences {#add-ons}` as the add-ons section heading on checklist pages, and link products to `add-ons-paloalto.html#subscriptions`. For specific vulnerabilities and fixed releases, link to `current-threats-paloalto.html#cybersecurity` or `#networking`.
 Front matter needs `eyebrow`, e.g. `eyebrow: Cybersecurity · Palo Alto Networks`.
+
+## Page format (December 2026 redesign; pilot: products/cisco-catalyst-standalone.md)
+
+**This section replaces the page-format, anchor and slug sections above.** Pages are now one product each.
+
+- File: `content/products/<vendor>-<product>.md`, front matter `title`, `vendor`, `practice`, `order`. The breadcrumb (Home › Practice › Vendor › Product) is generated.
+- Body: one-line scope paragraph, optional one-line `::: warning`, then `##` groups (Patch, Management access / Admin access, Hardening, Monitoring), each a `::: checklist`. Finish with one `::: sources` block.
+- Each control is one line: bold imperative action, then the command, menu path or key fact. No explanatory sentences.
+- Link to other products by file: `[standalone checklist](cisco-catalyst-standalone.html)`. Link to controls only through search; their ids (`patch-c3`) change when items move.
+- Add-ons and licensing live on the vendor reference pages (`add-ons-<vendor>.md`), not on product pages.

@@ -1,0 +1,56 @@
+---
+title: Microsoft Intune
+vendor: microsoft
+practice: euc
+order: 46
+---
+
+
+The Intune tenant and the policies it pushes to Windows devices. Intune admins can run scripts, deploy apps and wipe every enrolled device: protect Intune like a domain controller. Device settings: [Windows 11](microsoft-windows-11.html).
+
+## Patch
+
+::: checklist
+- **Configure Windows update rings as ASD's Blueprint does.** General Availability Channel; allow Microsoft product updates; quality and feature deferrals 0 days; feature update uninstall period 10 days. (E8: patch operating systems)
+- **Expedite quality updates for critical or actively exploited vulnerabilities.** ASD's Blueprint uses expedited updates for the 48-hour (ML3) timeframe. Which to expedite: [Current threats](current-threats-microsoft.html#end-user-computing). (E8: patch operating systems)
+- **Use Windows Autopatch for Windows, Microsoft 365 Apps, Edge and Teams (Business Premium, E3 or higher, A3 or higher, or F3).** Ring-based rollout; also manages driver and firmware updates, which ML3 requires. (E8: patch operating systems, patch applications)
+- **Turn on hotpatch for eligible Windows 11 devices (Windows 11 Enterprise E3 or E5 and other eligible licences).** Windows quality update policy: `When available, apply without restarting the device ("Hotpatch")` = `Allow`. Needs 24H2+ with VBS running. Still restarts for the quarterly baseline (Jan, Apr, Jul, Oct).
+- **Move security baseline profiles to the latest version.** Profiles on older versions go read-only when a new version ships. Current: Windows 26H2, Microsoft 365 Apps for Enterprise 2512, Edge 139. No preview baselines in production.
+:::
+
+## Admin access
+
+::: checklist
+- **Give admins built-in or custom Intune roles, not Global Administrator.** Nor Intune Administrator for day-to-day work. Help Desk Operator, Policy and Profile Manager, Endpoint Security Manager, or a custom role with only the permissions needed. (E8: restrict administrative privileges)
+- **Scope every role assignment with scope groups and scope tags.** Only the groups an admin should manage; never `Add all users` or `Add all devices`. Scope tags limit which policies, apps and devices each admin sees.
+- **Make Intune admin roles just-in-time (Privileged Identity Management, Entra ID P2 or Entra ID Governance).** PIM for the Intune Administrator role, or PIM for Groups with Intune RBAC assignments (group elevation can take up to 15 minutes). ML3 requires JIT. (E8: restrict administrative privileges)
+- **Require a second admin to approve high-impact changes (Multi Admin Approval).** Access policies for apps, scripts, device wipe, retire and delete, compliance policies, configuration policies and RBAC. Approvers must be in a security group directly assigned to an Intune role. Create the RBAC policy last: it can lock you out of the RBAC changes Multi Admin Approval needs.
+- **Require phishing-resistant MFA for every Intune admin (Microsoft Entra Conditional Access, Entra ID P1).** Admin sign-in policies: [Microsoft Entra ID](microsoft-entra-id.html). (E8: multi-factor authentication)
+- **Replace standing local admin rights with Endpoint Privilege Management (Microsoft 365 E5 from July 2026, or Intune Suite).** Approved files run elevated through a virtual account, not as local admin. Prefer user-confirmed or support-approved rules to broad automatic rules. `Elevate as current user` only when an app fails otherwise. (E8: restrict administrative privileges)
+:::
+
+## Hardening
+
+::: checklist
+- **Mark devices with no compliance policy as not compliant.** `Mark devices with no compliance policy assigned as` = `Not compliant` (the default, `Compliant`, lets unassessed devices through Conditional Access). Keep `Compliance status validity period (days)` short (default 30).
+- **Make compliance check boot integrity, encryption and Defender health.** Require `Require BitLocker`, `Require Secure Boot to be enabled on the device`, `Require code integrity`, `Firewall`, `Trusted Platform Module (TPM)`, `Antivirus`, `Microsoft Defender Antimalware`, `Real-time protection`. Block unpatched builds with `Valid operating system builds` or `Minimum OS version`. Exclude Cloud PCs from BitLocker (not supported).
+- **Feed Defender for Endpoint device risk into compliance.** `Require the device to be at or under the machine risk score` = `Clear` or `Low`.
+- **Require compliant devices for company data (Microsoft Entra Conditional Access, Entra ID P1).** Grant `Require device to be marked as compliant`. See [Microsoft Entra ID](microsoft-entra-id.html).
+- **Enrol corporate devices through Windows Autopilot as standard users.** Deployment profile `User account type` = `Standard` (`Administrator` puts the enrolling user in local Administrators). (E8: restrict administrative privileges)
+- **Block personally owned Windows devices from enrolling.** Device platform restriction. Autopilot, Group Policy, provisioning packages and device enrolment managers still work. Enrolment restrictions aren't a security boundary: rely on compliance and Conditional Access too.
+- **Deploy the Intune security baselines and resolve conflicts.** Windows, Microsoft 365 Apps for Enterprise, Edge and Defender for Endpoint baselines. Check against configuration profiles: the same setting can have different defaults in different baselines.
+:::
+
+## Monitoring
+
+::: checklist
+- **Review the Intune audit logs for admin actions and approvals.** Includes Multi Admin Approval requests and approvals. Investigate unexpected script deployments, app assignments, wipes and role changes.
+- **Quarterly: check who holds which Intune permissions.** Tenant administration > Roles > Monitor: `Admin permissions` and `Roles by permission`. (E8: restrict administrative privileges)
+- **Watch the compliance dashboard and Autopatch update reports.** Investigate devices not compliant, not up to date, or not reported within the validity period.
+- **Hide stale devices with device cleanup rules; clean up Entra ID separately.** `Remove devices that haven't checked in for this many days`: 30 to 270. Cleanup only hides Intune records.
+- **Review Endpoint Privilege Management elevation reports.** Unmanaged elevations show who still uses their own admin rights; tighten rules and remove the remaining local admins.
+:::
+
+::: sources
+**Sources:** [Role-based access control with Microsoft Intune](https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/overview) · [Use Multi Admin Approval in Intune](https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval) · [Device compliance policies in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/compliance/overview) · [Windows compliance settings in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-windows-settings) · [Learn about Intune security baselines for Windows devices](https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview) · [Overview of enrollment restrictions](https://learn.microsoft.com/en-us/intune/device-enrollment/restrictions) · [Configure Windows Autopilot profiles](https://learn.microsoft.com/en-us/autopilot/profiles) · [What is Windows Autopatch?](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/overview/windows-autopatch-overview) · [Hotpatch updates](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates) · [Endpoint Privilege Management overview](https://learn.microsoft.com/en-us/intune/epm/overview) · [Automatically hide devices with cleanup rules](https://learn.microsoft.com/en-us/intune/governance/configure-cleanup-rules) · [Overview of security concepts in Windows 365](https://learn.microsoft.com/en-us/windows-365/enterprise/security) · [Device updates (ASD's Blueprint for Secure Cloud)](https://blueprint.asd.gov.au/design/platform/client/device-updates/) · [Device enrolment (ASD's Blueprint for Secure Cloud)](https://blueprint.asd.gov.au/design/platform/client/device-enrolment/)
+:::

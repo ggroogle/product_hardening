@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Email gateway | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Secure Email Gateway (formerly ESA) and Secure Email and Web Manager (formerly SMA), hardware or virtual. Microsoft 365 mail: add or replace with Secure Email Threat Defense.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Email gateway</nav><h1>Email gateway</h1></div>
+
+<p>Secure Email Gateway (formerly ESA) and Secure Email and Web Manager (formerly SMA), hardware or virtual. Microsoft 365 mail: add or replace with <a href="add-ons-cisco.html#email-threat-defense">Secure Email Threat Defense</a>.</p>
+<div class="warning">
+<p><strong>Actively exploited.</strong> Three gateway flaws exploited Sep–Dec 2026, all on CISA KEV: two give unauthenticated root and need an AsyncOS upgrade, the third needs an Anti-Spam engine update; apply both. Dec 2025: a flaw exploited through internet-exposed spam quarantine also hit Secure Email and Web Manager. Fixed releases: <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Upgrade AsyncOS to the fixed release on every gateway.</strong> No fixed release on your train: move to one that has it. <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</li>
+<li id="patch-c2"><strong>Update the Anti-Spam engine to the fixed release.</strong> <code>antispamupdate ironport|multiscan force</code>; no reboot. Separate from the AsyncOS fix; you need both.</li>
+<li id="patch-c3"><strong>Run Cisco’s compromise checks on every gateway.</strong> Each exploited-flaw advisory lists the log searches.</li>
+<li id="patch-c4"><strong>Patch Secure Email and Web Manager too.</strong> It has its own fixes in Cisco’s hardening releases.</li>
+<li id="patch-c5"><strong>Replace x90 hardware (C190, C390, C690, M190, M390, M690).</strong> Support ended 30 September 2025; no fixes for the 2026 flaws. <a href="https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/eos-eol-notice-c51-742450.html" rel="noopener noreferrer">End-of-life notice</a>.</li>
+<li id="patch-c6"><strong>Back up the config off the appliance after every change.</strong> <code>System Administration &gt; Configuration File</code>.</li>
+</ul>
+</div>
+<h2 id="management-access">Management access</h2>
+<div class="checklist">
+<ul>
+<li id="management-access-c1"><strong>Separate mail and management interfaces.</strong> Management on its own interface and network.</li>
+<li id="management-access-c2"><strong>Keep the admin portal and spam quarantine off the internet.</strong></li>
+<li id="management-access-c3"><strong>HTTPS and SSH only for management; disable HTTP and FTP.</strong> Check every interface, not just management.</li>
+<li id="management-access-c4"><strong>SAML 2.0 SSO with MFA (Cisco Duo).</strong> Duo as the identity provider.</li>
+<li id="management-access-c5"><strong>Change the default admin password; one named account per admin.</strong></li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Put the gateway behind a filtering firewall.</strong> Only trusted hosts reach anything other than mail delivery.</li>
+<li id="hardening-c2"><strong>Verify SPF, DKIM and DMARC on inbound mail.</strong></li>
+<li id="hardening-c3"><strong>Restrict relaying to your own domains and hosts.</strong></li>
+<li id="hardening-c4"><strong>Enable file analysis and outbreak filters.</strong></li>
+<li id="hardening-c5"><strong>Throttle low- and no-reputation senders.</strong> <code>Mail Policies &gt; HAT Overview</code>: <code>SUSPECTLIST</code> sender group to the <code>THROTTLED</code> policy. Default <code>UNKNOWNLIST</code> uses <code>ACCEPTED</code>, not <code>THROTTLED</code>.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Mail and audit logs to an external SIEM (Splunk).</strong> On-box logs can be altered by an attacker with root.</li>
+<li id="monitoring-c2"><strong>Alert on admin logins and config changes.</strong> Investigate any change not matched to a planned task.</li>
+<li id="monitoring-c3"><strong>Alert on quarantine releases and new content filters.</strong> Attackers use both to pass malicious mail.</li>
+<li id="monitoring-c4"><strong>Retain logs long enough to investigate.</strong> Attacks are often found weeks later.</li>
+<li id="monitoring-c5"><strong>Quarterly: review admin accounts and mail policy exceptions.</strong></li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-inj-2bLVGmhX" rel="noopener noreferrer">Cisco advisory cisco-sa-esa-inj-2bLVGmhX</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-afw-zqYJkjxp" rel="noopener noreferrer">Cisco advisory cisco-sa-esa-afw-zqYJkjxp</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW" rel="noopener noreferrer">Cisco advisory cisco-sa-esa-code-inj-8zUTerfW</a> · <a href="https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hardening-esa-dfCrfXkm.html" rel="noopener noreferrer">Secure Email Gateway and Secure Email and Web Manager Security Hardening Release (cisco-sa-hardening-esa-dfCrfXkm)</a> · Hardening recommendations in <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sma-attack-N9bf4" rel="noopener noreferrer">Cisco advisory cisco-sa-sma-attack-N9bf4</a> · <a href="https://cisco.com/c/en/us/support/docs/security/cloud-email-security/210890-Configuration-Best-Practices-for-CES-ESA.html" rel="noopener noreferrer">Configuration Best Practices for CES/ESA (TechNote 210890)</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

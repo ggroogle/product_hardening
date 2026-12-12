@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Meraki organisations | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Organisation-wide: admin sign-in, Dashboard API, MX/MR/MS. Apply to every organisation.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=networking">Networking</a> <span aria-hidden="true">›</span> <a href="index.html?practice=networking&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Meraki organisations</nav><h1>Meraki organisations</h1></div>
+
+<p>Organisation-wide: admin sign-in, Dashboard API, MX/MR/MS. Apply to every organisation.</p>
+<h2 id="dashboard-access">Dashboard access</h2>
+<div class="checklist">
+<ul>
+<li id="dashboard-access-c1"><strong>SAML SSO with MFA (Cisco Duo).</strong></li>
+<li id="dashboard-access-c2"><strong>Local admins: force 2FA, account lockout and idle timeout.</strong> Only idle timeout applies to SAML admins; enforce MFA in your IdP.</li>
+<li id="dashboard-access-c3"><strong>Local admins: restrict logins to your IP ranges.</strong> Doesn’t apply to SAML admins.</li>
+<li id="dashboard-access-c4"><strong>Two or more full organisation admins on a domain you control.</strong></li>
+<li id="dashboard-access-c5"><strong>Partners: scoped access, removed when the work ends.</strong></li>
+</ul>
+</div>
+<h2 id="api">API</h2>
+<div class="checklist">
+<ul>
+<li id="api-c1"><strong>API unused: issue no keys and revoke any that exist.</strong> The API is on by default, with no documented way to disable it.</li>
+<li id="api-c2"><strong>Issue keys from service accounts, not personal accounts.</strong></li>
+<li id="api-c3"><strong>Restrict API access to known IP ranges.</strong> Organisation settings: “Limit Dashboard API access to these IP ranges”. OAuth integrations bypass it.</li>
+<li id="api-c4"><strong>Vault and rotate keys.</strong> Keys never expire; max two per admin.</li>
+<li id="api-c5"><strong>Quarterly: review OAuth integrations and webhooks.</strong> Minimum scopes only.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Schedule firmware upgrades on every network.</strong></li>
+<li id="hardening-c2"><strong>MX: turn on intrusion prevention and malware protection.</strong> Needs Advanced Security or Secure SD-WAN Plus.</li>
+<li id="hardening-c3"><strong>WPA3-Enterprise (802.1X, Cisco ISE) on corporate SSIDs.</strong></li>
+<li id="hardening-c4"><strong>802.1X on MS switch ports (Cisco ISE).</strong></li>
+<li id="hardening-c5"><strong>Disable local status pages or set a strong password.</strong> Network-wide &gt; General. Required for networks created after 1 Aug 2025.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Review the Dashboard change log.</strong></li>
+<li id="monitoring-c2"><strong>Event log and syslog to a central platform (Splunk).</strong></li>
+<li id="monitoring-c3"><strong>Alert on new admins and SAML or login setting changes.</strong></li>
+<li id="monitoring-c4"><strong>Alert on rogue APs and offline devices.</strong></li>
+<li id="monitoring-c5"><strong>Quarterly: review admins, roles and scope.</strong></li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Menu/Organization_Settings" rel="noopener noreferrer">Organization Settings</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Managing_Dashboard_Access/Managing_Dashboard_Administrators_and_Permissions" rel="noopener noreferrer">Dashboard Administrators and Permissions</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Cisco_Meraki_Large_Scale_Design_Best_Practice" rel="noopener noreferrer">Large Scale Design Best Practice</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

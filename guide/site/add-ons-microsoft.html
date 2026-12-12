@@ -7,10 +7,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Microsoft licensing and add-ons | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Which Microsoft licences unlock the security controls in the Microsoft checklists, how Microsoft Sentinel is billed, how to track progress with Secure Score, and how to secure the security tools themselves.">
-<link rel="stylesheet" href="assets/style.css?v=dabfe458ef">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
-<body class="page">
+<body class="page page--reference">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header__inner">
@@ -27,16 +27,9 @@
 </header>
 
 <div class="layout">
-  <nav class="sidebar" aria-label="Guide contents">
-    <details class="sidebar__menu" open>
-      <summary>Contents</summary>
-      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html" aria-current="page">Microsoft licensing</a><ul class="nav-sub"><li><a href="#licensing">Capabilities and minimum licences</a></li><li><a href="#entra-id-p1-p2">Microsoft Entra ID P1 and P2</a></li><li><a href="#defender-plans">Microsoft Defender plans</a></li><li><a href="#sentinel">Microsoft Sentinel</a></li><li><a href="#purview">Microsoft Purview</a></li><li><a href="#secure-score">Track progress with Secure Score</a></li><li><a href="#secure-the-tools">Secure the security tools</a></li></ul></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
-    </details>
-  </nav>
-
   <main id="main" class="content">
-    <div class="page-head"><p class="eyebrow">Reference · Microsoft</p><h1>Microsoft licensing and add-ons</h1><p class="lede">Which Microsoft licences unlock the security controls in the Microsoft checklists, how Microsoft Sentinel is billed, how to track progress with Secure Score, and how to secure the security tools themselves.</p></div>
-<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#licensing">Capabilities and minimum licences</a></li><li><a href="#entra-id-p1-p2">Microsoft Entra ID P1 and P2</a></li><li><a href="#defender-plans">Microsoft Defender plans</a></li><li><a href="#sentinel">Microsoft Sentinel</a></li><li><a href="#purview">Microsoft Purview</a></li><li><a href="#secure-score">Track progress with Secure Score</a></li><li><a href="#secure-the-tools">Secure the security tools</a></li></ul></nav>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> Microsoft licensing and add-ons</nav><h1>Microsoft licensing and add-ons</h1><p class="lede">Which Microsoft licences unlock the security controls in the Microsoft checklists, how Microsoft Sentinel is billed, how to track progress with Secure Score, and how to secure the security tools themselves.</p></div>
+<nav class="jump" aria-label="On this page"><ul><li><a href="#licensing">Capabilities and minimum licences</a></li><li><a href="#entra-id-p1-p2">Microsoft Entra ID P1 and P2</a></li><li><a href="#defender-plans">Microsoft Defender plans</a></li><li><a href="#sentinel">Microsoft Sentinel</a></li><li><a href="#purview">Microsoft Purview</a></li><li><a href="#secure-score">Track progress with Secure Score</a></li><li><a href="#secure-the-tools">Secure the security tools</a></li></ul></nav>
 <p>The Microsoft checklists in this guide are written control-first. Each one states the control, then the product and the licence that delivers it, for example “(Microsoft Entra Conditional Access, Entra ID P1)”. This page explains those licences in one place, so you can see which controls you already own and which need an add-on.</p>
 <div class="note">
 <p><strong>Microsoft licensing changes often.</strong> This page reflects Microsoft’s published licensing as at 12 December 2026, including the Microsoft 365 E3 and E5 changes of July 2026 (new prices from 1 July 2026, with the new features rolled out by 1 August 2026). Confirm what your agreement includes with Microsoft or your licensing partner before you buy or remove anything.</p>
@@ -265,9 +258,6 @@
 <p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access" rel="noopener noreferrer">Manage emergency access admin accounts</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/roles" rel="noopener noreferrer">Roles and permissions in the Microsoft Sentinel platform</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites" rel="noopener noreferrer">Microsoft Entra Connect: Prerequisites and hardware</a> · <a href="https://learn.microsoft.com/en-us/entra/fundamentals/licensing" rel="noopener noreferrer">Microsoft Entra licensing</a></p>
 </div>
 
-    <nav class="pager" aria-label="Previous and next">
-      <a class="prev" href="add-ons-cisco.html"><small>Previous</small>Cisco security add-ons</a><a class="next" href="add-ons-paloalto.html"><small>Next</small>Palo Alto subscriptions</a>
-    </nav>
   </main>
 </div>
 
@@ -277,6 +267,5 @@
     <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
   </div>
 </footer>
-<script src="assets/site.js?v=4196cb8784"></script>
 </body>
 </html>

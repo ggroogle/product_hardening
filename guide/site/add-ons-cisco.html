@@ -7,10 +7,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cisco security add-ons | Data#3 Security Hardening Guides</title>
 <meta name="description" content="What each Cisco security product adds to the hardening checklists, where it applies, and how to secure the tools themselves.">
-<link rel="stylesheet" href="assets/style.css?v=dabfe458ef">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
-<body class="page">
+<body class="page page--reference">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header__inner">
@@ -27,16 +27,9 @@
 </header>
 
 <div class="layout">
-  <nav class="sidebar" aria-label="Guide contents">
-    <details class="sidebar__menu" open>
-      <summary>Contents</summary>
-      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html" aria-current="page">Cisco security add-ons</a><ul class="nav-sub"><li><a href="#duo">Cisco Duo</a></li><li><a href="#ise">Cisco ISE</a></li><li><a href="#splunk">Splunk</a></li><li><a href="#live-protect">Cisco Live Protect</a></li><li><a href="#backup-assure">Backup Assure (third-party)</a></li><li><a href="#secure-network-analytics">Cisco Secure Network Analytics</a></li><li><a href="#secure-workload">Cisco Secure Workload</a></li><li><a href="#hypershield">Cisco Hypershield</a></li><li><a href="#secure-access">Cisco Secure Access</a></li><li><a href="#email-threat-defense">Cisco Secure Email Threat Defense</a></li><li><a href="#xdr">Cisco XDR</a></li><li><a href="#pro-pack">Webex Pro Pack for Control Hub</a></li><li><a href="#extended-security-pack">Webex Extended Security Pack</a></li><li><a href="#secure-the-tools">Secure the security tools</a></li></ul></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
-    </details>
-  </nav>
-
   <main id="main" class="content">
-    <div class="page-head"><p class="eyebrow">Data#3 Security Hardening Guides</p><h1>Cisco security add-ons</h1><p class="lede">What each Cisco security product adds to the hardening checklists, where it applies, and how to secure the tools themselves.</p></div>
-<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#duo">Cisco Duo</a></li><li><a href="#ise">Cisco ISE</a></li><li><a href="#splunk">Splunk</a></li><li><a href="#live-protect">Cisco Live Protect</a></li><li><a href="#backup-assure">Backup Assure (third-party)</a></li><li><a href="#secure-network-analytics">Cisco Secure Network Analytics</a></li><li><a href="#secure-workload">Cisco Secure Workload</a></li><li><a href="#hypershield">Cisco Hypershield</a></li><li><a href="#secure-access">Cisco Secure Access</a></li><li><a href="#email-threat-defense">Cisco Secure Email Threat Defense</a></li><li><a href="#xdr">Cisco XDR</a></li><li><a href="#pro-pack">Webex Pro Pack for Control Hub</a></li><li><a href="#extended-security-pack">Webex Extended Security Pack</a></li><li><a href="#secure-the-tools">Secure the security tools</a></li></ul></nav>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> Cisco security add-ons</nav><h1>Cisco security add-ons</h1><p class="lede">What each Cisco security product adds to the hardening checklists, where it applies, and how to secure the tools themselves.</p></div>
+<nav class="jump" aria-label="On this page"><ul><li><a href="#duo">Cisco Duo</a></li><li><a href="#ise">Cisco ISE</a></li><li><a href="#splunk">Splunk</a></li><li><a href="#live-protect">Cisco Live Protect</a></li><li><a href="#backup-assure">Backup Assure (third-party)</a></li><li><a href="#secure-network-analytics">Cisco Secure Network Analytics</a></li><li><a href="#secure-workload">Cisco Secure Workload</a></li><li><a href="#hypershield">Cisco Hypershield</a></li><li><a href="#secure-access">Cisco Secure Access</a></li><li><a href="#email-threat-defense">Cisco Secure Email Threat Defense</a></li><li><a href="#xdr">Cisco XDR</a></li><li><a href="#pro-pack">Webex Pro Pack for Control Hub</a></li><li><a href="#extended-security-pack">Webex Extended Security Pack</a></li><li><a href="#secure-the-tools">Secure the security tools</a></li></ul></nav>
 <p>The checklists in this guide are written control-first: “require MFA for every admin login”, then the product that delivers it in brackets. This page explains those products in one place. Most of them protect more than one architecture: a single Duo, ISE or Splunk deployment covers your network, data centre, security appliances and collaboration services together.</p>
 <div class="table-wrap"><table>
 <colgroup>
@@ -215,9 +208,6 @@
 </ul>
 </div>
 
-    <nav class="pager" aria-label="Previous and next">
-      <a class="prev" href="end-user-computing-microsoft.html"><small>Previous</small>End User Computing: Microsoft</a><a class="next" href="add-ons-microsoft.html"><small>Next</small>Microsoft licensing</a>
-    </nav>
   </main>
 </div>
 
@@ -227,6 +217,5 @@
     <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
   </div>
 </footer>
-<script src="assets/site.js?v=4196cb8784"></script>
 </body>
 </html>

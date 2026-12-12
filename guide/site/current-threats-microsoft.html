@@ -7,10 +7,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Current threats: Microsoft | Data#3 Security Hardening Guides</title>
 <meta name="description" content="The Microsoft vulnerabilities being exploited now, the security updates that fix them, and the Microsoft products that have reached or are nearing end of support.">
-<link rel="stylesheet" href="assets/style.css?v=dabfe458ef">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
-<body class="page">
+<body class="page page--reference">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header__inner">
@@ -27,16 +27,9 @@
 </header>
 
 <div class="layout">
-  <nav class="sidebar" aria-label="Guide contents">
-    <details class="sidebar__menu" open>
-      <summary>Contents</summary>
-      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html" aria-current="page">Current threats: Microsoft</a><ul class="nav-sub"><li><a href="#cybersecurity">Cybersecurity</a></li><li><a href="#hybrid-cloud">Hybrid cloud</a></li><li><a href="#collaboration">Collaboration</a></li><li><a href="#end-user-computing">End-user computing</a></li></ul></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
-    </details>
-  </nav>
-
   <main id="main" class="content">
-    <div class="page-head"><p class="eyebrow">As at 12 December 2026</p><h1>Current threats: Microsoft</h1><p class="lede">The Microsoft vulnerabilities being exploited now, the security updates that fix them, and the Microsoft products that have reached or are nearing end of support.</p></div>
-<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#cybersecurity">Cybersecurity</a></li><li><a href="#hybrid-cloud">Hybrid cloud</a></li><li><a href="#collaboration">Collaboration</a></li><li><a href="#end-user-computing">End-user computing</a></li></ul></nav>
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> Current threats: Microsoft</nav><h1>Current threats: Microsoft</h1><p class="lede">The Microsoft vulnerabilities being exploited now, the security updates that fix them, and the Microsoft products that have reached or are nearing end of support.</p></div>
+<nav class="jump" aria-label="On this page"><ul><li><a href="#cybersecurity">Cybersecurity</a></li><li><a href="#hybrid-cloud">Hybrid cloud</a></li><li><a href="#collaboration">Collaboration</a></li><li><a href="#end-user-computing">End-user computing</a></li></ul></nav>
 <p>The Microsoft checklists in this guide tell you to “install the latest security update”. This page lists the updates that matter most right now. It covers Microsoft vulnerabilities added to the CISA <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">Known Exploited Vulnerabilities catalogue</a> (KEV) between June 2025 and December 2026, critical alerts from ASD’s ACSC, and Microsoft products that have reached end of support.</p>
 <p>On-premises server products get the most detail: Exchange Server, SharePoint Server, Windows Server roles, AD FS and SQL Server. Microsoft fixes exploited Windows vulnerabilities in most monthly releases, so those are grouped by month under <a href="#end-user-computing">End-user computing</a>.</p>
 <div class="note">
@@ -689,9 +682,6 @@
 <p><strong>Sources:</strong> <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities catalogue</a> · <a href="https://msrc.microsoft.com/update-guide" rel="noopener noreferrer">Microsoft Security Update Guide</a> · <a href="https://www.cyber.gov.au/alert/critical-vulnerability-in-microsoft-net-framework" rel="noopener noreferrer">ASD’s ACSC: Critical vulnerability in Microsoft .NET Framework</a> · <a href="https://www.cyber.gov.au/alert/further-critical-vulnerabilities-in-microsoft-web-applications" rel="noopener noreferrer">ASD’s ACSC: Further critical vulnerabilities in Microsoft web applications</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025" rel="noopener noreferrer">Ending Support in 2025</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026" rel="noopener noreferrer">Ending Support in 2026</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027" rel="noopener noreferrer">Ending Support in 2027</a> · <a href="https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates" rel="noopener noreferrer">Extended Security Updates for Windows 10</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/reminder-exchange-2016-and-2019-esu-program-ends-in-october-2026/4539033" rel="noopener noreferrer">Reminder: Exchange 2016 and 2019 ESU program ends in October 2026</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal" rel="noopener noreferrer">Microsoft Sentinel in the Microsoft Defender portal</a></p>
 </div>
 
-    <nav class="pager" aria-label="Previous and next">
-      <a class="prev" href="current-threats-cisco.html"><small>Previous</small>Current threats: Cisco</a><a class="next" href="current-threats-paloalto.html"><small>Next</small>Current threats: Palo Alto</a>
-    </nav>
   </main>
 </div>
 
@@ -701,6 +691,5 @@
     <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
   </div>
 </footer>
-<script src="assets/site.js?v=4196cb8784"></script>
 </body>
 </html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Microsoft Teams | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Teams admin center settings and policies, Teams Phone calling restrictions and Teams Rooms; follows the CISA SCuBA baseline. Organisers can change meeting policy defaults in Meeting options: enforce sensitive settings with templates or labels.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Teams</nav><h1>Microsoft Teams</h1></div>
+
+<p>Teams admin center settings and policies, Teams Phone calling restrictions and Teams Rooms; follows the CISA SCuBA baseline. Organisers can change meeting policy defaults in <strong>Meeting options</strong>: enforce sensitive settings with templates or labels.</p>
+<h2 id="external-access">External access</h2>
+<div class="checklist">
+<ul>
+<li id="external-access-c1"><strong>Allow external access only for domains you work with.</strong> <strong>Users &gt; External access</strong> &gt; <strong>Teams and Skype for Business users in external organizations</strong> &gt; <strong>Allow only specific external domains</strong> (SCuBA MS.TEAMS.2.1). Default allows every external domain.</li>
+<li id="external-access-c2"><strong>Stop unmanaged Teams accounts contacting your users.</strong> Turn off <strong>People in my organization can communicate with unmanaged Teams accounts</strong> (<code>Set-CsTenantFederationConfiguration -AllowTeamsConsumer $false</code>), or at least clear <strong>External users with Teams accounts not managed by an organization can contact users in my organization</strong> (<code>-AllowTeamsConsumerInbound $false</code>) (SCuBA MS.TEAMS.2.2 and 2.3).</li>
+<li id="external-access-c3"><strong>Keep federation with Teams trial-only tenants blocked.</strong> <code>ExternalAccessWithTrialTenants</code> defaults to <code>Blocked</code>; reset with <code>Set-CsTenantFederationConfiguration -ExternalAccessWithTrialTenants Blocked</code>.</li>
+<li id="external-access-c4"><strong>Review guests regularly (Microsoft Entra access reviews, Entra ID P2 or Entra ID Governance).</strong> Teams guests are Microsoft Entra B2B accounts: apply Conditional Access and MFA, limit inviting with the Guest Inviter role, schedule recurring access reviews.</li>
+<li id="external-access-c5"><strong>Turn off anonymous meeting join if you don’t need it.</strong> <strong>Meetings &gt; Meeting settings</strong> &gt; <strong>Anonymous users can join a meeting</strong> Off. While on, people from blocked domains can still join anonymously.</li>
+</ul>
+</div>
+<h2 id="admin-access-and-apps">Admin access and apps</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-and-apps-c1"><strong>Make Teams admin roles eligible, not permanent (Microsoft Entra Privileged Identity Management, Entra ID P2).</strong> Teams Administrator, not Global Administrator, for Teams admin center work. (E8: restrict administrative privileges)</li>
+<li id="admin-access-and-apps-c2"><strong>Block third-party and custom apps unless approved.</strong> <strong>Manage apps &gt; Org-wide app settings</strong>: turn off <strong>Third-party apps</strong> and, for custom apps, <strong>Let users install and use available apps by default</strong> (SCuBA MS.TEAMS.5.2 and 5.3). Make approved apps available to named users or groups with app centric management.</li>
+<li id="admin-access-and-apps-c3"><strong>Check an app’s certification before you allow it.</strong> App <strong>Security and Compliance</strong> tab: Microsoft 365 certification and publisher attestation.</li>
+<li id="admin-access-and-apps-c4"><strong>Turn off channel email unless you need it.</strong> <strong>Users can send emails to a channel email address</strong> Off (SCuBA MS.TEAMS.4.1).</li>
+</ul>
+</div>
+<h2 id="meetings-and-calling">Meetings and calling</h2>
+<div class="checklist">
+<ul>
+<li id="meetings-and-calling-c1"><strong>Don’t let anonymous users or dial-in callers start meetings.</strong> <strong>Anonymous users and dial-in callers can start a meeting</strong> Off (default; SCuBA MS.TEAMS.1.2).</li>
+<li id="meetings-and-calling-c2"><strong>Make external and anonymous participants wait in the lobby.</strong> <strong>Who can bypass the lobby</strong> = <strong>People in my org</strong>; <strong>People dialing in can bypass the lobby</strong> Off (SCuBA MS.TEAMS.1.3 to 1.5). Sensitive meetings: <strong>Only organizers and co-organizers</strong>, enforced with a meeting template or sensitivity label (Teams Premium).</li>
+<li id="meetings-and-calling-c3"><strong>Stop external participants controlling shared screens.</strong> <strong>External participants can give or request control</strong> Off (SCuBA MS.TEAMS.1.1).</li>
+<li id="meetings-and-calling-c4"><strong>Restrict PSTN calls and meeting dial-out to domestic numbers by default (Teams Phone).</strong> Both allow international by default. <code>Grant-CsDialoutPolicy -PolicyName DialoutCPCandPSTNDomestic -Global</code>; grant international calling only to users who need it.</li>
+</ul>
+</div>
+<h2 id="teams-rooms">Teams Rooms</h2>
+<div class="checklist">
+<ul>
+<li id="teams-rooms-c1"><strong>Protect each Teams Rooms resource account with Conditional Access and Intune compliance (Entra ID P1).</strong> No interactive MFA: use Microsoft’s supported Conditional Access and compliance policies. Prefer cloud-only resource accounts. See <a href="microsoft-intune.html">Intune</a>.</li>
+<li id="teams-rooms-c2"><strong>Change the default Admin password on every Teams Rooms on Windows device.</strong> Manage it with Windows LAPS. Don’t give the local Skype account admin rights or change its settings, or the room won’t sign in.</li>
+<li id="teams-rooms-c3"><strong>Change the local admin password on Teams Android devices (Teams admin center configuration profile).</strong> Manage their firmware updates there too.</li>
+<li id="teams-rooms-c4"><strong>Put Teams Rooms devices in an isolated segment with direct internet access.</strong> No internal LAN access needed. Wired where possible.</li>
+<li id="teams-rooms-c5"><strong>Leave Microsoft Defender on; onboard rooms to Defender for Endpoint (Teams Rooms Pro).</strong> Reporting only: no protection rules that change device configuration. Let Teams Rooms install Windows updates itself overnight.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Review the PSTN usage report for unexpected international calls.</strong> <strong>Analytics &amp; reports &gt; Usage reports</strong>. Calling Plan records show domestic or international, destination and charge; export CSV to your SIEM.</li>
+<li id="monitoring-c2"><strong>Search the audit log for external access, meeting and app setting changes (Microsoft Purview Audit).</strong> A loosened setting can signal a compromised admin account.</li>
+<li id="monitoring-c3"><strong>Let your security team block malicious external domains (Defender for Office 365 Plan 1 or Plan 2).</strong> <strong>Allow my security team to manage blocked domains</strong> (public preview; <code>Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation Enabled</code>): Security Administrators block Teams domains from the Tenant Allow/Block List.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/teams.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Teams</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener noreferrer">Manage external meetings and chat with people and organizations using Microsoft identities</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/guest-access" rel="noopener noreferrer">Guest access in Microsoft Teams</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/who-can-bypass-meeting-lobby" rel="noopener noreferrer">Manage lobby options in Microsoft Teams</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/manage-apps" rel="noopener noreferrer">Manage your apps in the Microsoft Teams admin center</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/outbound-calling-restriction-policies" rel="noopener noreferrer">Outbound call restrictions - Audio Conferencing &amp; PSTN calls</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/security" rel="noopener noreferrer">Microsoft Teams Rooms on Windows and Teams Android device security</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/pstn-usage-report" rel="noopener noreferrer">Microsoft Teams PSTN usage report</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

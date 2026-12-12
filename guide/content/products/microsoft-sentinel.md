@@ -1,0 +1,56 @@
+---
+title: Microsoft Sentinel
+vendor: microsoft
+practice: security
+order: 27
+---
+
+Microsoft's SIEM. It holds sensitive operational data and runs your detections: harden workspace access as carefully as its log sources.
+
+::: warning
+**Sentinel in the Azure portal ends 31 March 2027; after that it's Defender portal only.** Azure portal pages already redirect. No extra cost and logs stay in your Log Analytics workspace, but alert correlation, automation rules and some APIs change: test the move now.
+:::
+
+## Patch
+
+::: checklist
+- **Onboard every Sentinel workspace to the Defender portal before 31 March 2027.** Choose a primary workspace: only it receives Defender XDR alerts, and only its alerts are correlated with Defender data.
+- **Rewrite automation rules that break after onboarding.** Rules that use incident title or description, or filter on incident provider. Use analytics rule names and tags instead.
+- **Keep Content hub solutions updated.** They deliver connectors, analytics rules and parsers; review changed rules.
+- **Collect Windows events with the Windows Security Events via AMA connector.** Many built-in rules query its `SecurityEvent` table.
+:::
+
+## Admin access
+
+::: checklist
+- **Assign Sentinel roles at the resource group, by job.** Analysts **Microsoft Sentinel Responder**, engineers **Microsoft Sentinel Contributor**, playbook runners **Microsoft Sentinel Playbook Operator**. Roles are cumulative. (E8: restrict administrative privileges)
+- **Remove broad Azure Owner, Contributor and Log Analytics roles from the workspace.** They grant Sentinel data and settings outside the Sentinel roles, and the Defender portal still honours them.
+- **Restrict who can change retention or delete tables.** Needs **Log Analytics Contributor**-level rights; justified need only (ASD). (E8: event logs are protected from unauthorised modification and deletion)
+- **Limit sensitive tables with resource-context or table-level RBAC.** `IdentityInfo` loses table-level RBAC after the move to the Defender portal: check who can query it.
+- **Lock down the playbook resource group.** Any automation rule can run any playbook in a resource group Sentinel's service account can reach.
+:::
+
+## Hardening
+
+::: checklist
+- **Connect the Microsoft Defender XDR connector and turn off Microsoft incident creation rules.** Avoids duplicate incidents. Enabled automatically when you onboard to the Defender portal.
+- **Connect the free Microsoft sources first.** Azure Activity, Microsoft 365 (Exchange, SharePoint and Teams audit logs), Defender and Entra ID Protection alerts. Entra ID sign-in and audit logs are paid but essential.
+- **Collect the Common Windows security event set from domain controllers and key servers.** **Common** keeps a full user audit trail; **Minimal** drops events such as sign-outs. (E8: privileged access events are centrally logged)
+- **Turn on analytics rules for every connected source.** Install each source's Content hub solution and enable its rules. In the Defender portal, Defender's correlation engine replaces Fusion.
+- **Set retention long enough for late discoveries.** Analytics-tier retention is free up to 90 days; extend total retention in the data lake (up to 12 years). ASD: some incidents take up to 18 months to discover.
+- **Keep detection data in the Analytics tier.** Moving a table to the Data Lake tier stops analytics rules, custom detections and hunting on it.
+:::
+
+## Monitoring
+
+::: checklist
+- **Turn on Sentinel auditing and health monitoring.** `SentinelHealth` (free), `SentinelAudit` (billable); query with `_SentinelHealth()` and `_SentinelAudit()`.
+- **Alert when a data connector goes quiet.** Scheduled analytics rule on `SentinelHealth` or `Usage` per critical source; table insights only displays data.
+- **Alert on analytics rule changes.** `SentinelAudit` shows who changed or disabled a rule, and when.
+- **Turn on UEBA.** ASD recommends considering it to find attackers using built-in admin tools (living off the land).
+- **Act on SOC optimization recommendations.** Missing data, unused tables, detection gaps against threats you're exposed to.
+:::
+
+::: sources
+**Sources:** [Microsoft Sentinel in the Microsoft Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal) · [Transition your Microsoft Sentinel environment to the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender) · [Roles and permissions in the Microsoft Sentinel platform](https://learn.microsoft.com/en-us/azure/sentinel/roles) · [Manage tables, tiers, and retention in Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/manage-table-tiers-retention) · [Auditing and health monitoring in Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/health-audit) · [Plan costs and understand pricing and billing](https://learn.microsoft.com/en-us/azure/sentinel/billing) · [Windows security event sets that can be sent to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/windows-security-event-id-reference) · [ASD Best practices for event logging and threat detection](https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection)
+:::

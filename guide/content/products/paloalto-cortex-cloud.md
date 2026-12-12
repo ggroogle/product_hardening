@@ -1,0 +1,53 @@
+---
+title: Cortex Cloud (formerly Prisma Cloud)
+vendor: paloalto
+practice: security
+order: 33
+---
+
+Cortex Cloud (Prisma Cloud rebuilt on the Cortex platform): posture management (CSPM, CIEM, DSPM and more), application security and runtime security, with the Cortex XDR/XSIAM SOC tools. Sold as Cortex Cloud Posture Management and Cortex Cloud Runtime Security; posture also comes as Cortex XDR add-ons and in Cortex XSIAM Premium. Applies wherever you onboard cloud accounts into Cortex.
+
+## Patch
+
+::: checklist
+- **Plan and date your move from Prisma Cloud.** Link tenants (both run in parallel during the move), copy supported global, CSPM, CWP and application security config, convert migrated custom rules to XQL, migrate Cortex CLI workflows. Self-paced: set a target date and track it.
+- **Replace legacy XDR Automation rules.** Tenants migrated from Prisma Cloud keep a legacy XDR Automation menu; move the logic to `Investigation & Response > Automation > Automation Rules`.
+- **Keep licensed capacity above your workload count.** Usage = 90-day average of protected workloads. Check `Settings > Cortex License` so new accounts and clusters aren't left unprotected.
+- **Turn on Auto Upgrade for the Kubernetes Connector.** Keeps the connector and its capabilities current. Keep Cortex XDR agents on cloud VMs supported ([Cortex XDR checklist](paloalto-cortex-xdr.html)). (E8: patch applications)
+:::
+
+## Admin access
+
+::: checklist
+- **SSO with MFA for every user (SAML 2.0 identity provider).** Map IdP groups to Cortex Cloud user groups and roles; MFA and conditional access in the IdP; one backup Customer Support Portal account with 2FA. (E8: multi-factor authentication)
+- **Narrowest predefined or custom role.** Predefined include Viewer, Developer, AppSec Admin, CLI Read Only Role, Security Admin. Account Admin and Instance Administrator for a few named people. (E8: restrict administrative privileges)
+- **Scope teams to their asset groups (Scope-Based Access Control).** Users see compliance profiles, assessment results and reports only for their scope. Assign scopes before turning it on.
+- **Restrict console and API access to approved IP ranges.** `Settings > Configurations > General > Security Settings`: approved IP ranges, session expiry 1 to 24 hours, inactivity logout.
+- **API keys: Advanced security level, least-privilege role, expiry.** `Settings > Configurations > Integrations > API Keys`. The predefined CLI Role has Credentials = None, so pipeline keys with it can't read the credential store.
+- **Limit who can edit playbooks and automation rules.** Automated actions run as the system, ignoring the creator's scope. Creating rules needs Scripts and Playbooks permissions with Edit Public Playbooks: grant sparingly.
+:::
+
+## Hardening
+
+::: checklist
+- **Onboard at organisation scope.** AWS organisations or OUs; Azure management groups or tenants. New accounts are covered automatically. Review the generated CloudFormation, ARM or Terraform template before running it.
+- **Onboard read-only unless you need remediation.** Base AWS role uses AWS-managed read-only policies such as `ReadOnlyAccess` and `SecurityAudit`. Write-capable capabilities such as Automation are opt-in: enable only where Cortex should act.
+- **No static cloud keys for Cortex.** Discovery and scanning use AWS STS `AssumeRole` with an `sts:ExternalId` condition; audit logs use OIDC federation. Don't create IAM users or access keys.
+- **Collect audit logs for every onboarded account.** Optional at onboarding, but cloud detection and response and analytics need them to see activity, not just config.
+- **Assess accounts against the Essential Eight or ISM.** Standards catalog: ACSC Essential Eight (Levels 1 to 3), ISM (2026 and Latest), APRA CPS 234, AESCSF. `Posture Management > Compliance > Assessment Profiles`: pick an asset group, schedule an emailed report. Covers cloud config only, not a full Essential Eight maturity assessment.
+- **Protect workloads with the Cortex XDR agent (Cortex Cloud Runtime Security).** Cloud Optimized agent type (low footprint) on Linux VMs and Kubernetes nodes, or Standard for full Cortex XDR agent capabilities. Standard: XDR Agent Tampering Protection on in the Linux Agent Settings profile, and a strong uninstall password.
+:::
+
+## Monitoring
+
+::: checklist
+- **Sync issues to Jira or ServiceNow.** Install the content pack, add an instance, create a sync profile, add an automation rule that creates tickets. Only the first matching automation rule runs: order carefully.
+- **Forward issues and management audit logs to your SIEM.** `Settings > Configurations > General > Notifications > Add Forwarding Configuration`. Issues: Splunk, syslog, Amazon S3, Amazon SQS, AWS Security Hub, webhook. Audit logs: syslog or email. Filter by severity or issue domain.
+- **Act on connector health warnings.** Missing or revoked permissions show on the connector dashboard; a broken connector is a blind spot.
+- **Monthly: review compliance results and drift.** Compliance Overview dashboard and assessment results; assign owners to failing controls; keep scheduled reports as audit evidence.
+- **Review management audit logs for policy, role and API key changes.** Audit logs kept 365 days; ingested data 31 days; cases and issues 186 days unless you buy a retention add-on. (E8: restrict administrative privileges)
+:::
+
+::: sources
+**Sources:** [What is Cortex Cloud?](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/get-started/what-is-cortex-cloud) · [Palo Alto Networks introduces Cortex Cloud](https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security) · [Upgrade from Prisma Cloud to Cortex Cloud](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/upgrade-from-prisma-cloud-to-cortex-cloud) · [Understand license plans](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/get-started/understand-license-plans) · [Access control and authentication](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/insights-and-tips-cortex-cloud/data-and-platform-administration/access-control-and-authentication) · [Manage API keys](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/manage-api-keys) · [Onboard Amazon Web Services](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/cloud-service-provider-csp-onboarding/amazon-web-services-cloud-onboarding/onboard-amazon-web-services) · [AWS security model and authentication](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/cloud-service-provider-csp-onboarding/amazon-web-services-cloud-onboarding/aws-security-model-and-authentication) · [Amazon Web Services (AWS) provider permissions](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/cloud-service-provider-csp-onboarding/amazon-web-services-cloud-onboarding/amazon-web-services-aws-provider-permissions) · [Standards catalog](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/compliance/monitor-and-track-compliance-adherence/choose-compliance-standards-from-the-compliance-catalog/standards-catalog) · [Use an assessment profile to run compliance checks on your assets](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/compliance/monitor-and-track-compliance-adherence/use-an-assessment-profile-to-run-compliance-checks-on-your-assets) · [Install and manage endpoints](https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/endpoint-security/install-and-manage-endpoints) · [Onboard the Kubernetes Connector](https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/deployment-steps-and-checklist/onboard-the-kubernetes-connector) · [Issue syncing](https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/investigate-issues/issue-syncing) · [Create an automation rule](https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/automation/create-an-automation-rule) · [Configure notification forwarding](https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/post-deployment-steps/set-up-your-environment/data-and-log-forwarding/forward-logs-and-data-from-cortex-cloud-to-external-services/configure-notification-forwarding) · [Audit logs](https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/insights-and-tips-cortex-cloud/data-and-platform-administration/audit-logs)
+:::

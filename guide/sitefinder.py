@@ -1,9 +1,9 @@
 """Practice / vendor finder and search index for the hardening guides site.
 
 build.py calls:
-  page_facets(slug, nav_group)      -> (practice_key, vendor_key) for a page
   number_controls(body_html)        -> body with an id on every checklist item
-  index_page(page)                  -> search entries for one built page
+  index_product(page)               -> search entries for one product page
+  index_page(page)                  -> search entries for a reference or glossary page
   finder_html(pages, entries)       -> the home page finder (with a no-JS fallback list)
   write_index(entries, path)        -> assets/search-index.js
 """
@@ -26,16 +26,8 @@ PRACTICE_ROWS = [
     ]),
 ]
 PRACTICE_LABEL = {k: l for _, _, items in PRACTICE_ROWS for k, l in items}
-NAV_GROUP_TO_PRACTICE = {
-    "Networking": "networking",
-    "Hybrid Cloud": "hybrid-cloud",
-    "Cybersecurity": "security",
-    "Collaboration": "collaboration",
-    "End User Computing": "euc",
-}
 VENDORS = [("cisco", "Cisco"), ("microsoft", "Microsoft"), ("paloalto", "Palo Alto Networks")]
 VENDOR_LABEL = dict(VENDORS)
-SKIP_SECTIONS = {"at-a-glance", "add-ons"}
 
 
 def strip_tags(s):
@@ -44,11 +36,6 @@ def strip_tags(s):
 
 def clip(s, n=240):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
-
-
-def page_facets(slug, nav_group):
-    vendor = next((v for v, _ in VENDORS if v in slug), "")
-    return NAV_GROUP_TO_PRACTICE.get(nav_group, ""), vendor
 
 
 def number_controls(body):
@@ -80,25 +67,26 @@ def _sections(body):
     return chunks
 
 
+def index_product(p):
+    """One 'guide' entry for the product, plus one entry per checklist control."""
+    base = dict(p=p["practice"], v=p["vendor"])
+    n = len(re.findall(r'<li id="[^"]+-c\d+"', p["body"]))
+    entries = [dict(base, t="guide", ti=p["title"], s=clip(p["summary"]), u=p["file"], g="", n=n)]
+    for sid, stitle, chunk in _sections(p["body"]):
+        for lid, li in re.findall(r'<li id="([\w-]+-c\d+)">(.*?)</li>', chunk, flags=re.S):
+            strong = re.match(r"\s*(?:<p>)?\s*<strong>(.*?)</strong>(.*)", li, flags=re.S)
+            title = strip_tags(strong.group(1)) if strong else clip(strip_tags(li), 120)
+            rest = strip_tags(strong.group(2)) if strong else ""
+            where = f'{p["title"]} › {stitle}' if stitle else p["title"]
+            entries.append(dict(base, t="control", ti=title, s=clip(rest), u=f'{p["file"]}#{lid}', g=where))
+    return entries
+
+
 def index_page(p):
     """Search entries for a page. p has slug, file, title, short, practice, vendor, body, kind."""
     entries = []
     base = dict(p=p["practice"], v=p["vendor"])
-    if p["kind"] == "checklist":
-        for sid, stitle, chunk in _sections(p["body"]):
-            if not sid or sid in SKIP_SECTIONS:
-                continue
-            intro = re.search(r"<p>(.*?)</p>", chunk, flags=re.S)
-            n = len(re.findall(r'<li id="' + re.escape(sid) + r'-c\d+"', chunk))
-            entries.append(dict(base, t="guide", ti=stitle, s=clip(strip_tags(intro.group(1))) if intro else "",
-                                u=f'{p["file"]}#{sid}', g=p["title"], n=n))
-            for lid, li in re.findall(r'<li id="(' + re.escape(sid) + r'-c\d+)">(.*?)</li>', chunk, flags=re.S):
-                strong = re.match(r"\s*(?:<p>)?\s*<strong>(.*?)</strong>(.*)", li, flags=re.S)
-                title = strip_tags(strong.group(1)) if strong else clip(strip_tags(li), 120)
-                rest = strip_tags(strong.group(2)) if strong else ""
-                entries.append(dict(base, t="control", ti=title, s=clip(rest), u=f'{p["file"]}#{lid}',
-                                    g=f'{p["short"]} › {stitle}'))
-    elif p["kind"] == "glossary":
+    if p["kind"] == "glossary":
         for row in re.findall(r"<tr>(.*?)</tr>", p["body"], flags=re.S):
             cells = re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S)
             if len(cells) >= 2:
@@ -126,7 +114,7 @@ def write_index(entries, path):
     path.write_text("window.SEARCH_INDEX=" + data + ";\n", encoding="utf-8")
 
 
-def finder_html(entries, threat_pages):
+def finder_html(entries):
     """The home page finder. The guide list is rendered statically so it works without JavaScript."""
     guides = [e for e in entries if e["t"] == "guide"]
     esc = html.escape
@@ -151,7 +139,6 @@ def finder_html(entries, threat_pages):
         chips.append(f'<button type="button" class="chip" data-vendor="{key}" aria-pressed="false">{esc(label)}'
                      f' <span class="chip__count" data-vcount="{key}">{count(vendor=key)}</span></button>')
 
-    threats = " · ".join(f'<a href="{f}" data-threat-vendor="{v}">{esc(VENDOR_LABEL[v])}</a>' for v, f in threat_pages)
 
     # Static (no-JS) list: guides grouped by practice, then vendor
     static = []
@@ -164,8 +151,16 @@ def finder_html(entries, threat_pages):
             for g in gs:
                 static.append(f'<a class="guide-card" href="{g["u"]}"><span class="badge badge--{g["v"]}">{esc(VENDOR_LABEL.get(g["v"], ""))}</span>'
                               f'<span class="guide-card__title">{esc(g["ti"])}</span>'
-                              f'<span class="guide-card__meta">{g["n"]} controls · {esc(g["g"])}</span></a>')
+                              f'<span class="guide-card__meta">{g["n"]} controls</span></a>')
             static.append("</div></section>")
+    refs = [e for e in entries if e["t"] == "page"]
+    if refs:
+        static.append('<section class="result-group"><h2 class="result-group__title">Reference</h2><div class="guide-grid">')
+        for r in refs:
+            badge = f'<span class="badge badge--{r["v"]}">{esc(VENDOR_LABEL[r["v"]])}</span>' if r["v"] else ""
+            static.append(f'<a class="guide-card guide-card--ref" href="{r["u"]}">{badge}'
+                          f'<span class="guide-card__title">{esc(r["ti"])}</span></a>')
+        static.append("</div></section>")
 
     total_controls = sum(1 for e in entries if e["t"] == "control")
     return f'''
@@ -181,7 +176,6 @@ def finder_html(entries, threat_pages):
       <label class="visually-hidden" for="q">Search the guides</label>
       <input id="q" name="q" type="search" autocomplete="off" placeholder="Search {total_controls:,} controls, guides and advisories, e.g. GlobalProtect, LAPS, CVE-2024-3400">
     </form>
-    <p class="finder__threats"><strong>Current threats:</strong> <span class="finder__threat-links">{threats}</span></p>
   </div>
   <p class="finder__status" id="finder-status" aria-live="polite"></p>
   <div class="finder__results" id="finder-results">{"".join(static)}</div>

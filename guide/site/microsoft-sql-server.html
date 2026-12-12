@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>SQL Server | Data#3 Security Hardening Guides</title>
+<meta name="description" content="SQL Server on Windows: on premises, on Azure VMs, or connected through Azure Arc. Harden the OS first with Windows Server.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> SQL Server</nav><h1>SQL Server</h1></div>
+
+<p>SQL Server on Windows: on premises, on Azure VMs, or connected through Azure Arc. Harden the OS first with <a href="microsoft-windows-server.html">Windows Server</a>.</p>
+<div class="warning">
+<p><strong>SQL Server 2016 is out of support.</strong> Extended support ended 14 Jul 2026; security updates need ESU. SQL Server 2017 ends 12 Oct 2027.</p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Move off SQL Server 2016 and earlier, or cover them with ESUs.</strong> 2016 ESUs run to Jul 2029; the final 2014 ESU year ends 12 Jul 2027. ESUs ship only for vulnerabilities rated Critical.</li>
+<li id="patch-c2"><strong>Upgrade SQL Server 2017 before 12 Oct 2027.</strong> CU31 was the last CU; now security updates and on-demand fixes only.</li>
+<li id="patch-c3"><strong>Track end-of-support dates.</strong> 2019: mainstream ended 28 Feb 2025, supported to 8 Jan 2030. 2022: 11 Jan 2033. 2025: 6 Jan 2036.</li>
+<li id="patch-c4"><strong>Install the latest CU, or the latest security update for your baseline, within one month.</strong> Microsoft recommends the latest CU; security updates ship as GDRs through Microsoft Update. See <a href="current-threats-microsoft.html#hybrid-cloud">Current threats</a>. (E8: patch applications)</li>
+<li id="patch-c5"><strong>Back up databases and TDE certificates out of reach of everyday admin accounts.</strong> A common admin account can’t delete them; keep the TDE certificate and private key with them; test restores. (E8: regular backups)</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Use Windows authentication wherever possible.</strong> The default. Mixed mode only for apps that need it, with <code>Enforce password policy</code> (<code>CHECK_POLICY = ON</code>) on every SQL login.</li>
+<li id="admin-access-c2"><strong>Keep the <code>sa</code> login disabled.</strong> <code>ALTER LOGIN sa DISABLE;</code> (setup disables it in Windows Authentication mode). Enable only if an app requires it, never with a blank or weak password; a uniquely named sysadmin login is safer.</li>
+<li id="admin-access-c3"><strong>Grant access through AD groups and least-privilege roles.</strong> Map AD groups to minimum-permission roles. Treat <code>securityadmin</code> and <code>CONTROL SERVER</code> as <code>sysadmin</code>. 2022+: <code>##MS_</code> roles such as <code>##MS_LoginManager##</code> and <code>##MS_ServerStateReader##</code>. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c4"><strong>Run SQL Server services as group managed service accounts.</strong> Windows rotates the password automatically, without restarting services.</li>
+<li id="admin-access-c5"><strong>Separate DBA duties; require MFA for server sign-in.</strong> Limit DBAs’ OS sign-in, changes to error and audit logs, and software installs. MFA on any account that can RDP to the server.</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Encrypt every connection (Force Strict Encryption, SQL Server 2022+).</strong> TDS 8.0, supports TLS 1.3; clients need current drivers, <code>Encrypt=Strict</code> and a validated server certificate. Earlier versions: <code>Force Encryption</code> = Yes and <code>Extended Protection</code> = Required in SQL Server Configuration Manager.</li>
+<li id="hardening-c2"><strong>Test strict encryption with SQL Server 2025 features before enforcing.</strong> 2025 extends TDS 8.0 to SQL Server Agent, availability groups, linked servers, replication and log shipping, with some breaking changes.</li>
+<li id="hardening-c3"><strong>Encrypt data at rest (Transparent Data Encryption).</strong> Covers data and log files, backups and <code>tempdb</code>; not FILESTREAM. Back up the certificate and private key immediately: without them you can’t restore.</li>
+<li id="hardening-c4"><strong>Protect the most sensitive columns (Always Encrypted).</strong> Decrypted only in the client; DBAs and attackers on the server see ciphertext. Prefer randomised encryption where queries allow.</li>
+<li id="hardening-c5"><strong>Keep <code>xp_cmdshell</code> disabled.</strong> Off on new installs. If a legacy app needs it, enable only for the task, then <code>EXEC sp_configure 'xp_cmdshell', 0; RECONFIGURE;</code> (advanced option: needs <code>show advanced options</code> = 1).</li>
+<li id="hardening-c6"><strong>Keep <code>clr strict security</code> on.</strong> <code>1</code> by default from 2017. Sign CLR assemblies with a certificate or asymmetric key instead of setting a database <code>TRUSTWORTHY ON</code>.</li>
+<li id="hardening-c7"><strong>Install only the features and tools you need.</strong> No SSMS or admin utilities on the server; no Windows roles and features SQL Server doesn’t use.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Audit at the server level (SQL Server Audit).</strong> A server audit covers every database. Audit tables and columns with sensitive data; TDE changes log under <code>DATABASE_OBJECT_CHANGE_GROUP</code>.</li>
+<li id="monitoring-c2"><strong>Scan for misconfigurations and threats (Microsoft Defender for SQL Servers on Machines).</strong> SQL Server 2012+ on Azure VMs and, through Azure Arc, on premises. Allow outbound HTTPS to <code>*.&lt;region&gt;.arcdataservices.com</code>.</li>
+<li id="monitoring-c3"><strong>Label sensitive columns (SQL Data Discovery and Classification).</strong> Drives what to encrypt and audit.</li>
+<li id="monitoring-c4"><strong>Send SQL audit and Windows security logs to your SIEM (Microsoft Sentinel).</strong> Alert on new sysadmin members, <code>sa</code> sign-ins and audit changes. (E8: restrict administrative privileges)</li>
+<li id="monitoring-c5"><strong>Quarterly: review sysadmin and other privileged logins.</strong> Remove those no longer needed.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016" rel="noopener noreferrer">SQL Server 2016 - Microsoft Lifecycle</a> · <a href="https://learn.microsoft.com/en-us/troubleshoot/sql/releases/servicing-models-sql-server" rel="noopener noreferrer">Servicing Models for SQL Server</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/sql-server-security-best-practices" rel="noopener noreferrer">SQL Server Security Best Practices</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/choose-an-authentication-mode" rel="noopener noreferrer">Choose an Authentication Mode</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/server-level-roles" rel="noopener noreferrer">Server-Level Roles</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/networking/tds-8" rel="noopener noreferrer">TDS 8.0</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/transparent-data-encryption" rel="noopener noreferrer">Transparent Data Encryption (TDE)</a> · <a href="https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/xp-cmdshell-server-configuration-option" rel="noopener noreferrer">Server Configuration: xp_cmdshell</a> · <a href="https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/clr-strict-security" rel="noopener noreferrer">Server Configuration: clr strict security</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-sql-usage" rel="noopener noreferrer">Enable Microsoft Defender for SQL Servers on Machines</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

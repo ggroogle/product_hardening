@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Windows 11 | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Windows 11 Enterprise and Education workstations (the scope of ASD’s Windows 11 guide); most controls also apply to Pro, and Enterprise-only controls (Credential Guard, hotpatch) say so. Also apply to Azure Virtual Desktop session hosts and Windows 365 Cloud PCs.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=euc">End User Computing</a> <span aria-hidden="true">›</span> <a href="index.html?practice=euc&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Windows 11</nav><h1>Windows 11</h1></div>
+
+<p>Windows 11 Enterprise and Education workstations (the scope of ASD’s Windows 11 guide); most controls also apply to Pro, and Enterprise-only controls (Credential Guard, hotpatch) say so. Also apply to Azure Virtual Desktop session hosts and Windows 365 Cloud PCs.</p>
+<div class="warning">
+<p><strong>Windows 10 is out of support (14 Oct 2025).</strong> Security updates only through paid ESU: needs 22H2, up to three years, free for Windows 10 VMs in Windows 365 and Azure Virtual Desktop. Office 2016 and 2019 ended 14 Oct 2025; Office LTSC 2021 ended Oct 2026.</p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Run a Windows 11 version that still receives updates.</strong> 24H2 Home and Pro: ended. 24H2 Enterprise and Education: 12 Oct 2027. 25H2 Enterprise: 10 Oct 2028. 26H2 Enterprise: 9 Oct 2029. ASD recommends the latest version; ML3 requires the latest or previous release. (E8: patch operating systems)</li>
+<li id="patch-c2"><strong>Replace Windows 10 devices, or enrol them in ESU as a short bridge.</strong> ASD requires unsupported operating systems replaced from ML1. (E8: patch operating systems)</li>
+<li id="patch-c3"><strong>Apply Windows security updates within Essential Eight timeframes.</strong> One month. ML3: 48 hours if Microsoft rates it critical or a working exploit exists, and the same rules for drivers and firmware. Latest exploited: <a href="current-threats-microsoft.html#end-user-computing">Current threats</a>. (E8: patch operating systems)</li>
+<li id="patch-c4"><strong>Move every device to the 2023 Secure Boot certificates.</strong> Update both DB and KEK; OEM firmware updates where needed. 2011 Microsoft KEK and UEFI CA expired Jun 2026; Windows Production PCA 2011 on 19 Oct 2026. Devices without the 2023 certificates still start but miss new early-boot protections.</li>
+<li id="patch-c5"><strong>Keep Microsoft 365 Apps on Monthly Enterprise Channel or Current Channel.</strong> From Version 2606 (Jul 2026), Semi-Annual Enterprise Channel gets the same updates as Monthly Enterprise Channel. Each Monthly Enterprise Channel version is supported three months. Office updates within two weeks; ML3: 48 hours for critical or exploited. (E8: patch applications)</li>
+<li id="patch-c6"><strong>Remove Office 2016, Office 2019 and other unsupported Office versions.</strong> ML1 requires removing unsupported office suites, browsers, email clients and PDF software. ASD recommends Microsoft 365 Apps. (E8: patch applications)</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Remove local admin rights from everyday user accounts.</strong> Admins get a separate privileged account with no email or web access (ASD guide; E8 from ML1). Elevation: <a href="microsoft-intune.html">Endpoint Privilege Management</a>. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c2"><strong>Rotate every local admin password (Windows LAPS).</strong> Back up to Entra ID or Active Directory; <code>Enable password encryption</code>; ASD values <code>Password Length</code> 30, <code>Password Age (Days)</code> 365. Legacy Microsoft LAPS deprecated from 23H2; newer versions block its installer. Meets the ML2 managed local admin credentials requirement. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c3"><strong>Block local accounts from network sign-in.</strong> <code>Apply UAC restrictions to local accounts on network logons</code> (MS Security Guide templates, Security Compliance Toolkit).</li>
+<li id="admin-access-c4"><strong>Make every elevation prompt ask for credentials on the secure desktop.</strong> <code>User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode</code> = <code>Prompt for credentials on the secure desktop</code>; standard-user prompt = <code>Automatically deny elevation requests</code>.</li>
+<li id="admin-access-c5"><strong>Test Administrator protection before your baseline turns it on.</strong> Available (off) from the August 2026 update; Windows 11 security baselines enable it from the October 2026 security update. Not for Cloud PCs, Azure Virtual Desktop session hosts, devices that need Hyper-V, or devices managed with Windows LAPS: keep LAPS devices on <code>Legacy Admin Approval Mode</code> until Microsoft removes that limit.</li>
+<li id="admin-access-c6"><strong>Turn on Credential Guard, LSA protection and memory integrity with UEFI lock (Credential Guard: Windows Enterprise E3 or E5).</strong> On by default without UEFI lock on supported 22H2+ Enterprise. ASD: <code>Turn On Virtualization Based Security</code> with Credential Guard and code integrity <code>Enabled with UEFI lock</code>; <code>Configure LSASS to run as a protected process</code> = <code>Enabled with UEFI Lock</code>; disable WDigest. ML3 requirements, with Remote Credential Guard. (E8: restrict administrative privileges)</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Apply the Microsoft security baselines and ASD’s hardening guides together.</strong> Windows 11, Microsoft 365 Apps and Edge baselines (Security Compliance Toolkit or Intune). Browsers, Office and PDF software at ML2: the most restrictive of ASD and vendor guidance wins. (E8: user application hardening)</li>
+<li id="hardening-c2"><strong>Encrypt OS, fixed and removable drives (BitLocker with TPM).</strong> Escrow recovery keys to Entra ID or AD first: <code>Do not enable BitLocker until recovery information is stored</code>. ASD accepts the XTS-AES 128-bit default. Kernel DMA Protection: <code>Enumeration policy for external devices incompatible with Kernel DMA Protection</code> = <code>Block All</code>.</li>
+<li id="hardening-c3"><strong>Require UEFI Secure Boot, TPM 2.0 and Measured Boot on every workstation.</strong> ASD lists Secure Boot and Measured Boot as high priority; its Windows Hello for Business settings exclude TPM 1.2.</li>
+<li id="hardening-c4"><strong>Enforce application control (App Control for Business).</strong> Smart App Control switches off within 48 hours on enterprise-managed devices unless a user turns it on. Start from the Smart App Control example policy; Intune as managed installer for line-of-business apps; audit mode first. Add the <a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/applications-that-can-bypass-appcontrol" rel="noopener noreferrer">Applications that can bypass App Control</a> rules (ML2) and the vulnerable driver blocklist (ML3). Review rulesets at least yearly. (E8: application control)</li>
+<li id="hardening-c5"><strong>Block Office macros for users without a business need (Microsoft 365 Apps for enterprise; not Microsoft 365 Apps for business).</strong> <code>VBA Macro Notification Settings</code> = <code>Disable all without notification</code>; turn on <code>Block macros from running in Office files from the Internet</code> and <code>Turn off trusted documents</code>; <code>Macro Runtime Scan Scope</code> = <code>Enable for all documents</code>. Macro users: <code>Disable all except digitally signed macros</code> (trusted publisher you control) plus <code>Only trust VBA macros that use V3 signatures</code>. (E8: restrict Microsoft Office macros)</li>
+<li id="hardening-c6"><strong>Block Office and PDF readers from starting child processes and writing executables.</strong> ASD’s Office and Adobe Reader ASR rules, including <code>Block Win32 API calls from Office macros</code>; deploy per <a href="microsoft-defender-endpoint.html">Defender for Endpoint</a>. Prevent OLE package activation in Excel, PowerPoint and Word (<code>PackagerPrompt</code> = 2). (E8: user application hardening, restrict Microsoft Office macros)</li>
+<li id="hardening-c7"><strong>Run PowerShell in Constrained Language Mode, signed scripts only.</strong> An App Control policy puts interactive PowerShell into Constrained Language Mode. <code>Turn on Script Execution</code> = <code>Allow only signed scripts</code>. Windows PowerShell 2.0 removed from 24H2 from August 2025. Disable .NET Framework 3.5. (E8 ML3: user application hardening)</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Turn on PowerShell module logging, script block logging and transcription.</strong> <code>Turn on Module Logging</code> (module names <code>*</code>), <code>Turn on PowerShell Script Block Logging</code>, <code>Turn on PowerShell Transcription</code>; collect centrally. (E8 ML2: user application hardening)</li>
+<li id="monitoring-c2"><strong>Log command lines in process creation events.</strong> <code>Include command line in process creation events</code>. Send workstation event logs to a central platform such as <a href="microsoft-sentinel.html">Microsoft Sentinel</a>, out of attackers’ reach to change or delete. (E8 ML2: user application hardening)</li>
+<li id="monitoring-c3"><strong>Centrally log allowed and blocked application control events.</strong> <code>Microsoft-Windows-CodeIntegrity/Operational</code>. ML2: centrally logged and protected from change. (E8: application control)</li>
+<li id="monitoring-c4"><strong>Onboard every workstation to Defender for Endpoint and scan for missing patches.</strong> ML1: weekly for office suites, browsers, email clients, PDF software and security products; fortnightly for operating systems. See <a href="microsoft-defender-endpoint.html">Defender for Endpoint</a>. (E8: patch applications, patch operating systems)</li>
+<li id="monitoring-c5"><strong>Check VBS, Credential Guard and memory integrity are actually running.</strong> <code>Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard</code> or <code>msinfo32</code>. Configured isn’t running (e.g. an incompatible driver).</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/system-hardening/hardening-microsoft-windows-11-workstations" rel="noopener noreferrer">Hardening Microsoft Windows 11 workstations (ASD, September 2025)</a> · <a href="https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/system-hardening/hardening-microsoft-365-office-2021-office-2019-and-office-2016" rel="noopener noreferrer">Hardening Microsoft 365, Office 2021, Office 2019 and Office 2016 (ASD)</a> · <a href="https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/system-hardening/restricting-microsoft-office-macros" rel="noopener noreferrer">Restricting Microsoft Office macros (ASD)</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model (ASD)</a> · <a href="https://blueprint.asd.gov.au/design/endpoints/windows/security/windows-hardening/" rel="noopener noreferrer">Windows hardening (ASD’s Blueprint for Secure Cloud)</a> · <a href="https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information" rel="noopener noreferrer">Windows 11 release information</a> · <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines" rel="noopener noreferrer">Security baselines guide</a> · <a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol" rel="noopener noreferrer">App Control for Business</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" rel="noopener noreferrer">Windows LAPS overview</a> · <a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/" rel="noopener noreferrer">Credential Guard</a> · <a href="https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked" rel="noopener noreferrer">Macros from the internet are blocked by default in Office</a> · <a href="https://support.microsoft.com/help/5062710" rel="noopener noreferrer">Windows Secure Boot certificate expiration and CA updates</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Microsoft Intune | Data#3 Security Hardening Guides</title>
+<meta name="description" content="The Intune tenant and the policies it pushes to Windows devices. Intune admins can run scripts, deploy apps and wipe every enrolled device: protect Intune like a domain controller. Device settings: Windows 11.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=euc">End User Computing</a> <span aria-hidden="true">›</span> <a href="index.html?practice=euc&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Intune</nav><h1>Microsoft Intune</h1></div>
+
+<p>The Intune tenant and the policies it pushes to Windows devices. Intune admins can run scripts, deploy apps and wipe every enrolled device: protect Intune like a domain controller. Device settings: <a href="microsoft-windows-11.html">Windows 11</a>.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Configure Windows update rings as ASD’s Blueprint does.</strong> General Availability Channel; allow Microsoft product updates; quality and feature deferrals 0 days; feature update uninstall period 10 days. (E8: patch operating systems)</li>
+<li id="patch-c2"><strong>Expedite quality updates for critical or actively exploited vulnerabilities.</strong> ASD’s Blueprint uses expedited updates for the 48-hour (ML3) timeframe. Which to expedite: <a href="current-threats-microsoft.html#end-user-computing">Current threats</a>. (E8: patch operating systems)</li>
+<li id="patch-c3"><strong>Use Windows Autopatch for Windows, Microsoft 365 Apps, Edge and Teams (Business Premium, E3 or higher, A3 or higher, or F3).</strong> Ring-based rollout; also manages driver and firmware updates, which ML3 requires. (E8: patch operating systems, patch applications)</li>
+<li id="patch-c4"><strong>Turn on hotpatch for eligible Windows 11 devices (Windows 11 Enterprise E3 or E5 and other eligible licences).</strong> Windows quality update policy: <code>When available, apply without restarting the device ("Hotpatch")</code> = <code>Allow</code>. Needs 24H2+ with VBS running. Still restarts for the quarterly baseline (Jan, Apr, Jul, Oct).</li>
+<li id="patch-c5"><strong>Move security baseline profiles to the latest version.</strong> Profiles on older versions go read-only when a new version ships. Current: Windows 26H2, Microsoft 365 Apps for Enterprise 2512, Edge 139. No preview baselines in production.</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Give admins built-in or custom Intune roles, not Global Administrator.</strong> Nor Intune Administrator for day-to-day work. Help Desk Operator, Policy and Profile Manager, Endpoint Security Manager, or a custom role with only the permissions needed. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c2"><strong>Scope every role assignment with scope groups and scope tags.</strong> Only the groups an admin should manage; never <code>Add all users</code> or <code>Add all devices</code>. Scope tags limit which policies, apps and devices each admin sees.</li>
+<li id="admin-access-c3"><strong>Make Intune admin roles just-in-time (Privileged Identity Management, Entra ID P2 or Entra ID Governance).</strong> PIM for the Intune Administrator role, or PIM for Groups with Intune RBAC assignments (group elevation can take up to 15 minutes). ML3 requires JIT. (E8: restrict administrative privileges)</li>
+<li id="admin-access-c4"><strong>Require a second admin to approve high-impact changes (Multi Admin Approval).</strong> Access policies for apps, scripts, device wipe, retire and delete, compliance policies, configuration policies and RBAC. Approvers must be in a security group directly assigned to an Intune role. Create the RBAC policy last: it can lock you out of the RBAC changes Multi Admin Approval needs.</li>
+<li id="admin-access-c5"><strong>Require phishing-resistant MFA for every Intune admin (Microsoft Entra Conditional Access, Entra ID P1).</strong> Admin sign-in policies: <a href="microsoft-entra-id.html">Microsoft Entra ID</a>. (E8: multi-factor authentication)</li>
+<li id="admin-access-c6"><strong>Replace standing local admin rights with Endpoint Privilege Management (Microsoft 365 E5 from July 2026, or Intune Suite).</strong> Approved files run elevated through a virtual account, not as local admin. Prefer user-confirmed or support-approved rules to broad automatic rules. <code>Elevate as current user</code> only when an app fails otherwise. (E8: restrict administrative privileges)</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Mark devices with no compliance policy as not compliant.</strong> <code>Mark devices with no compliance policy assigned as</code> = <code>Not compliant</code> (the default, <code>Compliant</code>, lets unassessed devices through Conditional Access). Keep <code>Compliance status validity period (days)</code> short (default 30).</li>
+<li id="hardening-c2"><strong>Make compliance check boot integrity, encryption and Defender health.</strong> Require <code>Require BitLocker</code>, <code>Require Secure Boot to be enabled on the device</code>, <code>Require code integrity</code>, <code>Firewall</code>, <code>Trusted Platform Module (TPM)</code>, <code>Antivirus</code>, <code>Microsoft Defender Antimalware</code>, <code>Real-time protection</code>. Block unpatched builds with <code>Valid operating system builds</code> or <code>Minimum OS version</code>. Exclude Cloud PCs from BitLocker (not supported).</li>
+<li id="hardening-c3"><strong>Feed Defender for Endpoint device risk into compliance.</strong> <code>Require the device to be at or under the machine risk score</code> = <code>Clear</code> or <code>Low</code>.</li>
+<li id="hardening-c4"><strong>Require compliant devices for company data (Microsoft Entra Conditional Access, Entra ID P1).</strong> Grant <code>Require device to be marked as compliant</code>. See <a href="microsoft-entra-id.html">Microsoft Entra ID</a>.</li>
+<li id="hardening-c5"><strong>Enrol corporate devices through Windows Autopilot as standard users.</strong> Deployment profile <code>User account type</code> = <code>Standard</code> (<code>Administrator</code> puts the enrolling user in local Administrators). (E8: restrict administrative privileges)</li>
+<li id="hardening-c6"><strong>Block personally owned Windows devices from enrolling.</strong> Device platform restriction. Autopilot, Group Policy, provisioning packages and device enrolment managers still work. Enrolment restrictions aren’t a security boundary: rely on compliance and Conditional Access too.</li>
+<li id="hardening-c7"><strong>Deploy the Intune security baselines and resolve conflicts.</strong> Windows, Microsoft 365 Apps for Enterprise, Edge and Defender for Endpoint baselines. Check against configuration profiles: the same setting can have different defaults in different baselines.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Review the Intune audit logs for admin actions and approvals.</strong> Includes Multi Admin Approval requests and approvals. Investigate unexpected script deployments, app assignments, wipes and role changes.</li>
+<li id="monitoring-c2"><strong>Quarterly: check who holds which Intune permissions.</strong> Tenant administration &gt; Roles &gt; Monitor: <code>Admin permissions</code> and <code>Roles by permission</code>. (E8: restrict administrative privileges)</li>
+<li id="monitoring-c3"><strong>Watch the compliance dashboard and Autopatch update reports.</strong> Investigate devices not compliant, not up to date, or not reported within the validity period.</li>
+<li id="monitoring-c4"><strong>Hide stale devices with device cleanup rules; clean up Entra ID separately.</strong> <code>Remove devices that haven't checked in for this many days</code>: 30 to 270. Cleanup only hides Intune records.</li>
+<li id="monitoring-c5"><strong>Review Endpoint Privilege Management elevation reports.</strong> Unmanaged elevations show who still uses their own admin rights; tighten rules and remove the remaining local admins.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/overview" rel="noopener noreferrer">Role-based access control with Microsoft Intune</a> · <a href="https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval" rel="noopener noreferrer">Use Multi Admin Approval in Intune</a> · <a href="https://learn.microsoft.com/en-us/intune/device-security/compliance/overview" rel="noopener noreferrer">Device compliance policies in Microsoft Intune</a> · <a href="https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-windows-settings" rel="noopener noreferrer">Windows compliance settings in Microsoft Intune</a> · <a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview" rel="noopener noreferrer">Learn about Intune security baselines for Windows devices</a> · <a href="https://learn.microsoft.com/en-us/intune/device-enrollment/restrictions" rel="noopener noreferrer">Overview of enrollment restrictions</a> · <a href="https://learn.microsoft.com/en-us/autopilot/profiles" rel="noopener noreferrer">Configure Windows Autopilot profiles</a> · <a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/overview/windows-autopatch-overview" rel="noopener noreferrer">What is Windows Autopatch?</a> · <a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates" rel="noopener noreferrer">Hotpatch updates</a> · <a href="https://learn.microsoft.com/en-us/intune/epm/overview" rel="noopener noreferrer">Endpoint Privilege Management overview</a> · <a href="https://learn.microsoft.com/en-us/intune/governance/configure-cleanup-rules" rel="noopener noreferrer">Automatically hide devices with cleanup rules</a> · <a href="https://learn.microsoft.com/en-us/windows-365/enterprise/security" rel="noopener noreferrer">Overview of security concepts in Windows 365</a> · <a href="https://blueprint.asd.gov.au/design/platform/client/device-updates/" rel="noopener noreferrer">Device updates (ASD’s Blueprint for Secure Cloud)</a> · <a href="https://blueprint.asd.gov.au/design/platform/client/device-enrolment/" rel="noopener noreferrer">Device enrolment (ASD’s Blueprint for Secure Cloud)</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

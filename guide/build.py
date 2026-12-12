@@ -3,7 +3,7 @@
 
 Usage:  python3 build.py
 Needs:  pandoc (https://pandoc.org) on PATH. No other dependencies.
-Input:  content/*.md (Markdown with a YAML front-matter block)
+Input:  content/products/*.md (one file per product) and content/*.md (home and reference pages)
 Output: site/ (upload the whole folder to any static web host)
 """
 import html
@@ -29,60 +29,33 @@ TEMPLATE = (ROOT / "template.html").read_text(encoding="utf-8")
 
 SITE_NAME = "Data#3 Security Hardening Guides"
 EDITION = "December 2026 edition"
+PRODUCTS = CONTENT / "products"
 
-# Sidebar, organised by Data#3 practice: (group label, [(page slug, nav label), ...])
-# Pages that don't exist yet are skipped, so the nav can be ahead of the content.
-NAV_GROUPS = [
-    ("Start here", [
-        ("index", "Home"),
-        ("current-threats-cisco", "Current threats: Cisco"),
-        ("current-threats-microsoft", "Current threats: Microsoft"),
-        ("current-threats-paloalto", "Current threats: Palo Alto"),
-    ]),
-    ("Networking", [
-        ("networking-cisco", "Cisco"),
-        ("networking-paloalto", "Palo Alto Networks"),
-    ]),
-    ("Hybrid Cloud", [
-        ("hybrid-cloud-cisco", "Cisco"),
-        ("hybrid-cloud-microsoft", "Microsoft"),
-    ]),
-    ("Cybersecurity", [
-        ("cybersecurity-cisco", "Cisco"),
-        ("cybersecurity-microsoft-identity", "Microsoft identity"),
-        ("cybersecurity-microsoft-secops", "Microsoft security operations"),
-        ("cybersecurity-paloalto", "Palo Alto network security"),
-        ("cybersecurity-paloalto-cortex", "Palo Alto Cortex"),
-    ]),
-    ("Collaboration", [
-        ("collaboration-cisco", "Cisco"),
-        ("collaboration-microsoft", "Microsoft"),
-    ]),
-    ("End User Computing", [
-        ("end-user-computing-microsoft", "Microsoft"),
-    ]),
-    ("Reference", [
-        ("add-ons-cisco", "Cisco security add-ons"),
-        ("add-ons-microsoft", "Microsoft licensing"),
-        ("add-ons-paloalto", "Palo Alto subscriptions"),
-        ("sources", "Sources"),
-        ("glossary", "Glossary"),
-    ]),
+# Pages that aren't products: (slug, label). Products come from content/products/*.md.
+REFERENCE_PAGES = [
+    ("index", "Home"),
+    ("current-threats-cisco", "Current threats: Cisco"),
+    ("current-threats-microsoft", "Current threats: Microsoft"),
+    ("current-threats-paloalto", "Current threats: Palo Alto"),
+    ("add-ons-cisco", "Cisco security add-ons"),
+    ("add-ons-microsoft", "Microsoft licensing"),
+    ("add-ons-paloalto", "Palo Alto subscriptions"),
+    ("sources", "Sources"),
+    ("glossary", "Glossary"),
 ]
-
 
 # Anything that could run script or load other content. Pages are built from Markdown only.
 UNSAFE_HTML = re.compile(
     r"<\s*(script|iframe|frame|object|embed|applet|form|input|button|link|meta|base|style|svg|math)\b"
     r"|\son[a-z]+\s*=|(?:href|src|action)\s*=\s*[\"']?\s*(?:javascript|vbscript|data):", re.I)
+LINK_RE = r"\[([^\]]+)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)"
 
 
 def parse_front_matter(text):
     meta = {}
     if text.startswith("---"):
         end = text.find("\n---", 3)
-        block = text[3:end]
-        for line in block.splitlines():
+        for line in text[3:end].splitlines():
             if ":" in line:
                 k, v = line.split(":", 1)
                 meta[k.strip()] = v.strip().strip('"').strip("'")
@@ -106,49 +79,60 @@ def pandoc(markdown):
 
 
 def strip_tags(s):
-    return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
 
 
-def collect_sources(nav_order, raw):
-    """Build Markdown listing every link in each page's ::: sources blocks, per page and section."""
+def render(name, markdown):
+    """Markdown to safe HTML fragment."""
+    body = pandoc(markdown)
+    # Cells holding several items separated by <br> become bullet lists
+    def cell_list(m):
+        parts = [x.strip() for x in re.split(r"<br\s*/?>", m.group(2)) if x.strip()]
+        if len(parts) < 2:
+            return m.group(0)
+        return m.group(1) + '<ul class="cell-list">' + "".join(f"<li>{x}</li>" for x in parts) + "</ul></td>"
+    body = re.sub(r"(<td[^>]*>)(.*?)</td>", cell_list, body, flags=re.S)
+    body = body.replace("<table", '<div class="table-wrap"><table').replace("</table>", "</table></div>")
+    body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" rel="noopener noreferrer"', body)
+    # Column widths as classes, not inline styles, so the CSP can forbid inline styles
+    body = re.sub(r'<col style="width: (\d+)%" />', r'<col class="w-\1">', body)
+    unsafe = UNSAFE_HTML.search(body)
+    if unsafe:
+        sys.exit(f"{name}: unsafe HTML in output ({unsafe.group(0)!r}). Content may only use Markdown and <br>.")
+    return body
+
+
+def sources_links(markdown):
+    links = []
+    for block in re.findall(r"(?ms)^::: sources\n(.*?)^:::", markdown):
+        links += [l for l in re.findall(LINK_RE, block) if l not in links]
+    return links
+
+
+def collect_sources(products, refs):
+    """Markdown listing every ::: sources link, per vendor and product, then reference pages."""
     out = []
-    for slug in nav_order:
-        if slug not in raw or slug in ("index", "sources", "glossary"):
+    for vendor, vlabel in sitefinder.VENDORS:
+        items = [p for p in products if p["vendor"] == vendor and p["sources"]]
+        if not items:
             continue
-        meta, text = raw[slug]
-        section, seen, blocks = None, set(), []
-        lines = text.splitlines()
-        i = 0
-        while i < len(lines):
-            line = lines[i]
-            m = re.match(r"^##\s+(.+?)\s*(\{#([\w-]+)\})?\s*$", line)
-            if m:
-                section = (m.group(1), m.group(3))
-            if line.strip().startswith("::: sources"):
-                j = i + 1
-                chunk = []
-                while j < len(lines) and not lines[j].strip().startswith(":::"):
-                    chunk.append(lines[j]); j += 1
-                links = re.findall(r"\[([^\]]+)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)", "\n".join(chunk))
-                links = [(t, u) for t, u in links if u not in seen]
-                seen.update(u for _, u in links)
-                if links:
-                    blocks.append((section, links))
-                i = j
-            i += 1
-        if not blocks:
-            continue
-        file = f"{slug}.html"
-        out.append(f"## {meta.get('title', slug)} {{#src-{slug}}}\n")
-        for sec, links in blocks:
-            if sec:
-                name, anchor = sec
-                target = f"{file}#{anchor}" if anchor else file
-                out.append(f"**[{name}]({target})**\n")
-            for t, u in links:
-                out.append(f"- [{t}]({u})")
-            out.append("")
+        out.append(f"## {vlabel} {{#src-{vendor}}}\n")
+        for p in items:
+            out.append(f"**[{p['title']}]({p['file']})**\n")
+            out += [f"- [{t}]({u})" for t, u in p["sources"]] + [""]
+    items = [r for r in refs if r["sources"]]
+    if items:
+        out.append("## Threats and licensing {#src-reference}\n")
+        for r in items:
+            out.append(f"**[{r['title']}]({r['file']})**\n")
+            out += [f"- [{t}]({u})" for t, u in r["sources"]] + [""]
     return "\n".join(out)
+
+
+def crumbs(*parts):
+    """parts: (label, href or None) pairs."""
+    items = [f'<a href="{h}">{html.escape(l)}</a>' if h else html.escape(l) for l, h in parts]
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + ' <span aria-hidden="true">›</span> '.join(items) + "</nav>"
 
 
 def main():
@@ -158,147 +142,110 @@ def main():
     if ver and tuple(int(x or 0) for x in ver.groups()) < PANDOC_MIN:
         print(f"  warning: pandoc {ver.group(0)} is older than {'.'.join(map(str, PANDOC_MIN))}; please upgrade", file=sys.stderr)
 
-    raw = {}
-    for md in sorted(CONTENT.glob("*.md")):
-        raw[md.stem] = parse_front_matter(md.read_text(encoding="utf-8"))
+    # ---- Products: one page each
+    products = []
+    for md in PRODUCTS.glob("*.md"):
+        meta, text = parse_front_matter(md.read_text(encoding="utf-8"))
+        for key in ("title", "vendor", "practice"):
+            if not meta.get(key):
+                sys.exit(f"{md.name}: front matter needs '{key}'")
+        if meta["vendor"] not in sitefinder.VENDOR_LABEL or meta["practice"] not in sitefinder.PRACTICE_LABEL:
+            sys.exit(f"{md.name}: unknown vendor or practice ({meta['vendor']}, {meta['practice']})")
+        body = sitefinder.number_controls(render(md.name, text))
+        first = re.search(r"<p>(.*?)</p>", body, flags=re.S)
+        products.append({
+            "kind": "product", "slug": md.stem, "file": f"{md.stem}.html", "title": meta["title"],
+            "vendor": meta["vendor"], "practice": meta["practice"], "order": int(meta.get("order", 999)),
+            "summary": strip_tags(first.group(1)) if first else "", "body": body,
+            "sources": sources_links(text),
+        })
+    products.sort(key=lambda p: (p["order"], p["title"]))
 
-    nav_order = [s for _, items in NAV_GROUPS for s, _ in items]
-    order = [s for s in nav_order if s in raw]
-    unlisted = sorted(s for s in raw if s not in nav_order)
-    if unlisted:
-        print(f"  not in navigation (not built): {', '.join(unlisted)}", file=sys.stderr)
+    # ---- Reference pages (home, threats, licensing, sources, glossary)
+    refs, raw = [], {}
+    for slug, label in REFERENCE_PAGES:
+        md = CONTENT / f"{slug}.md"
+        if not md.exists():
+            print(f"  missing page: {md.name}", file=sys.stderr)
+            continue
+        meta, text = raw[slug] = parse_front_matter(md.read_text(encoding="utf-8"))
+        refs.append({
+            "kind": "glossary" if slug == "glossary" else "reference" if slug.startswith(("current-threats", "add-ons")) else "",
+            "slug": slug, "label": label, "file": "index.html" if slug == "index" else f"{slug}.html",
+            "title": meta.get("title", label), "description": meta.get("description", ""),
+            "layout": meta.get("layout", ""), "toc": meta.get("toc", "true").lower() != "false",
+            "vendor": next((v for v, _ in sitefinder.VENDORS if v in slug), ""), "practice": "",
+            "sources": sources_links(text),
+        })
+    for r in refs:
+        text = raw[r["slug"]][1]
+        if "<!-- SOURCES -->" in text:
+            text = text.replace("<!-- SOURCES -->", collect_sources(products, refs))
+        r["body"] = render(f"{r['slug']}.md", text)
+        r["h2s"] = [(i, strip_tags(t)) for i, t in re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', r["body"], flags=re.S)]
 
-    pages = {}
-    for slug in order:
-        meta, body_md = raw[slug]
-        if "<!-- SOURCES -->" in body_md:
-            body_md = body_md.replace("<!-- SOURCES -->", collect_sources(nav_order, raw))
-        body = pandoc(body_md)
-        # Cells holding several controls separated by <br> become bullet lists
-        def cell_list(m):
-            parts = [x.strip() for x in re.split(r"<br\s*/?>", m.group(2)) if x.strip()]
-            if len(parts) < 2:
-                return m.group(0)
-            items = "".join(f"<li>{x}</li>" for x in parts)
-            return f'{m.group(1)}<ul class="cell-list">{items}</ul></td>'
-        body = re.sub(r"(<td[^>]*>)(.*?)</td>", cell_list, body, flags=re.S)
-        body = body.replace("<table", '<div class="table-wrap"><table').replace("</table>", "</table></div>")
-        body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" rel="noopener noreferrer"', body)
-        # Column widths as classes, not inline styles, so the CSP can forbid inline styles
-        body = re.sub(r'<col style="width: (\d+)%" />', r'<col class="w-\1">', body)
-        unsafe = UNSAFE_HTML.search(body)
-        if unsafe:
-            sys.exit(f"{slug}.md: unsafe HTML in output ({unsafe.group(0)!r}). Content may only use Markdown and <br>.")
-        group = next(g for g, items in NAV_GROUPS for s_, _ in items if s_ == slug)
-        practice, vendor = sitefinder.page_facets(slug, group)
-        if practice:
-            kind = "checklist"
-            body = sitefinder.number_controls(body)
-        elif slug == "glossary":
-            kind = "glossary"
-        elif slug.startswith(("current-threats", "add-ons")):
-            kind = "reference"
-        else:
-            kind = ""
-        h2s = re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', body, flags=re.S)
-        pages[slug] = {
-            "practice": practice, "vendor": vendor, "kind": kind,
-            "layout": meta.get("layout", ""),
-            "slug": slug,
-            "file": "index.html" if slug == "index" else f"{slug}.html",
-            "title": meta.get("title", slug),
-            "short": meta.get("short", meta.get("title", slug)),
-            "description": meta.get("description", ""),
-            "eyebrow": meta.get("eyebrow", ""),
-            "toc": meta.get("toc", "true").lower() != "false",
-            "body": body,
-            "h2s": [(i, strip_tags(t)) for i, t in h2s],
-        }
+    pages = products + refs
 
+    # ---- Output folder, assets, server configs
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ASSETS, OUT / "assets")
     copy_server_configs()
-    widths = sorted({int(w) for p in pages.values() for w in re.findall(r'<col class="w-(\d+)">', p["body"])})
+    widths = sorted({int(w) for p in pages for w in re.findall(r'<col class="w-(\d+)">', p["body"])})
     with open(OUT / "assets" / "style.css", "a", encoding="utf-8") as css:
         css.write("\n/* Table column widths (generated by build.py) */\n")
         css.write("".join(f".w-{w} {{ width: {w}%; }}\n" for w in widths))
 
-    # Search index and the home page finder
+    # ---- Search index and home page finder
     entries = []
-    for slug in order:
-        if pages[slug]["kind"]:
-            entries += sitefinder.index_page(pages[slug])
+    for p in products:
+        entries += sitefinder.index_product(p)
+    for r in refs:
+        if r["kind"]:
+            entries += sitefinder.index_page(r)
+    entries += [dict(t="page", ti=r["label"], s=r["description"], u=r["file"], p="", v=r["vendor"], g="Reference")
+                for r in refs if r["slug"] != "index"]
     sitefinder.write_index(entries, OUT / "assets" / "search-index.js")
-    threat_pages = [(v, pages[f"current-threats-{v}"]["file"]) for v, _ in sitefinder.VENDORS if f"current-threats-{v}" in pages]
-    for p in pages.values():
-        if "<!-- FINDER -->" in p["body"]:
-            p["body"] = p["body"].replace("<!-- FINDER -->", sitefinder.finder_html(entries, threat_pages))
+    for r in refs:
+        r["body"] = r["body"].replace("<!-- FINDER -->", sitefinder.finder_html(entries))
 
-    labels = {s: (g, l) for g, items in NAV_GROUPS for s, l in items}
-
-    for idx, slug in enumerate(order):
-        p = pages[slug]
-        nav = []
-        for group, items in NAV_GROUPS:
-            items = [(s, l) for s, l in items if s in pages]
-            if not items:
-                continue
-            nav.append(f'<p class="nav-group">{html.escape(group)}</p><ul>')
-            for s, label in items:
-                q = pages[s]
-                cur = ' aria-current="page"' if s == slug else ""
-                nav.append(f'<li><a href="{q["file"]}"{cur}>{html.escape(label)}</a>')
-                if s == slug and q["h2s"] and slug != "index":
-                    nav.append('<ul class="nav-sub">')
-                    for hid, text in q["h2s"]:
-                        nav.append(f'<li><a href="#{hid}">{html.escape(text)}</a></li>')
-                    nav.append("</ul>")
-                nav.append("</li>")
-            nav.append("</ul>")
+    # ---- Write pages
+    for p in pages:
+        home = p.get("layout") == "home"
         onpage = ""
-        if p["toc"] and len(p["h2s"]) > 2 and p["layout"] != "home":
-            items = "".join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in p["h2s"])
-            onpage = ('<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p>'
-                      f"<ul>{items}</ul></nav>")
-
-        def pager_label(s):
-            g, l = labels[s]
-            return l if g in ("Start here", "Reference") else f"{g}: {l}"
-        pager = []
-        if idx > 0:
-            q = order[idx - 1]
-            pager.append(f'<a class="prev" href="{pages[q]["file"]}"><small>Previous</small>{html.escape(pager_label(q))}</a>')
-        if idx < len(order) - 1:
-            q = order[idx + 1]
-            pager.append(f'<a class="next" href="{pages[q]["file"]}"><small>Next</small>{html.escape(pager_label(q))}</a>')
-
-        if p["layout"] == "home":
-            pagehead = ""
+        if p["kind"] == "product":
+            practice_label = sitefinder.PRACTICE_LABEL[p["practice"]]
+            head = crumbs(("Home", "index.html"), (practice_label, f"index.html?practice={p['practice']}"),
+                          (sitefinder.VENDOR_LABEL[p["vendor"]], f"index.html?practice={p['practice']}&amp;vendor={p['vendor']}"),
+                          (p["title"], None))
+            pagehead = f'<div class="page-head">{head}<h1>{html.escape(p["title"])}</h1></div>'
+            description = p["summary"]
         else:
-            pagehead = (f'<div class="page-head"><p class="eyebrow">{html.escape(p["eyebrow"] or SITE_NAME)}</p>'
-                        f'<h1>{html.escape(p["title"])}</h1><p class="lede">{html.escape(p["description"])}</p></div>')
+            if p["toc"] and len(p["h2s"]) > 1 and not home:
+                items = "".join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in p["h2s"])
+                onpage = f'<nav class="jump" aria-label="On this page"><ul>{items}</ul></nav>'
+            head = crumbs(("Home", "index.html"), (p["title"], None))
+            pagehead = "" if home else (f'<div class="page-head">{head}<h1>{html.escape(p["title"])}</h1>'
+                                        f'<p class="lede">{html.escape(p["description"])}</p></div>')
+            description = p["description"]
         fills = {
-            "bodyclass": "home" if p["layout"] == "home" else "page",
+            "bodyclass": "home" if home else f"page page--{p['kind'] or 'other'}",
             "pagehead": pagehead,
             "site": html.escape(SITE_NAME),
             "title": html.escape(p["title"]),
-            "description": html.escape(p["description"]),
-            "eyebrow": html.escape(p["eyebrow"] or SITE_NAME),
+            "description": html.escape(description),
             "edition": html.escape(EDITION),
-            "nav": "".join(nav),
             "onpage": onpage,
             "body": p["body"],
-            "pager": "".join(pager),
         }
         # Single pass, so text inside a page can never be read as a placeholder
         out = re.sub(r"\{\{(\w+)\}\}", lambda m: fills[m.group(1)], TEMPLATE)
-        out = version_assets(out)
-        (OUT / p["file"]).write_text(out, encoding="utf-8")
+        (OUT / p["file"]).write_text(version_assets(out), encoding="utf-8")
 
     check_links(pages)
-    print(f"Built {len(order)} pages into {OUT} ({len(entries)} search entries)")
+    controls = sum(1 for e in entries if e["t"] == "control")
+    print(f"Built {len(pages)} pages ({len(products)} products, {controls} controls) into {OUT}")
 
 
 _versions = {}
@@ -330,9 +277,9 @@ def copy_server_configs():
 
 def check_links(pages):
     """Warn about internal links to pages or anchors that don't exist."""
-    ids = {p["file"]: set(re.findall(r'id="([^"]+)"', p["body"])) for p in pages.values()}
+    ids = {p["file"]: set(re.findall(r'id="([^"]+)"', p["body"])) for p in pages}
     problems = 0
-    for p in pages.values():
+    for p in pages:
         for f, anchor in re.findall(r'href="([^"#:]*\.html)?(#[^"]*)?"', p["body"]):
             f = f or p["file"]
             if f not in ids:

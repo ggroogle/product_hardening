@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Web appliance | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Secure Web Appliance (formerly WSA), hardware or virtual. It sees all web traffic and often holds the decryption key: lock down management and run it as an authenticated, decrypting proxy.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Web appliance</nav><h1>Web appliance</h1></div>
+
+<p>Secure Web Appliance (formerly WSA), hardware or virtual. It sees all web traffic and often holds the decryption key: lock down management and run it as an authenticated, decrypting proxy.</p>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Upgrade AsyncOS to a supported, fixed release.</strong> <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</li>
+<li id="patch-c2"><strong>Keep URL, reputation and malware engines updating.</strong> Check that automatic updates succeed.</li>
+<li id="patch-c3"><strong>Replace x90 S-Series; plan x95 and x96 refreshes.</strong> S190, S390 and S690 support ended 30 June 2024. x95 support ends 31 March 2029. x96 support ends 30 June 2031; replaced by S198, S398 and S698.</li>
+<li id="patch-c4"><strong>Subscribe the web appliance team to Cisco PSIRT alerts for Secure Web Appliance.</strong></li>
+<li id="patch-c5"><strong>Back up the config off the appliance after every change.</strong> <code>System Administration &gt; Configuration File</code>.</li>
+</ul>
+</div>
+<h2 id="management-access">Management access</h2>
+<div class="checklist">
+<ul>
+<li id="management-access-c1"><strong>Manage only through M1.</strong> M1 on a dedicated management network, with split routing enabled.</li>
+<li id="management-access-c2"><strong>Keep the admin portal off the proxy interfaces.</strong> Unreachable from the networks users browse from.</li>
+<li id="management-access-c3"><strong>HTTPS and SSH only for management; disable HTTP and FTP.</strong></li>
+<li id="management-access-c4"><strong>Central admin auth with MFA (Cisco Duo).</strong> Named logins; no shared accounts.</li>
+<li id="management-access-c5"><strong>Change the default admin password; one named account per admin.</strong></li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Require user authentication; never run an open proxy.</strong> Ties every request to a user for policy and logs.</li>
+<li id="hardening-c2"><strong>Kerberos preferred; never basic auth without credential encryption.</strong> NTLM can stay as fallback for non-domain-joined devices.</li>
+<li id="hardening-c3"><strong>Decrypt HTTPS; pass through only trusted sites.</strong> <code>Security Services &gt; HTTPS Proxy</code>. Keep the pass-through list short.</li>
+<li id="hardening-c4"><strong>Generate the decryption key on the appliance; sign its CSR with your enterprise CA.</strong> Never move the key off the appliance; no self-signed root.</li>
+<li id="hardening-c5"><strong>Invalid server certificates: at least Decrypt, never Monitor; drop revoked.</strong> Decrypt shows users a block page and logs the error.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Access logs to your SIEM (Splunk) in W3C format.</strong> The Splunk Add-on for Cisco WSA reads them as <code>cisco:wsa:w3c</code>.</li>
+<li id="monitoring-c2"><strong>Track the share of HTTPS traffic decrypted.</strong> A falling share means more uninspected traffic.</li>
+<li id="monitoring-c3"><strong>Alert on malware blocks and policy bypass attempts.</strong> Repeats from one user or device can mean infection.</li>
+<li id="monitoring-c4"><strong>Alert on admin logins and config changes.</strong> Investigate any change not matched to a planned task.</li>
+<li id="monitoring-c5"><strong>Quarterly: review policies and bypass lists.</strong></li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-web-appliance/220375-use-secure-web-appliance-best-practices.html" rel="noopener noreferrer">Cisco Secure Web Appliance Best Practices</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0.html" rel="noopener noreferrer">User Guide for AsyncOS 16.0 for Cisco Secure Web Appliance</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

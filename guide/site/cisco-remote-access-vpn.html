@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Remote access VPN | Data#3 Security Hardening Guides</title>
+<meta name="description" content="ASA and FTD remote access VPN headends with Cisco Secure Client (formerly AnyConnect). Where you can, replace the VPN with zero trust access (Cisco Secure Access).">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Remote access VPN</nav><h1>Remote access VPN</h1></div>
+
+<p>ASA and FTD remote access VPN headends with Cisco Secure Client (formerly AnyConnect). Where you can, replace the VPN with zero trust access (<a href="add-ons-cisco.html#secure-access">Cisco Secure Access</a>).</p>
+<div class="warning">
+<p><strong>Actively attacked.</strong> Large password spray campaigns against VPN login pages; in 2026, exploited VPN denial-of-service flaws, one triggered through secondary authentication on the default connection profiles. Fixed releases and interim mitigations: <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Upgrade every headend to the fixed release for each VPN advisory.</strong> Fixed releases: <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</li>
+<li id="patch-c2"><strong>Run a release with VPN threat detection; replace hardware that can’t.</strong> ASA 9.16(4)67, 9.17(1)45, 9.18(4)40, 9.19(1)37, 9.20(3), 9.22(1.1) or later; FTD 7.0.6.3, 7.2.9, 7.4.2.1, 7.6.0 or later (not FTD 7.1 or 7.3). ASA 5512-X, 5515-X and 5585-X stop at 9.12; 5525-X, 5545-X and 5555-X at 9.14.</li>
+<li id="patch-c3"><strong>ASA 9.17+; disable VPN services you don’t need.</strong> Clientless SSL VPN portal removed in ASA 9.17(1); FTD never had it. Disable SSL VPN and IKEv2 client services on interfaces that don’t need them.</li>
+<li id="patch-c4"><strong>Control-plane ACL to block known bad sources from VPN services.</strong> FTD needs FlexConfig. Syntax: <a href="cisco-firewall.html">firewall checklist</a>.</li>
+<li id="patch-c5"><strong>Hide the connection profile list.</strong> Group URLs instead of group aliases: <code>no group-alias &lt;name&gt;</code>, <code>group-url https://&lt;fqdn&gt;/&lt;name&gt; enable</code>. ASA: <code>no tunnel-group-list enable</code>.</li>
+<li id="patch-c6"><strong>Keep Cisco Secure Client current on every endpoint.</strong> Update it with the headend.</li>
+</ul>
+</div>
+<h2 id="user-authentication">User authentication</h2>
+<div class="checklist">
+<ul>
+<li id="user-authentication-c1"><strong>MFA on every VPN connection (Cisco Duo).</strong></li>
+<li id="user-authentication-c2"><strong>Certificate authentication for managed devices.</strong></li>
+<li id="user-authentication-c3"><strong>Lock DefaultRAGroup and DefaultWEBVPNGroup.</strong> Certificate-only (or a sinkhole AAA server) and no secondary authentication. ASA: <code>authentication certificate</code> under <code>tunnel-group &lt;DefaultRAGroup|DefaultWEBVPNGroup&gt; webvpn-attributes</code>.</li>
+<li id="user-authentication-c4"><strong>Optional (per Cisco): turn off HostScan/Secure Firewall Posture on the unused default profiles.</strong> ASA: <code>without-csd</code>. Stops unauthenticated attackers forcing endpoint scans that exhaust the headend.</li>
+<li id="user-authentication-c5"><strong>Tie VPN access to group membership.</strong> Access ends when someone leaves or changes role.</li>
+<li id="user-authentication-c6"><strong>One session per user.</strong> ASA group policy: <code>vpn-simultaneous-logins 1</code>. A second simultaneous session signals a stolen credential.</li>
+</ul>
+</div>
+<h2 id="access-control">Access control</h2>
+<div class="checklist">
+<ul>
+<li id="access-control-c1"><strong>Check device posture before granting access (Cisco ISE).</strong></li>
+<li id="access-control-c2"><strong>Per-group access lists to only the apps each group needs.</strong> Not full network access.</li>
+<li id="access-control-c3"><strong>Idle and maximum session timeouts.</strong> ASA group policy: <code>vpn-idle-timeout</code>, <code>vpn-session-timeout</code>. No longer than a working day.</li>
+<li id="access-control-c4"><strong>Minimum TLS 1.2; remove weak ciphers.</strong> Device-wide, not per profile: ASA <code>ssl server-version</code> and <code>ssl cipher</code>; FTD SSL platform settings.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Enable VPN threat detection to shun repeat failures.</strong> ASA: <code>threat-detection service invalid-vpn-access</code>, <code>threat-detection service remote-access-client-initiations hold-down &lt;minutes&gt; threshold &lt;count&gt;</code>, <code>threat-detection service remote-access-authentication hold-down &lt;minutes&gt; threshold &lt;count&gt;</code>.</li>
+<li id="monitoring-c2"><strong>Alert on bursts of failed logins (syslog 113005, 113015, 716039) at level 6 (informational).</strong> 113015: local user database only; RADIUS, LDAP and SAML rejections: 113005; WebVPN group rejections: 716039.</li>
+<li id="monitoring-c3"><strong>VPN syslog and session records to your SIEM (Splunk).</strong> Enough history to trace a compromised account’s sessions.</li>
+<li id="monitoring-c4"><strong>Investigate any unexpected headend reload.</strong> Recent attacks have caused reloads.</li>
+<li id="monitoring-c5"><strong>Quarterly: review VPN users and connection profiles.</strong></li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-firewall-threat-defense/221806-password-spray-attacks-impacting-custome.html" rel="noopener noreferrer">Mitigate Password Spray Attacks on Remote VPN Secure Firewall</a> · <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-client/221880-implement-hardening-measures-for-secure.html" rel="noopener noreferrer">Implement Hardening Measures for Secure Client AnyConnect VPN</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/threat_defense/cisco-secure-firewall-threat-defense-hardening-guide-v10.html" rel="noopener noreferrer">Cisco Secure Firewall Threat Defense Hardening Guide, Version 10.0</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

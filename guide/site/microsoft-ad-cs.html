@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Active Directory Certificate Services | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Root and issuing certification authorities (CAs) and their certificate templates. A bad template lets any domain user get a certificate that signs in as a domain admin; a stolen CA key forges certificates (“Golden Certificate”) until you rebuild the PKI.">
+<link rel="stylesheet" href="assets/style.css?v=0a955437a6">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--product">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Active Directory Certificate Services</nav><h1>Active Directory Certificate Services</h1></div>
+
+<p>Root and issuing certification authorities (CAs) and their certificate templates. A bad template lets any domain user get a certificate that signs in as a domain admin; a stolen CA key forges certificates (“Golden Certificate”) until you rebuild the PKI.</p>
+<div class="warning">
+<p><strong>Microsoft assessed in 2023 that 30 to 40 per cent of AD CS environments have at least one exploitable misconfiguration of the highest severity.</strong></p>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Patch every online CA as quickly as domain controllers.</strong> Some template weaknesses close only by patching the CA. See <a href="current-threats-microsoft.html#cybersecurity">Current threats</a>.</li>
+<li id="patch-c2"><strong>Run every CA on a supported Windows Server release.</strong> Windows Server 2012 R2 support has ended; Windows Server 2016 extended support ends January 2027.</li>
+<li id="patch-c3"><strong>Replace a single-tier PKI with a two-tier hierarchy.</strong> Offline root CA, online subordinate issuing CAs. With one CA, compromising it compromises the whole PKI.</li>
+<li id="patch-c4"><strong>Encrypt CA backups; restrict them to backup administrators.</strong> They can contain the CA private key. (E8: regular backups)</li>
+</ul>
+</div>
+<h2 id="admin-access">Admin access</h2>
+<div class="checklist">
+<ul>
+<li id="admin-access-c1"><strong>Treat every CA as Tier 0.</strong> Administer only from jump servers or secure admin workstations, over only the ports administration needs.</li>
+<li id="admin-access-c2"><strong>Limit CA access to a group smaller than Domain Admins, with phishing-resistant MFA.</strong> (E8: multi-factor authentication)</li>
+<li id="admin-access-c3"><strong>Remove <em>Manage CA</em> and <em>Manage Certificates</em> from unprivileged groups (ESC7).</strong> <em>Manage Certificates</em> approves pending requests; <em>Manage CA</em> changes CA settings.</li>
+<li id="admin-access-c4"><strong>Remove write, <em>Full Control</em> and <em>Write DACL</em> on templates from unprivileged groups (ESC4).</strong> Template owner: a privileged, monitored account.</li>
+<li id="admin-access-c5"><strong>Run only AD CS on CA servers, under application control.</strong> Stops credential-theft tools running on the CA. (E8: application control)</li>
+</ul>
+</div>
+<h2 id="hardening">Hardening</h2>
+<div class="checklist">
+<ul>
+<li id="hardening-c1"><strong>Turn off <em>Supply in the request</em> on templates that allow authentication (ESC1).</strong> If a template must keep it: remove client authentication EKUs, restrict enrolment, require CA certificate manager approval.</li>
+<li id="hardening-c2"><strong>Remove <code>EDITF_ATTRIBUTESUBJECTALTNAME2</code> from every CA (ESC6).</strong> <code>certutil -setreg policy\EditFlags -EDITF_ATTRIBUTESUBJECTALTNAME2</code>, then <code>net stop certsvc &amp; net start certsvc</code>.</li>
+<li id="hardening-c3"><strong>Restrict <em>Any Purpose</em> / no-EKU and enrolment agent templates (ESC2, ESC3).</strong> Remove enrolment rights for <em>Authenticated Users</em>, <em>Domain Users</em> and <em>Everyone</em>; use enrolment agent restrictions on the CA.</li>
+<li id="hardening-c4"><strong>Unpublish every template you don’t need.</strong> Unpublished templates can’t be requested or exploited.</li>
+<li id="hardening-c5"><strong>Secure or remove HTTP enrolment (ESC8); enforce RPC encryption (ESC11).</strong> Web enrolment: HTTPS with Extended Protection for Authentication. Keep <code>IF_ENFORCEENCRYPTICERTREQUEST</code> on (default): <code>certutil -setreg CA\InterfaceFlags +IF_ENFORCEENCRYPTICERTREQUEST</code>.</li>
+<li id="hardening-c6"><strong>Protect CA private keys in a hardware security module (HSM).</strong> HSM keys can’t be exported.</li>
+<li id="hardening-c7"><strong>Keep the root CA offline.</strong> Power it on only to sign subordinate CA certificates and revocation lists.</li>
+</ul>
+</div>
+<h2 id="monitoring">Monitoring</h2>
+<div class="checklist">
+<ul>
+<li id="monitoring-c1"><strong>Turn on CA auditing (off by default).</strong> Group Policy: <em>Audit Certification Services</em> advanced audit policy. CA: every option on the <strong>Auditing</strong> tab, or <code>certutil -setreg CA\AuditFilter 127</code> and restart certsvc.</li>
+<li id="monitoring-c2"><strong>Centrally log CA events 4876, 4886, 4887, 4899, 4900 and 1102.</strong> Backups, requests and issuance, template changes, audit log clearing.</li>
+<li id="monitoring-c3"><strong>Investigate authentication certificates where the requester doesn’t match the subject.</strong> May be a certificate requested for another user.</li>
+<li id="monitoring-c4"><strong>Defender for Identity sensor on online CA servers (Defender for Identity).</strong> Several AD CS posture assessments need it; not needed on an offline root.</li>
+<li id="monitoring-c5"><strong>Investigate domain controller events 39, 40 and 41.</strong> Certificates that couldn’t be strongly mapped to a user, predate the user, or carry a different user’s SID.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD: Detecting and mitigating Active Directory compromises</a> (AD CS compromise and Golden Certificate) · <a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates" rel="noopener noreferrer">Certificate security posture assessments (Defender for Identity)</a> · <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn786436(v=ws.11)" rel="noopener noreferrer">Securing PKI: Planning a CA Hierarchy</a> · <a href="https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16" rel="noopener noreferrer">KB5014754: Certificate-based authentication changes on Windows domain controllers</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/prerequisites" rel="noopener noreferrer">Microsoft Defender for Identity sensor prerequisites</a> · <a href="https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/securing-ad-cs-microsoft-defender-for-identitys-sensor-unveiled/3980265" rel="noopener noreferrer">Securing AD CS: Microsoft Defender for Identity’s sensor unveiled</a> (2023 misconfiguration estimate)</p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>
