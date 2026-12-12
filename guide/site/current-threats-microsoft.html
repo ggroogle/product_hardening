@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Current threats: Microsoft | Data#3 Security Hardening Guides</title>
+<meta name="description" content="The Microsoft vulnerabilities being exploited now, the security updates that fix them, and the Microsoft products that have reached or are nearing end of support.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html" aria-current="page">Current threats: Microsoft</a><ul class="nav-sub"><li><a href="#cybersecurity">Cybersecurity</a></li><li><a href="#hybrid-cloud">Hybrid cloud</a></li><li><a href="#collaboration">Collaboration</a></li><li><a href="#end-user-computing">End-user computing</a></li></ul></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    <div class="page-head"><p class="eyebrow">As at 12 December 2026</p><h1>Current threats: Microsoft</h1><p class="lede">The Microsoft vulnerabilities being exploited now, the security updates that fix them, and the Microsoft products that have reached or are nearing end of support.</p></div>
+<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#cybersecurity">Cybersecurity</a></li><li><a href="#hybrid-cloud">Hybrid cloud</a></li><li><a href="#collaboration">Collaboration</a></li><li><a href="#end-user-computing">End-user computing</a></li></ul></nav>
+<p>The Microsoft checklists in this guide tell you to “install the latest security update”. This page lists the updates that matter most right now. It covers Microsoft vulnerabilities added to the CISA <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">Known Exploited Vulnerabilities catalogue</a> (KEV) between June 2025 and December 2026, critical alerts from ASD’s ACSC, and Microsoft products that have reached end of support.</p>
+<p>On-premises server products get the most detail: Exchange Server, SharePoint Server, Windows Server roles, AD FS and SQL Server. Microsoft fixes exploited Windows vulnerabilities in most monthly releases, so those are grouped by month under <a href="#end-user-computing">End-user computing</a>.</p>
+<div class="note">
+<p><strong>This page is dated.</strong> It reflects the KEV catalogue, the Microsoft Security Update Guide and ASD’s ACSC alerts up to 12 December 2026, and is reviewed each quarter. Before you patch, confirm the update for your exact version in the linked <a href="https://msrc.microsoft.com/update-guide" rel="noopener noreferrer">Microsoft Security Update Guide</a> entry. For new Australian alerts, check <a href="https://www.cyber.gov.au/alerts-and-advisories" rel="noopener noreferrer">ASD’s ACSC alerts and advisories</a>.</p>
+</div>
+<div class="warning">
+<p><strong>Act on these now (December 2026).</strong></p>
+<ul>
+<li><strong>Exchange Server SE (<a href="#exchange-server">CVE-2026-145693</a>):</strong> being exploited, and Microsoft hasn’t released a permanent fix. Make sure the Microsoft mitigation is applied.</li>
+<li><strong>IIS and ASP.NET on .NET Framework (<a href="#windows-server-iis-and-.net-framework">CVE-2026-142748, CVE-2026-105519 and CVE-2026-145705</a>):</strong> ASD’s ACSC has issued two critical alerts, and says Australian organisations are being exploited through CVE-2026-142748. Patch every affected server, restart it, and rotate machine keys.</li>
+</ul>
+</div>
+<h2 id="cybersecurity">Cybersecurity</h2>
+<h3 id="active-directory-ad-fs-and-microsoft-entra">Active Directory, AD FS and Microsoft Entra</h3>
+<p>No Microsoft vulnerabilities in AD DS, AD CS or Entra ID were added to the KEV catalogue between June 2025 and December 2026. These are the identity-related entries:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Product</th>
+<th>Added to KEV</th>
+<th>Impact</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-56155" rel="noopener noreferrer">CVE-2026-56155</a></td>
+<td>AD FS on Windows Server 2012 to 2025</td>
+<td>14 Jul 2026</td>
+<td>An attacker with local access to the AD FS server can gain administrator rights</td>
+<td>July 2026 Windows Server security update (e.g. KB5099540 for Windows Server 2022, KB5099536 for Windows Server 2025)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-33073" rel="noopener noreferrer">CVE-2025-33073</a></td>
+<td>Windows SMB client, all supported Windows and Windows Server versions</td>
+<td>20 Oct 2025</td>
+<td>An attacker who coerces a machine to authenticate to their SMB server can gain SYSTEM</td>
+<td>June 2025 security update</td>
+</tr>
+</tbody>
+</table></div>
+<p>CISA’s KEV entry for CVE-2026-56155 also links to Microsoft’s <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/decommission/adfs-decommission-guide" rel="noopener noreferrer">AD FS decommission guide</a>.</p>
+<p><strong>Kerberos RC4 hardening (CVE-2026-20833).</strong> This one isn’t in the KEV catalogue, but it changes how your domain controllers behave. Windows updates released from 14 April 2026 change the KDC default for <code>DefaultDomainSupportedEncTypes</code> to AES-SHA1 only (<code>0x18</code>). Updates released from July 2026 remove the <code>RC4DefaultDisablementPhase</code> registry value, which was the way to roll back. Look for the related audit events in each domain controller’s System log. For any service that still needs RC4, enable RC4 explicitly in its <code>msDS-SupportedEncryptionTypes</code> attribute. See <a href="https://support.microsoft.com/help/5073381" rel="noopener noreferrer">KB5073381</a>.</p>
+<p><strong>Microsoft Entra Connect Sync.</strong> Upgrade to version 2.6.84.0 or later and configure application-based authentication by <strong>7 April 2027</strong>. After that date, synchronisation fails on older versions until you upgrade. Each 2.x version retires 12 months after a newer version is released. Version 2.6.92.0 (23 September 2026) includes security fixes. Version 1.x is unsupported and no longer synchronises. See <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate" rel="noopener noreferrer">Hardening updates for Microsoft Entra Connect Sync</a> and the <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history" rel="noopener noreferrer">version release history</a>.</p>
+<h3 id="microsoft-defender">Microsoft Defender</h3>
+<p>Three Defender Antivirus flaws were exploited in 2026. Defender updates its platform and engine automatically by default. Check that every device reports at least the fixed version.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Added to KEV</th>
+<th>Impact</th>
+<th>Fixed in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33825" rel="noopener noreferrer">CVE-2026-33825</a></td>
+<td>22 Apr 2026. Known ransomware use</td>
+<td>Local elevation to SYSTEM</td>
+<td>Antimalware Platform 4.18.26030.3011</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-41091" rel="noopener noreferrer">CVE-2026-41091</a></td>
+<td>20 May 2026</td>
+<td>Local elevation to SYSTEM</td>
+<td>Malware Protection Engine 1.1.26040.8</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-45498" rel="noopener noreferrer">CVE-2026-45498</a></td>
+<td>20 May 2026</td>
+<td>Local denial of service</td>
+<td>Antimalware Platform 4.18.26040.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Microsoft says devices with Defender Antivirus disabled aren’t exploitable, even if vulnerability scanners flag the files on disk.</p>
+<h3 id="end-of-support-and-end-of-service">End of support and end of service</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Product</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Advanced Threat Analytics 1.x</td>
+<td>Support ended 13 January 2026</td>
+</tr>
+<tr class="even">
+<td>Microsoft Entra Connect Sync 1.x</td>
+<td>Unsupported. Synchronisation doesn’t work</td>
+</tr>
+<tr class="odd">
+<td>Microsoft Entra Connect Sync versions earlier than 2.6.84.0</td>
+<td>Synchronisation stops on 7 April 2027</td>
+</tr>
+<tr class="even">
+<td>Microsoft Sentinel in the Azure portal</td>
+<td>Support ends 31 March 2027. After that, Sentinel is available only in the Microsoft Defender portal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hybrid-cloud">Hybrid cloud</h2>
+<h3 id="windows-server-iis-and-.net-framework">Windows Server, IIS and .NET Framework</h3>
+<div class="warning">
+<p>ASD’s ACSC published critical alerts on <a href="https://www.cyber.gov.au/alert/critical-vulnerability-in-microsoft-net-framework" rel="noopener noreferrer">10 December</a> and <a href="https://www.cyber.gov.au/alert/further-critical-vulnerabilities-in-microsoft-web-applications" rel="noopener noreferrer">11 December 2026</a>. It is aware of active exploitation of Australian organisations through CVE-2026-142748. ASD lists Exchange Server (Outlook on the web), SharePoint, Remote Desktop Web Access, WSUS and custom ASP.NET applications among the products that may be affected. .NET 5 and later, .NET Core and ASP.NET Core are not affected.</p>
+</div>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Product</th>
+<th>Added to KEV</th>
+<th>Impact</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" rel="noopener noreferrer">CVE-2026-142748</a></td>
+<td>.NET Framework (ASP.NET)</td>
+<td>9 Dec 2026. Known ransomware use</td>
+<td>Unauthenticated remote code execution through a crafted request to an ASP.NET application that allows runtime compilation (CVSS 9.8)</td>
+<td>.NET Framework security update of 8 December 2026</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519" rel="noopener noreferrer">CVE-2026-105519</a></td>
+<td>IIS</td>
+<td>10 Dec 2026</td>
+<td>Unauthenticated bypass of application access restrictions, and remote code execution in the worst case. It needs an application that uses ASP.NET Forms authentication with configuration-based access restrictions</td>
+<td>Out-of-band update of 10 December 2026: KB5143580 (Windows Server 2025), KB5143584 (2022), KB5143582 (2019), KB5143581 (2016). Restart to complete it</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705" rel="noopener noreferrer">CVE-2026-145705</a></td>
+<td>HTTP.sys</td>
+<td>Not in KEV (ASD critical alert)</td>
+<td>Unauthenticated memory disclosure. ASD warns that it can expose machine keys, which can lead to remote code execution</td>
+<td>December 2026 security update (8 December)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59287" rel="noopener noreferrer">CVE-2025-59287</a></td>
+<td>Windows Server Update Services (WSUS)</td>
+<td>24 Oct 2025</td>
+<td>Unauthenticated remote code execution (CVSS 9.8)</td>
+<td>Out-of-band update of 23 October 2025. Until it’s installed, disable the WSUS role or block ports 8530 and 8531 on the host firewall</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33824" rel="noopener noreferrer">CVE-2026-33824</a></td>
+<td>IKE service extensions (IKEv2)</td>
+<td>18 Aug 2026</td>
+<td>Unauthenticated remote code execution (CVSS 9.8)</td>
+<td>April 2026 security update. Block UDP 500 and 4500 where IKE isn’t used, and allow them only from known peers where it is</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What ASD and Microsoft say to do for the December IIS and .NET flaws:</strong></p>
+<ul>
+<li><strong>Patch first:</strong> start with internet-facing IIS servers, then servers hosting sensitive applications, then the rest. Restart each server after patching.</li>
+<li><strong>Rotate ASP.NET machine keys:</strong> ASD strongly recommends rotation as a precaution.</li>
+<li><strong>Check for compromise:</strong> patching doesn’t fix a server that’s already compromised. Review logs for malicious web requests and unusual process creation. If you find suspicious activity, preserve logs, disk images and memory captures, then investigate.</li>
+<li><strong>Treat WAF rules as interim only:</strong> Microsoft says Azure WAF protections don’t replace the update, even for servers behind Azure Front Door.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519" rel="noopener noreferrer">MSRC customer guidance for CVE-2026-105519</a></p>
+<h3 id="hyper-v">Hyper-V</h3>
+<p>No Hyper-V vulnerabilities were added to the KEV catalogue between June 2025 and December 2026. Hyper-V hosts still need every monthly Windows Server update. They also need the 2023 Secure Boot certificates (see <a href="#secure-boot-certificates">Secure Boot certificates</a>).</p>
+<h3 id="sql-server">SQL Server</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Added to KEV</th>
+<th>Impact</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2019-1068" rel="noopener noreferrer">CVE-2019-1068</a></td>
+<td>26 Aug 2026</td>
+<td>Remote code execution as the Database Engine service account</td>
+<td>July 2019 security updates for SQL Server 2014, 2016 and 2017</td>
+</tr>
+</tbody>
+</table></div>
+<p>This 2019 flaw was only added to the KEV catalogue in 2026. Old SQL Server builds stay exploitable for years. Keep every instance on a supported build with current updates.</p>
+<h3 id="azure">Azure</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Added to KEV</th>
+<th>Impact</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934" rel="noopener noreferrer">CVE-2026-139934</a></td>
+<td>4 Dec 2026</td>
+<td>Unauthenticated administrative operations, including secrets management, on Azure API Management <strong>Classic</strong> tiers (Developer, Basic, Standard, Premium)</td>
+<td>Microsoft fixed the platform on 19 November 2026, but that doesn’t invalidate exposed credentials. Check the Azure Service Health notice (Tracking ID MZK9-GH0). For exposed instances, rotate the credentials and secrets stored in API Management, rotate the Key Vault secrets it references, and investigate activity on the systems they grant access to. The v2 and Consumption tiers aren’t affected</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Source:</strong> <a href="https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478" rel="noopener noreferrer">Rotating credentials in Azure API Management</a></p>
+<h3 id="end-of-support-and-end-of-service-1">End of support and end of service</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Product</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows Server 2012 and 2012 R2</td>
+<td>Extended support ended 10 October 2023. The final paid Extended Security Updates year (Year 3) ended 13 October 2026</td>
+</tr>
+<tr class="even">
+<td>Windows Server 2016, Hyper-V Server 2016, IIS 10 on Windows Server 2016</td>
+<td>Support ends 12 January 2027</td>
+</tr>
+<tr class="odd">
+<td>System Center 2016</td>
+<td>Support ends 11 January 2027</td>
+</tr>
+<tr class="even">
+<td>Windows Server 2022</td>
+<td>Mainstream support ended 13 October 2026. Security updates continue in extended support</td>
+</tr>
+<tr class="odd">
+<td>SQL Server 2014</td>
+<td>Extended support ended 9 July 2024. Paid Extended Security Updates Year 3 ends 12 July 2027</td>
+</tr>
+<tr class="even">
+<td>SQL Server 2016</td>
+<td>Support ended 14 July 2026. Paid Extended Security Updates are available until July 2029</td>
+</tr>
+<tr class="odd">
+<td>SQL Server 2017</td>
+<td>Support ends 12 October 2027</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="collaboration">Collaboration</h2>
+<h3 id="exchange-server">Exchange Server</h3>
+<div class="warning">
+<p><strong>CVE-2026-145693 is being exploited and has no permanent fix yet.</strong> It affects Exchange Server Subscription Edition (SE) at every update level. Exchange 2016 and 2019 are out of support, and Microsoft describes them as permanently vulnerable. Microsoft no longer tests them for vulnerabilities or releases updates for them. Exchange Online is not affected.</p>
+</div>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Product</th>
+<th>Added to KEV</th>
+<th>Impact</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693" rel="noopener noreferrer">CVE-2026-145693</a></td>
+<td>Exchange SE, Outlook on the web</td>
+<td>7 Dec 2026</td>
+<td>An unauthenticated attacker sends a crafted email. When the user views it in Outlook on the web, the attacker’s script runs in the user’s session and can read or send mail as that user (CVSS 9.3)</td>
+<td>No security update yet. Apply Microsoft’s mitigation (below)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-42897" rel="noopener noreferrer">CVE-2026-42897</a></td>
+<td>Exchange SE, 2019 and 2016, Outlook on the web</td>
+<td>15 May 2026</td>
+<td>Cross-site scripting: a crafted email can run JavaScript in the user’s browser</td>
+<td>Microsoft recommends the July 2026 security updates, which also fix <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-55008" rel="noopener noreferrer">CVE-2026-55008</a></td>
+</tr>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-21529" rel="noopener noreferrer">CVE-2023-21529</a></td>
+<td>Exchange 2013, 2016 and 2019</td>
+<td>13 Apr 2026. Known ransomware use</td>
+<td>Remote code execution by an authenticated user</td>
+<td>February 2023 security update (KB5023038)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-53786" rel="noopener noreferrer">CVE-2025-53786</a></td>
+<td>Exchange hybrid</td>
+<td>Not in KEV. Subject of <a href="https://www.cisa.gov/news-events/directives/ed-25-02-mitigate-microsoft-exchange-vulnerability" rel="noopener noreferrer">CISA Emergency Directive 25-02</a> (7 Aug 2025)</td>
+<td>An attacker with admin access to an on-premises Exchange server can escalate into Exchange Online without leaving easily detected traces, because both share one service principal</td>
+<td>April 2025 Hotfix Update or later (Exchange SE includes support). Then deploy the dedicated Exchange hybrid app and reset the shared service principal’s <code>keyCredentials</code>. Reset them even if you no longer use hybrid</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mitigating CVE-2026-145693.</strong> It uses the same mitigation as CVE-2026-42897. If that mitigation is still applied, the server is already covered, so don’t remove it.</p>
+<ul>
+<li><strong>Exchange Emergency Mitigation Service:</strong> applies the mitigation automatically on Exchange SE servers running a June 2026 or later build. It’s on by default, so check it hasn’t been turned off.</li>
+<li><strong>Exchange On-premises Mitigation Tool:</strong> for servers that can’t use the service (for example, air-gapped servers), run <code>.\EOMT.ps1 -CVE "CVE-2026-145693"</code> from an elevated Exchange Management Shell.</li>
+<li><strong>Confirm it’s applied:</strong> run the <a href="https://aka.ms/ExchangeHealthChecker" rel="noopener noreferrer">Exchange Health Checker</a>.</li>
+<li><strong>Know its limits:</strong> the mitigation doesn’t protect Outlook on the web sessions in Internet Explorer or Edge in IE mode. Known side effects include broken calendar printing in Outlook on the web.</li>
+</ul>
+<p><strong>December 2026 Exchange SE update.</strong> Microsoft released the December 2026 security update for Exchange SE RTM on 8 December 2026, and added one for CU1 on 10 December. They don’t fix CVE-2026-145693, but you should install them. Microsoft also says to install the .NET Framework update for CVE-2026-142748 on every Exchange server. Exchange SE CU1 (10 December 2026) needs a new product key. After installing CU1, install the latest security update.</p>
+<p><strong>Sources:</strong> <a href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" rel="noopener noreferrer">Addressing the Exchange Server December 2026 vulnerability</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442" rel="noopener noreferrer">Released: December 2026 Exchange Server Security Updates</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/released-exchange-subscription-edition-se-cumulative-update-1/4581076" rel="noopener noreferrer">Released: Exchange SE CU1</a></p>
+<h3 id="sharepoint-server">SharePoint Server</h3>
+<p><strong>ToolShell (July 2025).</strong> Attackers chained <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-49706" rel="noopener noreferrer">CVE-2025-49706</a> and <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-49704" rel="noopener noreferrer">CVE-2025-49704</a> (added to KEV on 22 July 2025) with their patch bypasses, including <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-53770" rel="noopener noreferrer">CVE-2025-53770</a> (Critical, CVSS 9.8, added to KEV on 20 July 2025). Together they allowed unauthenticated remote code execution on internet-facing on-premises SharePoint servers. Microsoft named the attackers as Linen Typhoon and Violet Typhoon, and Storm-2603, which deployed Warlock ransomware. SharePoint Online was not affected.</p>
+<ul>
+<li><strong>Updates:</strong> KB5002768 (Subscription Edition), KB5002754 plus language pack KB5002753 (2019), and KB5002760 plus KB5002759 (2016).</li>
+<li><strong>After updating:</strong> turn on AMSI integration in Full Mode and run Defender Antivirus on every SharePoint server. Rotate the ASP.NET machine keys with <code>Set-SPMachineKey</code> or the Machine Key Rotation Job, then run <code>iisreset</code> on every server.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://www.microsoft.com/en-us/security/blog/2025/07/22/disrupting-active-exploitation-of-on-premises-sharepoint-vulnerabilities/" rel="noopener noreferrer">Disrupting active exploitation of on-premises SharePoint vulnerabilities</a></p>
+<p><strong>Exploited in 2026.</strong> Eight more SharePoint Server flaws were added to the KEV catalogue in 2026. Install the latest security update for your version, and confirm each farm is at or above the build in each MSRC entry. MSRC lists the matching SharePoint 2019 and 2016 packages for every flaw.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Added to KEV</th>
+<th>Impact</th>
+<th>Security update (Subscription Edition KB)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20963" rel="noopener noreferrer">CVE-2026-20963</a></td>
+<td>18 Mar 2026</td>
+<td>Unauthenticated remote code execution (CVSS 9.8)</td>
+<td>January 2026 (KB5002822)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32201" rel="noopener noreferrer">CVE-2026-32201</a></td>
+<td>14 Apr 2026</td>
+<td>Unauthenticated spoofing</td>
+<td>April 2026 (KB5002853)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-45659" rel="noopener noreferrer">CVE-2026-45659</a></td>
+<td>1 Jul 2026. Known ransomware use</td>
+<td>Remote code execution by any user with Site Member rights</td>
+<td>May 2026 (KB5002863)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-56164" rel="noopener noreferrer">CVE-2026-56164</a></td>
+<td>14 Jul 2026</td>
+<td>Unauthenticated elevation of privilege</td>
+<td>July 2026 (KB5002882)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-58644" rel="noopener noreferrer">CVE-2026-58644</a></td>
+<td>16 Jul 2026</td>
+<td>Remote code execution (Critical, CVSS 9.8)</td>
+<td>July 2026 (KB5002873)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-50522" rel="noopener noreferrer">CVE-2026-50522</a></td>
+<td>22 Jul 2026</td>
+<td>Remote code execution (Critical, CVSS 9.8)</td>
+<td>July 2026 (KB5002882)</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-55040" rel="noopener noreferrer">CVE-2026-55040</a></td>
+<td>18 Aug 2026</td>
+<td>Authentication bypass that allows an anonymous connection (Critical, CVSS 9.1)</td>
+<td>July 2026 (KB5002882)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-65660" rel="noopener noreferrer">CVE-2026-65660</a></td>
+<td>25 Sep 2026</td>
+<td>Remote code execution by a low-privileged authenticated user</td>
+<td>August 2026 (KB5002893)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For CVE-2026-56164, Microsoft also recommends AMSI scanning of SharePoint and IIS worker processes, with Request Body Scan mode set to Full. SharePoint 2016 and 2019 reached end of support on 14 July 2026. Microsoft still listed August 2026 updates for them for CVE-2026-65660, but don’t plan on further fixes. Move to SharePoint Server Subscription Edition or SharePoint Online.</p>
+<h3 id="exchange-online-sharepoint-online-and-teams">Exchange Online, SharePoint Online and Teams</h3>
+<p>Exchange Online and SharePoint Online weren’t affected by the on-premises Exchange and SharePoint flaws above. No Teams vulnerabilities were added to the KEV catalogue in this period. Two Exchange Online retirements affect how apps connect:</p>
+<ul>
+<li><strong>SMTP AUTH with Basic authentication:</strong> at the end of December 2026, it’s turned off by default for existing tenants, though admins can turn it back on. Tenants created after December 2026 can’t use it by default. Microsoft will announce the final removal date in the second half of 2027. Move apps and devices that send mail to OAuth. See <a href="https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835" rel="noopener noreferrer">Updated Exchange Online SMTP AUTH Basic Authentication deprecation timeline</a>.</li>
+<li><strong>Exchange Web Services (EWS) in Exchange Online:</strong> blocked from 1 October 2026 in tenants where <code>EWSEnabled</code> was still unset. Admins can turn it back on until April 2027, and it’s permanently turned off on 1 April 2027. Apps must move to Microsoft Graph. EWS in Exchange Server isn’t being retired. See <a href="https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361" rel="noopener noreferrer">Exchange Online EWS, your time is almost up</a>.</li>
+</ul>
+<h3 id="end-of-support-and-end-of-service-2">End of support and end of service</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Product</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exchange Server 2016 and 2019</td>
+<td>Support ended 14 October 2025. The paid Extended Security Update program ended in October 2026 and won’t be extended. Microsoft releases no further updates. Move to Exchange Server SE or Exchange Online</td>
+</tr>
+<tr class="even">
+<td>SharePoint Server 2016 and 2019, Project Server 2016 and 2019</td>
+<td>Support ended 14 July 2026</td>
+</tr>
+<tr class="odd">
+<td>SharePoint Designer 2013 and InfoPath 2013</td>
+<td>Support ended 14 July 2026</td>
+</tr>
+<tr class="even">
+<td>Skype for Business Server 2015 and 2019</td>
+<td>Support ended 14 October 2025</td>
+</tr>
+<tr class="odd">
+<td>Exchange Online SMTP AUTH with Basic authentication</td>
+<td>Off by default for existing tenants from the end of December 2026. Final removal date to be announced in the second half of 2027</td>
+</tr>
+<tr class="even">
+<td>Exchange Web Services in Exchange Online</td>
+<td>Blocked by default from 1 October 2026. Permanently turned off on 1 April 2027</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="end-user-computing">End-user computing</h2>
+<h3 id="windows-11-and-windows-10">Windows 11 and Windows 10</h3>
+<p>Microsoft fixed exploited Windows vulnerabilities in most monthly security updates in this period. You don’t need to track each one. Install every monthly cumulative update within your patching timeframe (Essential Eight: patch operating systems). These Windows client vulnerabilities from this period are in the KEV catalogue:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Security update</th>
+<th>Exploited vulnerabilities (KEV)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>June 2025</td>
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-33053" rel="noopener noreferrer">CVE-2025-33053</a> Internet Shortcut files remote code execution</td>
+</tr>
+<tr class="even">
+<td>October 2025</td>
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-24990" rel="noopener noreferrer">CVE-2025-24990</a> Agere Modem driver, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-59230" rel="noopener noreferrer">CVE-2025-59230</a> Remote Access Connection Manager (both elevation of privilege)</td>
+</tr>
+<tr class="odd">
+<td>November 2025</td>
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-62215" rel="noopener noreferrer">CVE-2025-62215</a> Windows kernel, <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-60710" rel="noopener noreferrer">CVE-2025-60710</a> Host Process for Windows Tasks (both elevation of privilege; CVE-2025-60710 has known ransomware use)</td>
+</tr>
+<tr class="even">
+<td>December 2025</td>
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-62221" rel="noopener noreferrer">CVE-2025-62221</a> Cloud Files Mini Filter Driver elevation of privilege</td>
+</tr>
+<tr class="odd">
+<td>January 2026</td>
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20805" rel="noopener noreferrer">CVE-2026-20805</a> Desktop Window Manager information disclosure</td>
+</tr>
+<tr class="even">
+<td>February 2026</td>
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21510" rel="noopener noreferrer">CVE-2026-21510</a> Windows Shell and <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21513" rel="noopener noreferrer">CVE-2026-21513</a> MSHTML security feature bypasses; <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21519" rel="noopener noreferrer">CVE-2026-21519</a> Desktop Window Manager and <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21533" rel="noopener noreferrer">CVE-2026-21533</a> Remote Desktop Services elevation of privilege; <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21525" rel="noopener noreferrer">CVE-2026-21525</a> Remote Access Connection Manager denial of service</td>
+</tr>
+<tr class="odd">
+<td>April 2026</td>
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-32202" rel="noopener noreferrer">CVE-2026-32202</a> Windows Shell spoofing</td>
+</tr>
+<tr class="even">
+<td>August 2026</td>
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-68820" rel="noopener noreferrer">CVE-2026-68820</a> Ancillary Function Driver for WinSock elevation of privilege</td>
+</tr>
+<tr class="odd">
+<td>September 2026</td>
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-81963" rel="noopener noreferrer">CVE-2026-81963</a> Windows Update Stack and <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85880" rel="noopener noreferrer">CVE-2026-85880</a> ALPC (both elevation of privilege)</td>
+</tr>
+<tr class="even">
+<td>October 2026</td>
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96951" rel="noopener noreferrer">CVE-2026-96951</a> Windows Shell security feature bypass</td>
+</tr>
+</tbody>
+</table></div>
+<p>CISA also added older Windows, Internet Explorer, DirectX, VBA and Office flaws from 2007 to 2023 to the KEV catalogue in this period. Most of them threaten systems that are already unsupported, so replace or isolate those systems. The two newest, Windows Common Log File System driver flaws from 2021 and 2023, are fixed in current cumulative updates.</p>
+<h4 id="secure-boot-certificates">Secure Boot certificates</h4>
+<p>The Microsoft Secure Boot certificates from 2011 expired in 2026: Microsoft Corporation KEK CA 2011 on 24 June, Microsoft UEFI CA 2011 on 27 June, and Microsoft Windows Production PCA 2011 on 19 October. Devices without the 2023 replacement certificates still start and install normal Windows updates. They no longer receive new protections for the early boot process, such as Boot Manager, DB and DBX updates. Update both the KEK and the DB on every Windows device and server. Microsoft manages this for many devices. If you manage updates yourself, follow <a href="https://support.microsoft.com/help/5062710" rel="noopener noreferrer">Windows Secure Boot certificate expiration and CA updates</a>.</p>
+<h3 id="office-and-microsoft-365-apps">Office and Microsoft 365 Apps</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+<col class="w-20">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Product</th>
+<th>Added to KEV</th>
+<th>Impact</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21509" rel="noopener noreferrer">CVE-2026-21509</a></td>
+<td>Microsoft 365 Apps, Office 2016 to LTSC 2024</td>
+<td>26 Jan 2026</td>
+<td>A malicious file bypasses Office’s OLE protections when opened</td>
+<td>Microsoft 365 Apps and Office 2021 and later: protected by a service-side change once the apps are restarted. Office 2016 and 2019: security update of 26 January 2026 (KB5002713 for Office 2016)</td>
+</tr>
+<tr class="even">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21514" rel="noopener noreferrer">CVE-2026-21514</a></td>
+<td>Word</td>
+<td>10 Feb 2026</td>
+<td>Security feature bypass when a malicious file is opened</td>
+<td>February 2026 security update</td>
+</tr>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124194" rel="noopener noreferrer">CVE-2026-124194</a></td>
+<td>Outlook in Microsoft 365 Apps, Office LTSC 2021 and LTSC 2024</td>
+<td>10 Nov 2026</td>
+<td>Opening a crafted message file makes Outlook connect to an attacker’s server without the usual warning, which exposes the user’s NTLMv2 hash</td>
+<td>November 2026 update</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="intune-and-configuration-manager">Intune and Configuration Manager</h3>
+<p>No Intune vulnerabilities were added to the KEV catalogue in this period.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Added to KEV</th>
+<th>Impact</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-43468" rel="noopener noreferrer">CVE-2024-43468</a> Configuration Manager</td>
+<td>12 Feb 2026</td>
+<td>Unauthenticated SQL injection that lets an attacker run commands on the site server or its database (CVSS 9.8)</td>
+<td>In-console update KB29166583 for versions 2303, 2309 and 2403, or a later supported version</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="end-of-support-and-end-of-service-3">End of support and end of service</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Product</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows 10 (Home, Pro, Enterprise, Education)</td>
+<td>Support ended 14 October 2025. Organisations can buy Extended Security Updates for up to three years after that date. They’re free for Windows 10 virtual machines in Windows 365, Azure Virtual Desktop and Azure</td>
+</tr>
+<tr class="even">
+<td>Windows 10 Enterprise 2016 LTSB</td>
+<td>Support ended 13 October 2026</td>
+</tr>
+<tr class="odd">
+<td>Windows 10 Enterprise LTSC 2021</td>
+<td>Support ends 12 January 2027</td>
+</tr>
+<tr class="even">
+<td>Windows 11 Home and Pro, version 24H2</td>
+<td>Servicing ended 13 October 2026</td>
+</tr>
+<tr class="odd">
+<td>Windows 11 Enterprise and Education, version 23H2</td>
+<td>Servicing ended 10 November 2026</td>
+</tr>
+<tr class="even">
+<td>Windows 11 Enterprise and Education, version 24H2</td>
+<td>Servicing ends 12 October 2027</td>
+</tr>
+<tr class="odd">
+<td>Office 2016 and Office 2019</td>
+<td>Support ended 14 October 2025</td>
+</tr>
+<tr class="even">
+<td>Office 2021 and Office LTSC 2021</td>
+<td>Support ended 13 October 2026</td>
+</tr>
+<tr class="odd">
+<td>Configuration Manager, version 2409</td>
+<td>Servicing ended 6 June 2026</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities catalogue</a> · <a href="https://msrc.microsoft.com/update-guide" rel="noopener noreferrer">Microsoft Security Update Guide</a> · <a href="https://www.cyber.gov.au/alert/critical-vulnerability-in-microsoft-net-framework" rel="noopener noreferrer">ASD’s ACSC: Critical vulnerability in Microsoft .NET Framework</a> · <a href="https://www.cyber.gov.au/alert/further-critical-vulnerabilities-in-microsoft-web-applications" rel="noopener noreferrer">ASD’s ACSC: Further critical vulnerabilities in Microsoft web applications</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025" rel="noopener noreferrer">Ending Support in 2025</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026" rel="noopener noreferrer">Ending Support in 2026</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027" rel="noopener noreferrer">Ending Support in 2027</a> · <a href="https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates" rel="noopener noreferrer">Extended Security Updates for Windows 10</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/reminder-exchange-2016-and-2019-esu-program-ends-in-october-2026/4539033" rel="noopener noreferrer">Reminder: Exchange 2016 and 2019 ESU program ends in October 2026</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal" rel="noopener noreferrer">Microsoft Sentinel in the Microsoft Defender portal</a></p>
+</div>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="prev" href="current-threats-cisco.html"><small>Previous</small>Current threats: Cisco</a><a class="next" href="current-threats-paloalto.html"><small>Next</small>Current threats: Palo Alto</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

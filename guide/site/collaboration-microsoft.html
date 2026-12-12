@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Microsoft 365 collaboration | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Hardening checklists for Exchange Server, Exchange Online, SharePoint Server, SharePoint Online and OneDrive, and Microsoft Teams, with a focus on unsupported servers, legacy access, external sharing and toll fraud.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html" aria-current="page">Microsoft</a><ul class="nav-sub"><li><a href="#at-a-glance">At a glance</a></li><li><a href="#add-ons">Licensing and add-ons</a></li><li><a href="#exchange-server">Exchange Server (on-premises)</a></li><li><a href="#exchange-online">Exchange Online</a></li><li><a href="#sharepoint-server">SharePoint Server (on-premises)</a></li><li><a href="#sharepoint-online">SharePoint Online and OneDrive</a></li><li><a href="#teams">Microsoft Teams</a></li></ul></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    <div class="page-head"><p class="eyebrow">Collaboration · Microsoft</p><h1>Microsoft 365 collaboration</h1><p class="lede">Hardening checklists for Exchange Server, Exchange Online, SharePoint Server, SharePoint Online and OneDrive, and Microsoft Teams, with a focus on unsupported servers, legacy access, external sharing and toll fraud.</p></div>
+<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#at-a-glance">At a glance</a></li><li><a href="#add-ons">Licensing and add-ons</a></li><li><a href="#exchange-server">Exchange Server (on-premises)</a></li><li><a href="#exchange-online">Exchange Online</a></li><li><a href="#sharepoint-server">SharePoint Server (on-premises)</a></li><li><a href="#sharepoint-online">SharePoint Online and OneDrive</a></li><li><a href="#teams">Microsoft Teams</a></li></ul></nav>
+<p>Your email, files, chats and meetings hold most of your organisation’s sensitive information. On-premises Exchange and SharePoint servers are among the most attacked systems on the internet, and a compromised hybrid Exchange server can give an attacker a path into Microsoft 365. In the cloud, the bigger risks are settings: legacy sign-in, mail forwarding, open sharing links and unrestricted external access.</p>
+<p>Who patches what depends on where the service runs. Microsoft patches Exchange Online, SharePoint Online, OneDrive and Teams; your job there is configuration, admin roles and monitoring. You (or your managed service provider) patch Exchange Server and SharePoint Server, and Microsoft now supports only the Subscription Edition of each.</p>
+<p>Start with the at-a-glance table, then work through the checklist for each service you run. Controls are mapped to the Essential Eight where they apply. Microsoft Defender for Office 365 protections (anti-phishing, Safe Links and Safe Attachments) are on the <a href="cybersecurity-microsoft-secops.html#defender-office">Security operations</a> page. For actively exploited flaws and the updates that fix them, see <a href="current-threats-microsoft.html#collaboration">Current threats</a>.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Environment</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#exchange-server">Exchange Server</a> (on-premises)</td>
+<td><ul class="cell-list"><li>Run Exchange Server SE; 2016 and 2019 get no more updates.</li><li>Install every security update and keep the Emergency Mitigation service on.</li><li>Keep Extended Protection and AMSI turned on.</li><li>Allow the admin center and remote PowerShell only from admin workstations.</li><li>Use the dedicated hybrid app and clean up the shared service principal.</li></ul></td>
+</tr>
+<tr class="even">
+<td><a href="#exchange-online">Exchange Online</a></td>
+<td><ul class="cell-list"><li>Turn off SMTP AUTH except where needed, and move apps off EWS.</li><li>Block automatic forwarding to external recipients.</li><li>Enforce SPF, DKIM and DMARC <code>p=reject</code> on every domain.</li><li>Turn on external sender tags and Reject Direct Send.</li><li>Confirm mailbox auditing is on.</li></ul></td>
+</tr>
+<tr class="odd">
+<td><a href="#sharepoint-server">SharePoint Server</a> (on-premises)</td>
+<td><ul class="cell-list"><li>Run SharePoint Server SE; 2016 and 2019 support ended 14 July 2026.</li><li>Install the monthly Public Update.</li><li>Keep AMSI on, with request body scanning in Full Mode.</li><li>Rotate machine keys after patching an exploited flaw.</li></ul></td>
+</tr>
+<tr class="even">
+<td><a href="#sharepoint-online">SharePoint Online and OneDrive</a></td>
+<td><ul class="cell-list"><li>Limit external sharing to existing guests or your organisation.</li><li>Default sharing links to Specific people with View permission.</li><li>Limit or block access from unmanaged devices.</li><li>Find and fix oversharing before you roll out Copilot.</li></ul></td>
+</tr>
+<tr class="odd">
+<td><a href="#teams">Microsoft Teams</a></td>
+<td><ul class="cell-list"><li>Allow external access only for approved domains.</li><li>Keep anonymous users and dial-in callers in the lobby.</li><li>Block third-party and custom apps unless approved.</li><li>Restrict PSTN calling to domestic numbers by default.</li><li>Secure Teams Rooms resource accounts and local admin passwords.</li></ul></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="add-ons">Licensing and add-ons</h2>
+<p>Most controls on this page are settings in services you already licence. These capabilities depend on a specific licence.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-33">
+<col class="w-33">
+<col class="w-33">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>Licence</th>
+<th>What it does here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="add-ons-microsoft.html#entra-id-p1-p2">Microsoft Entra Conditional Access</a></td>
+<td>Entra ID P1 (included in Microsoft 365 E3, E5 and Business Premium)</td>
+<td>Blocks legacy authentication, limits SharePoint and OneDrive on unmanaged devices, and protects Teams Rooms resource accounts.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-microsoft.html#entra-id-p1-p2">Microsoft Entra Privileged Identity Management</a></td>
+<td>Entra ID P2 (included in Microsoft 365 E5) or Entra ID Governance</td>
+<td>Makes Exchange, SharePoint and Teams admin roles just-in-time, and runs guest access reviews.</td>
+</tr>
+<tr class="odd">
+<td>Exchange Online Protection</td>
+<td>Included with Exchange Online</td>
+<td>Outbound spam policies that block external forwarding; SPF, DKIM and DMARC checks.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-microsoft.html#defender-plans">Microsoft Defender for Office 365</a></td>
+<td>Plan 1 or Plan 2</td>
+<td>Anti-phishing, Safe Links and Safe Attachments, and lets your security team block Teams domains.</td>
+</tr>
+<tr class="odd">
+<td><a href="add-ons-microsoft.html#purview">Microsoft Purview Audit (Premium)</a></td>
+<td>Audit (Premium)</td>
+<td>Keeps Exchange, SharePoint, OneDrive and Entra audit records for one year by default.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-microsoft.html#purview">Microsoft Purview sensitivity labels</a></td>
+<td>See the Microsoft Purview service description</td>
+<td>Sets privacy, guest access, external sharing and unmanaged-device access for each site and team.</td>
+</tr>
+<tr class="odd">
+<td>SharePoint Advanced Management</td>
+<td>Included when at least one user has a Microsoft Copilot licence; or the SharePoint Advanced Management Plan 1 add-on; or Microsoft 365 E7. Restricted site creation needs the Plan 1 add-on</td>
+<td>Restricted content discovery, restricted access control, data access governance reports and site access reviews.</td>
+</tr>
+<tr class="even">
+<td>Teams Premium</td>
+<td>Teams Premium</td>
+<td>Enforces lobby settings with meeting templates and sensitivity labels.</td>
+</tr>
+<tr class="odd">
+<td>Teams Rooms Pro</td>
+<td>Teams Rooms Pro</td>
+<td>Includes Defender for Endpoint for Teams Rooms on Windows.</td>
+</tr>
+<tr class="even">
+<td>Microsoft Entra Workload ID</td>
+<td>Workload Identities Premium</td>
+<td>Applies Conditional Access to the dedicated Exchange hybrid app.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="exchange-server">Exchange Server (on-premises)</h2>
+<p>This checklist covers on-premises Exchange Server, including servers you keep only for hybrid with Exchange Online or for recipient management. ASD’s ACSC, CISA, NSA and Canada’s Cyber Centre advise treating on-premises Exchange as being “under imminent threat”.</p>
+<div class="warning">
+<p><strong>Exchange Server 2016 and 2019 are out of support.</strong> Support ended on 14 October 2025, and the paid Extended Security Update programme released its final updates in October 2026. Microsoft has said there will be no further updates for these versions. Exchange Server Subscription Edition (SE) is the only supported on-premises version.</p>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/sites/default/files/2025-10/Microsoft_Exchange_Server_Security_Best_Practices.pdf" rel="noopener noreferrer">Microsoft Exchange Server Security Best Practices (NSA, CISA, ASD’s ACSC, Cyber Centre)</a> · <a href="https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates" rel="noopener noreferrer">Exchange Server build numbers and release dates</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/reminder-exchange-2016-and-2019-esu-program-ends-in-october-2026/4539033" rel="noopener noreferrer">Reminder: Exchange 2016 and 2019 ESU Program Ends in October 2026</a> · <a href="https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-emergency-mitigation-service" rel="noopener noreferrer">Exchange Emergency Mitigation Service (Exchange EM Service)</a> · <a href="https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-extended-protection" rel="noopener noreferrer">Exchange Server support for Windows Extended Protection</a> · <a href="https://learn.microsoft.com/en-us/exchange/antispam-and-antimalware/amsi-integration-with-exchange" rel="noopener noreferrer">AMSI integration with Exchange Server</a> · <a href="https://learn.microsoft.com/en-us/exchange/clients/client-access-rules/client-access-rules" rel="noopener noreferrer">Client Access Rules in Exchange 2019</a> · <a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/deploy-dedicated-hybrid-app" rel="noopener noreferrer">Deploy dedicated Exchange hybrid app</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/exchange-server-security-changes-for-hybrid-deployments/4396833" rel="noopener noreferrer">Exchange Server Security Changes for Hybrid Deployments</a> · <a href="https://learn.microsoft.com/en-us/exchange/manage-hybrid-exchange-recipients-with-management-tools" rel="noopener noreferrer">Manage recipients in Exchange Hybrid environments using Management tools</a> · <a href="https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/" rel="noopener noreferrer">HealthChecker</a> · <a href="https://learn.microsoft.com/en-us/powershell/exchange/control-remote-powershell-access-to-exchange-servers" rel="noopener noreferrer">Control remote PowerShell access to Exchange servers</a></p>
+</div>
+<h3 id="patch-and-lifecycle">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="exchange-server-c1"><strong>Run Exchange Server Subscription Edition on every Exchange server.</strong> Microsoft describes the in-place upgrade from Exchange 2019 CU14 or CU15 to Exchange SE RTM as low risk. Microsoft says older versions “should be considered permanently vulnerable”; until you migrate, keep them off the internet and isolate them in their own network segment.</li>
+<li id="exchange-server-c2"><strong>Install every cumulative update and security update promptly (Essential Eight: patch applications).</strong> Microsoft lists each release on the Exchange Server build numbers page. For internet-facing servers, apply fixes within 48 hours when Microsoft rates a flaw critical or a working exploit exists, and within two weeks otherwise. See the latest Exchange updates in <a href="current-threats-microsoft.html#collaboration">Current threats</a>.</li>
+<li id="exchange-server-c3"><strong>Keep the Emergency Mitigation (EM) service turned on.</strong> EM checks Microsoft every hour and applies interim mitigations, such as URL Rewrite rules, for flaws being exploited in the wild. Leave <code>MitigationsEnabled</code> set to <code>True</code>, allow outbound HTTPS to <code>officeclient.microsoft.com</code>, exclude it from TLS inspection, and test with <code>Test-MitigationServiceConnectivity.ps1</code>. EM doesn’t replace security updates.</li>
+<li id="exchange-server-c4"><strong>Run the Exchange Health Checker after every update.</strong> <code>HealthChecker.ps1</code> checks build and update status, TLS, AMSI, certificates and known vulnerabilities, and whether Extended Protection prerequisites are met. Use <code>-BuildHtmlServersReport</code> for a report covering all servers.</li>
+<li id="exchange-server-c5"><strong>Retire your last Exchange server once every mailbox is in Exchange Online.</strong> If you keep a server only to manage recipients, the Exchange Management Tools (Exchange 2019 CU12 or later) can manage them with PowerShell instead. Clean up the hybrid configuration, then shut the server down; Microsoft warns not to uninstall it, because that removes directory information the tools need.</li>
+</ul>
+</div>
+<h3 id="lock-down-administration">Lock down administration</h3>
+<div class="checklist">
+<ul>
+<li id="exchange-server-c6"><strong>Allow the Exchange admin center and remote PowerShell only from admin workstations.</strong> Create Client Access Rules that deny the <code>ExchangeAdminCenter</code> and <code>RemotePowerShell</code> protocols except from your admin network, then add host firewall rules. Create a top-priority rule that keeps your own remote PowerShell access first; the first rule can take up to 24 hours to apply.</li>
+<li id="exchange-server-c7"><strong>Manage Exchange with RBAC split permissions, not Domain Admins (Essential Eight: restrict administrative privileges).</strong> When the same accounts manage Active Directory and Exchange, an Exchange compromise often leads to domain compromise. See <a href="cybersecurity-microsoft-identity.html#active-directory">Active Directory</a>.</li>
+<li id="exchange-server-c8"><strong>Turn off remote PowerShell for users who don’t need it.</strong> Run <code>Set-User &lt;identity&gt; -RemotePowerShellEnabled $false</code> for every account that doesn’t administer Exchange. All accounts have access by default; keep it for admin and service accounts and health mailboxes that need it, or you can lock yourself out.</li>
+<li id="exchange-server-c9"><strong>Require modern authentication with MFA, then turn off Basic authentication (Essential Eight: multi-factor authentication).</strong> Use Hybrid Modern Authentication with Microsoft Entra ID, or modern authentication with AD FS (Exchange 2019 CU13 or later, and SE). Then disable Basic authentication on the Exchange virtual directories.</li>
+<li id="exchange-server-c10"><strong>Use the dedicated Exchange hybrid app and clean up the shared service principal.</strong> Since 31 October 2025, Exchange Online has blocked hybrid EWS calls through the shared service principal. Run <code>ConfigureExchangeHybridApplication.ps1 -FullyConfigureExchangeHybridApplication</code>, then <code>-ResetFirstPartyServicePrincipalKeyCredentials</code> to remove old certificates. Microsoft recommends the clean-up even if you don’t use free/busy sharing. If you do need free/busy, MailTips or photo sharing, install the Exchange SE update that switches hybrid calls to Microsoft Graph and add Graph permissions to the app; Microsoft says only Exchange SE mailbox servers support these features after October 2026.</li>
+<li id="exchange-server-c11"><strong>Restrict the hybrid app to your Exchange servers’ IP addresses (Conditional Access for workload identities, Workload Identities Premium).</strong> Repeat the certificate clean-up if you rerun the Hybrid Configuration Wizard’s OAuth option, because it uploads the certificate to the shared service principal again.</li>
+</ul>
+</div>
+<h3 id="harden-the-configuration">Harden the configuration</h3>
+<div class="checklist">
+<ul>
+<li id="exchange-server-c12"><strong>Keep Extended Protection turned on for every server.</strong> It blocks authentication relay and adversary-in-the-middle attacks, and Exchange 2019 CU14 and later enable it during setup. It needs the same TLS settings on every server, no SSL offloading (SSL bridging with the same certificate works) and NTLMv2 only (<code>LmCompatibilityLevel</code> 5 recommended). Use <code>ExchangeExtendedProtectionManagement.ps1</code> to check and fix settings.</li>
+<li id="exchange-server-c13"><strong>Keep AMSI integration on, with Microsoft Defender Antivirus as the provider.</strong> AMSI scans HTTP requests and blocks malicious ones before Exchange processes them. Request body scanning is on by default from the August 2025 security updates. Prove it works with Microsoft’s <code>Test-AMSI</code> script.</li>
+<li id="exchange-server-c14"><strong>Apply the same TLS configuration to every Exchange server.</strong> Follow Microsoft’s Exchange Server TLS configuration best practices and set <code>SchUseStrongCrypto</code> and <code>SystemDefaultTlsVersions</code> to <code>1</code>. Restart the server after any TLS change.</li>
+<li id="exchange-server-c15"><strong>Turn on HTTP Strict Transport Security and Download Domains for Outlook on the web.</strong> HSTS forces browsers to use HTTPS for Outlook on the web and the admin center. Download Domains serves attachments from a separate host name, so a malicious attachment can’t reach the Outlook on the web session cookie.</li>
+<li id="exchange-server-c16"><strong>Leave serialization payload signing and P2 FROM header detection turned on.</strong> Certificate signing of PowerShell serialization payloads has been on by default since the November 2023 security update and needs the same Auth Certificate on every server. P2 FROM detection, on by default since the November 2024 security update, flags spoofed senders.</li>
+<li id="exchange-server-c17"><strong>Allow inbound connections to servers published through the Hybrid Agent only from the Hybrid Agent.</strong> Host no mailboxes on those servers, and don’t enable Extended Protection on their front-end EWS virtual directory.</li>
+<li id="exchange-server-c18"><strong>Harden Windows on every Exchange server (Essential Eight: application control).</strong> Apply Windows security baselines, the Attack Surface Reduction rule “Block Webshell creation for Servers”, and App Control for Business or AppLocker. Configure Microsoft’s antivirus exclusions for Exchange. See <a href="hybrid-cloud-microsoft.html#windows-server">Windows Server</a>.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="exchange-server-c19"><strong>Check which emergency mitigations are applied and blocked.</strong> Run <code>Get-Mitigations.ps1</code> or <code>Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</code>. Alert on event 1008 from source “MSExchange Mitigation Service”, which is logged for errors such as the service failing to reach Microsoft.</li>
+<li id="exchange-server-c20"><strong>Alert on AMSI detections.</strong> Blocked requests are logged in <code>%ExchangeInstallPath%\Logging\HttpRequestFiltering</code> with a <code>ScanResult</code> of <code>Detected</code>. Only malicious requests are logged, so any entry needs investigating.</li>
+<li id="exchange-server-c21"><strong>Run endpoint detection and response on every Exchange server (Microsoft Defender for Endpoint).</strong> EDR catches post-exploitation activity that antivirus can miss. See <a href="cybersecurity-microsoft-secops.html#defender-endpoint">Defender for Endpoint</a>.</li>
+<li id="exchange-server-c22"><strong>Review admin changes and send Exchange logs to your SIEM (Microsoft Sentinel).</strong> Use <code>Search-AdminAuditLog</code> to find changes to role assignments, Client Access Rules and mitigation settings. See <a href="cybersecurity-microsoft-secops.html#sentinel">Microsoft Sentinel</a>.</li>
+<li id="exchange-server-c23"><strong>Monitor sign-ins by the dedicated Exchange hybrid app.</strong> In the Microsoft Entra sign-in logs, review <strong>Service principal sign-ins</strong> for the app and investigate any from unexpected IP addresses.</li>
+</ul>
+</div>
+<h2 id="exchange-online">Exchange Online</h2>
+<p>This checklist covers Exchange Online mailboxes, mail flow and authentication. Microsoft patches the service; you control the settings. It follows the CISA SCuBA baseline for Exchange Online. Defender for Office 365 policies are covered in <a href="cybersecurity-microsoft-secops.html#defender-office">Defender for Office 365</a>.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/exo.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Exchange Online</a> · <a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission" rel="noopener noreferrer">Enable or disable SMTP AUTH in Exchange Online</a> · <a href="https://techcommunity.microsoft.com/blog/Exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835" rel="noopener noreferrer">Updated Exchange Online SMTP AUTH Basic Authentication Deprecation Timeline</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361" rel="noopener noreferrer">Exchange Online EWS, Your Time is Almost Up</a> · <a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" rel="noopener noreferrer">Deprecation of Basic authentication in Exchange Online</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding" rel="noopener noreferrer">Control external email forwarding and fix 5.7.520 errors</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" rel="noopener noreferrer">Set up DMARC to validate email in Microsoft 365</a> · <a href="https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/email-hardening/how-to-combat-fake-emails" rel="noopener noreferrer">How to combat fake emails (ASD)</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/reject-direct-send-now-generally-available-in-exchange-online/4573787" rel="noopener noreferrer">Reject Direct Send now Generally Available in Exchange Online</a> · <a href="https://learn.microsoft.com/en-us/purview/audit-mailboxes" rel="noopener noreferrer">Manage mailbox auditing</a> · <a href="https://learn.microsoft.com/en-us/purview/audit-solutions-overview" rel="noopener noreferrer">Learn about auditing solutions in Microsoft Purview</a></p>
+</div>
+<h3 id="retire-legacy-access">Retire legacy access</h3>
+<div class="checklist">
+<ul>
+<li id="exchange-online-c1"><strong>Turn off SMTP AUTH for the organisation and allow it only per mailbox.</strong> Run <code>Set-TransportConfig -SmtpClientAuthenticationDisabled $true</code>, then <code>Set-CASMailbox &lt;mailbox&gt; -SmtpClientAuthenticationDisabled $false</code> for each device or app that still needs it (CISA SCuBA MS.EXO.5.1). Move those to OAuth: Microsoft plans to turn off Basic authentication for SMTP AUTH by default in existing tenants at the end of December 2026.</li>
+<li id="exchange-online-c2"><strong>Move apps off Exchange Web Services before April 2027.</strong> Since October 2026, EWS has been off by default (<code>EWSEnabled</code> <code>False</code>) in tenants that hadn’t chosen to keep it on with an app ID allow list, and Microsoft will disable EWS permanently from 1 April 2027. If you must turn it back on, allow only named app IDs.</li>
+<li id="exchange-online-c3"><strong>Block legacy authentication for every user (Microsoft Entra Conditional Access, Entra ID P1).</strong> Microsoft has already removed Basic authentication for most Exchange Online protocols; a Conditional Access policy blocks any legacy client that remains. See <a href="cybersecurity-microsoft-identity.html#entra-id">Microsoft Entra ID</a>.</li>
+<li id="exchange-online-c4"><strong>Turn off POP and IMAP for mailboxes that don’t need them.</strong> Run <code>Set-CASMailbox &lt;mailbox&gt; -PopEnabled $false -ImapEnabled $false</code>, and use <code>Set-CASMailboxPlan</code> to set the default for newly licensed mailboxes. Apps that still need them must use OAuth, because Basic authentication for POP and IMAP is already turned off.</li>
+</ul>
+</div>
+<h3 id="lock-down-administration-1">Lock down administration</h3>
+<div class="checklist">
+<ul>
+<li id="exchange-online-c5"><strong>Keep Exchange admin role groups small (Essential Eight: restrict administrative privileges).</strong> Microsoft advises putting only admins whose work affects the whole organisation in Organization Management, and using narrower groups such as Recipient Management for everyone else.</li>
+<li id="exchange-online-c6"><strong>Make Exchange admin roles eligible, not permanent (Microsoft Entra Privileged Identity Management, Entra ID P2).</strong> Admins activate the Exchange Administrator role with MFA and a justification only when they need it.</li>
+<li id="exchange-online-c7"><strong>Run unattended scripts with certificate-based app-only authentication.</strong> The Exchange Online PowerShell module supports it, so scripts don’t need a service account with a stored password.</li>
+</ul>
+</div>
+<h3 id="harden-the-configuration-1">Harden the configuration</h3>
+<div class="checklist">
+<ul>
+<li id="exchange-online-c8"><strong>Block automatic forwarding to external recipients (outbound spam filter policy).</strong> Set <strong>Automatic forwarding rules</strong> to <strong>Off - Forwarding is disabled</strong>, not <strong>Automatic - System-controlled</strong>, whose behaviour differs between tenants (CISA SCuBA MS.EXO.1.1). Allow exceptions only for named users with a separate policy.</li>
+<li id="exchange-online-c9"><strong>Enforce SPF, DKIM and DMARC <code>p=reject</code> on every domain.</strong> Publish SPF records that fail unapproved senders, turn on DKIM signing, then move DMARC from <code>p=none</code> through <code>p=quarantine</code> to <code>p=reject</code> while you watch reports (CISA SCuBA MS.EXO.2 to 4). ASD calls DMARC critical. Publish <code>v=DMARC1; p=reject;</code> for parked domains, and for your <code>*.onmicrosoft.com</code> domain if you don’t send from it.</li>
+<li id="exchange-online-c10"><strong>Tag mail from external senders.</strong> Run <code>Set-ExternalInOutlook -Enabled $true</code> so Outlook shows an External label on messages from outside your organisation (CISA SCuBA MS.EXO.7.1).</li>
+<li id="exchange-online-c11"><strong>Reject unauthenticated Direct Send that uses your domains.</strong> Run <code>Set-OrganizationConfig -RejectDirectSend $true</code>, generally available since November 2026. First find printers and apps that use Direct Send, and give each a partner inbound connector, ideally matched on its TLS certificate.</li>
+<li id="exchange-online-c12"><strong>Don’t share calendar details or contacts with every external domain.</strong> Check that your sharing policies don’t share contact folders or calendar details with all domains (CISA SCuBA MS.EXO.6.1 and 6.2).</li>
+<li id="exchange-online-c13"><strong>Apply the Defender for Office 365 policies.</strong> Anti-phishing, Safe Links and Safe Attachments are covered in <a href="cybersecurity-microsoft-secops.html#defender-office">Defender for Office 365</a>.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-1">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="exchange-online-c14"><strong>Confirm mailbox auditing is on and nobody bypasses it.</strong> <code>Get-OrganizationConfig | Format-List AuditDisabled</code> should return <code>False</code> (CISA SCuBA MS.EXO.13.1). Check accounts with <code>Get-MailboxAuditBypassAssociation</code>, because bypassed users’ mailbox actions aren’t logged.</li>
+<li id="exchange-online-c15"><strong>Keep audit records long enough to investigate (Microsoft Purview Audit).</strong> Audit (Standard) keeps records for 180 days. Audit (Premium) keeps Exchange, SharePoint, OneDrive and Entra records for one year; export to your SIEM if you need longer.</li>
+<li id="exchange-online-c16"><strong>Alert on new inbox rules and external forwarding.</strong> Inbox rule changes (<code>UpdateInboxRules</code>) are audited by default for owners, delegates and admins. Review the Auto forwarded messages report for users still forwarding externally.</li>
+<li id="exchange-online-c17"><strong>Review DMARC aggregate reports.</strong> Send them to a dedicated shared mailbox or Microsoft 365 group, and look for unknown sources sending as your domains.</li>
+</ul>
+</div>
+<h2 id="sharepoint-server">SharePoint Server (on-premises)</h2>
+<p>This checklist covers on-premises SharePoint Server farms. Attackers have exploited internet-facing SharePoint servers to steal ASP.NET machine keys and keep access after patching, so patching alone isn’t always enough. SharePoint in Microsoft 365 wasn’t affected by those flaws.</p>
+<div class="warning">
+<p><strong>SharePoint Server 2016 and 2019 are out of support.</strong> Support ended on 14 July 2026, so they no longer get security updates. Move to SharePoint Server Subscription Edition or SharePoint in Microsoft 365.</p>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026" rel="noopener noreferrer">Ending Support in 2026</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-subscription-edition" rel="noopener noreferrer">SharePoint Server Subscription Edition - Microsoft Lifecycle</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/product-servicing-policy/updated-product-servicing-policy-for-sharepoint-server-se" rel="noopener noreferrer">Updated Product Servicing Policy for SharePoint Server Subscription Edition</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/configure-amsi-integration" rel="noopener noreferrer">Configure AMSI integration with SharePoint Server</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/improved-asp-net-view-state-security-key-management" rel="noopener noreferrer">Improved ASP.NET view state security and key management</a> · <a href="https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770" rel="noopener noreferrer">Customer guidance for SharePoint vulnerability CVE-2025-53770 (MSRC)</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/plan-for-least-privileged-administration" rel="noopener noreferrer">Plan for least-privileged administration in SharePoint Server</a></p>
+</div>
+<h3 id="patch-and-lifecycle-1">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="sharepoint-server-c1"><strong>Run SharePoint Server Subscription Edition on every farm server.</strong> It follows Microsoft’s Modern Lifecycle Policy and gets a Public Update (PU) every month.</li>
+<li id="sharepoint-server-c2"><strong>Install each monthly Public Update, then run the Configuration Wizard (Essential Eight: patch applications).</strong> Each Subscription Edition PU is supported for one year from release, so a farm that stops patching falls out of support. For internet-facing farms, apply critical or exploited fixes within 48 hours; see <a href="current-threats-microsoft.html#collaboration">Current threats</a>.</li>
+<li id="sharepoint-server-c3"><strong>Upgrade to Version 25H1 or later.</strong> It adds AMSI request body scanning and automatic machine key rotation.</li>
+</ul>
+</div>
+<h3 id="lock-down-administration-2">Lock down administration</h3>
+<div class="checklist">
+<ul>
+<li id="sharepoint-server-c4"><strong>Run each SharePoint service under its own least-privileged account.</strong> Microsoft’s least-privileged guidance gives each service account access only to what it needs. Don’t use the farm account, which runs Central Administration and the timer service, for other services.</li>
+<li id="sharepoint-server-c5"><strong>Don’t give SharePoint service accounts sysadmin on SQL Server.</strong> Microsoft says no SharePoint service account should hold the sysadmin role or be a local Administrator on the SQL Server host.</li>
+<li id="sharepoint-server-c6"><strong>Keep the Farm Administrators group small (Essential Eight: restrict administrative privileges).</strong> Add only the people who administer the farm, and review membership regularly.</li>
+</ul>
+</div>
+<h3 id="harden-the-configuration-2">Harden the configuration</h3>
+<div class="checklist">
+<ul>
+<li id="sharepoint-server-c7"><strong>Keep AMSI on and set request body scanning to Full Mode.</strong> AMSI blocks malicious web requests before SharePoint processes them, and can’t be turned off from the September 2025 PU. On Version 25H1 or later, choose <strong>Full Mode</strong> in Central Administration under <strong>Security &gt; AMSI Configuration</strong> for each web application, as Microsoft recommended during active exploitation. Use Microsoft Defender Antivirus or another AMSI-capable product.</li>
+<li id="sharepoint-server-c8"><strong>Keep SharePoint Server off the internet unless AMSI is on and the farm is patched.</strong> Microsoft advises considering disconnecting servers that can’t run AMSI from the internet until they’re patched. If they must stay reachable, put them behind a VPN, authenticating proxy or authentication gateway.</li>
+<li id="sharepoint-server-c9"><strong>Rotate ASP.NET machine keys after patching an exploited flaw or any suspected compromise.</strong> Run <code>Set-SPMachineKey -WebApplication &lt;url&gt;</code> and <code>Update-SPMachineKey -WebApplication &lt;url&gt;</code>, or run the <strong>Machine Key Rotation Job</strong> from Central Administration. Then run <code>iisreset</code> on every SharePoint server.</li>
+<li id="sharepoint-server-c10"><strong>Let the Machine Key Rotation Job run on schedule.</strong> On Version 25H1 or later, and on 2016 and 2019 with the September 2025 PU, it rotates keys automatically every Sunday by default.</li>
+<li id="sharepoint-server-c11"><strong>Run endpoint detection and response on every SharePoint server (Microsoft Defender for Endpoint).</strong> Microsoft recommends it to detect and block post-exploitation activity. See <a href="cybersecurity-microsoft-secops.html#defender-endpoint">Defender for Endpoint</a>.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-2">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="sharepoint-server-c12"><strong>Test AMSI after every update.</strong> Send a request containing Microsoft’s <code>amsiscantest</code> test string; Microsoft Defender should block it as <code>Exploit:Script/SharePointEicar.A</code>.</li>
+<li id="sharepoint-server-c13"><strong>Send Defender alerts from SharePoint servers to your SIEM (Microsoft Sentinel).</strong> An AMSI block or Defender for Endpoint alert on a SharePoint server can be an early sign of exploitation. See <a href="cybersecurity-microsoft-secops.html#sentinel">Microsoft Sentinel</a>.</li>
+<li id="sharepoint-server-c14"><strong>Check every farm server runs a supported build.</strong> A server that missed a PU is both exposed and outside Microsoft support.</li>
+</ul>
+</div>
+<h2 id="sharepoint-online">SharePoint Online and OneDrive</h2>
+<p>This checklist covers organisation-level settings in the SharePoint admin center. Site settings can only be the same as or more restrictive than these, and OneDrive can be more restrictive than SharePoint but not more permissive. It follows the CISA SCuBA baseline for SharePoint Online and OneDrive.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/sharepoint.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for SharePoint Online and OneDrive</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off" rel="noopener noreferrer">Manage sharing settings for SharePoint and OneDrive in Microsoft 365</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices" rel="noopener noreferrer">Control access from unmanaged devices</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/allow-syncing-only-on-specific-domains" rel="noopener noreferrer">Allow syncing only on computers joined to specific domains</a> · <a href="https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites" rel="noopener noreferrer">Use sensitivity labels to protect collaborative workspaces (groups and sites)</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/advanced-management" rel="noopener noreferrer">SharePoint Advanced Management overview</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites" rel="noopener noreferrer">Prerequisites for SharePoint Advanced Management</a> · <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing" rel="noopener noreferrer">Secure &amp; Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance</a> · <a href="https://devblogs.microsoft.com/microsoft365dev/migrating-from-idcrl-authentication-to-modern-authentication-in-sharepoint/" rel="noopener noreferrer">Migrating from IDCRL authentication to modern authentication in SharePoint</a></p>
+</div>
+<h3 id="set-the-sharing-baseline">Set the sharing baseline</h3>
+<div class="checklist">
+<ul>
+<li id="sharepoint-online-c1"><strong>Limit external sharing to Existing guests or Only people in your organization.</strong> Set both the SharePoint and OneDrive levels in <strong>Policies &gt; Sharing</strong> (CISA SCuBA MS.SHAREPOINT.1.1 and 1.2). Open individual sites to <strong>New and existing guests</strong> only when a project needs it.</li>
+<li id="sharepoint-online-c2"><strong>Make Specific people and View the default link type and permission.</strong> Under <strong>File and folder links</strong>, choose <strong>Specific people</strong> and View as the default (CISA SCuBA MS.SHAREPOINT.2.1 and 2.2).</li>
+<li id="sharepoint-online-c3"><strong>If you allow Anyone links, make them expire within 30 days and view only.</strong> Set link expiration and link permissions under the advanced settings for Anyone links (CISA SCuBA MS.SHAREPOINT.3.1 and 3.2). Unmanaged-device policies don’t apply to Anyone links, so turn them off for sites that use those policies.</li>
+<li id="sharepoint-online-c4"><strong>Limit external sharing to approved domains or security groups.</strong> Use <strong>Limit external sharing by domain</strong> and <strong>Allow only users in specific security groups to share externally</strong> (CISA SCuBA MS.SHAREPOINT.1.3).</li>
+<li id="sharepoint-online-c5"><strong>Make guest access expire and verification codes reauthenticate.</strong> Set <strong>Guest access to a site or OneDrive will expire automatically after this many days</strong>, and set <strong>People who use a verification code must reauthenticate after this many days</strong> to 30 or less (CISA SCuBA MS.SHAREPOINT.3.3). With Microsoft Entra B2B integration, the Entra one-time passcode setting applies instead.</li>
+</ul>
+</div>
+<h3 id="lock-down-administration-3">Lock down administration</h3>
+<div class="checklist">
+<ul>
+<li id="sharepoint-online-c6"><strong>Make SharePoint admin roles eligible, not permanent (Microsoft Entra Privileged Identity Management, Entra ID P2).</strong> This covers SharePoint Administrator and SharePoint Advanced Management Administrator, which can also remove permissions from content at scale (Essential Eight: restrict administrative privileges).</li>
+<li id="sharepoint-online-c7"><strong>Control who can invite guests in Microsoft Entra external collaboration settings.</strong> These settings always apply to site sharing, and to file and folder sharing when Entra B2B integration is on. Review them alongside SharePoint’s sharing settings.</li>
+<li id="sharepoint-online-c8"><strong>Restrict who can create sites (SharePoint Advanced Management Plan 1 add-on).</strong> Limit OneDrive and SharePoint site creation to security groups, and restrict which non-Microsoft apps can create sites. Microsoft lists restricted site creation as needing the Plan 1 add-on, even when you get other SharePoint Advanced Management features with Copilot.</li>
+</ul>
+</div>
+<h3 id="harden-the-configuration-3">Harden the configuration</h3>
+<div class="checklist">
+<ul>
+<li id="sharepoint-online-c9"><strong>Limit or block access from unmanaged devices (Microsoft Entra Conditional Access, Entra ID P1).</strong> In <strong>Access control &gt; Unmanaged devices</strong>, choose <strong>Allow limited, web-only access</strong> or <strong>Block access</strong>. Limited access means browser only, with no download, print or sync. Devices that aren’t hybrid joined or compliant in Intune count as unmanaged.</li>
+<li id="sharepoint-online-c10"><strong>Block apps that don’t use modern authentication.</strong> In <strong>Access control</strong>, set <strong>Apps that don’t use modern authentication</strong> to <strong>Block access</strong>. Otherwise older apps can bypass your device-based policies. Microsoft has also blocked the legacy IDCRL sign-in method for SharePoint and OneDrive since 1 May 2026, so move any scripts or apps that still use it to OAuth.</li>
+<li id="sharepoint-online-c11"><strong>Allow OneDrive sync only on managed devices.</strong> For domain-joined PCs, turn on <strong>Allow syncing only on computers joined to specific domains</strong> with your Active Directory domain GUIDs. For devices joined only to Microsoft Entra, use a Conditional Access policy that requires a compliant device; see <a href="end-user-computing-microsoft.html#intune">Intune</a>.</li>
+<li id="sharepoint-online-c12"><strong>Apply sensitivity labels to sensitive sites and teams (Microsoft Purview).</strong> Container labels can set privacy, guest access, external sharing and unmanaged-device access for each site. Enable label support for groups and sites in Microsoft Entra first. Labels can let site owners change sharing settings, so only configure options you want owners to control.</li>
+<li id="sharepoint-online-c13"><strong>Reduce oversharing before you roll out Microsoft Copilot (SharePoint Advanced Management).</strong> Use restricted content discovery to keep high-risk sites out of Copilot and organisation-wide search, and restricted access control to limit a site to named groups.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-3">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="sharepoint-online-c14"><strong>Run data access governance reports to find overshared sites (SharePoint Advanced Management).</strong> Permission state, sharing links and “Everyone except external users” reports show where content is broadly exposed. Start site access reviews so site owners fix what they find.</li>
+<li id="sharepoint-online-c15"><strong>Search the audit log for sharing and access activity (Microsoft Purview Audit).</strong> Watch for spikes in Anyone links or external sharing from a single account.</li>
+<li id="sharepoint-online-c16"><strong>Act on sensitivity label mismatch alerts.</strong> SharePoint records <strong>Detected document sensitivity mismatch</strong> when someone uploads a document with a higher-priority label than the site’s label.</li>
+<li id="sharepoint-online-c17"><strong>Find and clean up inactive sites (SharePoint Advanced Management).</strong> Inactive site policies notify owners, which reduces forgotten content that Copilot and search can still reach.</li>
+</ul>
+</div>
+<h2 id="teams">Microsoft Teams</h2>
+<p>This checklist covers Teams organisation settings and policies in the Teams admin center, Teams Phone calling restrictions and Teams Rooms devices. Meeting policies set defaults that organisers can change in <strong>Meeting options</strong>, so enforce sensitive settings with templates or labels where you need to. It follows the CISA SCuBA baseline for Teams.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/teams.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Teams</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener noreferrer">Manage external meetings and chat with people and organizations using Microsoft identities</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/guest-access" rel="noopener noreferrer">Guest access in Microsoft Teams</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/who-can-bypass-meeting-lobby" rel="noopener noreferrer">Manage lobby options in Microsoft Teams</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/manage-apps" rel="noopener noreferrer">Manage your apps in the Microsoft Teams admin center</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/outbound-calling-restriction-policies" rel="noopener noreferrer">Outbound call restrictions - Audio Conferencing &amp; PSTN calls</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/security" rel="noopener noreferrer">Microsoft Teams Rooms on Windows and Teams Android device security</a> · <a href="https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/pstn-usage-report" rel="noopener noreferrer">Microsoft Teams PSTN usage report</a></p>
+</div>
+<h3 id="control-external-access">Control external access</h3>
+<div class="checklist">
+<ul>
+<li id="teams-c1"><strong>Allow external access only for domains you work with.</strong> In <strong>Users &gt; External access</strong>, set <strong>Teams and Skype for Business users in external organizations</strong> to <strong>Allow only specific external domains</strong> (CISA SCuBA MS.TEAMS.2.1). The default allows every external domain.</li>
+<li id="teams-c2"><strong>Stop unmanaged Teams accounts from contacting your users.</strong> Turn off <strong>People in my organization can communicate with unmanaged Teams accounts</strong>, or at least clear <strong>External users with Teams accounts not managed by an organization can contact users in my organization</strong> (CISA SCuBA MS.TEAMS.2.2 and 2.3).</li>
+<li id="teams-c3"><strong>Keep federation with Teams trial-only tenants blocked.</strong> <code>ExternalAccessWithTrialTenants</code> defaults to <code>Blocked</code>; leave it there.</li>
+<li id="teams-c4"><strong>Review guests regularly (Microsoft Entra access reviews, Entra ID P2 or Entra ID Governance).</strong> Teams guests are Microsoft Entra B2B accounts, so apply Conditional Access and MFA to them, limit who can invite with the Guest Inviter role, and schedule recurring access reviews.</li>
+<li id="teams-c5"><strong>Turn off anonymous meeting join if you don’t need it.</strong> Set <strong>Anonymous users can join a meeting</strong> to Off in <strong>Meetings &gt; Meeting settings</strong>. While it’s on, people from blocked domains can still join meetings anonymously.</li>
+</ul>
+</div>
+<h3 id="lock-down-administration-and-apps">Lock down administration and apps</h3>
+<div class="checklist">
+<ul>
+<li id="teams-c6"><strong>Make Teams admin roles eligible, not permanent (Microsoft Entra Privileged Identity Management, Entra ID P2).</strong> Use the Teams Administrator role, not Global Administrator, for Teams admin center work (Essential Eight: restrict administrative privileges).</li>
+<li id="teams-c7"><strong>Block third-party and custom apps unless you’ve approved them.</strong> In <strong>Manage apps &gt; Org-wide app settings</strong>, turn off <strong>Third-party apps</strong> and, for custom apps, <strong>Let users install and use available apps by default</strong> (CISA SCuBA MS.TEAMS.5.2 and 5.3). Then make approved apps available to named users or groups with app centric management.</li>
+<li id="teams-c8"><strong>Check an app’s certification before you allow it.</strong> The app’s <strong>Security and Compliance</strong> tab shows Microsoft 365 certification and publisher attestation.</li>
+<li id="teams-c9"><strong>Turn off channel email unless you need it.</strong> Set <strong>Users can send emails to a channel email address</strong> to Off (CISA SCuBA MS.TEAMS.4.1).</li>
+</ul>
+</div>
+<h3 id="harden-meetings-and-calling">Harden meetings and calling</h3>
+<div class="checklist">
+<ul>
+<li id="teams-c10"><strong>Don’t let anonymous users or dial-in callers start meetings.</strong> Leave <strong>Anonymous users and dial-in callers can start a meeting</strong> Off, which is the default and Microsoft’s recommendation (CISA SCuBA MS.TEAMS.1.2).</li>
+<li id="teams-c11"><strong>Make external and anonymous participants wait in the lobby.</strong> Set <strong>Who can bypass the lobby</strong> to <strong>People in my org</strong>, and leave <strong>People dialing in can bypass the lobby</strong> Off (CISA SCuBA MS.TEAMS.1.3 to 1.5). For sensitive meetings, use <strong>Only organizers and co-organizers</strong> and enforce it with a meeting template or sensitivity label (Teams Premium).</li>
+<li id="teams-c12"><strong>Stop external participants from controlling shared screens.</strong> Turn off <strong>External participants can give or request control</strong> (CISA SCuBA MS.TEAMS.1.1).</li>
+<li id="teams-c13"><strong>Restrict PSTN calls and meeting dial-out to domestic numbers by default (Teams Phone).</strong> Both are allowed to international numbers by default. Assign the <code>DialoutCPCandPSTNDomestic</code> policy with <code>Grant-CsDialoutPolicy -PolicyName DialoutCPCandPSTNDomestic -Global</code>, then grant international calling only to users who need it. This limits the bill if an account is misused.</li>
+</ul>
+</div>
+<h3 id="secure-teams-rooms-and-devices">Secure Teams Rooms and devices</h3>
+<div class="checklist">
+<ul>
+<li id="teams-c14"><strong>Protect each Teams Rooms resource account with Conditional Access and Intune compliance (Entra ID P1).</strong> Room accounts can’t use interactive MFA, so use Microsoft’s supported Conditional Access and compliance policies instead. Microsoft recommends cloud-only resource accounts. See <a href="end-user-computing-microsoft.html#intune">Intune</a>.</li>
+<li id="teams-c15"><strong>Change the default Admin password on every Teams Rooms on Windows device.</strong> Manage it with Windows LAPS. Don’t give the local Skype account admin rights or change its settings, or the room won’t sign in.</li>
+<li id="teams-c16"><strong>Change the local admin password on Teams Android devices with a Teams admin center configuration profile.</strong> Manage their firmware updates from the Teams admin center too.</li>
+<li id="teams-c17"><strong>Put Teams Rooms devices in an isolated network segment with direct internet access.</strong> They don’t need the internal LAN, so a compromised LAN gives attackers less reach. Use a wired connection where you can.</li>
+<li id="teams-c18"><strong>Leave Microsoft Defender on and onboard rooms to Defender for Endpoint (Teams Rooms Pro).</strong> Use Defender for reporting, but don’t apply protection rules that change device configuration. Let Teams Rooms install Windows updates itself overnight.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-4">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="teams-c19"><strong>Review the PSTN usage report for unexpected international calls.</strong> Find it in <strong>Analytics &amp; reports &gt; Usage reports</strong>. Calling Plan records show whether each call was domestic or international, its destination and its charge; export to CSV for your SIEM.</li>
+<li id="teams-c20"><strong>Search the audit log for changes to external access, meeting and app settings (Microsoft Purview Audit).</strong> A loosened external access or app setting can be an early sign of a compromised admin account.</li>
+<li id="teams-c21"><strong>Let your security team block malicious external domains (Defender for Office 365 Plan 1 or Plan 2).</strong> Turn on <strong>Allow my security team to manage blocked domains</strong> (in public preview) so Security Administrators can block Teams domains from the Tenant Allow/Block List.</li>
+</ul>
+</div>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="prev" href="collaboration-cisco.html"><small>Previous</small>Collaboration: Cisco</a><a class="next" href="end-user-computing-microsoft.html"><small>Next</small>End User Computing: Microsoft</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

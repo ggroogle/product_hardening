@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Palo Alto Networks subscriptions | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Which Palo Alto Networks subscription or licence delivers each control in the Palo Alto checklists, what Strata Cloud Manager adds and how its tiers differ, and how to secure Panorama, Strata Cloud Manager and Cortex tenants.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html" aria-current="page">Palo Alto subscriptions</a><ul class="nav-sub"><li><a href="#subscriptions">Controls and the subscriptions that deliver them</a></li><li><a href="#strata-cloud-manager">Strata Cloud Manager</a></li><li><a href="#secure-the-tools">Secure the security tools</a></li></ul></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    <div class="page-head"><p class="eyebrow">Reference · Palo Alto Networks</p><h1>Palo Alto Networks subscriptions</h1><p class="lede">Which Palo Alto Networks subscription or licence delivers each control in the Palo Alto checklists, what Strata Cloud Manager adds and how its tiers differ, and how to secure Panorama, Strata Cloud Manager and Cortex tenants.</p></div>
+<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#subscriptions">Controls and the subscriptions that deliver them</a></li><li><a href="#strata-cloud-manager">Strata Cloud Manager</a></li><li><a href="#secure-the-tools">Secure the security tools</a></li></ul></nav>
+<p>The Palo Alto Networks checklists in this guide are written control-first. Each one states the control, then the product and subscription that delivers it, for example “(Advanced Threat Prevention subscription)”. This page explains those subscriptions in one place, so you can see which controls you already have and which need an add-on.</p>
+<div class="note">
+<p><strong>Palo Alto renames and repackages subscriptions often.</strong> This page reflects Palo Alto’s published documentation as at 12 December 2026. Palo Alto groups its firewall security subscriptions as Cloud-Delivered Security Services (CDSS). Confirm what your contract includes with Palo Alto or your partner before you buy or remove anything. In Strata Cloud Manager, the <strong>CDSS Adoption</strong> and <strong>Feature Adoption</strong> dashboards show which subscriptions you use and where coverage gaps exist.</p>
+</div>
+<h2 id="subscriptions">Controls and the subscriptions that deliver them</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-33">
+<col class="w-33">
+<col class="w-33">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Control used in the checklists</th>
+<th>Subscription or licence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Block known exploits, malware and command-and-control (C2) traffic with signatures, including the Threat IDs Palo Alto publishes for new PAN-OS vulnerabilities</td>
+<td>Threat Prevention</td>
+<td>Antivirus, anti-spyware and vulnerability protection, plus built-in external dynamic lists</td>
+</tr>
+<tr class="even">
+<td>Detect unknown and evasive C2 traffic inline</td>
+<td>Advanced Threat Prevention</td>
+<td>Includes everything in Threat Prevention, plus inline cloud detection using deep learning</td>
+</tr>
+<tr class="odd">
+<td>Protection against vulnerabilities before they’re disclosed (Frontier Virtual Patching)</td>
+<td>Advanced Threat Prevention Plus</td>
+<td>Introduced with PAN-OS 12.2. The CVE-2026-0342, CVE-2026-0343 and PHP (CVE-2026-109618) advisories say it gave early coverage on PAN-OS 12.2.4 and later</td>
+</tr>
+<tr class="even">
+<td>Protect control traffic to the management plane on GlobalProtect firewalls (PAN-OS Shield)</td>
+<td>No subscription strictly required</td>
+<td>PAN-OS 12.2.2 and later, off by default. An Advanced Threat Prevention licence delivers its signatures in regular content updates; application-only content updates also work</td>
+</tr>
+<tr class="odd">
+<td>Block malicious, phishing and risky web categories</td>
+<td>Advanced URL Filtering</td>
+<td>Inspects web traffic in real time with a cloud machine-learning engine. URL Filtering is no longer sold on its own and is included in Advanced URL Filtering</td>
+</tr>
+<tr class="even">
+<td>Analyse unknown files and get new malware signatures</td>
+<td>WildFire or Advanced WildFire</td>
+<td>Basic WildFire comes with Threat Prevention. The WildFire subscription adds faster signature updates, more file types and API uploads, and is needed to forward files to a WF-500 appliance. Advanced WildFire adds Intelligent Run-time Memory Analysis for evasive malware</td>
+</tr>
+<tr class="odd">
+<td>Block DNS tunnelling and malicious domains</td>
+<td>DNS Security or Advanced DNS Security</td>
+<td>DNS Security needs a Threat Prevention licence. Advanced DNS Security adds real-time detection of hijacked and misconfigured domains</td>
+</tr>
+<tr class="even">
+<td>Inventory IoT and unmanaged devices and use device attributes in policy</td>
+<td>Device Security</td>
+<td>Discovers and classifies devices with machine learning and recommends policy. Enterprise, Medical and OT Device Security variants are also sold</td>
+</tr>
+<tr class="odd">
+<td>Discover SaaS applications and enforce SaaS policy</td>
+<td>SaaS Security Inline</td>
+<td>Works with Strata Logging Service. The App-ID Cloud Engine needs it</td>
+</tr>
+<tr class="even">
+<td>Stop sensitive data leaving the network</td>
+<td>Enterprise Data Loss Prevention (DLP)</td>
+<td>Cloud-based classification using machine learning, patterns and data profiles</td>
+</tr>
+<tr class="odd">
+<td>Host information profile (HIP) checks, the GlobalProtect mobile app, IPv6 and Clientless VPN</td>
+<td>GlobalProtect Gateway licence (one per gateway)</td>
+<td>Portals and gateways work without a licence, but without these features</td>
+</tr>
+<tr class="even">
+<td>Central, long-term log storage</td>
+<td>Strata Logging Service</td>
+<td>Cloud log storage. Palo Alto says it’s required or highly recommended for Cortex XDR, Device Security and Prisma Access. Strata Cloud Manager Pro includes it with one year of retention</td>
+</tr>
+<tr class="odd">
+<td>Best-practice checks, posture dashboards and compliance reports</td>
+<td><a href="#strata-cloud-manager">Strata Cloud Manager</a> Essentials (no cost) or Pro</td>
+<td>Best-practice checks are in both tiers. Compliance Center needs Pro. See below</td>
+</tr>
+<tr class="even">
+<td>Endpoint protection, detection and response</td>
+<td>Cortex XDR</td>
+<td>Variants: Cortex XDR ONE, Cortex XDR Pro EP (on-premises hosts) and Cortex XDR EP Cloud (cloud hosts and containers). Add-ons include Identity Threat Detection and Response, Forensics and Host Insights</td>
+</tr>
+<tr class="odd">
+<td>Security information and event management, and automated response</td>
+<td>Cortex XSIAM</td>
+<td>Tiers: NG-SIEM; Enterprise (adds a Cortex XDR agent per endpoint); Premium (adds cloud posture, cloud runtime and threat intelligence)</td>
+</tr>
+<tr class="even">
+<td>Cloud security posture and runtime protection</td>
+<td>Cortex Cloud Posture Management and Cortex Cloud Runtime Security</td>
+<td>Annual subscriptions sized by protected workloads. Cloud Runtime includes posture scanning on the same asset</td>
+</tr>
+<tr class="odd">
+<td>Secure remote access and cloud-delivered network security</td>
+<td>Prisma Access</td>
+<td>Prisma Access licences include access to Strata Cloud Manager</td>
+</tr>
+<tr class="even">
+<td>Branch WAN with integrated security</td>
+<td>Prisma SD-WAN</td>
+<td>Licensed by bandwidth and deployment model. Prisma SD-WAN licences include access to Strata Cloud Manager</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some advisory workarounds depend on these subscriptions. For example, the Threat IDs that block exploitation of several 2026 PAN-OS flaws need Threat Prevention or Advanced Threat Prevention. Some of them only protect the management interface if its traffic is routed through a dataplane interface and decrypted. See <a href="current-threats-paloalto.html#cybersecurity">current Palo Alto threats</a>.</p>
+<p>Palo Alto also sells subscriptions that the checklists don’t depend on, including Advanced IP Defense (blocks attacker infrastructure and direct-to-IP connections), AI Access Security and AutoFocus.</p>
+<p><strong>Learn more:</strong> <a href="https://docs.paloaltonetworks.com/ngfw/administration/subscriptions/all-subscriptions" rel="noopener noreferrer">Subscriptions you can use with the firewall</a> · <a href="https://www.paloaltonetworks.com/network-security/security-subscriptions" rel="noopener noreferrer">Cloud-Delivered Security Services</a> · <a href="https://docs.paloaltonetworks.com/ngfw/administration/security-settings/panos-shield" rel="noopener noreferrer">PAN-OS Shield</a> · <a href="https://www.paloaltonetworks.com/blog/network-security/harnessing-ai-for-prevention-introducing-frontier-virtual-patching/" rel="noopener noreferrer">Introducing Frontier Virtual Patching</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan" rel="noopener noreferrer">Cortex XDR license plan</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses" rel="noopener noreferrer">Cortex XSIAM license tiers</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/get-started/understand-license-plans" rel="noopener noreferrer">Cortex Cloud license plans</a></p>
+<h2 id="strata-cloud-manager">Strata Cloud Manager</h2>
+<p>Strata Cloud Manager is Palo Alto’s cloud management and operations console. It combines cloud management, AIOps and Autonomous Digital Experience Management (ADEM) in one interface. It supports:</p>
+<ul>
+<li><strong>Next-generation firewalls</strong>, including VM-Series funded by Software NGFW Credits</li>
+<li><strong>Prisma Access</strong>, whether it’s managed by Panorama or by Strata Cloud Manager. If Panorama manages it, you keep managing configuration in Panorama, and Strata Cloud Manager adds monitoring, alerting, dashboards and reports.</li>
+<li><strong>Prisma SD-WAN</strong></li>
+</ul>
+<p>Firewalls managed by Panorama can still have their health and security posture monitored in Strata Cloud Manager. They need to send telemetry, and Palo Alto’s documentation ties this to an AIOps for NGFW Premium licence (now Strata Cloud Manager Pro).</p>
+<p><strong>Tiers.</strong> Strata Cloud Manager has had two licence tiers since October 2024:</p>
+<ul>
+<li><strong>Essentials:</strong> no cost with NGFW and Prisma Access purchases. It replaced AIOps for NGFW Free. Strata Logging Service is an optional add-on, and some features, such as Log Viewer, Command Center and reports, need it.</li>
+<li><strong>Pro:</strong> paid. It includes everything in Essentials, plus advanced operational health features, ADEM, and Strata Logging Service with one year of retention and unlimited storage. It replaced AIOps for NGFW Premium, which reached end of sale on 8 May 2025. From March 2025, Palo Alto began migrating Premium customers to Strata Cloud Manager Pro in phases, at no additional cost.</li>
+</ul>
+<p><strong>What it adds to the checklists.</strong> Strata Cloud Manager checks your configuration against Palo Alto’s best practices as you work:</p>
+<ul>
+<li><strong>Best Practices dashboard:</strong> a daily report mapped to the CIS Critical Security Controls. You can share it as a PDF and schedule it for email delivery.</li>
+<li><strong>Compliance Center:</strong> assesses your posture against standards such as NIST CSF 2.0 and your own policies.</li>
+<li><strong>Inline checks:</strong> Best Practice Scores on feature dashboards, Best Practice Field Checks that flag individual settings, and a Best Practice Assessment that shows passed and failed checks for each feature.</li>
+<li><strong>What it checks:</strong> the rulebase; security rules and profiles (anti-spyware, vulnerability protection, WildFire and antivirus, URL access management and DNS Security); and authentication, decryption, DoS protection, device setup, GlobalProtect portals and gateways, log forwarding, SSL/TLS service profiles, file blocking, zones and zone protection profiles.</li>
+<li><strong>Clean-up tools:</strong> Config Cleanup removes unused objects and rules, Policy Optimizer tightens over-permissive rules, and Policy Analyzer checks rule changes for duplicates and conflicts.</li>
+<li><strong>Adoption dashboards:</strong> Feature Adoption and CDSS Adoption show which features and subscriptions you use and where coverage gaps exist.</li>
+</ul>
+<p>Palo Alto’s Essentials and Pro feature comparison lists best-practice checks in the Zero Trust Posture Center for both tiers. Compliance Center, Config Cleanup, Policy Optimizer, Policy Analyzer and custom posture checks need Pro. Confirm with Palo Alto which of the other features your tier includes.</p>
+<p><strong>Learn more:</strong> <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/overview/whats-supported" rel="noopener noreferrer">What products are supported with Strata Cloud Manager?</a> · <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/activation-and-onboarding/strata-cloud-manager-licenses-and-support" rel="noopener noreferrer">Strata Cloud Manager Licenses</a> · <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/overview/built-in-best-practices" rel="noopener noreferrer">How best practices are built in to Strata Cloud Manager</a> · <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/aiops/about" rel="noopener noreferrer">AIOps for NGFW</a></p>
+<h2 id="secure-the-tools">Secure the security tools</h2>
+<p>Panorama pushes policy to every firewall. Strata Cloud Manager manages firewalls, Prisma Access and Prisma SD-WAN. Cortex investigates and responds to threats on every endpoint it protects. An attacker who controls one of these controls everything it manages. Harden them at least as carefully as the systems they protect.</p>
+<div class="checklist">
+<ul>
+<li><strong>Keep Panorama and firewall management interfaces off the internet (PAN-OS Permitted IP Addresses).</strong> Allow access only from a dedicated management network, and enable only HTTPS and SSH. Panorama was affected by most of the 2026 management interface flaws (see <a href="current-threats-paloalto.html#cybersecurity">current Palo Alto threats</a>).</li>
+<li><strong>Patch Panorama as quickly as the firewalls it manages.</strong> Check that your M-Series appliances are still supported. The M-200 and M-600 reach end of life on 15 February 2029.</li>
+<li><strong>Require MFA for every administrator.</strong> For Panorama and firewalls, use an external authentication service such as SAML or RADIUS rather than local accounts. For Cortex, use SAML 2.0 single sign-on and enforce MFA and conditional access in your identity provider. For Strata Cloud Manager, federate sign-in to your SAML identity provider (Common Services Identity &amp; Access). If you use SAML for PAN-OS or Panorama administrator login, make sure you’re on a release that fixes CVE-2026-0342.</li>
+<li><strong>Give each administrator an individual account and the least role they need.</strong> Use Admin Role Profiles on Panorama and firewalls. In Cortex, copy a predefined role (such as Investigator, Responder or Viewer) to create least-privilege custom roles, and use scope-based access control to limit what each user and API key can see. In Strata Cloud Manager, assign predefined or custom roles for each app and service.</li>
+<li><strong>Restrict Cortex console and API access to approved IP ranges.</strong> In Cortex XDR, go to <strong>Settings &gt; Configurations &gt; General &gt; Security Settings</strong>. Set approved IP ranges and domains, a login session expiry of 1 to 24 hours with an inactivity logout, and automatic deactivation of inactive users.</li>
+<li><strong>Control API keys and service accounts.</strong> Give each one a least-privilege role and a comment that says what it’s for. In Cortex, use the <strong>Advanced</strong> security level, which protects against replay attacks, and set an expiration date. A Strata Cloud Manager service account’s client secret is shown only once, so store it in a secrets vault. Revoke keys you no longer use.</li>
+<li><strong>Keep one local break-glass superuser account on each firewall and Panorama.</strong> Replace the default <code>admin</code> account with a new local superuser, keep it as the only local account, and use it only in emergencies. Store its credentials in a vault and test it, so an identity provider outage doesn’t lock you out.</li>
+<li><strong>Log and review administrator activity.</strong> On PAN-OS and Panorama, turn on administrator activity tracking and forward system logs to an external server. In Cortex, review the management audit log and forward it to your SIEM. Alert on new administrators, role changes and new API keys, and review all admin accounts every quarter.</li>
+<li><strong>Shut down Expedition.</strong> It reached end of life on 31 December 2024 and stored firewall credentials and API keys. Rotate any credentials it processed.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://docs.paloaltonetworks.com/best-practices/10-1/administrative-access-best-practices/administrative-access-best-practices/deploy-administrative-access-best-practices" rel="noopener noreferrer">Deploy Administrative Access Best Practices</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/insights-and-tips-cortex-xdr/data-and-platform-administration/access-control-and-authentication" rel="noopener noreferrer">Cortex XDR access control and authentication</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/set-up-your-environment/configure-security-settings" rel="noopener noreferrer">Cortex XDR: Configure security settings</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/deployment-steps/manage-api-keys" rel="noopener noreferrer">Cortex XDR: Manage API keys</a> · <a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/common-services/identity-and-access-access-management/manage-identity-and-access/add-service-accounts.html" rel="noopener noreferrer">Common Services: Add a Service Account</a> · <a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/common-services/identity-and-access-access-management/manage-third-party-identity-provider-integrations/add-identity-federations.html" rel="noopener noreferrer">Common Services: Add an Identity Federation</a> · <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates" rel="noopener noreferrer">Hardware End-of-Life Dates</a> · <a href="https://security.paloaltonetworks.com/PAN-SA-2025-0001" rel="noopener noreferrer">PAN-SA-2025-0001</a></p>
+</div>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="prev" href="add-ons-microsoft.html"><small>Previous</small>Microsoft licensing</a><a class="next" href="sources.html"><small>Next</small>Sources</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

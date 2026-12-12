@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{title}} | {{site}}</title>
+<meta name="description" content="{{description}}">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="{{bodyclass}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">{{site}}</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">{{edition}}</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      {{nav}}
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    {{pagehead}}
+{{onpage}}
+{{body}}
+    <nav class="pager" aria-label="Previous and next">
+      {{pager}}
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>{{site}}</strong> · {{edition}} · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

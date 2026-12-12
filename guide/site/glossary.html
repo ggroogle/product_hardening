@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Glossary | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Plain-English definitions of the terms and acronyms used in these guides.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html" aria-current="page">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    <div class="page-head"><p class="eyebrow">Data#3 Security Hardening Guides</p><h1>Glossary</h1><p class="lede">Plain-English definitions of the terms and acronyms used in these guides.</p></div>
+
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>802.1X</td>
+<td>A standard that makes devices authenticate before a switch port or wireless network lets them on.</td>
+</tr>
+<tr class="even">
+<td>AAA</td>
+<td>Authentication, authorisation and accounting: who can log in, what they can do, and a record of what they did.</td>
+</tr>
+<tr class="odd">
+<td>ACI</td>
+<td>Cisco Application Centric Infrastructure, a data centre fabric controlled by APIC.</td>
+</tr>
+<tr class="even">
+<td>AD CS</td>
+<td>Active Directory Certificate Services: Microsoft’s on-premises certificate authority. Misconfigured templates can let attackers impersonate any user.</td>
+</tr>
+<tr class="odd">
+<td>AD DS</td>
+<td>Active Directory Domain Services: on-premises Windows identity and authentication.</td>
+</tr>
+<tr class="even">
+<td>AD FS</td>
+<td>Active Directory Federation Services: on-premises federated sign-in, often used with Microsoft 365.</td>
+</tr>
+<tr class="odd">
+<td>APIC</td>
+<td>Application Policy Infrastructure Controller, the controller for an ACI fabric.</td>
+</tr>
+<tr class="even">
+<td>App Control for Business</td>
+<td>Windows application control (formerly WDAC): only approved software can run.</td>
+</tr>
+<tr class="odd">
+<td>App-ID</td>
+<td>Palo Alto Networks traffic classification that identifies applications regardless of port, used to write application-based firewall rules.</td>
+</tr>
+<tr class="even">
+<td>ASR rules</td>
+<td>Attack surface reduction rules in Microsoft Defender: block common malware behaviours such as Office apps creating child processes.</td>
+</tr>
+<tr class="odd">
+<td>AsyncOS</td>
+<td>The operating system on Cisco Secure Email Gateway, Secure Web Appliance and Secure Email and Web Manager.</td>
+</tr>
+<tr class="even">
+<td>Azure Arc</td>
+<td>Extends Azure management (patching, inventory, Defender) to servers outside Azure.</td>
+</tr>
+<tr class="odd">
+<td>Break-glass account</td>
+<td>A local emergency admin account, kept in a vault, for use when central authentication is unavailable.</td>
+</tr>
+<tr class="even">
+<td>CIMC</td>
+<td>Cisco Integrated Management Controller, the out-of-band management controller in UCS servers.</td>
+</tr>
+<tr class="odd">
+<td>Conditional Access</td>
+<td>Microsoft Entra ID policies that decide whether a sign-in is allowed, based on user, device, location and risk.</td>
+</tr>
+<tr class="even">
+<td>Control Hub</td>
+<td>The Webex administration portal.</td>
+</tr>
+<tr class="odd">
+<td>CoPP</td>
+<td>Control Plane Policing: rate-limits traffic sent to a device’s CPU so it can’t be overwhelmed.</td>
+</tr>
+<tr class="even">
+<td>Cortex Cloud</td>
+<td>Palo Alto Networks’ cloud security platform (formerly Prisma Cloud) for cloud posture and workload protection.</td>
+</tr>
+<tr class="odd">
+<td>Cortex XDR / XSIAM</td>
+<td>Palo Alto Networks’ endpoint detection and response (XDR) and security operations (XSIAM) platforms.</td>
+</tr>
+<tr class="even">
+<td>Credential Guard</td>
+<td>A Windows feature that isolates credentials using virtualisation-based security, so they can’t be stolen from memory.</td>
+</tr>
+<tr class="odd">
+<td>CUBE</td>
+<td>Cisco Unified Border Element, a session border controller between your phone system and a carrier.</td>
+</tr>
+<tr class="even">
+<td>CVE</td>
+<td>Common Vulnerabilities and Exposures: the public identifier for a vulnerability.</td>
+</tr>
+<tr class="odd">
+<td>CVSS</td>
+<td>Common Vulnerability Scoring System: a 0–10 severity score.</td>
+</tr>
+<tr class="even">
+<td>DAI</td>
+<td>Dynamic ARP Inspection: blocks ARP spoofing on access networks.</td>
+</tr>
+<tr class="odd">
+<td>Defender XDR</td>
+<td>Microsoft’s unified security portal and incident queue across Defender for Endpoint, Office 365, Identity and Cloud Apps.</td>
+</tr>
+<tr class="even">
+<td>DRS</td>
+<td>Disaster Recovery System, Unified CM’s built-in backup tool.</td>
+</tr>
+<tr class="odd">
+<td>Entra Connect / Cloud Sync</td>
+<td>Tools that synchronise on-premises Active Directory identities to Microsoft Entra ID.</td>
+</tr>
+<tr class="even">
+<td>Entra ID</td>
+<td>Microsoft’s cloud identity service (formerly Azure AD).</td>
+</tr>
+<tr class="odd">
+<td>Essential Eight</td>
+<td>ASD’s eight prioritised mitigation strategies against cyber threats, with maturity levels one to three.</td>
+</tr>
+<tr class="even">
+<td>ESU</td>
+<td>Extended Security Updates: paid security updates for Microsoft products past end of support.</td>
+</tr>
+<tr class="odd">
+<td>Expressway</td>
+<td>Cisco’s collaboration edge: lets remote users and external partners reach your call control securely.</td>
+</tr>
+<tr class="even">
+<td>FMC</td>
+<td>Cisco Secure Firewall Management Center, which manages Secure Firewall Threat Defense devices.</td>
+</tr>
+<tr class="odd">
+<td>FTD</td>
+<td>Cisco Secure Firewall Threat Defense, the firewall software on Firepower and Secure Firewall hardware.</td>
+</tr>
+<tr class="even">
+<td>GlobalProtect</td>
+<td>Palo Alto Networks’ remote access VPN, made up of a portal, gateways and the GlobalProtect app.</td>
+</tr>
+<tr class="odd">
+<td>gMSA</td>
+<td>Group managed service account: an AD service account with an automatically rotated password.</td>
+</tr>
+<tr class="even">
+<td>Hardening release</td>
+<td>A Cisco security advisory that bundles fixes for several vulnerabilities in one release.</td>
+</tr>
+<tr class="odd">
+<td>HIP</td>
+<td>Host Information Profile: GlobalProtect’s device posture check before granting access.</td>
+</tr>
+<tr class="even">
+<td>IMM</td>
+<td>Intersight Managed Mode: UCS servers managed directly from Intersight instead of UCS Manager.</td>
+</tr>
+<tr class="odd">
+<td>Install mode</td>
+<td>The recommended way to boot Catalyst 9000 switches, using packages instead of a single bundle image.</td>
+</tr>
+<tr class="even">
+<td>Intersight</td>
+<td>Cisco’s cloud platform for managing UCS servers.</td>
+</tr>
+<tr class="odd">
+<td>Intune</td>
+<td>Microsoft’s cloud device management service.</td>
+</tr>
+<tr class="even">
+<td>ION</td>
+<td>Prisma SD-WAN branch and data centre devices.</td>
+</tr>
+<tr class="odd">
+<td>IPMI</td>
+<td>Intelligent Platform Management Interface, a legacy server management protocol with known weaknesses.</td>
+</tr>
+<tr class="even">
+<td>KEV</td>
+<td>CISA’s Known Exploited Vulnerabilities catalogue: vulnerabilities confirmed as exploited in the wild.</td>
+</tr>
+<tr class="odd">
+<td>krbtgt</td>
+<td>The Active Directory account whose key signs every Kerberos ticket. Resetting it twice invalidates forged “golden tickets”.</td>
+</tr>
+<tr class="even">
+<td>LAPS</td>
+<td>Windows Local Administrator Password Solution: a unique, rotated local admin password on every device.</td>
+</tr>
+<tr class="odd">
+<td>Live Protect</td>
+<td>Cisco technology that applies temporary “shields” against a specific vulnerability without a reboot.</td>
+</tr>
+<tr class="even">
+<td>Local Gateway</td>
+<td>A Cisco IOS XE router connecting Webex Calling to a PSTN carrier or on-premises phone system.</td>
+</tr>
+<tr class="odd">
+<td>MFA</td>
+<td>Multi-factor authentication.</td>
+</tr>
+<tr class="even">
+<td>Mixed mode</td>
+<td>The Unified CM security mode that enables encrypted signalling and media for phones.</td>
+</tr>
+<tr class="odd">
+<td>MRA</td>
+<td>Mobile and Remote Access: lets Webex and Jabber clients register through Expressway without a VPN.</td>
+</tr>
+<tr class="even">
+<td>PAN-OS</td>
+<td>The operating system on Palo Alto Networks next-generation firewalls.</td>
+</tr>
+<tr class="odd">
+<td>Panorama</td>
+<td>Palo Alto Networks’ central management for firewalls and log collection.</td>
+</tr>
+<tr class="even">
+<td>Phishing-resistant MFA</td>
+<td>MFA that can’t be relayed by a fake sign-in page, such as FIDO2 security keys, passkeys or Windows Hello for Business.</td>
+</tr>
+<tr class="odd">
+<td>PIM</td>
+<td>Privileged Identity Management: Entra ID admin roles that are activated just in time, with approval and expiry.</td>
+</tr>
+<tr class="even">
+<td>Prisma Access</td>
+<td>Palo Alto Networks’ cloud-delivered security service (SASE) for remote users and sites.</td>
+</tr>
+<tr class="odd">
+<td>Prisma SD-WAN</td>
+<td>Palo Alto Networks’ SD-WAN (formerly CloudGenix).</td>
+</tr>
+<tr class="even">
+<td>PSIRT</td>
+<td>Cisco Product Security Incident Response Team, which publishes Cisco security advisories.</td>
+</tr>
+<tr class="odd">
+<td>Purview</td>
+<td>Microsoft’s compliance and data protection suite, including audit, sensitivity labels and DLP.</td>
+</tr>
+<tr class="even">
+<td>RoomOS</td>
+<td>The software on Cisco Board, Desk and Room Series video devices.</td>
+</tr>
+<tr class="odd">
+<td>SAML / SSO</td>
+<td>Single sign-on through an identity provider, usually with SAML.</td>
+</tr>
+<tr class="even">
+<td>SASE</td>
+<td>Secure access service edge: networking and security delivered from the cloud.</td>
+</tr>
+<tr class="odd">
+<td>SCuBA</td>
+<td>CISA’s Secure Cloud Business Applications project, which publishes secure configuration baselines for Microsoft 365.</td>
+</tr>
+<tr class="even">
+<td>Secure Score</td>
+<td>Microsoft’s measure of how many recommended security controls you’ve applied.</td>
+</tr>
+<tr class="odd">
+<td>Sentinel</td>
+<td>Microsoft’s cloud SIEM.</td>
+</tr>
+<tr class="even">
+<td>SMB signing</td>
+<td>Signs SMB file-sharing traffic so it can’t be tampered with or relayed.</td>
+</tr>
+<tr class="odd">
+<td>SNMPv3</td>
+<td>The version of SNMP that supports authentication and encryption. Earlier versions send community strings in clear text.</td>
+</tr>
+<tr class="even">
+<td>SRTP</td>
+<td>Secure RTP: encrypted voice and video media.</td>
+</tr>
+<tr class="odd">
+<td>Strata Cloud Manager</td>
+<td>Palo Alto Networks’ cloud management and best-practice/posture platform for firewalls and Prisma Access.</td>
+</tr>
+<tr class="even">
+<td>SWIM</td>
+<td>Software Image Management in Catalyst Center.</td>
+</tr>
+<tr class="odd">
+<td>TACACS+</td>
+<td>A protocol for centralised device admin login, per-command authorisation and command logging.</td>
+</tr>
+<tr class="even">
+<td>Tier 0</td>
+<td>The most privileged assets, such as domain controllers, AD CS, AD FS and Entra Connect servers. Compromise of any one gives control of the whole identity system.</td>
+</tr>
+<tr class="odd">
+<td>Toll fraud</td>
+<td>Criminals using your phone system to make expensive international or premium calls at your cost.</td>
+</tr>
+<tr class="even">
+<td>UCS Manager</td>
+<td>The management software for UCS servers attached to Fabric Interconnects.</td>
+</tr>
+<tr class="odd">
+<td>VRF</td>
+<td>Virtual routing and forwarding: separate routing tables on one device, such as a management VRF.</td>
+</tr>
+<tr class="even">
+<td>WildFire</td>
+<td>Palo Alto Networks’ cloud malware analysis service.</td>
+</tr>
+<tr class="odd">
+<td>Zone protection</td>
+<td>PAN-OS profiles that protect a network zone from floods, reconnaissance and packet-based attacks.</td>
+</tr>
+<tr class="even">
+<td>ZTNA</td>
+<td>Zero trust network access: access to specific applications instead of the whole network.</td>
+</tr>
+</tbody>
+</table></div>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="prev" href="sources.html"><small>Previous</small>Sources</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

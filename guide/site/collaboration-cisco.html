@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cisco collaboration | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Hardening checklists for Cisco Unified CM, Webex Calling, Dedicated Instance, Webex Contact Center, RoomOS video devices and the calling edge, with a focus on admin access and toll fraud.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html" aria-current="page">Cisco</a><ul class="nav-sub"><li><a href="#at-a-glance">At a glance</a></li><li><a href="#add-ons">Security add-ons</a></li><li><a href="#unified-cm">Unified Communications Manager</a></li><li><a href="#webex-calling">Webex Calling</a></li><li><a href="#dedicated-instance">Webex Calling Dedicated Instance</a></li><li><a href="#contact-center">Webex Contact Center</a></li><li><a href="#video-devices">Cisco video devices (RoomOS)</a></li><li><a href="#calling-edge">Calling edge: Expressway, CUBE and Local Gateway</a></li></ul></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    <div class="page-head"><p class="eyebrow">Collaboration · Cisco</p><h1>Cisco collaboration</h1><p class="lede">Hardening checklists for Cisco Unified CM, Webex Calling, Dedicated Instance, Webex Contact Center, RoomOS video devices and the calling edge, with a focus on admin access and toll fraud.</p></div>
+<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#at-a-glance">At a glance</a></li><li><a href="#add-ons">Security add-ons</a></li><li><a href="#unified-cm">Unified Communications Manager</a></li><li><a href="#webex-calling">Webex Calling</a></li><li><a href="#dedicated-instance">Webex Calling Dedicated Instance</a></li><li><a href="#contact-center">Webex Contact Center</a></li><li><a href="#video-devices">Cisco video devices (RoomOS)</a></li><li><a href="#calling-edge">Calling edge: Expressway, CUBE and Local Gateway</a></li></ul></nav>
+<p>Your calling and collaboration platforms carry live conversations, call recordings and a direct line to the public telephone network. A weak admin password or an open dial plan can lead to eavesdropping, data loss or a large toll fraud bill. Check Expressway and CUBE first, because they face the internet.</p>
+<p>Who patches what depends on how you deploy. Cisco patches Webex cloud services, Dedicated Instance applications and cloud-registered devices. You (or your managed service provider) patch on-premises servers, gateways and on-premises-registered devices.</p>
+<p>Start with the at-a-glance table, then work through the checklist for each environment you run. Each checklist has four groups of controls. For actively exploited flaws and the fixed releases that close them, see <a href="current-threats-cisco.html#collaboration">Current threats</a>.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Environment</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#unified-cm">Unified Communications Manager</a> (on-premises)</td>
+<td><ul class="cell-list"><li>Bar international (0011) and premium (19xx) calls by default.</li><li>Encrypt calls with mixed mode or SIP OAuth and encrypted profiles.</li><li>Require SSO with MFA for every admin login (Cisco Duo).</li><li>Lock voicemail PINs, Unity Connection restriction tables and off-net transfers.</li><li>Back up with DRS, or a validated backup tool such as <a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party).</li></ul></td>
+</tr>
+<tr class="even">
+<td><a href="#webex-calling">Webex Calling</a> (cloud)</td>
+<td><ul class="cell-list"><li>Require SSO with MFA for Control Hub admins (Cisco Duo).</li><li>Keep full administrators to a few people.</li><li>Keep international and premium calls blocked in outgoing permissions.</li><li>Set voicemail PIN rules.</li></ul></td>
+</tr>
+<tr class="odd">
+<td><a href="#dedicated-instance">Webex Calling Dedicated Instance</a></td>
+<td><ul class="cell-list"><li>Bar international and premium calls in the dial plan.</li><li>Require SSO with MFA for every admin login (Cisco Duo).</li><li>Lock voicemail PINs and Unity Connection restriction tables.</li><li>Harden the PSTN gateways linked to Dedicated Instance.</li></ul></td>
+</tr>
+<tr class="even">
+<td><a href="#contact-center">Webex Contact Center</a></td>
+<td><ul class="cell-list"><li>Allow transfers and outdial to approved numbers only.</li><li>Require SSO with MFA for agents and admins.</li><li>Pause recording while customers give card details.</li><li>Narrow admin and supervisor roles.</li></ul></td>
+</tr>
+<tr class="odd">
+<td><a href="#video-devices">Cisco video devices (RoomOS)</a></td>
+<td><ul class="cell-list"><li>Set a strong, unique admin passphrase on every device.</li><li>Turn off web and SSH access if unused.</li><li>Authenticate devices to the network with 802.1X.</li><li>Keep software current.</li></ul></td>
+</tr>
+<tr class="even">
+<td><a href="#calling-edge">Calling edge: Expressway, CUBE and Local Gateway</a></td>
+<td><ul class="cell-list"><li>Stop unauthenticated callers reaching PSTN or internal numbers (Expressway call policy).</li><li>Turn on Expressway automated intrusion protection and harden MRA.</li><li>Open only the firewall ports you need.</li><li>Limit the CUBE trusted list to your carrier, Unified CM and Webex Calling.</li></ul></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="add-ons">Security add-ons</h2>
+<p>These add-ons strengthen the controls below, whether your calling is on-premises or in Webex. Splunk in particular flags toll fraud as it happens, not when the phone bill arrives.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Add-on</th>
+<th>What it does here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="add-ons-cisco.html#duo">Cisco Duo</a></td>
+<td>Enforces SSO and MFA for Webex users and for Unified CM and Control Hub admins.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-cisco.html#ise">Cisco ISE</a></td>
+<td>Profiles phones and video devices and keeps them on their own network segment.</td>
+</tr>
+<tr class="odd">
+<td><a href="add-ons-cisco.html#pro-pack">Pro Pack for Control Hub</a></td>
+<td>Adds collaboration restrictions, Hybrid Data Security and Bring Your Own Main Key for Webex.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-cisco.html#extended-security-pack">Extended Security Pack</a></td>
+<td>Scans files shared in Webex App for malware and adds Cloudlock DLP (CASB) for Webex content.</td>
+</tr>
+<tr class="odd">
+<td><a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party)</td>
+<td>Backs up Unified CM, Unity Connection and UCCX, and validates each backup. A product of Backup Assure Pty Ltd, not Cisco.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-cisco.html#splunk">Splunk</a></td>
+<td>Analyses call records and admin logs, and alerts on unusual international calling.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unified-cm">Unified Communications Manager</h2>
+<p>This checklist covers on-premises Cisco Unified Communications Manager (Unified CM) clusters, with Unity Connection and IM and Presence. Apply it to every cluster you or your managed service provider run.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a> · <a href="https://www.cisco.com/c/dam/en/us/td/docs/solutions/PA/overview/15x/clbpa15x.pdf" rel="noopener noreferrer">Preferred Architecture for Cisco Collaboration 15 On-Premises Deployments, Design Overview</a></p>
+</div>
+<h3 id="patch-and-encrypt">Patch and encrypt</h3>
+<div class="checklist">
+<ul>
+<li id="unified-cm-c1"><strong>Upgrade Unified CM, Unity Connection and IM and Presence to a supported SU.</strong> Plan upgrades so every node in the cluster stays on a release Cisco still patches.</li>
+<li id="unified-cm-c2"><strong>Replace releases past end of software maintenance.</strong> Releases that no longer get security fixes leave known flaws open.</li>
+<li id="unified-cm-c3"><strong>Check every node against Cisco security advisories.</strong> Upgrade to the fixed release in the latest Cisco hardening advisory; see <a href="current-threats-cisco.html#collaboration">Current threats</a>. Include any Engineering Special (ES) builds in the check.</li>
+<li id="unified-cm-c4"><strong>Encrypt signalling and media with mixed mode, or SIP OAuth for soft clients.</strong> Mixed mode alone doesn’t encrypt calls: apply encrypted security profiles to phones and trunks so they use TLS and SRTP. Mixed mode needs export-controlled functionality allowed in Smart Licensing. For Jabber and Webex App, SIP OAuth gives encryption without mixed mode or CAPF.</li>
+<li id="unified-cm-c5"><strong>Back up every node and test a restore.</strong> Schedule Disaster Recovery System (DRS) backups for Unified CM, Unity Connection and UCCX, or use a validated backup tool such as <a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party). Prove you can restore.</li>
+</ul>
+</div>
+<h3 id="lock-down-admin-and-device-access">Lock down admin and device access</h3>
+<div class="checklist">
+<ul>
+<li id="unified-cm-c6"><strong>Require SSO with MFA for every admin login (Cisco Duo).</strong> Shared or password-only admin accounts are the easiest way into the dial plan.</li>
+<li id="unified-cm-c7"><strong>Give each admin a named account and a narrow role.</strong> Named accounts make audit logs meaningful.</li>
+<li id="unified-cm-c8"><strong>Restrict OS administration and CLI access to named admins.</strong> Keep the platform administrator account for break-glass use only.</li>
+<li id="unified-cm-c9"><strong>Set credential policies that lock accounts after failed logins.</strong> Apply them to admin, end user and PIN credentials.</li>
+<li id="unified-cm-c10"><strong>Allow admin pages only from management networks.</strong> Block the admin interfaces from user and guest networks.</li>
+<li id="unified-cm-c11"><strong>Disable the PC port on Cisco IP desk phones if unused.</strong> Set it in the phone’s product-specific configuration in Unified CM, so no one can plug a laptop into the voice network through the phone.</li>
+</ul>
+</div>
+<h3 id="stop-toll-fraud">Stop toll fraud</h3>
+<div class="checklist">
+<ul>
+<li id="unified-cm-c12"><strong>Bar international and premium calls by default.</strong> In Australia, block 0011 (international) and 19xx (premium) patterns, then allow them only for users who need them.</li>
+<li id="unified-cm-c13"><strong>Restrict each device with calling search spaces.</strong> Give each phone, line and trunk only the partitions it needs.</li>
+<li id="unified-cm-c14"><strong>Block off-net to off-net transfers and conferences.</strong> Set the service parameters <code>Block OffNet to OffNet Transfer</code> to <code>True</code> (the default is False) and <code>Drop Ad Hoc Conference</code> to <code>When No OnNet Parties Remain in the Conference</code>. The transfer block works only once gateways and trunks are marked on-net or off-net.</li>
+<li id="unified-cm-c15"><strong>Turn off auto-registration of new phones.</strong> Register phones deliberately so unknown devices can’t get a line.</li>
+<li id="unified-cm-c16"><strong>Rewrite Unity Connection restriction tables for Australian dialling.</strong> The default tables assume a North American dial plan with access code 9, so they block nothing here. Block 0011 and 19xx patterns, set voicemail PIN rules, and restrict the rerouting and out-of-dialog REFER calling search spaces on the Unified CM trunk to Unity Connection.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="unified-cm-c17"><strong>Send CDRs, audit logs and syslog to your SIEM (Splunk).</strong> Central records let you spot fraud and misuse quickly.</li>
+<li id="unified-cm-c18"><strong>Alert on international calls outside business hours.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="unified-cm-c19"><strong>Alert on admin logins and dial plan changes.</strong> An unexpected route pattern or calling search space change is an early sign of fraud.</li>
+<li id="unified-cm-c20"><strong>Watch for unknown or unregistered devices.</strong> Investigate any phone that appears without a matching request.</li>
+<li id="unified-cm-c21"><strong>Review admins and the dial plan every quarter.</strong> Remove stale accounts and permissions that are no longer needed.</li>
+</ul>
+</div>
+<h2 id="webex-calling">Webex Calling</h2>
+<p>This checklist covers Webex Calling organisations managed in Control Hub. Cisco patches the cloud service; your job is identity, admin roles and calling permissions.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://help.webex.com/en-us/article/q94e8c" rel="noopener noreferrer">Configure call permissions in Control Hub</a> · <a href="https://help.webex.com/en-us/article/nt2lz3d" rel="noopener noreferrer">Outgoing call permissions for Webex Calling locations</a> · <a href="https://help.webex.com/en-us/article/7uuvuz" rel="noopener noreferrer">Set up your organization in Control Hub</a></p>
+</div>
+<h3 id="secure-sign-in">Secure sign-in</h3>
+<div class="checklist">
+<ul>
+<li id="webex-calling-c1"><strong>Require SSO with MFA for every user (Cisco Duo).</strong> Control Hub supports mandatory MFA; enforce it at your identity provider.</li>
+<li id="webex-calling-c2"><strong>Sync users with SCIM so leavers lose access quickly.</strong> Disabling a user in your directory should remove Webex access the same day.</li>
+<li id="webex-calling-c3"><strong>Verify and claim every company domain.</strong> Claimed domains stop staff creating Webex accounts outside your organisation.</li>
+<li id="webex-calling-c4"><strong>Set idle timeouts for Control Hub and web clients.</strong> Unattended sessions are closed automatically.</li>
+<li id="webex-calling-c5"><strong>Rotate the IdP signing certificate before expiry and after any IdP advisory.</strong> If your Control Hub SSO uses trust anchors, confirm a new IdP SAML certificate has been uploaded; see <a href="current-threats-cisco.html#collaboration">Current threats</a>.</li>
+</ul>
+</div>
+<h3 id="control-admin-access">Control admin access</h3>
+<div class="checklist">
+<ul>
+<li id="webex-calling-c6"><strong>Keep full administrators to two or three people.</strong> Every full admin can change calling permissions for the whole organisation.</li>
+<li id="webex-calling-c7"><strong>Use narrow roles such as User and device administrator.</strong> Give people only the role their job needs.</li>
+<li id="webex-calling-c8"><strong>Use Location administrator roles for site-level changes.</strong> Limit site staff to their own locations.</li>
+<li id="webex-calling-c9"><strong>Remove admin roles when people change jobs.</strong> Check roles as part of every move and leaver process.</li>
+<li id="webex-calling-c10"><strong>Grant API integrations the fewest scopes possible.</strong> Review integrations and remove any you no longer use.</li>
+</ul>
+</div>
+<h3 id="stop-toll-fraud-1">Stop toll fraud</h3>
+<div class="checklist">
+<ul>
+<li id="webex-calling-c11"><strong>Keep international and premium calls blocked by default.</strong> Both are blocked by default in outgoing call permissions; check no one has opened them at the organisation or location level.</li>
+<li id="webex-calling-c12"><strong>Allow international calls only for users who need them.</strong> Set each call type to Allow, Block, Authorization Code or Auto-transfer per user or location.</li>
+<li id="webex-calling-c13"><strong>Use authorisation codes for one-off international calls.</strong> Each location can have up to 1,000 authorisation codes.</li>
+<li id="webex-calling-c14"><strong>Block forwarding and transfer to international and premium numbers.</strong> Turn off “Allow transfer/forwards” for those call types.</li>
+<li id="webex-calling-c15"><strong>Set voicemail PIN rules.</strong> Set length (6–30 digits), no repeats or sequences, PIN history and expiry. The lockout after 3 failed attempts is automatic.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-1">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="webex-calling-c16"><strong>Export admin and sign-in audit logs to your SIEM (Splunk).</strong> The Webex Add-on for Splunk imports admin audit, sign-in audit and call history.</li>
+<li id="webex-calling-c17"><strong>Alert on international call spikes and after-hours calls.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="webex-calling-c18"><strong>Review call records for unusual destinations.</strong> Look for new countries and premium numbers.</li>
+<li id="webex-calling-c19"><strong>Alert on new admins and calling permission changes.</strong> Attackers widen permissions before they make calls.</li>
+<li id="webex-calling-c20"><strong>Review users, devices and permissions every quarter.</strong> Remove accounts and permissions that are no longer needed.</li>
+</ul>
+</div>
+<h2 id="dedicated-instance">Webex Calling Dedicated Instance</h2>
+<p>Dedicated Instance runs Unified CM and related applications for you in the Webex cloud. Cisco patches the applications, but you still own admin access, the dial plan, and anything on-premises that connects to it.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a> · <a href="https://help.webex.com/en-us/article/ntqlhe1/Partner-operations-guide" rel="noopener noreferrer">Dedicated Instance Partner operations guide</a></p>
+</div>
+<h3 id="ownership-and-connectivity">Ownership and connectivity</h3>
+<div class="checklist">
+<ul>
+<li id="dedicated-instance-c1"><strong>Agree which controls Cisco, your partner and you each own.</strong> Cisco patches Dedicated Instance applications; you (or your managed service provider) patch the on-premises servers and gateways linked to it.</li>
+<li id="dedicated-instance-c2"><strong>Respond to Cisco upgrade notices within 2–3 days.</strong> Cisco sets fixed regional maintenance windows with at least 10 days’ notice. If a window conflicts, your partner can reschedule a UC application upgrade once, at least a week ahead, through a service request. Don’t defer security upgrades; infrastructure maintenance and urgent security fixes can’t be moved.</li>
+<li id="dedicated-instance-c3"><strong>Limit which on-premises networks can reach Dedicated Instance.</strong> Allow only the sites and subnets that need it.</li>
+<li id="dedicated-instance-c4"><strong>Encrypt trunks to on-premises gateways with TLS and SRTP.</strong> Protect signalling and media between Dedicated Instance and your PSTN gateways.</li>
+<li id="dedicated-instance-c5"><strong>Secure any on-premises servers still linked to Dedicated Instance.</strong> Apply the <a href="#unified-cm">Unified CM</a> and <a href="#calling-edge">calling edge</a> checklists to them.</li>
+</ul>
+</div>
+<div class="note">
+<p><strong>Don’t scan Dedicated Instance for vulnerabilities.</strong> Partners and customers aren’t permitted to scan it. Cisco is responsible for vulnerability management of the platform.</p>
+</div>
+<h3 id="lock-down-admin-and-device-access-1">Lock down admin and device access</h3>
+<div class="checklist">
+<ul>
+<li id="dedicated-instance-c6"><strong>Require SSO with MFA for every admin login (Cisco Duo).</strong> Shared or password-only admin accounts are the easiest way into the dial plan.</li>
+<li id="dedicated-instance-c7"><strong>Give each admin a named account and a narrow role.</strong> Named accounts make audit logs meaningful.</li>
+<li id="dedicated-instance-c8"><strong>Keep Control Hub full administrators to a few people.</strong> Every full admin can change settings for the whole organisation.</li>
+<li id="dedicated-instance-c9"><strong>Remove admin access the day people leave.</strong> Include Unified CM and Control Hub accounts in your leaver process.</li>
+<li id="dedicated-instance-c10"><strong>Allow admin pages only from management networks.</strong> Block the admin interfaces from user and guest networks.</li>
+<li id="dedicated-instance-c11"><strong>Disable the PC port on Cisco IP desk phones if unused.</strong> Set it in the phone’s product-specific configuration in Unified CM, so no one can plug a laptop into the voice network through the phone.</li>
+</ul>
+</div>
+<h3 id="stop-toll-fraud-2">Stop toll fraud</h3>
+<div class="checklist">
+<ul>
+<li id="dedicated-instance-c12"><strong>Bar international and premium calls by default.</strong> In Australia, block 0011 (international) and 19xx (premium) patterns, then allow them only for users who need them.</li>
+<li id="dedicated-instance-c13"><strong>Restrict each device with calling search spaces.</strong> Give each phone, line and trunk only the partitions it needs.</li>
+<li id="dedicated-instance-c14"><strong>Block off-net to off-net transfers and conferences.</strong> Set the service parameters <code>Block OffNet to OffNet Transfer</code> to <code>True</code> (the default is False) and <code>Drop Ad Hoc Conference</code> to <code>When No OnNet Parties Remain in the Conference</code>. The transfer block works only once gateways and trunks are marked on-net or off-net.</li>
+<li id="dedicated-instance-c15"><strong>Turn off auto-registration of new phones.</strong> Register phones deliberately so unknown devices can’t get a line.</li>
+<li id="dedicated-instance-c16"><strong>Rewrite Unity Connection restriction tables for Australian dialling.</strong> The default tables assume a North American dial plan with access code 9, so they block nothing here. Block 0011 and 19xx patterns, set voicemail PIN rules, and restrict the rerouting and out-of-dialog REFER calling search spaces on the Unified CM trunk to Unity Connection.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-2">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="dedicated-instance-c17"><strong>Send CDRs and admin audit logs to your SIEM (Splunk).</strong> Central records let you spot fraud and misuse quickly.</li>
+<li id="dedicated-instance-c18"><strong>Alert on international calls outside business hours.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="dedicated-instance-c19"><strong>Alert on admin logins and dial plan changes.</strong> An unexpected route pattern or calling search space change is an early sign of fraud.</li>
+<li id="dedicated-instance-c20"><strong>Enrol for Control Hub Maintenance and Outages alerts and act on them.</strong> Cisco uses these notices for upgrades, maintenance and incidents.</li>
+<li id="dedicated-instance-c21"><strong>Review admins and the dial plan every quarter.</strong> Remove stale accounts and permissions that are no longer needed.</li>
+</ul>
+</div>
+<h2 id="contact-center">Webex Contact Center</h2>
+<p>This checklist covers Webex Contact Center tenants. Contact centres handle payment details and personal information, and their call flows can be abused to place outbound calls, so protect flows and data as well as sign-in.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://help.webex.com/en-us/article/3srgv1" rel="noopener noreferrer">Set up security for Webex Contact Center</a> · <a href="https://help.webex.com/en-us/article/n5595zd" rel="noopener noreferrer">Webex Contact Center Set up and Administrator’s Guide</a></p>
+</div>
+<h3 id="secure-sign-in-1">Secure sign-in</h3>
+<div class="checklist">
+<ul>
+<li id="contact-center-c1"><strong>Require SSO with MFA for agents and supervisors (Cisco Duo).</strong> Agents see customer data, so treat their accounts as sensitive.</li>
+<li id="contact-center-c2"><strong>Sync users with SCIM so leavers lose access quickly.</strong> Disabling a user in your directory should remove access the same day.</li>
+<li id="contact-center-c3"><strong>Keep full administrators to two or three people.</strong> Every full admin can change flows, numbers and recordings.</li>
+<li id="contact-center-c4"><strong>Limit supervisors to the teams they manage.</strong> Supervisors shouldn’t see other teams’ agents or recordings.</li>
+<li id="contact-center-c5"><strong>Set idle timeouts on Agent Desktop.</strong> Unattended sessions are closed automatically.</li>
+</ul>
+</div>
+<h3 id="protect-call-flows">Protect call flows</h3>
+<div class="checklist">
+<ul>
+<li id="contact-center-c6"><strong>Transfer calls only to approved numbers in each flow.</strong> Open transfer targets let callers reach any number at your cost.</li>
+<li id="contact-center-c7"><strong>Restrict outdial to approved numbers and countries.</strong> Use dial plans to limit which numbers agents can call.</li>
+<li id="contact-center-c8"><strong>Validate caller input before any transfer or lookup.</strong> Don’t pass raw caller digits to transfers, CRM lookups or APIs.</li>
+<li id="contact-center-c9"><strong>Let only named admins publish flows.</strong> Review flow changes before they go live.</li>
+<li id="contact-center-c10"><strong>Remove test entry points and unused numbers.</strong> Forgotten entry points are an easy way in.</li>
+</ul>
+</div>
+<h3 id="protect-customer-data">Protect customer data</h3>
+<div class="checklist">
+<ul>
+<li id="contact-center-c11"><strong>Pause recording while customers give card details.</strong> Turn on pause and auto-resume in Tenant settings &gt; Security (off by default).</li>
+<li id="contact-center-c12"><strong>Mask card and account numbers on Agent Desktop and restrict chat and email attachments.</strong> Masking hides numbers on screen only; it doesn’t remove the data from logs or encrypt it in the backend.</li>
+<li id="contact-center-c13"><strong>Restrict who can play and download recordings.</strong> Give access only to roles that need it.</li>
+<li id="contact-center-c14"><strong>Set retention periods for recordings and transcripts.</strong> Keep data only as long as you need it.</li>
+<li id="contact-center-c15"><strong>Scope CRM and API integrations to least privilege.</strong> Review integrations and remove any you no longer use.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-3">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="contact-center-c16"><strong>Export admin and sign-in audit logs to your SIEM (Splunk).</strong> Central records let you spot misuse quickly.</li>
+<li id="contact-center-c17"><strong>Alert on flow, entry point and number changes.</strong> Unexpected changes can redirect callers or open outdial.</li>
+<li id="contact-center-c18"><strong>Watch for outdial spikes to new countries.</strong> These are a common sign of toll fraud.</li>
+<li id="contact-center-c19"><strong>Alert on bulk recording downloads.</strong> Large downloads can mean data theft.</li>
+<li id="contact-center-c20"><strong>Review users, roles and flows every quarter.</strong> Remove access and flows that are no longer needed.</li>
+</ul>
+</div>
+<h2 id="video-devices">Cisco video devices (RoomOS)</h2>
+<p>This checklist covers Cisco Board, Desk and Room Series devices running RoomOS, whether registered to Control Hub or on-premises. Setting names come from the RoomOS API; the live reference is at <a href="https://roomos.cisco.com/xapi" rel="noopener noreferrer">roomos.cisco.com/xapi</a>.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-2602/api-reference-guide-roomos-2602.pdf" rel="noopener noreferrer">Cisco Board, Desk, and Room Series API Reference Guide (RoomOS 26.2)</a> · <a href="https://help.webex.com/en-us/article/n959q76" rel="noopener noreferrer">Add certificates on Board, Desk, and Room Series devices</a></p>
+</div>
+<h3 id="patch-and-lifecycle">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="video-devices-c1"><strong>Register devices to Control Hub for automatic updates.</strong> Control Hub-registered RoomOS devices update automatically.</li>
+<li id="video-devices-c2"><strong>Update on-premises-registered devices every quarter.</strong> These devices don’t update themselves; schedule upgrades.</li>
+<li id="video-devices-c3"><strong>Replace devices past end of software support.</strong> Devices that no longer get fixes leave known flaws open.</li>
+<li id="video-devices-c4"><strong>Remove unknown macros, extensions and integrations.</strong> Anything you can’t account for may be collecting audio, video or data.</li>
+<li id="video-devices-c5"><strong>Factory reset devices before reuse or disposal.</strong> Remove credentials, certificates and configuration first.</li>
+</ul>
+</div>
+<h3 id="lock-down-access">Lock down access</h3>
+<div class="checklist">
+<ul>
+<li id="video-devices-c6"><strong>Set a strong, unique admin passphrase on every device.</strong> Current RoomOS makes a passphrase mandatory at first sign-in; check older devices for blank or shared passphrases.</li>
+<li id="video-devices-c7"><strong>Lock the Settings menu behind the admin passphrase.</strong> Use <code>SettingsMenu Mode</code> so people in the room can’t change device settings.</li>
+<li id="video-devices-c8"><strong>Remove unused local user accounts.</strong> Each account is another way in.</li>
+<li id="video-devices-c9"><strong>Turn off HTTP and allow HTTPS only when needed.</strong> Set <code>HTTP Mode</code> so the web interface is off, or HTTPS-only where you need it.</li>
+<li id="video-devices-c10"><strong>Turn off SSH and SNMP unless they are in use.</strong> Use <code>SSH Mode</code> and <code>SNMP Mode</code>.</li>
+</ul>
+</div>
+<h3 id="protect-the-room">Protect the room</h3>
+<div class="checklist">
+<ul>
+<li id="video-devices-c11"><strong>Keep auto-answer off so no one can listen in.</strong> <code>AutoAnswer</code> is off by default; check no one has turned it on.</li>
+<li id="video-devices-c12"><strong>Accept SIP calls only from the registrar.</strong> Set <code>SIP ListenPort</code> to <code>Off</code> so the device is reachable only through its proxy.</li>
+<li id="video-devices-c13"><strong>Authenticate devices to the network with 802.1X and shut unused switch ports.</strong> RoomOS has no PC-port setting and doesn’t pass traffic between its LAN and peripheral ports, so control access at the switch. For Cisco IP desk phones, see <a href="#unified-cm">Unified CM</a>.</li>
+<li id="video-devices-c14"><strong>Place devices on their own network segment (Cisco ISE profiling).</strong> Keep video devices apart from user and server networks.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-4">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="video-devices-c15"><strong>Send device audit logs to your SIEM (Splunk).</strong> Central logs let you spot misuse quickly.</li>
+<li id="video-devices-c16"><strong>Alert on admin logins and configuration changes.</strong> Unexpected changes can mean a device has been taken over.</li>
+<li id="video-devices-c17"><strong>Alert when devices go offline or reset.</strong> A reset can wipe settings you rely on.</li>
+<li id="video-devices-c18"><strong>Check device health in Control Hub each week.</strong> Look for devices out of date or reporting problems.</li>
+<li id="video-devices-c19"><strong>Review device inventory and owners every quarter.</strong> Every device should have a known location and owner.</li>
+</ul>
+</div>
+<h2 id="calling-edge">Calling edge: Expressway, CUBE and Local Gateway</h2>
+<p>This checklist covers the systems that connect your calling to the internet and the PSTN: Cisco Expressway (including Mobile and Remote Access), Cisco Unified Border Element (CUBE) and Webex Calling Local Gateway routers. They face the internet, so check them first.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/unified-communications/unified-border-element/220380-cisco-guide-to-harden-cisco-unified-bord.html" rel="noopener noreferrer">Cisco Guide to Harden Cisco Unified Border Element (CUBE) Enterprise Devices</a> · <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155.html" rel="noopener noreferrer">Cisco Expressway Administrator Guide (X15.5)</a> · <a href="https://help.webex.com/en-us/article/jr1i3r" rel="noopener noreferrer">Configure Local Gateway on IOS XE for Webex Calling</a></p>
+</div>
+<h3 id="patch-and-lifecycle-1">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="calling-edge-c1"><strong>Upgrade Expressway to a supported, fixed release.</strong> Upgrade to the fixed release in the latest Cisco hardening advisory; see <a href="current-threats-cisco.html#collaboration">Current threats</a>.</li>
+<li id="calling-edge-c2"><strong>Upgrade IOS XE on CUBE and Local Gateway routers.</strong> Keep them on a release Cisco still patches.</li>
+<li id="calling-edge-c3"><strong>Check every edge node against Cisco security advisories.</strong> Include every Expressway-C, Expressway-E and router.</li>
+<li id="calling-edge-c4"><strong>Renew CA-signed certificates before they expire.</strong> Expired certificates break TLS and tempt people to weaken settings.</li>
+<li id="calling-edge-c5"><strong>Back up configurations off the box and test a restore.</strong> Keep copies for every Expressway and router.</li>
+</ul>
+</div>
+<h3 id="lock-down-the-edge">Lock down the edge</h3>
+<div class="checklist">
+<ul>
+<li id="calling-edge-c6"><strong>Open only the firewall ports Expressway needs.</strong> Close everything else on both sides of Expressway-E.</li>
+<li id="calling-edge-c7"><strong>Turn on Expressway automated intrusion protection.</strong> It blocks addresses that repeatedly fail authentication.</li>
+<li id="calling-edge-c8"><strong>Harden Mobile and Remote Access (MRA).</strong> Authorise MRA with OAuth or SSO tokens, keep the HTTP allow list minimal, and make sure automated protection covers MRA (see “Automated Protection in MRA Deployments” in the X15.5 guide).</li>
+<li id="calling-edge-c9"><strong>Replace the default admin with named accounts.</strong> Named accounts make audit logs meaningful.</li>
+<li id="calling-edge-c10"><strong>Allow admin pages only from management networks.</strong> Never expose admin interfaces to the internet.</li>
+<li id="calling-edge-c11"><strong>Set TLS 1.2 minimum and disable unused protocols.</strong> Expressway X15.5 defaults to TLS 1.2; check older settings haven’t been carried over.</li>
+</ul>
+</div>
+<h3 id="stop-toll-fraud-3">Stop toll fraud</h3>
+<div class="checklist">
+<ul>
+<li id="calling-edge-c12"><strong>Stop unauthenticated callers reaching PSTN or internal numbers (Expressway call policy).</strong> Use call policy and search rules so calls arriving from the internet through Expressway-E can’t reach PSTN or internal number patterns.</li>
+<li id="calling-edge-c13"><strong>Limit the CUBE and Local Gateway trusted list to known SIP peers.</strong> Include only your carrier, Unified CM (and CVP if you use it) and the current Webex Calling signalling ranges.</li>
+<li id="calling-edge-c14"><strong>Route known number ranges, not catch-all dial peers.</strong> Catch-all peers can send any call to the PSTN.</li>
+<li id="calling-edge-c15"><strong>Keep silent-discard and IP address trust checking enabled.</strong> <code>silent-discard untrusted</code> and <code>ip address trusted authenticate</code> are on by default; check no one has turned them off. Add any extra SIP peers with <code>ip address trusted list</code>.</li>
+<li id="calling-edge-c16"><strong>Encrypt SIP trunks with TLS and SRTP on every leg.</strong> Disable SIP on port 5060 once TLS is in use.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-5">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="calling-edge-c17"><strong>Send Expressway and CUBE logs to your SIEM (Splunk).</strong> Central logs let you spot attacks and fraud quickly.</li>
+<li id="calling-edge-c18"><strong>Alert on blocked addresses and failed logins.</strong> Repeated failures show who is probing your edge.</li>
+<li id="calling-edge-c19"><strong>Alert on call spikes to international numbers.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="calling-edge-c20"><strong>Alert on configuration and admin changes.</strong> Unexpected changes to call policy or dial peers are an early sign of fraud.</li>
+<li id="calling-edge-c21"><strong>Review call policy and dial peers every quarter.</strong> Remove rules and peers that are no longer needed.</li>
+</ul>
+</div>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="prev" href="cybersecurity-paloalto-cortex.html"><small>Previous</small>Cybersecurity: Palo Alto Cortex</a><a class="next" href="collaboration-microsoft.html"><small>Next</small>Collaboration: Microsoft</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cisco networking | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Hardening checklists for standalone Catalyst switches, Catalyst Center, Catalyst switches in Meraki Dashboard and Meraki organisations.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html" aria-current="page">Cisco</a><ul class="nav-sub"><li><a href="#at-a-glance">At a glance</a></li><li><a href="#add-ons">Security add-ons</a></li><li><a href="#catalyst-standalone">Standalone Catalyst switches</a></li><li><a href="#catalyst-center">Catalyst Center</a></li><li><a href="#catalyst-meraki">Catalyst switches in Meraki Dashboard</a></li><li><a href="#meraki">Meraki organisations</a></li></ul></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    <div class="page-head"><p class="eyebrow">Networking · Cisco</p><h1>Cisco networking</h1><p class="lede">Hardening checklists for standalone Catalyst switches, Catalyst Center, Catalyst switches in Meraki Dashboard and Meraki organisations.</p></div>
+<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#at-a-glance">At a glance</a></li><li><a href="#add-ons">Security add-ons</a></li><li><a href="#catalyst-standalone">Standalone Catalyst switches</a></li><li><a href="#catalyst-center">Catalyst Center</a></li><li><a href="#catalyst-meraki">Catalyst switches in Meraki Dashboard</a></li><li><a href="#meraki">Meraki organisations</a></li></ul></nav>
+<p>Your switches and network management platforms carry every other system in your organisation. An attacker who controls a switch, or the platform that configures it, can read traffic, move between segments and change configuration across the estate. The controls on this page close the most common routes in: weak admin sign-in, exposed management services, unpatched software and unmonitored changes.</p>
+<p>Review each environment by how it is managed, because the controls change with the management model. The same Catalyst switch needs a different approach when it runs standalone, under Catalyst Center, or in Meraki Dashboard. Start with the <a href="#at-a-glance">at-a-glance</a> table, then work through the checklist for each environment you run. Standalone Catalyst 9800 wireless controllers don’t have a checklist on this page.</p>
+<p>The checklists name the Cisco product that delivers each control, but the control is what matters. If you already use another tool for MFA or logging, apply the same control with that tool.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Environment</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#catalyst-standalone">Standalone Catalyst switches</a></td>
+<td><ul class="cell-list"><li>Authenticate admins with TACACS+ (Cisco ISE) and MFA (Cisco Duo); remove shared local logins.</li><li>Disable the HTTP and HTTPS web UI, Telnet and Smart Install.</li><li>Enforce SNMPv3 and management ACLs.</li><li>Run the recommended IOS or IOS XE release; on Smart Switches, apply Live Protect shields until patched.</li><li>Back up every switch configuration automatically.</li></ul></td>
+</tr>
+<tr class="even">
+<td><a href="#catalyst-center">Catalyst Center</a></td>
+<td><ul class="cell-list"><li>Authenticate admins through Cisco ISE with role-based access and MFA (Cisco Duo).</li><li>Keep the appliance on a current supported release.</li><li>Enforce golden images and compliance checks.</li><li>Rotate the device credentials it uses.</li><li>Encrypt backups with a passphrase and store them off the appliance.</li></ul></td>
+</tr>
+<tr class="odd">
+<td><a href="#catalyst-meraki">Catalyst switches in Meraki Dashboard</a></td>
+<td><ul class="cell-list"><li>Put Dashboard admins on SAML SSO with MFA (Cisco Duo).</li><li>Harden device-configured switches one by one; Dashboard management alone does not secure them.</li><li>Schedule IOS XE upgrades in Dashboard, or patch on the CLI.</li><li>Move any switch still on legacy Cloud Monitoring to device or cloud configuration.</li><li>For Smart Switches in Cloud Config, opt in to early access and deploy Live Protect shields.</li></ul></td>
+</tr>
+<tr class="even">
+<td><a href="#meraki">Meraki organisations</a></td>
+<td><ul class="cell-list"><li>Enforce SAML SSO with MFA; restrict local admins and API access to login IP ranges.</li><li>Limit full organisation admins.</li><li>Issue API keys from service accounts, vault them and rotate them.</li><li>Disable local status pages or lock them with a strong password.</li><li>Schedule firmware upgrades on every network.</li></ul></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="add-ons">Security add-ons</h2>
+<p>Deploy these on every network, however it is managed. Duo, ISE and Splunk also protect your data centre, security and collaboration environments, so one deployment covers all four areas.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Add-on</th>
+<th>What it does here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="add-ons-cisco.html#duo">Cisco Duo</a></td>
+<td>Enforces MFA on Catalyst Center and Meraki Dashboard admin logins, and on switch logins through ISE.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-cisco.html#ise">Cisco ISE</a></td>
+<td>Gives standalone switches one TACACS+ login and command log. Enforces 802.1X on Catalyst and Meraki access ports.</td>
+</tr>
+<tr class="odd">
+<td><a href="add-ons-cisco.html#secure-network-analytics">Cisco Secure Network Analytics</a></td>
+<td>Uses flow records from Catalyst switches and Meraki MX to detect scanning, data theft and unusual traffic.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-cisco.html#live-protect">Cisco Live Protect</a></td>
+<td>Shields Cisco Smart Switches (C9350, C9550, C9610) and Catalyst 9800 controllers on IOS XE 26.2.1 or later from new vulnerabilities without a reboot. Retire each shield once you have patched.</td>
+</tr>
+<tr class="odd">
+<td><a href="add-ons-cisco.html#splunk">Splunk</a></td>
+<td>Centralises switch, Catalyst Center and Meraki Dashboard logs, and alerts on admin changes.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note">
+<p><strong>Live Protect is advancing quickly.</strong> Check with Cisco for the latest supported devices and releases.</p>
+</div>
+<p>For platform backups, use the native Cisco backup first. <a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party, from Backup Assure Pty Ltd) is a validated backup tool that backs up Catalyst Center and ISE and validates each backup. It does not back up switch configurations.</p>
+<p>These tools end up controlling admin access to your whole network, so harden them too. See <a href="add-ons-cisco.html#secure-the-tools">Secure the security tools</a>.</p>
+<h2 id="catalyst-standalone">Standalone Catalyst switches</h2>
+<p>This checklist covers Catalyst switches that you configure directly on the CLI, without Catalyst Center or Meraki Dashboard. Apply it as well to device-configured switches in Meraki Dashboard, which keep their local CLI configuration.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening" rel="noopener noreferrer">Cisco IOS XE Software Hardening Guide</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-iosxe-V8NMuMZJ" rel="noopener noreferrer">Cisco IOS XE Software Security Hardening Release: August 2026</a> · <a href="https://www.cisco.com/c/en/us/about/security-center/ios-xe-integrity-assurance.html" rel="noopener noreferrer">Cisco IOS XE Integrity Assurance</a></p>
+</div>
+<div class="warning">
+<p><strong>Catalyst 3650 and 3850 switches can no longer be secured.</strong> The 3650 reached its last date of support on 31 October 2026 and the 3850 copper and PoE models on 31 October 2025. Cisco’s August 2026 IOS XE hardening advisory says it will not release a hardened version of 16.12 for the 3650 or 3850, so the 3850 fibre models, supported until 30 April 2027, get no fix either.</p>
+</div>
+<h3 id="patch-and-lifecycle">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-standalone-c1"><strong>Run the recommended IOS or IOS XE release on every switch.</strong> The 2960-X runs classic IOS (15.x), so IOS XE release guidance and advisories don’t apply to it. Check it against IOS guidance instead.</li>
+<li id="catalyst-standalone-c2"><strong>Upgrade every IOS XE switch to the fixed release in the latest Cisco hardening advisory.</strong> See <a href="current-threats-cisco.html#networking">Current threats</a> for the fixed releases. The August 2026 hardening release is rated Critical and has no workarounds.</li>
+<li id="catalyst-standalone-c3"><strong>Replace Catalyst 3650 and 3850 switches now.</strong> They are past end of support or have no hardened release. Plan to replace the 2960-X before its support ends on 31 October 2027.</li>
+<li id="catalyst-standalone-c4"><strong>Verify image signatures and boot Catalyst 9000 switches in install mode.</strong> Check images with <code>show software authenticity</code>. Install mode is Cisco’s recommendation, bundle mode is discontinued after IOS XE 27.01, and Dashboard upgrades require install mode.</li>
+<li id="catalyst-standalone-c5"><strong>Run Cisco’s IOS XE integrity and compromise checks.</strong> Signature checks alone don’t detect implants. Follow the <a href="https://www.cisco.com/c/en/us/about/security-center/ios-xe-integrity-assurance.html" rel="noopener noreferrer">Cisco IOS XE Integrity Assurance</a> steps on every IOS XE switch.</li>
+<li id="catalyst-standalone-c6"><strong>On Smart Switches, apply shields until patched (Cisco Live Protect).</strong> Shields run on C9350, C9550 and C9610 Smart Switches with IOS XE 26.2.1 or later and Network Essentials. Other Catalyst 9000 models are not supported yet. On standalone switches you download each shield from software.cisco.com and load it on the CLI, like an SMU. Retire each shield once the fix is in.</li>
+<li id="catalyst-standalone-c7"><strong>Back up every switch configuration automatically.</strong> Use the <code>archive</code> feature with a <code>path</code> and <code>write-memory</code>, the Catalyst Center configuration archive, or your existing network configuration management tool.</li>
+</ul>
+</div>
+<div class="note">
+<p><strong>Live Protect is advancing quickly.</strong> Check with Cisco for the latest supported devices and releases.</p>
+</div>
+<h3 id="lock-down-management">Lock down management</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-standalone-c8"><strong>Authenticate admins with TACACS+ (Cisco ISE) and MFA (Cisco Duo).</strong> ISE gives every switch one login source and one command log. Remove shared local logins.</li>
+<li id="catalyst-standalone-c9"><strong>Keep one local fallback account with a type 9 secret.</strong> Type 9 uses scrypt. Use this account only when TACACS+ is unreachable.</li>
+<li id="catalyst-standalone-c10"><strong>Allow SSH version 2 only, and only from the management subnet.</strong> Restrict management access with an ACL so user networks can’t reach the switch’s management plane.</li>
+<li id="catalyst-standalone-c11"><strong>Disable the HTTP and HTTPS web UI, Telnet and Smart Install.</strong> Use <code>no ip http server</code>, <code>no ip http secure-server</code> and <code>no vstack</code>. The web UI was the attack vector for the 2023 IOS XE web UI exploits. Where ISE needs HTTP redirects, set <code>ip http active-session-modules none</code> and <code>ip http secure-active-session-modules none</code>, and restrict access with an access-class ACL.</li>
+<li id="catalyst-standalone-c12"><strong>Use SNMPv3 with an ACL and remove default communities.</strong> SNMPv1 and v2c send community strings in clear text.</li>
+</ul>
+</div>
+<h3 id="harden-the-switch">Harden the switch</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-standalone-c13"><strong>Confirm the default control plane policing (CoPP) policy is attached.</strong> Catalyst 9000 switches attach <code>system-cpp-policy</code> by default. Check that nobody has removed it.</li>
+<li id="catalyst-standalone-c14"><strong>Enforce 802.1X or MAB on every access port (Cisco ISE).</strong> Only authorised users and devices should get network access.</li>
+<li id="catalyst-standalone-c15"><strong>Turn on DHCP snooping and Dynamic ARP Inspection.</strong> These stop rogue DHCP servers and ARP spoofing on user VLANs.</li>
+<li id="catalyst-standalone-c16"><strong>Enable BPDU guard and port security on access ports.</strong> BPDU guard shuts a port that receives spanning tree frames from an unauthorised switch.</li>
+<li id="catalyst-standalone-c17"><strong>Shut unused ports and park them in a blackhole VLAN.</strong> An unused port should give nothing to someone who plugs into it.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-standalone-c18"><strong>Sync time with authenticated NTP.</strong> Accurate timestamps are essential to correlate logs during an investigation.</li>
+<li id="catalyst-standalone-c19"><strong>Send syslog and command accounting to a central log platform (Splunk).</strong> Keep logs off the switch so an attacker can’t erase them.</li>
+<li id="catalyst-standalone-c20"><strong>Alert on config changes, reloads and new admins.</strong> Each one can be the first sign of a compromise.</li>
+<li id="catalyst-standalone-c21"><strong>Export flow records to network traffic analytics (Cisco Secure Network Analytics).</strong> Catalyst switches export NetFlow or IPFIX for detecting scanning, data theft and unusual traffic.</li>
+<li id="catalyst-standalone-c22"><strong>Review local accounts and port configurations each quarter.</strong> Remove accounts nobody uses and fix ports that have drifted from your standard.</li>
+</ul>
+</div>
+<h2 id="catalyst-center">Catalyst Center</h2>
+<p>This checklist covers the Catalyst Center appliance and the access it holds to your network. Catalyst Center keeps credentials for every device it manages, so treat it as one of your most sensitive systems.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/hardening_guide/b_cisco_catalyst_center_security_best_practices_guide.html" rel="noopener noreferrer">Cisco Catalyst Center Security Best Practices Guide</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/admin-guide/cisco-catalyst-center-admin-guide-3-3-x.html" rel="noopener noreferrer">Cisco Catalyst Center Administrator Guide (3.3.x)</a></p>
+</div>
+<h3 id="patch-and-lifecycle-1">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-center-c1"><strong>Keep Catalyst Center on a current supported release.</strong> The appliance itself needs patching, not just the devices it manages.</li>
+<li id="catalyst-center-c2"><strong>Find and fix exposed devices with Security Advisories.</strong> Catalyst Center matches Cisco security advisories against your inventory.</li>
+<li id="catalyst-center-c3"><strong>Push golden images to every switch (SWIM).</strong> Mark a golden image per platform and use Software Image Management to bring every device to it.</li>
+<li id="catalyst-center-c4"><strong>On Catalyst Center 3.3.1 or later, deploy shields to supported devices (Cisco Live Protect).</strong> Supported devices are Smart Switches and Catalyst 9800 controllers on IOS XE 26.2.1 or later. Catalyst Center 3.3.1 is a controlled availability release.</li>
+<li id="catalyst-center-c5"><strong>Upgrade legacy devices.</strong> Older devices force Catalyst Center to keep weak ciphers enabled for management.</li>
+<li id="catalyst-center-c6"><strong>Encrypt backups and store them off the appliance.</strong> Set a backup encryption passphrase in Catalyst Center and send backups to a secured remote server, or a validated backup tool such as <a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party).</li>
+<li id="catalyst-center-c7"><strong>Enable Catalyst Center disaster recovery.</strong> Cisco’s own security guide recommends it, so you can keep managing the network if the primary cluster fails.</li>
+</ul>
+</div>
+<div class="note">
+<p><strong>Live Protect is advancing quickly.</strong> Check with Cisco for the latest supported devices and releases.</p>
+</div>
+<h3 id="lock-down-the-appliance">Lock down the appliance</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-center-c8"><strong>Keep Catalyst Center on a private network behind a firewall.</strong> Never expose it to the internet.</li>
+<li id="catalyst-center-c9"><strong>Separate the management and enterprise interfaces.</strong> Admin access and device traffic shouldn’t share an interface.</li>
+<li id="catalyst-center-c10"><strong>Replace the self-signed certificate with one from your internal CA.</strong> This lets browsers and integrations verify they are talking to the real appliance.</li>
+<li id="catalyst-center-c11"><strong>Restrict outbound access through an HTTPS proxy.</strong> Allow only the cloud destinations Catalyst Center needs.</li>
+<li id="catalyst-center-c12"><strong>Disable SFTP compatibility mode where possible.</strong> Cisco’s guide says “If possible, disable SFTP Compatibility Mode”, which otherwise keeps older, weaker algorithms available.</li>
+</ul>
+</div>
+<h3 id="control-admin-access">Control admin access</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-center-c13"><strong>Authenticate admins through Cisco ISE with MFA (Cisco Duo).</strong> Use external authentication over TACACS+ or RADIUS and map ISE groups to Catalyst Center roles.</li>
+<li id="catalyst-center-c14"><strong>Limit SUPER-ADMIN-ROLE to a named few.</strong> Give everyone else a narrower role that matches their job.</li>
+<li id="catalyst-center-c15"><strong>Keep one local break-glass admin in a vault.</strong> Use it only when ISE is unreachable, and alert when it is used.</li>
+<li id="catalyst-center-c16"><strong>Rotate the device CLI and SNMP credentials Catalyst Center uses.</strong> These credentials open every managed device.</li>
+<li id="catalyst-center-c17"><strong>Scope API and integration accounts to the minimum roles they need.</strong> A compromised integration should not have full admin rights.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-1">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-center-c18"><strong>Send audit logs and syslog to a central log platform (Splunk).</strong> Keep a record of every admin action off the appliance.</li>
+<li id="catalyst-center-c19"><strong>Alert on admin changes and template pushes.</strong> A template push can change configuration on many devices at once.</li>
+<li id="catalyst-center-c20"><strong>Review Security Advisories in Catalyst Center weekly.</strong> New advisories appear between your patch cycles.</li>
+<li id="catalyst-center-c21"><strong>Report switches that fail compliance or image checks.</strong> Drift from the golden image or configuration standard needs a fix or an explanation.</li>
+<li id="catalyst-center-c22"><strong>Review roles, users and API access each quarter.</strong> Remove anyone who no longer needs access.</li>
+</ul>
+</div>
+<h2 id="catalyst-meraki">Catalyst switches in Meraki Dashboard</h2>
+<p>This checklist covers Catalyst 9000 switches managed in Meraki Dashboard. Dashboard supports two modes. In cloud configuration (Cloud Config) mode, Dashboard holds the switch configuration. In device configuration mode, the switch keeps its local CLI configuration, so you must still harden it locally.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Menu/Organization_Settings" rel="noopener noreferrer">Meraki Organization Settings</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide" rel="noopener noreferrer">Cisco Live Protect Configuration Guide (Meraki)</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe_infodis-6J847uEB" rel="noopener noreferrer">cisco-sa-iosxe_infodis-6J847uEB</a> · <a href="https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE/Operate_and_Maintain/Schedule_and_Monitor_IOS_XE_Firmware_Upgrades_for_Device_Config_Mode_Switches" rel="noopener noreferrer">Schedule IOS XE Upgrades for Device Config Mode Switches</a> · <a href="https://documentation.meraki.com/Cloud_Monitoring_for_Catalyst/End-of-Service_for_cloud_monitoring_and_onboarding_application" rel="noopener noreferrer">Cloud Monitoring for Catalyst end of service</a></p>
+</div>
+<div class="warning">
+<p><strong>Cloud Monitoring for Catalyst ended on 31 March 2026.</strong> Move any switch still on legacy Cloud Monitoring to device or cloud configuration.</p>
+</div>
+<h3 id="patch-and-lifecycle-2">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-meraki-c1"><strong>Schedule firmware upgrades for cloud-configured switches in Dashboard.</strong> Set an upgrade window for every network so switches don’t fall behind.</li>
+<li id="catalyst-meraki-c2"><strong>Schedule IOS XE upgrades in Dashboard for device-configured switches, or patch on the CLI.</strong> The switch must be in install mode. Dashboard upgrades up to 50 switches at a time, with no ISSU, xFSU or automatic rollback.</li>
+<li id="catalyst-meraki-c3"><strong>Move any switch still on legacy Cloud Monitoring to device or cloud configuration.</strong> Cloud Monitoring for Catalyst ended on 31 March 2026.</li>
+<li id="catalyst-meraki-c4"><strong>Check Security Advisories for affected switches.</strong> Security Advisories is an early access feature; opt in under Organization &gt; Early Access.</li>
+<li id="catalyst-meraki-c5"><strong>For Smart Switches in Cloud Config, opt in to early access and deploy shields (Cisco Live Protect).</strong> Deploy from Security &gt; Security Advisories &gt; Live Protect Shields to C9350 and C9550 switches on IOS XE 26.2.1 or later. It is a beta, included in Essentials, and not available for device-configured switches.</li>
+<li id="catalyst-meraki-c6"><strong>Patch the Meraki tunnel information disclosure on Dashboard-connected devices.</strong> It affects Catalyst 9200, 9300, MS390 and CW9800H1 connected to Dashboard, and has no workarounds. An attacker on the network path can read configuration sent over the insecure tunnel. Check with <code>show meraki connect brief</code> and see <a href="current-threats-cisco.html#networking">Current threats</a> for the fixed releases.</li>
+</ul>
+</div>
+<div class="note">
+<p><strong>Live Protect is advancing quickly.</strong> Check with Cisco for the latest supported devices and releases.</p>
+</div>
+<h3 id="secure-dashboard-access">Secure Dashboard access</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-meraki-c7"><strong>Sign admins in with SAML SSO and MFA (Cisco Duo).</strong> Your identity provider then controls who can reach Dashboard.</li>
+<li id="catalyst-meraki-c8"><strong>Keep at least two full organisation admins on a domain you control.</strong> You keep control of the organisation if one account is lost or someone leaves.</li>
+<li id="catalyst-meraki-c9"><strong>Enforce 2FA and login IP ranges on local accounts.</strong> These Dashboard security settings apply to local admins, not SAML admins.</li>
+<li id="catalyst-meraki-c10"><strong>Scope admins to the networks they run.</strong> Use network-level access instead of organisation-wide rights where you can.</li>
+<li id="catalyst-meraki-c11"><strong>Keep one local emergency admin in a vault.</strong> Use it only if SAML sign-in fails.</li>
+</ul>
+</div>
+<h3 id="harden-the-switches">Harden the switches</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-meraki-c12"><strong>Move device-configured switches to Cloud Config where the feature set fits.</strong> Cloud Config is required for Live Protect in Dashboard. Conversion removes the local CLI configuration, and reverting needs Meraki Support.</li>
+<li id="catalyst-meraki-c13"><strong>Apply the standalone checklist to device-configured switches.</strong> They keep local CLI configuration, so follow the <a href="#catalyst-standalone">standalone Catalyst checklist</a>.</li>
+<li id="catalyst-meraki-c14"><strong>Enforce 802.1X access policies (Cisco ISE).</strong> Only authorised users and devices should get network access.</li>
+<li id="catalyst-meraki-c15"><strong>Block rogue DHCP servers and enable DAI; set STP guard to BPDU guard on access ports.</strong> DHCP Guard and Dynamic ARP Inspection are network-wide settings on the “DHCP servers &amp; ARP” page; DAI needs trusted uplinks. STP guard is set per port.</li>
+<li id="catalyst-meraki-c16"><strong>Shut unused ports and isolate guest and IoT ports.</strong> Keep untrusted devices off your corporate VLANs.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-2">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="catalyst-meraki-c17"><strong>Review the Dashboard change log for unexpected changes.</strong> Every admin change is recorded there.</li>
+<li id="catalyst-meraki-c18"><strong>Send switch event logs and syslog to a central log platform (Splunk).</strong> Keep logs outside Dashboard for correlation and retention.</li>
+<li id="catalyst-meraki-c19"><strong>Alert on config changes and switches going offline.</strong> Both can be the first sign of a problem or an attack.</li>
+<li id="catalyst-meraki-c20"><strong>Review API keys and integrations every quarter.</strong> Revoke keys and integrations that are no longer used.</li>
+<li id="catalyst-meraki-c21"><strong>Review admins and their scope every quarter.</strong> Remove admins who have left or changed roles.</li>
+</ul>
+</div>
+<h2 id="meraki">Meraki organisations</h2>
+<p>This checklist covers your Meraki Dashboard organisation as a whole: admin sign-in, the Dashboard API, and the MX, MR and MS devices in your networks. Apply it to every organisation you run.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Menu/Organization_Settings" rel="noopener noreferrer">Meraki Organization Settings</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Managing_Dashboard_Access/Managing_Dashboard_Administrators_and_Permissions" rel="noopener noreferrer">Managing Dashboard Administrators and Permissions</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Cisco_Meraki_Large_Scale_Design_Best_Practice" rel="noopener noreferrer">Cisco Meraki Large Scale Design Best Practice</a></p>
+</div>
+<h3 id="secure-dashboard-access-1">Secure Dashboard access</h3>
+<div class="checklist">
+<ul>
+<li id="meraki-c1"><strong>Sign admins in with SAML SSO and MFA (Cisco Duo).</strong> Your identity provider then controls who can reach Dashboard.</li>
+<li id="meraki-c2"><strong>Force 2FA, account lockout and idle timeout for local admins.</strong> Except for idle timeout, these settings don’t apply to SAML admins, so enforce MFA in your identity provider too.</li>
+<li id="meraki-c3"><strong>Limit local admin logins to your organisation’s IP ranges.</strong> Login IP ranges don’t apply to SAML admins.</li>
+<li id="meraki-c4"><strong>Keep at least two full organisation admins on a domain you control.</strong> You keep control of the organisation if one account is lost or someone leaves.</li>
+<li id="meraki-c5"><strong>Give partners scoped access and remove it when the work ends.</strong> Grant only the networks and rights they need.</li>
+</ul>
+</div>
+<h3 id="protect-the-api">Protect the API</h3>
+<div class="checklist">
+<ul>
+<li id="meraki-c6"><strong>Where the Dashboard API is not used, issue no keys and revoke any that exist.</strong> The API is enabled by default on every organisation and there is no documented way to turn it off.</li>
+<li id="meraki-c7"><strong>Issue API keys from service accounts, not personal accounts.</strong> A key tied to a person stops working, or stays live, when they leave.</li>
+<li id="meraki-c8"><strong>Limit Dashboard API access to known IP ranges.</strong> Set “Limit Dashboard API access to these IP ranges” in the organisation settings. It applies to the whole organisation, and OAuth integrations bypass it.</li>
+<li id="meraki-c9"><strong>Store API keys in a vault and rotate them on a schedule.</strong> Keys never expire and each admin can hold at most two, so rotation is a manual task.</li>
+<li id="meraki-c10"><strong>Review OAuth integrations and webhooks every quarter.</strong> Grant each integration the minimum OAuth scopes it needs.</li>
+</ul>
+</div>
+<h3 id="harden-the-network">Harden the network</h3>
+<div class="checklist">
+<ul>
+<li id="meraki-c11"><strong>Schedule firmware upgrades on every network.</strong> Set upgrade windows so every device stays on a current release.</li>
+<li id="meraki-c12"><strong>Turn on intrusion prevention and malware protection on every MX.</strong> Threat Protection needs the Advanced Security or Secure SD-WAN Plus licence.</li>
+<li id="meraki-c13"><strong>Use WPA3-Enterprise (802.1X with Cisco ISE) on corporate SSIDs.</strong> A shared passphrase is not enough for corporate access.</li>
+<li id="meraki-c14"><strong>Enforce 802.1X access policies on MS switch ports (Cisco ISE).</strong> Only authorised users and devices should get network access.</li>
+<li id="meraki-c15"><strong>Disable local status pages or lock them with a strong password.</strong> Set this under Network-wide &gt; General. Networks created after 1 August 2025 require a password.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-3">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="meraki-c16"><strong>Review the Dashboard change log for unexpected changes.</strong> Every admin change is recorded there.</li>
+<li id="meraki-c17"><strong>Send event logs and syslog to a central log platform (Splunk).</strong> Keep logs outside Dashboard for correlation and retention.</li>
+<li id="meraki-c18"><strong>Alert on new admins and changes to SAML or login settings.</strong> An attacker who gains access often adds an admin or weakens sign-in first.</li>
+<li id="meraki-c19"><strong>Alert on rogue access points and offline devices.</strong> Either can signal an attack on your wireless or physical network.</li>
+<li id="meraki-c20"><strong>Review admins, roles and scope every quarter.</strong> Remove admins who have left or no longer need their access.</li>
+</ul>
+</div>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="prev" href="current-threats-paloalto.html"><small>Previous</small>Current threats: Palo Alto</a><a class="next" href="networking-paloalto.html"><small>Next</small>Networking: Palo Alto Networks</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

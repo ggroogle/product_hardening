@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cisco data centre | Data#3 Security Hardening Guides</title>
+<meta name="description" content="How to harden standalone Cisco Nexus switches, Nexus Dashboard and ACI fabrics, and UCS servers managed by UCS Manager or Intersight.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html" aria-current="page">Cisco</a><ul class="nav-sub"><li><a href="#at-a-glance">At a glance</a></li><li><a href="#add-ons">Security add-ons</a></li><li><a href="#nexus-standalone">Standalone Nexus switches</a></li><li><a href="#nexus-dashboard">Nexus Dashboard and ACI</a></li><li><a href="#ucs">UCS servers, UCS Manager and Intersight</a></li></ul></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    <div class="page-head"><p class="eyebrow">Hybrid Cloud · Cisco</p><h1>Cisco data centre</h1><p class="lede">How to harden standalone Cisco Nexus switches, Nexus Dashboard and ACI fabrics, and UCS servers managed by UCS Manager or Intersight.</p></div>
+<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#at-a-glance">At a glance</a></li><li><a href="#add-ons">Security add-ons</a></li><li><a href="#nexus-standalone">Standalone Nexus switches</a></li><li><a href="#nexus-dashboard">Nexus Dashboard and ACI</a></li><li><a href="#ucs">UCS servers, UCS Manager and Intersight</a></li></ul></nav>
+<p>Your data centre holds the workloads and data an attacker most wants, and the switches, fabric controllers and server management controllers that run it are high-value targets in their own right. Anyone who controls a Nexus switch, an APIC or a CIMC can reroute traffic, change policy or take over servers below the operating system.</p>
+<p>Review each environment by how it is run, and lock down management first. Nexus switches run standalone or from Nexus Dashboard; UCS servers run from UCS Manager or Intersight. Whichever applies, isolate mgmt0, the APIC and every CIMC from user and internet networks.</p>
+<p>Start with the at-a-glance table, then work through the checklist for each product you run. Specific fixed releases and advisories change often, so they are listed on the <a href="current-threats-cisco.html#hybrid-cloud">Current threats</a> page rather than here.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Environment</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#nexus-standalone">Standalone Nexus switches</a></td>
+<td><ul class="cell-list"><li>Keep management on mgmt0 in the management VRF</li><li>Authenticate admins with TACACS+ (Cisco ISE) and MFA (Cisco Duo); no shared logins</li><li>Disable NX-API, Bash and Guest Shell if unused; use SNMPv3 and keep CoPP on</li><li>Run the recommended NX-OS release</li><li>Where the model supports it, apply Live Protect shields until each fix is installed</li></ul></td>
+</tr>
+<tr class="even">
+<td><a href="#nexus-dashboard">Nexus Dashboard and ACI</a></td>
+<td><ul class="cell-list"><li>Keep Nexus Dashboard and APIC management interfaces on an isolated out-of-band management network</li><li>Sign admins in through an OIDC IdP (Okta or Entra ID) with Duo MFA, or through TACACS+ (ISE) or LDAP over SSL; map roles by AV pair</li><li>Upgrade to the fixed release in the latest Cisco hardening advisory</li><li>Keep ACI VRFs in enforced mode (the default)</li><li>Back up Nexus Dashboard and APIC off the cluster and test a restore</li></ul></td>
+</tr>
+<tr class="odd">
+<td><a href="#ucs">UCS servers</a></td>
+<td><ul class="cell-list"><li>Change every CIMC default password</li><li>Disable IPMI over LAN</li><li>Isolate the management network</li><li>Keep firmware current through Intersight</li><li>Put Intersight admins on SSO with MFA (Cisco Duo)</li></ul></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="add-ons">Security add-ons</h2>
+<p>These apply in every data centre, from one Nexus pair to a full fabric. Secure Workload and Hypershield protect the workloads; Duo, ISE and Splunk protect admin access.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Add-on</th>
+<th>What it does here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="add-ons-cisco.html#duo">Cisco Duo</a></td>
+<td>Enforces MFA on Nexus Dashboard, APIC, Intersight and UCS Manager admin logins.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-cisco.html#ise">Cisco ISE</a></td>
+<td>Gives standalone Nexus switches and APIC one TACACS+ login and command log.</td>
+</tr>
+<tr class="odd">
+<td><a href="add-ons-cisco.html#secure-workload">Cisco Secure Workload</a></td>
+<td>Microsegments workloads, so one compromised server cannot reach the rest.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-cisco.html#hypershield">Cisco Hypershield</a></td>
+<td>Enforces stateful L3/L4 segmentation in N9300 Smart Switches to limit lateral movement between workloads.</td>
+</tr>
+<tr class="odd">
+<td><a href="add-ons-cisco.html#live-protect">Cisco Live Protect</a></td>
+<td>Shields supported Nexus 9000 models (NX-OS 10.6(1)F or later, Essentials licence) from new CVEs without a reboot. Deploy from the switch CLI or API, or from Nexus Dashboard. Retire each shield once patched. NX-OS mode only.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-cisco.html#splunk">Splunk</a></td>
+<td>Centralises NX-OS, Nexus Dashboard and Intersight logs, and alerts on admin and fabric changes.</td>
+</tr>
+<tr class="odd">
+<td><a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party)</td>
+<td>A backup appliance from Backup Assure Pty Ltd, not a Cisco product. Backs up Nexus Dashboard and APIC, and validates each backup so a rebuild works.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note">
+<p><strong>Live Protect is advancing quickly.</strong> Check with Cisco for the latest supported devices and releases.</p>
+</div>
+<h2 id="nexus-standalone">Standalone Nexus switches</h2>
+<p>This checklist covers Nexus switches running NX-OS that you manage one by one, rather than as part of an ACI fabric. It applies whether or not you also use Nexus Dashboard for visibility.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/resources/securing_nx_os.html" rel="noopener noreferrer">Cisco NX-OS Software Hardening Guide</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x.html" rel="noopener noreferrer">Cisco Nexus 9000 Series NX-OS Security Configuration Guide, Release 10.6(x)</a> · <a href="https://www.cisco.com/c/en/us/support/switches/nexus-9000-series-switches/products-release-notes-list.html" rel="noopener noreferrer">Cisco Nexus 9000 Series release notes, including NX-OS Live Protect shield release notes</a></p>
+</div>
+<h3 id="patch-and-lifecycle">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="nexus-standalone-c1"><strong>Run the recommended NX-OS release for each model.</strong> Pick the release Cisco recommends for each platform rather than the newest one available.</li>
+<li id="nexus-standalone-c2"><strong>Check each switch in the Cisco Software Checker.</strong> Upgrade to at least the fixed release in the latest Cisco hardening advisory (<a href="current-threats-cisco.html#hybrid-cloud">Current threats</a>). Cisco’s October 2026 NX-OS hardening release has no workarounds, so upgrading is the fix.</li>
+<li id="nexus-standalone-c3"><strong>Where the model supports it, apply shields until patched (Cisco Live Protect).</strong> Live Protect is built into NX-OS 10.6(1)F and later and needs an Essentials licence or higher. The 10.6(2)F platform list covers N9300 and N9200 fixed switches with at least 24 GB RAM, N9300 Smart Switches and N9400 switches. Each shield lists its own supported models. Deploy shields from the switch CLI or API (<code>nxsecure</code>) or from Nexus Dashboard; no reboot is needed, and each shield retires once the fix is installed.</li>
+<li id="nexus-standalone-c4"><strong>Replace Nexus models past end of support.</strong> Switches past end of support get no new fixes, and shields are no substitute.</li>
+<li id="nexus-standalone-c5"><strong>Back up configurations off the switch and test a restore.</strong> Keep copies on a secured server, not only in switch flash.</li>
+</ul>
+</div>
+<div class="note">
+<p><strong>Live Protect is advancing quickly.</strong> Check with Cisco for the latest supported devices and releases.</p>
+</div>
+<h3 id="lock-down-management">Lock down management</h3>
+<div class="checklist">
+<ul>
+<li id="nexus-standalone-c6"><strong>Keep management on mgmt0 in the management VRF.</strong> Keep the management network separate from production traffic.</li>
+<li id="nexus-standalone-c7"><strong>Authenticate admins with TACACS+ and MFA (Cisco ISE, Cisco Duo).</strong> ISE 3.3 Patch 1 and later support Duo MFA natively for TACACS+ (push or phone only); earlier releases use the Duo Authentication Proxy over RADIUS.</li>
+<li id="nexus-standalone-c8"><strong>Assign least-privilege roles and remove shared logins.</strong> Every change should trace back to a named person.</li>
+<li id="nexus-standalone-c9"><strong>Limit SSH and SNMP to the management subnet.</strong> Allow only the hosts and subnets that need to reach the switch.</li>
+<li id="nexus-standalone-c10"><strong>Keep one break-glass local account in a vault.</strong> Use it only when TACACS+ is unreachable, and change its password after each use.</li>
+</ul>
+</div>
+<h3 id="harden-the-switch">Harden the switch</h3>
+<div class="checklist">
+<ul>
+<li id="nexus-standalone-c11"><strong>Keep the default strict CoPP profile and watch for drops.</strong> Strict is the default; a tested custom copy is fine. Investigate unexpected CoPP drops.</li>
+<li id="nexus-standalone-c12"><strong>Disable NX-API, Bash, Guest Shell and Telnet where unused.</strong> Guest Shell has been abused in real NX-OS intrusions, and CISA lists disabling it as <a href="https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0148" rel="noopener noreferrer">countermeasure CM0148</a>. Bash is a separate feature and is off by default; keep it off.</li>
+<li id="nexus-standalone-c13"><strong>Bind NX-API to the management VRF with TLS 1.2.</strong> If you need NX-API, keep it off production interfaces. NX-API restricts TLS to TLSv1.2 by default.</li>
+<li id="nexus-standalone-c14"><strong>Use SNMPv3 only and turn off unused features.</strong> Remove SNMPv1 and v2c communities, and disable any NX-OS feature you do not use.</li>
+<li id="nexus-standalone-c15"><strong>Authenticate routing peers and NTP sources.</strong> This stops an attacker injecting routes or shifting the switch clock.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="nexus-standalone-c16"><strong>Sync time with NTP and send syslog to your SIEM (Splunk).</strong> Accurate, central logs are what make every other alert usable.</li>
+<li id="nexus-standalone-c17"><strong>Log every command through TACACS+ accounting (Cisco ISE).</strong> You get a record of who changed what, and when.</li>
+<li id="nexus-standalone-c18"><strong>Alert on admin logins and configuration changes.</strong> Look for logins at odd hours, from unexpected sources, or to the break-glass account.</li>
+<li id="nexus-standalone-c19"><strong>Treat Live Protect shield hits as attack signals.</strong> Each hit is logged (<code>show nxsecure log</code>); investigate the source rather than relying on the shield alone.</li>
+<li id="nexus-standalone-c20"><strong>Review accounts and roles every quarter.</strong> Remove leavers and roles that are no longer needed.</li>
+</ul>
+</div>
+<h2 id="nexus-dashboard">Nexus Dashboard and ACI</h2>
+<p>This checklist covers the Nexus Dashboard cluster and the ACI fabrics and APIC controllers it manages. Nexus Dashboard and APIC hold the keys to the whole fabric, so treat them as tier-zero systems.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuring-users-and-security.html" rel="noopener noreferrer">Configuring Users, Roles, and Security, Release 4.3.1</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-certificates.html" rel="noopener noreferrer">Managing Certificates in your Nexus Dashboard, Release 4.3.1</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-hardening.html" rel="noopener noreferrer">Cisco ACI Hardening</a></p>
+</div>
+<h3 id="patch-and-lifecycle-1">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="nexus-dashboard-c1"><strong>Upgrade Nexus Dashboard to a fixed, supported release.</strong> Use the fixed release in the latest Cisco hardening advisory (<a href="current-threats-cisco.html#hybrid-cloud">Current threats</a>). Some older trains get no fix and need a migration to a newer train, so check the advisory early.</li>
+<li id="nexus-dashboard-c2"><strong>Keep APIC and fabric switch software in step.</strong> NX-OS hardening advisories can also cover ACI-mode switches; upgrade them to the fixed ACI release in the latest advisory.</li>
+<li id="nexus-dashboard-c3"><strong>Push shields to eligible switches in Nexus Dashboard-managed NX-OS fabrics (Cisco Live Protect).</strong> Nexus Dashboard supports Live Protect on fabrics deployed in managed mode only. It needs telemetry, and Intersight connectivity or an air-gapped upload of shields. Support for ACI-mode fabrics is not documented; confirm with Cisco.</li>
+<li id="nexus-dashboard-c4"><strong>Back up the cluster and APIC off-box and validate the backups.</strong> Schedule Nexus Dashboard’s encrypted remote backups and APIC configuration backups, or use a validated backup tool such as <a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party).</li>
+<li id="nexus-dashboard-c5"><strong>Test a restore of the cluster every year.</strong> A backup you have never restored is not a recovery plan.</li>
+</ul>
+</div>
+<div class="note">
+<p><strong>Live Protect is advancing quickly.</strong> Check with Cisco for the latest supported devices and releases.</p>
+</div>
+<h3 id="lock-down-the-cluster">Lock down the cluster</h3>
+<div class="checklist">
+<ul>
+<li id="nexus-dashboard-c6"><strong>Keep management interfaces on an isolated out-of-band network.</strong> Put Nexus Dashboard and APIC management interfaces on an isolated out-of-band management network, never the internet. The Nexus Dashboard data interface still has to reach the fabrics.</li>
+<li id="nexus-dashboard-c7"><strong>Replace the self-signed certificate with a CA-signed one.</strong> This lets admins and integrations verify they are talking to the real cluster.</li>
+<li id="nexus-dashboard-c8"><strong>Turn on peer certificate checks for every fabric.</strong> Enable <code>Verify Peer Certificate</code> when you onboard each fabric.</li>
+<li id="nexus-dashboard-c9"><strong>Keep minimum TLS at 1.2 and trim weak ciphers.</strong> Nexus Dashboard sets the minimum TLS version (TLSv1.2 by default, with a TLSv1.3 option) separately from the SSL cipher list. Use 1.3 where clients allow, and trim weak TLS and SSH ciphers, MACs and key exchanges.</li>
+<li id="nexus-dashboard-c10"><strong>Set short idle and session timeouts.</strong> The web session timeout defaults to 20 minutes; shorten it if your policy requires.</li>
+</ul>
+</div>
+<h3 id="control-admin-access">Control admin access</h3>
+<div class="checklist">
+<ul>
+<li id="nexus-dashboard-c11"><strong>Sign admins in centrally with MFA (Cisco Duo, Cisco ISE).</strong> Sign admins in through an OIDC IdP (Okta or Microsoft Entra ID) with Duo MFA, or through TACACS+ (ISE) or LDAP over SSL; map roles by AV pair. Duo is the only supported MFA client and works through the OIDC IdP. APIC supports Duo MFA from 5.0(1), alongside TACACS+, LDAP, RADIUS, SAML and OAuth 2.0.</li>
+<li id="nexus-dashboard-c12"><strong>Give each team a security domain and a narrow role.</strong> Scope each admin to the fabrics and objects they run.</li>
+<li id="nexus-dashboard-c13"><strong>Limit full admin rights to a few named people.</strong> Everyone else gets a role that matches their job.</li>
+<li id="nexus-dashboard-c14"><strong>Hold fabric credentials in a vault integration.</strong> Nexus Dashboard can use an external credential store such as CyberArk, so switch credentials are not kept in the cluster.</li>
+<li id="nexus-dashboard-c15"><strong>Keep one break-glass local admin in a vault.</strong> Use it only when the identity provider is unreachable.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-1">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="nexus-dashboard-c16"><strong>Send audit and event logs to your SIEM (Splunk).</strong> Send APIC TACACS+ accounting to Cisco ISE as well, for a command log.</li>
+<li id="nexus-dashboard-c17"><strong>Alert on admin logins and policy changes.</strong> Pay most attention to changes to contracts, VRFs and admin roles.</li>
+<li id="nexus-dashboard-c18"><strong>Check fabric anomalies and compliance daily.</strong> Use Nexus Dashboard to spot configuration drift and unexpected behaviour early.</li>
+<li id="nexus-dashboard-c19"><strong>Keep ACI VRFs in enforced mode (the default) and alert on any change.</strong> An unenforced VRF lets every endpoint talk to every other endpoint.</li>
+<li id="nexus-dashboard-c20"><strong>Review users, roles and security domains every quarter.</strong> Remove leavers and access that is no longer needed.</li>
+</ul>
+</div>
+<h2 id="ucs">UCS servers, UCS Manager and Intersight</h2>
+<p>This checklist covers UCS servers and their CIMC controllers, UCS Manager and fabric interconnects, and Cisco Intersight. It applies to standalone C-Series servers, UCS Manager domains and Intersight Managed Mode alike; skip the items for the tools you do not run.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-security-hardening-guide-standalone-wp.html" rel="noopener noreferrer">Cisco Compute Security Hardening Guide for Standalone Systems</a> (V2.0) · <a href="https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/intersight/compute-intersight-hardening-guide-wp.html" rel="noopener noreferrer">Cisco Compute Intersight Hardening Guide</a> (V2.2) · <a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-ucs-manager-hardening-guide.html" rel="noopener noreferrer">Cisco Compute UCS Manager Hardening Guide</a> (V2.1) · <a href="https://sec.cloudapps.cisco.com/security/center/resources/ipmi_vulnerabilities.html" rel="noopener noreferrer">IPMI Security Vulnerabilities</a></p>
+</div>
+<h3 id="patch-and-lifecycle-2">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="ucs-c1"><strong>Update CIMC, BIOS and firmware through Intersight.</strong> Patch CIMC to the fixed release in the latest Cisco hardening advisory (<a href="current-threats-cisco.html#hybrid-cloud">Current threats</a>). Critical CIMC flaws have let unauthenticated attackers gain admin access, so patch CIMC first.</li>
+<li id="ucs-c2"><strong>Upgrade UCS Manager and fabric interconnects.</strong> NX-OS hardening advisories can also cover UCS fabric interconnects; upgrade to the fixed UCS Manager or Intersight Managed Mode release in the latest advisory.</li>
+<li id="ucs-c3"><strong>Replace servers and fabric interconnects past end of support.</strong> Hardware past end of support gets no new firmware fixes.</li>
+<li id="ucs-c4"><strong>Enable UEFI Secure Boot on every server.</strong> It stops unsigned boot loaders and operating systems from loading.</li>
+<li id="ucs-c5"><strong>Back up UCS Manager and Intersight policies.</strong> Keep copies off the system so you can rebuild a domain or server profile.</li>
+</ul>
+</div>
+<h3 id="lock-down-management-1">Lock down management</h3>
+<div class="checklist">
+<ul>
+<li id="ucs-c6"><strong>Change every CIMC default password.</strong> Do this at first setup, before CIMC is reachable from a shared network.</li>
+<li id="ucs-c7"><strong>Put CIMC and UCS Manager on an isolated management network.</strong> Never expose CIMC to user or internet networks.</li>
+<li id="ucs-c8"><strong>Disable IPMI over LAN and Serial over LAN where unused.</strong> If you must keep IPMI over LAN, disable cipher suite 0, as Cisco recommends.</li>
+<li id="ucs-c9"><strong>Disable vKVM, tunneled vKVM and virtual media where unused.</strong> Each gives console-level control of the server.</li>
+<li id="ucs-c10"><strong>Disable HTTP, SNMPv1 and v2c, and other unused services.</strong> Every service you turn off is one less way in.</li>
+<li id="ucs-c11"><strong>Replace self-signed CIMC and UCS Manager certificates.</strong> Use CA-signed certificates so admins can verify the endpoint.</li>
+</ul>
+</div>
+<h3 id="control-admin-access-1">Control admin access</h3>
+<div class="checklist">
+<ul>
+<li id="ucs-c12"><strong>Sign Intersight admins in with SSO and MFA (Cisco Duo).</strong> Use SAML SSO with MFA; Duo can also be added through the Duo Authentication Proxy.</li>
+<li id="ucs-c13"><strong>Authenticate UCS Manager and CIMC admins centrally.</strong> Use LDAP, RADIUS or TACACS+. UCS Manager supports Duo MFA through the Duo Authentication Proxy.</li>
+<li id="ucs-c14"><strong>Give each team a narrow Intersight role.</strong> Use Intersight role-based access control to scope admins to the servers they run.</li>
+<li id="ucs-c15"><strong>Lock standalone servers claimed in Intersight to Intersight-only configuration.</strong> On standalone C-Series servers claimed in Intersight, enable the Device Connector option <code>Configuration from Intersight only</code>. It needs Access Mode set to <code>Allow Control</code>, does not apply to UCS Manager-managed servers, and is not needed for servers already in Intersight Managed Mode. Turning it on ends existing sessions and makes local admins effectively read-only.</li>
+<li id="ucs-c16"><strong>Keep one break-glass local admin in a vault.</strong> Where <code>Configuration from Intersight only</code> is on, this account is for recovery and viewing, not configuration.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-2">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="ucs-c17"><strong>Send CIMC, UCS Manager and Intersight logs to your SIEM (Splunk).</strong> Use CIMC’s secure remote syslog option. The Intersight syslog policy forwards only the system event log (SEL), so collect the rest separately.</li>
+<li id="ucs-c18"><strong>Alert on admin logins and policy changes.</strong> Use the Intersight audit logs alongside CIMC and UCS Manager logs.</li>
+<li id="ucs-c19"><strong>Track advisories and drift in Intersight.</strong> Review the Cisco advisories that affect your servers, and fix servers whose settings have drifted from their policies.</li>
+<li id="ucs-c20"><strong>Alert on KVM and virtual media use.</strong> Forward CIMC logs and alert whenever a console or virtual media session starts.</li>
+<li id="ucs-c21"><strong>Review accounts and roles every quarter.</strong> Remove leavers and local accounts that are no longer needed.</li>
+</ul>
+</div>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="prev" href="networking-paloalto.html"><small>Previous</small>Networking: Palo Alto Networks</a><a class="next" href="hybrid-cloud-microsoft.html"><small>Next</small>Hybrid Cloud: Microsoft</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

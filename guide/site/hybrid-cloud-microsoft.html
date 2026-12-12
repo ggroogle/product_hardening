@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Microsoft servers and Azure | Data#3 Security Hardening Guides</title>
+<meta name="description" content="How to harden Windows Server, Hyper-V hosts, SQL Server and Azure subscriptions, with lifecycle dates and Essential Eight mappings for Australian organisations.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html" aria-current="page">Microsoft</a><ul class="nav-sub"><li><a href="#at-a-glance">At a glance</a></li><li><a href="#add-ons">Licensing and add-ons</a></li><li><a href="#windows-server">Windows Server</a></li><li><a href="#hyper-v">Hyper-V</a></li><li><a href="#sql-server">SQL Server</a></li><li><a href="#azure">Azure subscriptions</a></li></ul></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    <div class="page-head"><p class="eyebrow">Hybrid Cloud · Microsoft</p><h1>Microsoft servers and Azure</h1><p class="lede">How to harden Windows Server, Hyper-V hosts, SQL Server and Azure subscriptions, with lifecycle dates and Essential Eight mappings for Australian organisations.</p></div>
+<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#at-a-glance">At a glance</a></li><li><a href="#add-ons">Licensing and add-ons</a></li><li><a href="#windows-server">Windows Server</a></li><li><a href="#hyper-v">Hyper-V</a></li><li><a href="#sql-server">SQL Server</a></li><li><a href="#azure">Azure subscriptions</a></li></ul></nav>
+<p>Your servers, hypervisors and databases hold the data an attacker wants, and the Azure subscriptions around them can create, change or delete that infrastructure in minutes. An attacker who controls a Hyper-V host that runs your domain controllers, or an Azure Owner role, controls everything inside it.</p>
+<p>Start with lifecycle: several Microsoft server products have just left support or will soon. Then lock down administration, harden the configuration, and make sure you would see an attack. Where a control maps to the Essential Eight, it is noted in brackets. Domain controllers, AD CS, AD FS and Microsoft Entra ID are covered on the <a href="cybersecurity-microsoft-identity.html#active-directory">Identity</a> page.</p>
+<p>Start with the at-a-glance table, then work through the checklist for each product you run. Specific security updates and exploited vulnerabilities change often, so they are listed on the <a href="current-threats-microsoft.html#hybrid-cloud">Current threats</a> page rather than here.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Environment</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#windows-server">Windows Server</a></td>
+<td><ul class="cell-list"><li>Replace Windows Server 2012 and 2012 R2 now; upgrade 2016 before 12 January 2027</li><li>Patch within Essential Eight timeframes and report on it (Azure Update Manager through Azure Arc)</li><li>Rotate local administrator passwords with Windows LAPS</li><li>Keep RDP and Windows Admin Center off the internet; administer through jump servers</li><li>Apply the Microsoft security baseline, keep SMBv1 off and require SMB signing</li></ul></td>
+</tr>
+<tr class="even">
+<td><a href="#hyper-v">Hyper-V</a></td>
+<td><ul class="cell-list"><li>Treat hosts that run domain controllers as Tier 0</li><li>Isolate host management, live migration and storage traffic</li><li>Run generation 2 VMs with Secure Boot and a virtual TPM</li><li>Don’t start new Shielded VM or Host Guardian Service deployments</li><li>Keep host and VM backups where Hyper-V admins can’t delete them, and test restores</li></ul></td>
+</tr>
+<tr class="odd">
+<td><a href="#sql-server">SQL Server</a></td>
+<td><ul class="cell-list"><li>Move off SQL Server 2016 and earlier; plan 2017 before 12 October 2027</li><li>Install the latest cumulative update or security update</li><li>Use Windows authentication and keep <code>sa</code> disabled</li><li>Encrypt connections (strict encryption on 2022 and later) and data at rest (TDE)</li><li>Keep <code>xp_cmdshell</code> off and turn on SQL Server Audit</li></ul></td>
+</tr>
+<tr class="even">
+<td><a href="#azure">Azure subscriptions</a></td>
+<td><ul class="cell-list"><li>Organise subscriptions under landing zone management groups with Azure Policy</li><li>Require phishing-resistant MFA and make Azure roles eligible through PIM</li><li>No public RDP or SSH: use Azure Bastion or just-in-time access</li><li>Use private endpoints, and lock down Key Vault with RBAC and purge protection</li><li>Send Activity logs to a central workspace; lock backup vault immutability</li></ul></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="add-ons">Licensing and add-ons</h2>
+<p>Many of the controls below are free or included with licences you may already hold. These are the ones that need a specific licence, plan or attestation.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-33">
+<col class="w-33">
+<col class="w-33">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>Licence</th>
+<th>What it does here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows Server Management enabled by Azure Arc</td>
+<td>Windows Server licences with active Software Assurance, subscription licences, or Windows Server pay-as-you-go through Azure Arc (Software Assurance and subscription customers attest per server)</td>
+<td>Gives Arc-enabled servers Azure Update Manager, Change Tracking and Inventory, Azure Machine Configuration and Windows Admin Center in Azure at no extra cost.</td>
+</tr>
+<tr class="even">
+<td>Hotpatch enabled by Azure Arc</td>
+<td>No extra cost since May 2026 for Arc-connected Windows Server 2025 Standard and Datacenter</td>
+<td>Installs most monthly security updates without a restart.</td>
+</tr>
+<tr class="odd">
+<td>Extended Security Updates enabled by Azure Arc</td>
+<td>Paid; needs Software Assurance, SPLA or subscription licences</td>
+<td>Keeps Windows Server 2016 on Critical and Important security updates after 12 January 2027.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-microsoft.html#defender-plans">Microsoft Defender for Servers Plan 1 and Plan 2</a></td>
+<td>Defender for Cloud paid plan</td>
+<td>Plan 1: Defender for Endpoint EDR. Plan 2 adds agentless vulnerability and malware scanning, file integrity monitoring, just-in-time VM access, and free Azure Update Manager for Arc servers.</td>
+</tr>
+<tr class="odd">
+<td><a href="add-ons-microsoft.html#defender-plans">Microsoft Defender for SQL Servers on Machines</a></td>
+<td>Part of the Defender for Databases paid plan</td>
+<td>Vulnerability assessment and threat detection for SQL Server on Azure VMs and Arc-enabled SQL Server.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-microsoft.html#secure-score">Foundational CSPM and Defender CSPM</a></td>
+<td>Foundational CSPM is free; Defender CSPM is paid</td>
+<td>Secure score and Microsoft cloud security benchmark recommendations (free); attack path analysis and regulatory compliance assessments such as the Australian Government ISM (paid).</td>
+</tr>
+<tr class="odd">
+<td><a href="add-ons-microsoft.html#entra-id-p1-p2">Microsoft Entra Privileged Identity Management</a></td>
+<td>Microsoft Entra ID P2 or Microsoft Entra ID Governance</td>
+<td>Makes Azure roles eligible and time-bound, with MFA and approval to activate.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-microsoft.html#entra-id-p1-p2">Microsoft Entra Conditional Access</a></td>
+<td>Microsoft Entra ID P1</td>
+<td>Requires phishing-resistant MFA for Azure management.</td>
+</tr>
+<tr class="odd">
+<td>Azure Bastion</td>
+<td>Developer SKU free (dev and test only); Basic, Standard and Premium billed hourly</td>
+<td>RDP and SSH to VMs without public IP addresses. Premium adds session recording and private-only deployment.</td>
+</tr>
+<tr class="even">
+<td><a href="add-ons-microsoft.html#sentinel">Microsoft Sentinel</a></td>
+<td>Paid Azure service</td>
+<td>Collects and correlates Windows, SQL Server and Azure logs.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="windows-server">Windows Server</h2>
+<p>This checklist covers Windows Server member servers, physical or virtual, on premises or in Azure. Apply it to domain controllers and other Tier 0 servers too, then add the stricter controls on the <a href="cybersecurity-microsoft-identity.html#active-directory">Identity</a> page.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016" rel="noopener noreferrer">Windows Server 2016 - Microsoft Lifecycle</a> · <a href="https://learn.microsoft.com/en-us/windows-server/get-started/install-upgrade-migrate" rel="noopener noreferrer">Plan Your Windows Server Upgrade Path</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates" rel="noopener noreferrer">Prepare to deliver Extended Security Updates for Windows Server through Azure Arc</a> · <a href="https://learn.microsoft.com/en-us/windows-server/get-started/hotpatch" rel="noopener noreferrer">Hotpatch for Windows Server</a> · <a href="https://learn.microsoft.com/en-us/azure/update-manager/update-manager-faq" rel="noopener noreferrer">Azure Update Manager FAQ</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/windows-server-management-overview" rel="noopener noreferrer">Windows Server Management enabled by Azure Arc</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" rel="noopener noreferrer">Windows LAPS Overview: Manage Admin Passwords</a> · <a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/remote-credential-guard" rel="noopener noreferrer">Remote Credential Guard</a> · <a href="https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/plan/user-access-options" rel="noopener noreferrer">User access options with Windows Admin Center</a> · <a href="https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview" rel="noopener noreferrer">OSConfig Overview for Windows Server</a> · <a href="https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-app-control-for-business" rel="noopener noreferrer">Configure App Control policies in Windows Server</a> · <a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security-hardening" rel="noopener noreferrer">SMB security hardening in Windows Server and Windows Client</a> · <a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing" rel="noopener noreferrer">Control SMB signing behavior</a> · <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" rel="noopener noreferrer">Features Removed or No Longer Developed in Windows Server</a> · <a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/" rel="noopener noreferrer">Credential Guard</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-servers-overview" rel="noopener noreferrer">Overview of Defender for Servers</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview" rel="noopener noreferrer">Security overview - Azure Arc</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model</a> (ASD)</p>
+</div>
+<div class="warning">
+<p><strong>Windows Server 2012 and 2012 R2 are out of support.</strong> Extended Security Updates ended on 13 October 2026, and that month’s update was the last. Windows Server 2016 reaches end of support on 12 January 2027.</p>
+</div>
+<h3 id="patch-and-lifecycle">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="windows-server-c1"><strong>Replace or upgrade every Windows Server 2012 and 2012 R2 server.</strong> These servers no longer get security fixes. Windows Server 2025 can upgrade a non-clustered server in place directly from 2012 R2. (Essential Eight: patch operating systems)</li>
+<li id="windows-server-c2"><strong>Upgrade Windows Server 2016 before 12 January 2027, or bridge with ESUs.</strong> ESUs give Critical and Important security updates for up to three years, into January 2030. Through Azure Arc you need Connected Machine agent 1.62 or later and Software Assurance (or SPLA or subscription licences); billing starts 13 January 2027.</li>
+<li id="windows-server-c3"><strong>Track the remaining end-of-support dates.</strong> Windows Server 2019 support ends 9 January 2029. Windows Server 2022 left mainstream support on 13 October 2026 and gets security updates until 14 October 2031. Windows Server 2025 is supported until 14 November 2034. Microsoft publishes these dates in US Pacific time.</li>
+<li id="windows-server-c4"><strong>Patch within Essential Eight timeframes.</strong> Patch internet-facing servers within 48 hours when the vendor rates a flaw critical or a working exploit exists, otherwise within two weeks; patch other servers within one month (within 48 hours for critical flaws at Maturity Level Three). Scan internet-facing servers daily and the rest fortnightly. See <a href="current-threats-microsoft.html#hybrid-cloud">Current threats</a> for the latest security updates. (Essential Eight: patch operating systems)</li>
+<li id="windows-server-c5"><strong>Schedule and report patching for every server (Azure Update Manager through Azure Arc).</strong> Servers outside Azure must be Arc-enabled. Periodic assessment checks each server every 24 hours. It’s free for Azure VMs, and for Arc servers with ESUs, Defender for Servers Plan 2 or attested Software Assurance; otherwise it’s charged per server per month.</li>
+<li id="windows-server-c6"><strong>Cut restarts on Windows Server 2025 (Hotpatch through Azure Arc).</strong> Hotpatch is available at no extra cost for Arc-connected Standard and Datacenter servers with virtualisation-based security (VBS) enabled. You still restart for the quarterly baseline and for non-security, .NET and driver updates.</li>
+</ul>
+</div>
+<h3 id="lock-down-administration">Lock down administration</h3>
+<div class="checklist">
+<ul>
+<li id="windows-server-c7"><strong>Rotate and back up every local administrator password (Windows LAPS).</strong> Windows LAPS is built into Windows Server 2025, and into 2019 and 2022 from the April 2023 update. Turn on password encryption in AD; legacy Microsoft LAPS emulation mode stores passwords in clear text. (Essential Eight: restrict administrative privileges)</li>
+<li id="windows-server-c8"><strong>Keep RDP off the internet and allow it only from jump servers.</strong> Restrict who can sign in with user rights assignments and Windows Firewall rules applied by Group Policy. For Azure VMs, use Azure Bastion or just-in-time access (see <a href="#azure">Azure subscriptions</a>). (Essential Eight: restrict administrative privileges)</li>
+<li id="windows-server-c9"><strong>Stop admin credentials being left on servers you RDP into (Remote Credential Guard).</strong> Enable <code>Remote host allows delegation of nonexportable credentials</code> on servers, and <code>Restrict delegation of credentials to remote servers</code> on admin workstations. Remote Credential Guard needs Kerberos and doesn’t work through RD Gateway or Connection Broker; for helpdesk sessions use Restricted Admin mode.</li>
+<li id="windows-server-c10"><strong>Run Windows Admin Center on a hardened gateway that only admins can reach.</strong> Windows Admin Center doesn’t enforce a security boundary itself. Limit the gateway users and gateway administrators groups, and use Microsoft Entra authentication (for Conditional Access and MFA) or smartcard groups. Each release is supported only until 30 days after the next, so update promptly.</li>
+<li id="windows-server-c11"><strong>Delegate limited roles instead of local admin (Windows Admin Center role-based access control).</strong> It configures a Just Enough Administration endpoint on each server, with Administrators, Readers and Hyper-V Administrators roles that don’t grant RDP or PowerShell.</li>
+<li id="windows-server-c12"><strong>Manage Arc-enabled servers without inbound ports (Windows Admin Center in Azure).</strong> It’s included with Windows Server Management enabled by Azure Arc for Windows Server 2016 and later, and needs no VPN or public IP address.</li>
+<li id="windows-server-c13"><strong>Lock down the Azure Arc agent on Tier 0 servers.</strong> Put them in a dedicated subscription and treat its Owners as local admins. Run <code>azcmagent config set incomingconnections.enabled false</code>, disable machine configuration if unused (<code>guestconfiguration.enabled false</code>), and set <code>extensions.allowlist</code> to only the extensions you need.</li>
+</ul>
+</div>
+<h3 id="harden-the-configuration">Harden the configuration</h3>
+<div class="checklist">
+<ul>
+<li id="windows-server-c14"><strong>Apply the Microsoft security baseline and correct drift.</strong> On Windows Server 2025, apply the role-aware baseline with OSConfig (PowerShell, Windows Admin Center or Azure Policy machine configuration) and turn on drift control. For earlier versions, use the baselines in the Security Compliance Toolkit. OSConfig can also apply Microsoft’s default App Control for Business policy on Windows Server 2025; run it in audit mode first. The Essential Eight requires application control on internet-facing servers at Maturity Level Two and on all servers at Level Three. (Essential Eight: application control)</li>
+<li id="windows-server-c15"><strong>Install Server Core wherever the role allows.</strong> It has no desktop, a smaller code base and a smaller attack surface. Manage it remotely with PowerShell, Windows Admin Center or RSAT.</li>
+<li id="windows-server-c16"><strong>Keep SMBv1 off.</strong> Windows Server 2019 to 2025 don’t install it. Check with <code>Get-WindowsOptionalFeature -Online -FeatureName SMB1Protocol</code> and remove it with <code>Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol</code>. Windows Server 2028 (preview) no longer includes it.</li>
+<li id="windows-server-c17"><strong>Require SMB signing in both directions.</strong> Windows Server 2025 requires signing on outbound connections by default; earlier versions only require it for SYSVOL and NETLOGON and for domain controller clients. Run <code>Set-SmbServerConfiguration -RequireSecuritySignature $true</code> and <code>Set-SmbClientConfiguration -RequireSecuritySignature $true</code>. Fix or replace devices that can’t sign rather than turning signing off.</li>
+<li id="windows-server-c18"><strong>Use the Windows Server 2025 SMB controls.</strong> The SMB client can require encryption for all outbound connections (off by default), block outbound NTLM, and enforce a minimum dialect such as SMB 3.1.1. The authentication rate limiter, a 2-second delay after each failed attempt, is on by default.</li>
+<li id="windows-server-c19"><strong>Keep Credential Guard running on member servers.</strong> Windows Server 2025 turns it on by default for domain-joined servers that aren’t domain controllers and meet the hardware requirements. Don’t enable it on domain controllers (not recommended) or Exchange Server (not supported). Maturity Level Three also requires memory integrity, LSA protection and Remote Credential Guard. (Essential Eight: restrict administrative privileges)</li>
+<li id="windows-server-c20"><strong>Retire legacy protocols before you upgrade.</strong> Windows Server 2025 disables TLS 1.0 and 1.1 by default and removes NTLMv1; RC4 for Kerberos is deprecated. Move applications to TLS 1.2 or later and to Negotiate (Kerberos) authentication.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="windows-server-c21"><strong>Protect every server with EDR (Microsoft Defender for Servers).</strong> Plan 1 provides Defender for Endpoint EDR. Plan 2 adds agentless vulnerability and malware scanning, file integrity monitoring, and OS update and baseline assessment. Onboard on-premises servers through Azure Arc.</li>
+<li id="windows-server-c22"><strong>Centralise and protect server event logs (Microsoft Sentinel).</strong> Log privileged access and changes to privileged accounts and groups, protect the logs from change and deletion, and analyse logs from internet-facing servers promptly. (Essential Eight: restrict administrative privileges)</li>
+<li id="windows-server-c23"><strong>Find SMBv1 clients before you remove it.</strong> Run <code>Set-SmbServerConfiguration -AuditSmb1Access $true</code>, then look for event ID 3000 in the <code>Microsoft-Windows-SMBServer/Audit</code> log.</li>
+<li id="windows-server-c24"><strong>Watch for configuration drift and unexpected change.</strong> Use OSConfig drift control, Azure Machine Configuration and Change Tracking and Inventory to catch settings, services and files that change outside your process.</li>
+<li id="windows-server-c25"><strong>Revalidate privileged access every year.</strong> Disable privileged access after 12 months unless revalidated, and after 45 days of inactivity. Review local Administrators and Remote Desktop Users groups at the same time. (Essential Eight: restrict administrative privileges)</li>
+</ul>
+</div>
+<h2 id="hyper-v">Hyper-V</h2>
+<p>This checklist covers Hyper-V hosts on Windows Server, standalone or clustered, and the virtual machines they run. A host can read, copy or change every VM on it, so secure the host at least as strictly as the most sensitive VM.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-hyper-v-security-in-windows-server" rel="noopener noreferrer">Plan for Hyper-V security in Windows Server</a> · <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/generation-2-virtual-machine-security-features" rel="noopener noreferrer">Hyper-V Generation 2 Virtual Machine Security Features</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack" rel="noopener noreferrer">Securing Domain Controllers Against Attack</a> · <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" rel="noopener noreferrer">Features Removed or No Longer Developed in Windows Server</a> · <a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/" rel="noopener noreferrer">Credential Guard</a> · <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">Detecting and mitigating Active Directory compromises</a> (ASD) · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model</a> (ASD)</p>
+</div>
+<div class="note">
+<p><strong>Guarded Fabric and Shielded VMs are no longer in active development.</strong> Microsoft lists them as no longer developed from Windows Server 2022, and lists Shielded VMs as removed in the Windows Server 2028 preview, with Trusted VMs as the alternative. Don’t start new Shielded VM or Host Guardian Service deployments; plan existing ones around that roadmap.</p>
+</div>
+<h3 id="patch-and-lifecycle-1">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="hyper-v-c1"><strong>Patch host OS, firmware and drivers on the same schedule as other servers.</strong> Follow your vendor’s firmware and driver guidance, and the Essential Eight timeframes in the <a href="#windows-server">Windows Server</a> checklist. (Essential Eight: patch operating systems)</li>
+<li id="hyper-v-c2"><strong>Run hosts on a supported Windows Server release.</strong> A host on Windows Server 2012 R2 or 2016 puts every VM on it at risk; see the end-of-support dates in the <a href="#windows-server">Windows Server</a> checklist.</li>
+<li id="hyper-v-c3"><strong>Patch guests before production and keep integration services current.</strong> Install the latest security updates before a VM goes into production; integration services for supported Windows guests update through Windows Update.</li>
+<li id="hyper-v-c4"><strong>Back up hosts and VMs where Hyper-V admins can’t delete the copies.</strong> Only backup administrators should be able to change or delete backups. Encrypt backups of domain controllers and limit access to backup administrators. (Essential Eight: regular backups)</li>
+<li id="hyper-v-c5"><strong>Test restoring VMs to a common point in time.</strong> Make restores part of your disaster recovery exercises, including for domain controller VMs. (Essential Eight: regular backups)</li>
+</ul>
+</div>
+<h3 id="lock-down-administration-1">Lock down administration</h3>
+<div class="checklist">
+<ul>
+<li id="hyper-v-c6"><strong>Treat hosts that run domain controllers as Tier 0.</strong> Run virtual domain controllers on separate hosts, managed by the domain controller admins rather than the general virtualisation team. Keep their storage away from storage admins. ASD also classes backup servers as Tier 0.</li>
+<li id="hyper-v-c7"><strong>Put host management on its own network and adapter.</strong> Use a separate network with a dedicated adapter for host management, and a private network for VM configuration and virtual disk files.</li>
+<li id="hyper-v-c8"><strong>Isolate live migration and storage traffic.</strong> Use a dedicated network for live migration and consider IPsec on it. Use SMB 3 encryption and a private network for VM storage on SMB shares.</li>
+<li id="hyper-v-c9"><strong>Limit who administers the host.</strong> Add host admins to the Hyper-V Administrators group, and don’t give VM administrators any rights on the host OS. (Essential Eight: restrict administrative privileges)</li>
+<li id="hyper-v-c10"><strong>Manage hosts remotely, never as a workstation.</strong> Don’t browse or install unnecessary software on a host. If you must sign in locally, use Credential Guard; Windows Server 2025 turns it on by default for domain-joined hosts that meet the requirements.</li>
+</ul>
+</div>
+<h3 id="harden-the-configuration-1">Harden the configuration</h3>
+<div class="checklist">
+<ul>
+<li id="hyper-v-c11"><strong>Install hosts as Server Core.</strong> A Hyper-V host doesn’t need a desktop; manage it with PowerShell, Hyper-V Manager or Windows Admin Center from an admin workstation.</li>
+<li id="hyper-v-c12"><strong>Apply the Windows Server security baseline to every host.</strong> Turn on virtualisation-based protection of code integrity, and use BitLocker on host volumes that hold VM files.</li>
+<li id="hyper-v-c13"><strong>Build generation 2 VMs with Secure Boot.</strong> Secure Boot is on by default. Use the <code>Microsoft Windows</code> template for Windows guests and <code>Microsoft UEFI Certificate Authority</code> for Linux. Windows Server 2028 (preview) guests require generation 2.</li>
+<li id="hyper-v-c14"><strong>Add a virtual TPM and use BitLocker inside the guest.</strong> A vTPM lets the guest encrypt its own disks. Moving a vTPM-enabled VM to another host needs its key protector updated, so plan this for clusters and DR.</li>
+<li id="hyper-v-c15"><strong>Turn on virtualisation-based security in Windows guests.</strong> Credential Guard in a VM needs generation 2 and an IOMMU on the host. It protects secrets inside the VM, not from the host.</li>
+<li id="hyper-v-c16"><strong>Turn off what you don’t use.</strong> Don’t enable nested virtualisation or Discrete Device Assignment in production unless a workload needs it, and don’t mount virtual disks from unknown sources on a host.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-1">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="hyper-v-c17"><strong>Protect hosts and guests with EDR (Microsoft Defender for Servers).</strong> Onboard on-premises hosts through Azure Arc; on Tier 0 hosts, apply the Arc agent lock-down in the <a href="#windows-server">Windows Server</a> checklist.</li>
+<li id="hyper-v-c18"><strong>Send host security logs to your SIEM (Microsoft Sentinel).</strong> Log privileged access to hosts and changes to Hyper-V Administrators and local Administrators. (Essential Eight: restrict administrative privileges)</li>
+<li id="hyper-v-c19"><strong>Alert on failed and missed backup jobs.</strong> A silent backup failure is often found only during an incident.</li>
+<li id="hyper-v-c20"><strong>Review host administrators every quarter.</strong> Remove leavers and anyone who no longer needs host access.</li>
+</ul>
+</div>
+<h2 id="sql-server">SQL Server</h2>
+<p>This checklist covers SQL Server on Windows, on premises, on Azure VMs, or connected through Azure Arc. Harden the Windows Server underneath it with the <a href="#windows-server">Windows Server</a> checklist first.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016" rel="noopener noreferrer">SQL Server 2016 - Microsoft Lifecycle</a> · <a href="https://learn.microsoft.com/en-us/troubleshoot/sql/releases/servicing-models-sql-server" rel="noopener noreferrer">Servicing Models for SQL Server</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/sql-server-security-best-practices" rel="noopener noreferrer">SQL Server Security Best Practices</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/choose-an-authentication-mode" rel="noopener noreferrer">Choose an Authentication Mode</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/server-level-roles" rel="noopener noreferrer">Server-Level Roles</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/networking/tds-8" rel="noopener noreferrer">TDS 8.0</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/transparent-data-encryption" rel="noopener noreferrer">Transparent Data Encryption (TDE)</a> · <a href="https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/xp-cmdshell-server-configuration-option" rel="noopener noreferrer">Server Configuration: xp_cmdshell</a> · <a href="https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/clr-strict-security" rel="noopener noreferrer">Server Configuration: clr strict security</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-sql-usage" rel="noopener noreferrer">Enable Microsoft Defender for SQL Servers on Machines</a></p>
+</div>
+<div class="warning">
+<p><strong>SQL Server 2016 is out of support.</strong> Extended support ended on 14 July 2026; security updates now need an ESU subscription. SQL Server 2017 reaches end of support on 12 October 2027.</p>
+</div>
+<h3 id="patch-and-lifecycle-2">Patch and lifecycle</h3>
+<div class="checklist">
+<ul>
+<li id="sql-server-c1"><strong>Move off SQL Server 2016 and earlier, or cover them with ESUs.</strong> SQL Server 2016 ESUs run to July 2029, and the final SQL Server 2014 ESU year ends 12 July 2027. ESUs are released only when a vulnerability is rated Critical.</li>
+<li id="sql-server-c2"><strong>Plan SQL Server 2017 upgrades before 12 October 2027.</strong> CU31 was the last cumulative update for 2017; it now gets only security updates and on-demand fixes.</li>
+<li id="sql-server-c3"><strong>Track the remaining end-of-support dates.</strong> SQL Server 2019 left mainstream support on 28 February 2025 and is supported until 8 January 2030. SQL Server 2022 is supported until 11 January 2033, and SQL Server 2025 until 6 January 2036.</li>
+<li id="sql-server-c4"><strong>Install the latest cumulative update, or the latest security update for your baseline.</strong> Microsoft recommends the latest CU; security updates ship as GDRs through Microsoft Update. Apply them within one month of release. See <a href="current-threats-microsoft.html#hybrid-cloud">Current threats</a>. (Essential Eight: patch applications)</li>
+<li id="sql-server-c5"><strong>Back up databases and TDE certificates, separately from everyday admin accounts.</strong> Secure backups so a common administrator account can’t delete them, and keep the TDE certificate and private key with them. Test restores. (Essential Eight: regular backups)</li>
+</ul>
+</div>
+<h3 id="lock-down-administration-2">Lock down administration</h3>
+<div class="checklist">
+<ul>
+<li id="sql-server-c6"><strong>Use Windows authentication wherever possible.</strong> It’s the default and much more secure than SQL Server authentication. Use mixed mode only for applications that need it, with <code>Enforce password policy</code> on every SQL login.</li>
+<li id="sql-server-c7"><strong>Keep the <code>sa</code> login disabled.</strong> Setup disables it in Windows Authentication mode. Don’t enable it unless an application requires it, and never give it a blank or weak password; a uniquely named sysadmin login is safer.</li>
+<li id="sql-server-c8"><strong>Grant access through AD groups and least-privilege roles.</strong> Map AD groups to SQL Server roles with the minimum permissions. Treat <code>securityadmin</code> and <code>CONTROL SERVER</code> as equivalent to <code>sysadmin</code>. On 2022 and later, use the <code>##MS_</code> roles such as <code>##MS_LoginManager##</code> and <code>##MS_ServerStateReader##</code>. (Essential Eight: restrict administrative privileges)</li>
+<li id="sql-server-c9"><strong>Run SQL Server services as group managed service accounts.</strong> Windows manages and rotates the password automatically, without restarting services.</li>
+<li id="sql-server-c10"><strong>Separate DBA duties and require MFA for server sign-in.</strong> Limit DBAs’ ability to sign in to the OS, change error and audit logs, and install software. Require MFA for any account that can RDP to the server.</li>
+</ul>
+</div>
+<h3 id="harden-the-configuration-2">Harden the configuration</h3>
+<div class="checklist">
+<ul>
+<li id="sql-server-c11"><strong>Encrypt every connection (Force Strict Encryption on SQL Server 2022 and later).</strong> On earlier versions set <code>Force Encryption</code> to Yes and <code>Extended Protection</code> to Required in SQL Server Configuration Manager. Strict encryption uses TDS 8.0, supports TLS 1.3, and needs current drivers with <code>Encrypt=Strict</code> and a validated server certificate.</li>
+<li id="sql-server-c12"><strong>Test strict encryption for SQL Server 2025 features before you enforce it.</strong> SQL Server 2025 extends TDS 8.0 to SQL Server Agent, availability groups, linked servers, replication and log shipping, with some breaking changes.</li>
+<li id="sql-server-c13"><strong>Encrypt data at rest (Transparent Data Encryption).</strong> TDE covers data and log files, backups and <code>tempdb</code>, but not FILESTREAM data. Back up the certificate and private key immediately; without them you can’t restore.</li>
+<li id="sql-server-c14"><strong>Protect the most sensitive columns (Always Encrypted).</strong> Data is decrypted only in the client, so DBAs and attackers on the server see ciphertext. Prefer randomised encryption where queries allow.</li>
+<li id="sql-server-c15"><strong>Keep <code>xp_cmdshell</code> disabled.</strong> It’s off on new installations. If a legacy application needs it, enable it only for the task, then turn it off.</li>
+<li id="sql-server-c16"><strong>Keep <code>clr strict security</code> on.</strong> It’s <code>1</code> by default from SQL Server 2017. Sign CLR assemblies with a certificate or asymmetric key instead of setting a database to <code>TRUSTWORTHY ON</code>.</li>
+<li id="sql-server-c17"><strong>Install only the features and tools you need.</strong> Don’t install SSMS or admin utilities on the server, or Windows roles and features that SQL Server doesn’t use.</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-2">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="sql-server-c18"><strong>Audit at the server level (SQL Server Audit).</strong> A server audit applies to every database. Audit tables and columns with sensitive data; TDE changes are recorded under <code>DATABASE_OBJECT_CHANGE_GROUP</code>.</li>
+<li id="sql-server-c19"><strong>Scan for misconfigurations and threats (Microsoft Defender for SQL Servers on Machines).</strong> It covers SQL Server 2012 and later on Azure VMs and, through Azure Arc, on premises. Allow outbound HTTPS to <code>*.&lt;region&gt;.arcdataservices.com</code>.</li>
+<li id="sql-server-c20"><strong>Know where sensitive data lives (SQL Data Discovery and Classification).</strong> Label sensitive columns so you know what to encrypt and audit.</li>
+<li id="sql-server-c21"><strong>Send SQL audit and Windows security logs to your SIEM (Microsoft Sentinel).</strong> Alert on new sysadmin members, <code>sa</code> sign-ins and audit changes. (Essential Eight: restrict administrative privileges)</li>
+<li id="sql-server-c22"><strong>Review sysadmin and other privileged logins every quarter.</strong> Remove logins that are no longer needed.</li>
+</ul>
+</div>
+<h2 id="azure">Azure subscriptions</h2>
+<p>This checklist covers your Azure management group and subscription structure, administrative access to Azure, and the shared services your servers rely on: networking, Key Vault, Azure Backup and logging. Microsoft Entra ID settings and Conditional Access are on the <a href="cybersecurity-microsoft-identity.html#entra-id">Identity</a> page.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups" rel="noopener noreferrer">Management groups - Cloud Adoption Framework</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication" rel="noopener noreferrer">Plan for mandatory Microsoft Entra multifactor authentication (MFA)</a> · <a href="https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices" rel="noopener noreferrer">Best practices for Azure RBAC</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-regulatory-compliance-standards" rel="noopener noreferrer">Regulatory compliance in Defender for Cloud</a> · <a href="https://learn.microsoft.com/en-us/azure/bastion/bastion-overview" rel="noopener noreferrer">What is Azure Bastion?</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview" rel="noopener noreferrer">Understand Just-in-time Virtual Machine Access</a> · <a href="https://learn.microsoft.com/en-us/azure/key-vault/general/secure-key-vault" rel="noopener noreferrer">Secure your Azure Key Vault</a> · <a href="https://learn.microsoft.com/en-us/azure/backup/backup-azure-immutable-vault-concept" rel="noopener noreferrer">Concept of Immutable Vault for Azure Backup</a> · <a href="https://learn.microsoft.com/en-us/azure/backup/security-overview" rel="noopener noreferrer">Overview of security and cyber recovery in Azure Backup</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources" rel="noopener noreferrer">Lock your Azure resources to protect your infrastructure</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log" rel="noopener noreferrer">Activity Log in Azure Monitor</a></p>
+</div>
+<h3 id="govern-and-keep-current">Govern and keep current</h3>
+<div class="checklist">
+<ul>
+<li id="azure-c1"><strong>Organise subscriptions under an Azure landing zone management group hierarchy.</strong> Use an intermediate root with Platform (Identity, Management, Connectivity, Security), Landing zones (Corp, Online), Sandboxes and Decommissioned groups. Keep it to three or four levels.</li>
+<li id="azure-c2"><strong>Stop new subscriptions landing under the tenant root.</strong> Set a default management group, such as Sandboxes, and turn on Azure RBAC authorisation for management group operations; by default any user can create management groups.</li>
+<li id="azure-c3"><strong>Enforce guardrails with Azure Policy at management group scope.</strong> Assign policies and initiatives where all subscriptions below need the same security settings, and keep assignments at the root to a minimum.</li>
+<li id="azure-c4"><strong>Turn on Defender for Cloud everywhere and work the recommendations (Foundational CSPM, free).</strong> The Microsoft cloud security benchmark is assigned by default and drives your secure score.</li>
+<li id="azure-c5"><strong>Track ISM alignment (Defender CSPM or another paid Defender plan).</strong> Assign the <code>Australian Government ISM Protected</code> standard, and <code>APRA CPS 234 2019</code> if you are APRA-regulated. There is no Essential Eight standard, so map those controls yourself.</li>
+<li id="azure-c6"><strong>Patch Azure VMs on a schedule (Azure Update Manager).</strong> It’s free for Azure VMs. Use maintenance schedules and the same Essential Eight timeframes as on premises; Azure Edition images also support Hotpatch. (Essential Eight: patch operating systems)</li>
+</ul>
+</div>
+<h3 id="lock-down-administration-3">Lock down administration</h3>
+<div class="checklist">
+<ul>
+<li id="azure-c7"><strong>Confirm mandatory MFA is enforced for Azure management.</strong> Enforcement covers the Azure portal, Entra and Intune admin centres, and, from 1 October 2025, create, update and delete operations through Azure CLI, PowerShell, IaC tools and the REST API. Tenants could postpone Phase 2 only until 1 July 2026; check the banners at <code>aka.ms/managemfaforazure</code> and <code>aka.ms/postponePhase2MFA</code>.</li>
+<li id="azure-c8"><strong>Require phishing-resistant MFA for Azure admins (Microsoft Entra Conditional Access, Entra ID P1).</strong> Mandatory MFA accepts any method; the Essential Eight requires phishing-resistant MFA for privileged users at Maturity Level Two. Give break-glass accounts a passkey (FIDO2) or certificate-based authentication. (Essential Eight: multi-factor authentication)</li>
+<li id="azure-c9"><strong>Make Azure roles eligible, not permanent (Microsoft Entra PIM, Entra ID P2 or Entra ID Governance).</strong> Require MFA and approval to activate Owner, Contributor and User Access Administrator. Give platform teams management group access only through PIM. (Essential Eight: restrict administrative privileges)</li>
+<li id="azure-c10"><strong>Keep to three or fewer subscription Owners.</strong> Assign roles to groups, not users, at the narrowest scope. Prefer job-function roles over privileged administrator roles, and avoid wildcards in custom roles.</li>
+<li id="azure-c11"><strong>Move automation off user accounts to managed identities or service principals.</strong> Mandatory MFA doesn’t apply to workload identities, but it does break user accounts used as service accounts. Use Azure CLI 2.76 and Azure PowerShell 14.3 or later.</li>
+</ul>
+</div>
+<h3 id="harden-the-configuration-3">Harden the configuration</h3>
+<div class="checklist">
+<ul>
+<li id="azure-c12"><strong>Never expose RDP or SSH to the internet (Azure Bastion).</strong> VMs need no public IP; sessions run over TLS on port 443. Premium adds session recording and a private-only deployment. The free Developer SKU is for development and testing only.</li>
+<li id="azure-c13"><strong>Open management ports only on request (just-in-time VM access, Defender for Servers Plan 2).</strong> It adds deny rules to network security groups and Azure Firewall, then opens the port for the requester’s IP for a set time. It doesn’t support firewalls managed by Azure Firewall Manager.</li>
+<li id="azure-c14"><strong>Reach PaaS services through private endpoints and turn off public network access.</strong> A private endpoint doesn’t block public access by itself, so also restrict access on each resource. Configure private DNS so names resolve to the private address.</li>
+<li id="azure-c15"><strong>Lock down Key Vault (Azure RBAC, purge protection).</strong> Use the Azure RBAC permission model rather than legacy access policies, which don’t support PIM. Turn on purge protection, disable public network access, use managed identities, and use one vault per application and environment.</li>
+<li id="azure-c16"><strong>Make backups immutable and protect critical operations (Azure Backup).</strong> Soft delete is always on in public regions, 14 days by default and extendable to 180. Set the vault to immutable <code>Enabled and locked</code>, which is irreversible. Add multi-user authorisation with a Resource Guard owned by someone else. (Essential Eight: regular backups)</li>
+<li id="azure-c17"><strong>Put Delete locks on critical shared resources.</strong> Only roles with lock permissions, such as Owner and User Access Administrator, can remove a <code>CanNotDelete</code> lock, so keep those roles in PIM. Locks cover management operations only, not data. Don’t lock the resource group Azure Backup creates for restore points; backups fail.</li>
+<li id="azure-c18"><strong>Test restores, including to a separate subscription.</strong> Use cross-subscription restore to rehearse recovery away from production. (Essential Eight: regular backups)</li>
+</ul>
+</div>
+<h3 id="monitor-and-detect-3">Monitor and detect</h3>
+<div class="checklist">
+<ul>
+<li id="azure-c19"><strong>Send every subscription’s Activity log to a central Log Analytics workspace.</strong> Azure keeps it for only 90 days. Create a diagnostic setting on each subscription, as management group settings miss some events. Ingestion is free, and retention can extend to 12 years.</li>
+<li id="azure-c20"><strong>Turn on resource logs for key services.</strong> Resource logs such as Key Vault access aren’t collected by default. Add diagnostic settings for Key Vault, Azure Backup and other platform services.</li>
+<li id="azure-c21"><strong>Watch sign-ins as well as changes.</strong> The Activity log doesn’t record requests rejected at authentication or authorisation, so review Microsoft Entra sign-in logs for failed and non-MFA sign-ins.</li>
+<li id="azure-c22"><strong>Enable Defender for Cloud workload plans and act on alerts.</strong> Turn on Defender for Servers, Defender for SQL Servers on Machines and Defender for Key Vault, and send alerts to <a href="add-ons-microsoft.html#sentinel">Microsoft Sentinel</a>.</li>
+<li id="azure-c23"><strong>Alert on role assignments, lock removals and policy changes.</strong> These are the changes an attacker makes first to widen access or remove guardrails. (Essential Eight: restrict administrative privileges)</li>
+<li id="azure-c24"><strong>Check backup security levels.</strong> A vault rates Excellent only with irreversible immutability or soft delete and multi-user authorisation; fix any rated Fair or Poor.</li>
+<li id="azure-c25"><strong>Revalidate Azure role assignments every year (Microsoft Entra access reviews, Entra ID P2 or Entra ID Governance).</strong> Remove access unused for 45 days. (Essential Eight: restrict administrative privileges)</li>
+</ul>
+</div>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="prev" href="hybrid-cloud-cisco.html"><small>Previous</small>Hybrid Cloud: Cisco</a><a class="next" href="cybersecurity-cisco.html"><small>Next</small>Cybersecurity: Cisco</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

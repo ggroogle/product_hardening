@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Current threats: Cisco | Data#3 Security Hardening Guides</title>
+<meta name="description" content="The Cisco vulnerabilities being exploited now, the critical advisories to act on, and the minimum releases that fix them.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html" aria-current="page">Current threats: Cisco</a><ul class="nav-sub"><li><a href="#networking">Networking</a></li><li><a href="#hybrid-cloud">Hybrid Cloud</a></li><li><a href="#cybersecurity">Cybersecurity</a></li><li><a href="#collaboration">Collaboration</a></li></ul></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    <div class="page-head"><p class="eyebrow">As at 12 December 2026</p><h1>Current threats: Cisco</h1><p class="lede">The Cisco vulnerabilities being exploited now, the critical advisories to act on, and the minimum releases that fix them.</p></div>
+<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#networking">Networking</a></li><li><a href="#hybrid-cloud">Hybrid Cloud</a></li><li><a href="#cybersecurity">Cybersecurity</a></li><li><a href="#collaboration">Collaboration</a></li></ul></nav>
+<p>The checklists in this guide tell you to “upgrade to the fixed release in the latest Cisco advisory”. This page is where those releases are listed. It covers vulnerabilities that are being actively exploited (listed in the CISA <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">Known Exploited Vulnerabilities catalogue</a>), Critical-rated hardening releases, and hardware that has reached end of support.</p>
+<div class="note">
+<p><strong>This page is dated.</strong> It reflects advisories published up to 12 December 2026 and is reviewed each quarter. Always confirm fixed releases in the linked Cisco advisory and with the <a href="https://sec.cloudapps.cisco.com/security/center/softwarechecker.x" rel="noopener noreferrer">Cisco Software Checker</a> before you upgrade. To hear about new advisories as they are published, subscribe to <a href="https://sec.cloudapps.cisco.com/security/center/publicationListing.x" rel="noopener noreferrer">Cisco Security Advisories</a>.</p>
+</div>
+<h2 id="networking">Networking</h2>
+<h3 id="cisco-ios-xe-software-security-hardening-release-august-2026">Cisco IOS XE Software Security Hardening Release: August 2026</h3>
+<ul>
+<li><strong>Rating:</strong> Critical (CVSS 9.8). Covers CVE-2026-20267 to CVE-2026-20273. There are no workarounds.</li>
+<li><strong>Fixed in:</strong> 17.9.10, 17.12.8, 17.15.6, 17.18.4 (or 17.18.4a) and 26.1.2. Switches on 17.8 or earlier must migrate to a fixed train.</li>
+<li><strong>No fix for 3650 and 3850:</strong> Catalyst 3650 and 3850 switches on 16.12 are affected, and Cisco will not release a hardened 16.12. Replace them.</li>
+<li><strong>Advisory:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-iosxe-V8NMuMZJ" rel="noopener noreferrer">cisco-sa-hardening-iosxe-V8NMuMZJ</a></li>
+</ul>
+<h3 id="secure-channel-for-meraki-information-disclosure-cve-2026-20115">Secure channel for Meraki information disclosure (CVE-2026-20115)</h3>
+<ul>
+<li><strong>Rating:</strong> Medium (CVSS 6.1), published 25 March 2026. There are no workarounds.</li>
+<li><strong>Impact:</strong> An attacker on the network path can read configuration sent over the Meraki connection.</li>
+<li><strong>Affected:</strong> Catalyst 9200, Catalyst 9300, Meraki MS390 and CW9800H1 running a vulnerable IOS XE release with Meraki dashboard management enabled. Check with <code>show meraki connect brief</code>.</li>
+<li><strong>Advisory:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe_infodis-6J847uEB" rel="noopener noreferrer">cisco-sa-iosxe_infodis-6J847uEB</a></li>
+</ul>
+<h3 id="end-of-support-and-end-of-service">End of support and end of service</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Product</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Catalyst 3850 (copper and PoE models)</td>
+<td>Support ended 31 October 2025</td>
+</tr>
+<tr class="even">
+<td>Catalyst 3650</td>
+<td>Support ended 31 October 2026</td>
+</tr>
+<tr class="odd">
+<td>Catalyst 3850 (fibre models)</td>
+<td>Support ends 30 April 2027</td>
+</tr>
+<tr class="even">
+<td>Catalyst 2960-X</td>
+<td>Support ends 31 October 2027</td>
+</tr>
+<tr class="odd">
+<td>Cloud Monitoring for Catalyst (Meraki Dashboard)</td>
+<td>Service ended 31 March 2026. Move switches to device or cloud configuration</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hybrid-cloud">Hybrid Cloud</h2>
+<h3 id="cisco-nx-os-software-security-hardening-release-october-2026">Cisco NX-OS Software Security Hardening Release: October 2026</h3>
+<ul>
+<li><strong>Rating:</strong> Critical (CVSS 9.8), published 7 October 2026. There are no workarounds, and devices are affected regardless of configuration.</li>
+<li><strong>Standalone Nexus 3000 and 9000:</strong> fixed in 10.3(10), 10.4(8), 10.5(6) and 10.6(4).</li>
+<li><strong>Nexus 9000 in ACI mode:</strong> fixed in 16.0(9h), 16.1(6g) and 16.2(3g).</li>
+<li><strong>UCS 6300 to 6600 Fabric Interconnects and X-Series Direct 9108:</strong> fixed in UCS Manager 4.3(6j) and 6.0(2e), and in the matching Intersight Managed Mode builds.</li>
+<li><strong>Also affected:</strong> Nexus 7000 and MDS. See the advisory for their fixed releases.</li>
+<li><strong>Advisory:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hardening-nxosw1-cWzSbtR.html" rel="noopener noreferrer">cisco-sa-hardening-nxosw1-cWzSbtR</a></li>
+</ul>
+<h3 id="cisco-nexus-dashboard-security-hardening-release-september-2026">Cisco Nexus Dashboard Security Hardening Release: September 2026</h3>
+<ul>
+<li><strong>Rating:</strong> Critical (CVSS 9.9), published 16 September 2026. There are no workarounds.</li>
+<li><strong>Fixed in:</strong> Nexus Dashboard 4.3.1.175. Release 4.2 and earlier must migrate to it or later.</li>
+<li><strong>Advisory:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-ndw1-psFvnrg" rel="noopener noreferrer">cisco-sa-hardening-ndw1-psFvnrg</a></li>
+</ul>
+<h3 id="cisco-integrated-management-controller-cimc">Cisco Integrated Management Controller (CIMC)</h3>
+<ul>
+<li><strong>CVE-2026-20093:</strong> Critical (CVSS 9.8), published 1 April 2026. It lets an unauthenticated attacker gain admin access over HTTP. Advisory: <a href="https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-cimc-auth-bypass-AgG2BxTn.html" rel="noopener noreferrer">cisco-sa-cimc-auth-bypass-AgG2BxTn</a></li>
+<li><strong>CVE-2026-20200:</strong> Published August 2026. It allows root command execution, and public exploit code is available.</li>
+<li><strong>What to do:</strong> Patch CIMC on every server, and never let CIMC be reached from user or internet networks.</li>
+</ul>
+<h2 id="cybersecurity">Cybersecurity</h2>
+<h3 id="cisco-firewalls-asa-secure-firewall-threat-defense-and-management-center">Cisco firewalls (ASA, Secure Firewall Threat Defense and Management Center)</h3>
+<div class="warning">
+<p>Cisco firewalls have been the target of a sustained campaign since 2024 (ArcaneDoor, attributed to UAT4356 / Storm-1849). Several flaws below are in the CISA KEV catalogue and covered by CISA Emergency Directive 25-03.</p>
+</div>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Product</th>
+<th>Exploited</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CVE-2024-20353, CVE-2024-20359</td>
+<td>ASA, FTD</td>
+<td>Yes (KEV Apr 2024)</td>
+<td>Original ArcaneDoor campaign</td>
+</tr>
+<tr class="even">
+<td>CVE-2025-20333, CVE-2025-20362</td>
+<td>ASA, FTD VPN web server</td>
+<td>Yes (KEV Sep 2025)</td>
+<td>CISA ED 25-03</td>
+</tr>
+<tr class="odd">
+<td>CVE-2026-20131</td>
+<td>Management Center</td>
+<td>Yes (KEV Mar 2026)</td>
+<td>Unauthenticated remote code execution, used by Interlock ransomware</td>
+</tr>
+<tr class="even">
+<td>CVE-2026-20316</td>
+<td>Management Center</td>
+<td>Yes (KEV Jul 2026)</td>
+<td>Static credential</td>
+</tr>
+<tr class="odd">
+<td>CVE-2026-20349</td>
+<td>ASA, FTD remote access SSL VPN</td>
+<td>Yes (KEV Aug 2026)</td>
+<td>Denial of service</td>
+</tr>
+<tr class="even">
+<td>CVE-2026-20079</td>
+<td>Management Center</td>
+<td>Yes (KEV Sep 2026)</td>
+<td>Authentication bypass (CVSS 10)</td>
+</tr>
+<tr class="odd">
+<td>CVE-2026-76418</td>
+<td>ASA, FTD remote access SSL VPN</td>
+<td>Yes (KEV Oct 2026)</td>
+<td>Denial of service when secondary authentication is configured</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FIRESTARTER persistence (disclosed April 2026).</strong> An implant at the FXOS level survives the September 2025 fixed releases. - <strong>Affected hardware:</strong> Firepower 1000, 2100, 4100 and 9300, and Secure Firewall 1200, 3100 and 4200. - <strong>What Cisco says to do:</strong> Run its detection checks. If a device is compromised, reimage and upgrade it, and treat its configuration as untrusted. Then rotate every password, certificate and key it held. A <code>reload</code> does not remove the implant; a cold power-off does. - <strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks" rel="noopener noreferrer">Cisco Event Response: Continued Attacks Against Cisco Firewalls</a>, <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-persist-CISAED25-03" rel="noopener noreferrer">cisco-sa-asaftd-persist-CISAED25-03</a>, <a href="https://www.cisa.gov/news-events/directives/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices" rel="noopener noreferrer">CISA ED 25-03</a>.</p>
+<p><strong>ASA 5500-X end of support.</strong> Every ASA 5500-X model has reached its last date of support. The last models ended on 31 August 2026. These models cannot run releases with all of the fixes above, so replace them.</p>
+<p><strong>Minimum releases for VPN threat detection.</strong> Threat detection for VPN services blocks password spraying. It is available in: - <strong>ASA:</strong> 9.16(4)67, 9.17(1)45, 9.18(4)40, 9.19(1)37, 9.20(3), 9.22(1.1) and later - <strong>FTD:</strong> 7.0.6.3, 7.2.9, 7.4.2.1, 7.6.0 and later. FTD 7.1 and 7.3 don’t include it.</p>
+<h3 id="cisco-secure-email-gateway">Cisco Secure Email Gateway</h3>
+<p>Three flaws in Secure Email Gateway have been exploited since September 2026, and all are in the KEV catalogue. <strong>Updating the Anti-Spam engine alone fixes only the December flaw.</strong> The September and October flaws also need an AsyncOS upgrade.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+<col class="w-25">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vulnerability</th>
+<th>Published</th>
+<th>Impact</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CVE-2026-76461 (<a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-inj-2bLVGmhX" rel="noopener noreferrer">cisco-sa-esa-inj-2bLVGmhX</a>)</td>
+<td>14 Sep 2026</td>
+<td>SQL injection leading to root (CVSS 9.8)</td>
+<td>AsyncOS 16.5.0-780, or 15.5.5-014 with Retro Remediation Engine 4.0.2 or later</td>
+</tr>
+<tr class="even">
+<td>CVE-2026-76519 (<a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-afw-zqYJkjxp" rel="noopener noreferrer">cisco-sa-esa-afw-zqYJkjxp</a>)</td>
+<td>14 Oct 2026</td>
+<td>Arbitrary file write leading to root (CVSS 9.8)</td>
+<td>AsyncOS 16.5.0-780 or 15.5.5-014 (or Content Scanner Tools 25.3.0.5525 or later). <strong>AsyncOS 16.0 has no fix.</strong></td>
+</tr>
+<tr class="odd">
+<td>CVE-2026-131530 (<a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW" rel="noopener noreferrer">cisco-sa-esa-code-inj-8zUTerfW</a>)</td>
+<td>9 Dec 2026</td>
+<td>Code injection in the Anti-Spam engine, rated Critical by Cisco</td>
+<td>Anti-Spam engine 3.13.3-118 or later (no reboot)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The advisories include commands to check each gateway for signs of compromise. - <strong>CVE-2025-20393 (<a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sma-attack-N9bf4" rel="noopener noreferrer">cisco-sa-sma-attack-N9bf4</a>):</strong> exploited in December 2025, CVSS 10.0. It affected Secure Email Gateway and Secure Email and Web Manager wherever Spam Quarantine was reachable from the internet. - <strong>Secure Email and Web Manager:</strong> patch to 16.5.0-429 or 15.5.5-006 (<a href="https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hardening-esa-dfCrfXkm.html" rel="noopener noreferrer">September 2026 hardening release</a>). - <strong>Hardware:</strong> x90 email appliances (C190, C390, C690 and the M-series) reached end of support on 30 September 2025, and get none of these fixes.</p>
+<h3 id="cisco-secure-web-appliance">Cisco Secure Web Appliance</h3>
+<p>Cisco reports no exploitation of Secure Web Appliance in these campaigns.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Hardware</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>x90 (S190, S390, S690)</td>
+<td>Support ended 30 June 2024</td>
+</tr>
+<tr class="even">
+<td>x95</td>
+<td>Support ends 31 March 2029</td>
+</tr>
+<tr class="odd">
+<td>x96</td>
+<td>Support ends 30 June 2031 (replaced by S198, S398 and S698)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="collaboration">Collaboration</h2>
+<h3 id="webex-control-hub-single-sign-on-cve-2026-20184">Webex Control Hub single sign-on (CVE-2026-20184)</h3>
+<ul>
+<li><strong>Rating:</strong> Critical (CVSS 9.8), published 15 April 2026. A certificate validation flaw in Webex SSO.</li>
+<li><strong>Cisco’s fix:</strong> Cisco fixed the service in the cloud.</li>
+<li><strong>What you need to do:</strong> If your Control Hub SSO uses <strong>trust anchors</strong>, upload a new identity provider SAML certificate to Control Hub.</li>
+<li><strong>Advisory:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-webex-cui-cert-8jSZYhWL" rel="noopener noreferrer">cisco-sa-webex-cui-cert-8jSZYhWL</a></li>
+</ul>
+<h3 id="unified-cm-static-root-credentials-cve-2025-20309">Unified CM static root credentials (CVE-2025-20309)</h3>
+<ul>
+<li><strong>Rating:</strong> Critical (CVSS 10.0).</li>
+<li><strong>Affected:</strong> Unified CM 15 Engineering Special builds 15.0.1.13010-1 to 15.0.1.13017-1 shipped with static root SSH credentials. Confirm none of your nodes run these builds.</li>
+<li><strong>Advisory:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-cucm-ssh-m4UBdpE7.html" rel="noopener noreferrer">cisco-sa-cucm-ssh-m4UBdpE7</a></li>
+</ul>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="prev" href="index.html"><small>Previous</small>Home</a><a class="next" href="current-threats-microsoft.html"><small>Next</small>Current threats: Microsoft</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

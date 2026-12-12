@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Security Hardening Guides | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Practical checklists to secure your Cisco, Microsoft and Palo Alto Networks environments, on-premises and in the cloud, based on vendor and Australian Government guidance.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html">Sources</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    
+
+
+<div class="finder" id="finder" data-total-controls="993">
+  <div class="finder__hero">
+    <h1 class="finder__title">Security Hardening Guides</h1>
+    <p class="finder__lede">Practical checklists to secure your Cisco, Microsoft and Palo Alto Networks environments, organised by Data#3 practice.</p>
+    <div class="practices" role="group" aria-label="Filter by practice"><div class="practice-row"><p class="practice-row__label">Digital Innovation</p><div class="practice-row__tiles practice-row__tiles--innovation"><button type="button" class="tile tile--innovation" data-practice="data-ai" aria-pressed="false" disabled><span class="tile__name">Data &amp; AI</span><span class="tile__meta" data-meta="data-ai">Guides coming soon</span></button><button type="button" class="tile tile--innovation" data-practice="security" aria-pressed="false"><span class="tile__name">Security</span><span class="tile__meta" data-meta="security">20 guides</span></button><button type="button" class="tile tile--innovation" data-practice="apps" aria-pressed="false" disabled><span class="tile__name">Applications &amp; Automation</span><span class="tile__meta" data-meta="apps">Guides coming soon</span></button></div></div><div class="practice-row"><p class="practice-row__label">Digital Foundation</p><div class="practice-row__tiles practice-row__tiles--foundation"><button type="button" class="tile tile--foundation" data-practice="euc" aria-pressed="false"><span class="tile__name">End User Computing</span><span class="tile__meta" data-meta="euc">3 guides</span></button><button type="button" class="tile tile--foundation" data-practice="collaboration" aria-pressed="false"><span class="tile__name">Collaboration</span><span class="tile__meta" data-meta="collaboration">11 guides</span></button><button type="button" class="tile tile--foundation" data-practice="networking" aria-pressed="false"><span class="tile__name">Networking</span><span class="tile__meta" data-meta="networking">6 guides</span></button><button type="button" class="tile tile--foundation" data-practice="hybrid-cloud" aria-pressed="false"><span class="tile__name">Hybrid Cloud</span><span class="tile__meta" data-meta="hybrid-cloud">7 guides</span></button></div></div></div>
+  </div>
+  <div class="finder__controls">
+    <div class="vendors" role="group" aria-label="Filter by vendor"><button type="button" class="chip" data-vendor="" aria-pressed="true">All vendors</button><button type="button" class="chip" data-vendor="cisco" aria-pressed="false">Cisco <span class="chip__count" data-vcount="cisco">17</span></button><button type="button" class="chip" data-vendor="microsoft" aria-pressed="false">Microsoft <span class="chip__count" data-vcount="microsoft">23</span></button><button type="button" class="chip" data-vendor="paloalto" aria-pressed="false">Palo Alto Networks <span class="chip__count" data-vcount="paloalto">7</span></button></div>
+    <form class="search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="q">Search the guides</label>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="Search 993 controls, guides and advisories, e.g. GlobalProtect, LAPS, CVE-2024-3400">
+    </form>
+    <p class="finder__threats"><strong>Current threats:</strong> <span class="finder__threat-links"><a href="current-threats-cisco.html" data-threat-vendor="cisco">Cisco</a> · <a href="current-threats-microsoft.html" data-threat-vendor="microsoft">Microsoft</a> · <a href="current-threats-paloalto.html" data-threat-vendor="paloalto">Palo Alto Networks</a></span></p>
+  </div>
+  <p class="finder__status" id="finder-status" aria-live="polite"></p>
+  <div class="finder__results" id="finder-results"><section class="result-group"><h2 class="result-group__title">Security</h2><div class="guide-grid"><a class="guide-card" href="cybersecurity-cisco.html#firewall"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Firewalls (Secure Firewall, ASA and Management Center)</span><span class="guide-card__meta">23 controls · Cisco security appliances</span></a><a class="guide-card" href="cybersecurity-cisco.html#remote-access-vpn"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Remote access VPN</span><span class="guide-card__meta">21 controls · Cisco security appliances</span></a><a class="guide-card" href="cybersecurity-cisco.html#email-gateway"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Email gateway</span><span class="guide-card__meta">21 controls · Cisco security appliances</span></a><a class="guide-card" href="cybersecurity-cisco.html#web-appliance"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Web appliance</span><span class="guide-card__meta">20 controls · Cisco security appliances</span></a><a class="guide-card" href="cybersecurity-microsoft-identity.html#active-directory"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">On-premises Active Directory Domain Services</span><span class="guide-card__meta">25 controls · Microsoft identity</span></a><a class="guide-card" href="cybersecurity-microsoft-identity.html#ad-cs"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Active Directory Certificate Services</span><span class="guide-card__meta">21 controls · Microsoft identity</span></a><a class="guide-card" href="cybersecurity-microsoft-identity.html#ad-fs"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Active Directory Federation Services</span><span class="guide-card__meta">20 controls · Microsoft identity</span></a><a class="guide-card" href="cybersecurity-microsoft-identity.html#entra-connect"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Microsoft Entra Connect and Cloud Sync</span><span class="guide-card__meta">19 controls · Microsoft identity</span></a><a class="guide-card" href="cybersecurity-microsoft-identity.html#entra-id"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Microsoft Entra ID</span><span class="guide-card__meta">25 controls · Microsoft identity</span></a><a class="guide-card" href="cybersecurity-microsoft-secops.html#defender-xdr"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Microsoft Defender XDR portal and RBAC</span><span class="guide-card__meta">22 controls · Microsoft security operations</span></a><a class="guide-card" href="cybersecurity-microsoft-secops.html#defender-endpoint"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Microsoft Defender for Endpoint</span><span class="guide-card__meta">23 controls · Microsoft security operations</span></a><a class="guide-card" href="cybersecurity-microsoft-secops.html#defender-office"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Microsoft Defender for Office 365 and Exchange Online Protection</span><span class="guide-card__meta">18 controls · Microsoft security operations</span></a><a class="guide-card" href="cybersecurity-microsoft-secops.html#defender-identity"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Microsoft Defender for Identity</span><span class="guide-card__meta">17 controls · Microsoft security operations</span></a><a class="guide-card" href="cybersecurity-microsoft-secops.html#sentinel"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Microsoft Sentinel</span><span class="guide-card__meta">20 controls · Microsoft security operations</span></a><a class="guide-card" href="cybersecurity-microsoft-secops.html#purview"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Microsoft Purview</span><span class="guide-card__meta">16 controls · Microsoft security operations</span></a><a class="guide-card" href="cybersecurity-paloalto.html#ngfw"><span class="badge badge--paloalto">Palo Alto Networks</span><span class="guide-card__title">Next-generation firewalls (PAN-OS on PA-Series and VM-Series)</span><span class="guide-card__meta">28 controls · Palo Alto Networks network security</span></a><a class="guide-card" href="cybersecurity-paloalto.html#panorama"><span class="badge badge--paloalto">Palo Alto Networks</span><span class="guide-card__title">Panorama and Strata Cloud Manager</span><span class="guide-card__meta">18 controls · Palo Alto Networks network security</span></a><a class="guide-card" href="cybersecurity-paloalto.html#globalprotect"><span class="badge badge--paloalto">Palo Alto Networks</span><span class="guide-card__title">GlobalProtect</span><span class="guide-card__meta">20 controls · Palo Alto Networks network security</span></a><a class="guide-card" href="cybersecurity-paloalto-cortex.html#cortex-xdr"><span class="badge badge--paloalto">Palo Alto Networks</span><span class="guide-card__title">Cortex XDR and Cortex XSIAM</span><span class="guide-card__meta">28 controls · Palo Alto Networks Cortex</span></a><a class="guide-card" href="cybersecurity-paloalto-cortex.html#cortex-cloud"><span class="badge badge--paloalto">Palo Alto Networks</span><span class="guide-card__title">Cortex Cloud (formerly Prisma Cloud)</span><span class="guide-card__meta">21 controls · Palo Alto Networks Cortex</span></a></div></section><section class="result-group"><h2 class="result-group__title">End User Computing</h2><div class="guide-grid"><a class="guide-card" href="end-user-computing-microsoft.html#windows-11"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Windows 11</span><span class="guide-card__meta">24 controls · Microsoft endpoints</span></a><a class="guide-card" href="end-user-computing-microsoft.html#intune"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Microsoft Intune</span><span class="guide-card__meta">23 controls · Microsoft endpoints</span></a><a class="guide-card" href="end-user-computing-microsoft.html#virtual-desktops"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Azure Virtual Desktop and Windows 365</span><span class="guide-card__meta">20 controls · Microsoft endpoints</span></a></div></section><section class="result-group"><h2 class="result-group__title">Collaboration</h2><div class="guide-grid"><a class="guide-card" href="collaboration-cisco.html#unified-cm"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Unified Communications Manager</span><span class="guide-card__meta">21 controls · Cisco collaboration</span></a><a class="guide-card" href="collaboration-cisco.html#webex-calling"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Webex Calling</span><span class="guide-card__meta">20 controls · Cisco collaboration</span></a><a class="guide-card" href="collaboration-cisco.html#dedicated-instance"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Webex Calling Dedicated Instance</span><span class="guide-card__meta">21 controls · Cisco collaboration</span></a><a class="guide-card" href="collaboration-cisco.html#contact-center"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Webex Contact Center</span><span class="guide-card__meta">20 controls · Cisco collaboration</span></a><a class="guide-card" href="collaboration-cisco.html#video-devices"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Cisco video devices (RoomOS)</span><span class="guide-card__meta">19 controls · Cisco collaboration</span></a><a class="guide-card" href="collaboration-cisco.html#calling-edge"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Calling edge: Expressway, CUBE and Local Gateway</span><span class="guide-card__meta">21 controls · Cisco collaboration</span></a><a class="guide-card" href="collaboration-microsoft.html#exchange-server"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Exchange Server (on-premises)</span><span class="guide-card__meta">23 controls · Microsoft 365 collaboration</span></a><a class="guide-card" href="collaboration-microsoft.html#exchange-online"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Exchange Online</span><span class="guide-card__meta">17 controls · Microsoft 365 collaboration</span></a><a class="guide-card" href="collaboration-microsoft.html#sharepoint-server"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">SharePoint Server (on-premises)</span><span class="guide-card__meta">14 controls · Microsoft 365 collaboration</span></a><a class="guide-card" href="collaboration-microsoft.html#sharepoint-online"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">SharePoint Online and OneDrive</span><span class="guide-card__meta">17 controls · Microsoft 365 collaboration</span></a><a class="guide-card" href="collaboration-microsoft.html#teams"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Microsoft Teams</span><span class="guide-card__meta">21 controls · Microsoft 365 collaboration</span></a></div></section><section class="result-group"><h2 class="result-group__title">Networking</h2><div class="guide-grid"><a class="guide-card" href="networking-cisco.html#catalyst-standalone"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Standalone Catalyst switches</span><span class="guide-card__meta">22 controls · Cisco networking</span></a><a class="guide-card" href="networking-cisco.html#catalyst-center"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Catalyst Center</span><span class="guide-card__meta">22 controls · Cisco networking</span></a><a class="guide-card" href="networking-cisco.html#catalyst-meraki"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Catalyst switches in Meraki Dashboard</span><span class="guide-card__meta">21 controls · Cisco networking</span></a><a class="guide-card" href="networking-cisco.html#meraki"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Meraki organisations</span><span class="guide-card__meta">20 controls · Cisco networking</span></a><a class="guide-card" href="networking-paloalto.html#prisma-access"><span class="badge badge--paloalto">Palo Alto Networks</span><span class="guide-card__title">Prisma Access</span><span class="guide-card__meta">24 controls · Palo Alto Networks SASE</span></a><a class="guide-card" href="networking-paloalto.html#prisma-sdwan"><span class="badge badge--paloalto">Palo Alto Networks</span><span class="guide-card__title">Prisma SD-WAN</span><span class="guide-card__meta">24 controls · Palo Alto Networks SASE</span></a></div></section><section class="result-group"><h2 class="result-group__title">Hybrid Cloud</h2><div class="guide-grid"><a class="guide-card" href="hybrid-cloud-cisco.html#nexus-standalone"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Standalone Nexus switches</span><span class="guide-card__meta">20 controls · Cisco data centre</span></a><a class="guide-card" href="hybrid-cloud-cisco.html#nexus-dashboard"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">Nexus Dashboard and ACI</span><span class="guide-card__meta">20 controls · Cisco data centre</span></a><a class="guide-card" href="hybrid-cloud-cisco.html#ucs"><span class="badge badge--cisco">Cisco</span><span class="guide-card__title">UCS servers, UCS Manager and Intersight</span><span class="guide-card__meta">21 controls · Cisco data centre</span></a><a class="guide-card" href="hybrid-cloud-microsoft.html#windows-server"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Windows Server</span><span class="guide-card__meta">25 controls · Microsoft servers and Azure</span></a><a class="guide-card" href="hybrid-cloud-microsoft.html#hyper-v"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Hyper-V</span><span class="guide-card__meta">20 controls · Microsoft servers and Azure</span></a><a class="guide-card" href="hybrid-cloud-microsoft.html#sql-server"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">SQL Server</span><span class="guide-card__meta">22 controls · Microsoft servers and Azure</span></a><a class="guide-card" href="hybrid-cloud-microsoft.html#azure"><span class="badge badge--microsoft">Microsoft</span><span class="guide-card__title">Azure subscriptions</span><span class="guide-card__meta">25 controls · Microsoft servers and Azure</span></a></div></section></div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/finder.js"></script>
+
+<div class="home-info">
+<h2 id="how-to-use">How to use these guides</h2>
+<ol type="1">
+<li><strong>Find each environment you run.</strong> The same product needs different controls depending on how it is run. A Catalyst switch configured from its own CLI is hardened differently from one managed in Meraki Dashboard, and Exchange Server differently from Exchange Online.</li>
+<li><strong>Start with the “At a glance” table</strong> at the top of each page. It lists the controls that matter most.</li>
+<li><strong>Work through the full checklist</strong> for each environment. Every checklist follows the same four steps:
+<ul>
+<li><strong>Patch and lifecycle:</strong> run fixed, supported software on supported hardware.</li>
+<li><strong>Lock down administration:</strong> keep admin interfaces off untrusted networks and sign admins in centrally with phishing-resistant MFA.</li>
+<li><strong>Harden the configuration:</strong> turn off what you don’t use and protect what you do.</li>
+<li><strong>Monitor and detect:</strong> send logs somewhere central and alert on the changes an attacker would make.</li>
+</ul></li>
+<li><strong>Review quarterly.</strong> Accounts, roles, rules and exposed services drift over time. Each checklist ends with a quarterly review.</li>
+</ol>
+<h2 id="who-patches-what">Who patches what</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-50">
+<col class="w-50">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Who applies security fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>On-premises switches, firewalls, servers, hypervisors and appliances</td>
+<td>You, or your managed service provider</td>
+</tr>
+<tr class="even">
+<td>On-premises Microsoft servers (Windows Server, Exchange Server, SharePoint Server, SQL Server)</td>
+<td>You, or your managed service provider</td>
+</tr>
+<tr class="odd">
+<td>Catalyst switches in Meraki Dashboard (cloud configuration)</td>
+<td>You schedule firmware upgrades in Dashboard</td>
+</tr>
+<tr class="even">
+<td>Microsoft 365, Entra ID and other Microsoft cloud services</td>
+<td>Microsoft</td>
+</tr>
+<tr class="odd">
+<td>Azure virtual machines and other infrastructure you deploy in Azure</td>
+<td>You. Microsoft patches the underlying platform</td>
+</tr>
+<tr class="even">
+<td>Webex cloud services and Webex Calling Dedicated Instance</td>
+<td>Cisco</td>
+</tr>
+<tr class="odd">
+<td>Prisma Access and Cortex cloud platforms</td>
+<td>Palo Alto Networks</td>
+</tr>
+<tr class="even">
+<td>Windows devices and Cisco video devices registered to the cloud</td>
+<td>You set the update policy. Updates are delivered automatically</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cloud services still need you to secure sign-in, admin roles and settings, which is what the checklists cover.</p>
+<h2 id="everywhere">Controls that apply everywhere</h2>
+<p>A few controls appear in almost every checklist, because they defeat most real-world attacks on infrastructure:</p>
+<ul>
+<li><strong>Require phishing-resistant MFA for every admin login.</strong></li>
+<li><strong>Sign admins in centrally, with separate privileged accounts,</strong> instead of shared local accounts.</li>
+<li><strong>Keep management interfaces on a separate management network,</strong> never reachable from the internet or user networks.</li>
+<li><strong>Keep one or two break-glass accounts per system,</strong> with credentials held in a vault.</li>
+<li><strong>Send logs to a central platform</strong> and alert on new admins, configuration changes and unexpected reloads.</li>
+<li><strong>Back up configurations and data, protect the backups from deletion, and test a restore.</strong></li>
+</ul>
+<p>These map directly to the Essential Eight strategies of restricting administrative privileges, multi-factor authentication, patching and regular backups.</p>
+<h2 id="about">About these guides</h2>
+<p>This edition reflects vendor guidance and advisories published up to 12 December 2026. Recommendations are based on: - Cisco, Microsoft and Palo Alto Networks documentation and security advisories - Australian Signals Directorate guidance - CISA’s secure configuration baselines and its Known Exploited Vulnerabilities catalogue</p>
+<p>Specific vulnerable releases and fixes are kept on the current threats pages, which are updated each quarter. The checklists themselves are written to stay valid between editions.</p>
+<p>The guides are published by Data#3, a Cisco, Microsoft and Palo Alto Networks partner. They are general guidance, not a substitute for assessing your own environment. Always confirm against the linked sources and test changes before applying them in production.</p>
+</div>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="next" href="current-threats-cisco.html"><small>Next</small>Current threats: Cisco</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

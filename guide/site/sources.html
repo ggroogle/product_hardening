@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sources | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Every vendor guide, government publication and advisory these checklists are based on, grouped by page and product.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Guide contents">
+    <details class="sidebar__menu" open>
+      <summary>Contents</summary>
+      <p class="nav-group">Start here</p><ul><li><a href="index.html">Home</a></li><li><a href="current-threats-cisco.html">Current threats: Cisco</a></li><li><a href="current-threats-microsoft.html">Current threats: Microsoft</a></li><li><a href="current-threats-paloalto.html">Current threats: Palo Alto</a></li></ul><p class="nav-group">Networking</p><ul><li><a href="networking-cisco.html">Cisco</a></li><li><a href="networking-paloalto.html">Palo Alto Networks</a></li></ul><p class="nav-group">Hybrid Cloud</p><ul><li><a href="hybrid-cloud-cisco.html">Cisco</a></li><li><a href="hybrid-cloud-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Cybersecurity</p><ul><li><a href="cybersecurity-cisco.html">Cisco</a></li><li><a href="cybersecurity-microsoft-identity.html">Microsoft identity</a></li><li><a href="cybersecurity-microsoft-secops.html">Microsoft security operations</a></li><li><a href="cybersecurity-paloalto.html">Palo Alto network security</a></li><li><a href="cybersecurity-paloalto-cortex.html">Palo Alto Cortex</a></li></ul><p class="nav-group">Collaboration</p><ul><li><a href="collaboration-cisco.html">Cisco</a></li><li><a href="collaboration-microsoft.html">Microsoft</a></li></ul><p class="nav-group">End User Computing</p><ul><li><a href="end-user-computing-microsoft.html">Microsoft</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="add-ons-cisco.html">Cisco security add-ons</a></li><li><a href="add-ons-microsoft.html">Microsoft licensing</a></li><li><a href="add-ons-paloalto.html">Palo Alto subscriptions</a></li><li><a href="sources.html" aria-current="page">Sources</a><ul class="nav-sub"><li><a href="#general">General</a></li><li><a href="#src-current-threats-microsoft">Current threats: Microsoft</a></li><li><a href="#src-networking-cisco">Cisco networking</a></li><li><a href="#src-networking-paloalto">Palo Alto Networks SASE</a></li><li><a href="#src-hybrid-cloud-cisco">Cisco data centre</a></li><li><a href="#src-hybrid-cloud-microsoft">Microsoft servers and Azure</a></li><li><a href="#src-cybersecurity-cisco">Cisco security appliances</a></li><li><a href="#src-cybersecurity-microsoft-identity">Microsoft identity</a></li><li><a href="#src-cybersecurity-microsoft-secops">Microsoft security operations</a></li><li><a href="#src-cybersecurity-paloalto">Palo Alto Networks network security</a></li><li><a href="#src-cybersecurity-paloalto-cortex">Palo Alto Networks Cortex</a></li><li><a href="#src-collaboration-cisco">Cisco collaboration</a></li><li><a href="#src-collaboration-microsoft">Microsoft 365 collaboration</a></li><li><a href="#src-end-user-computing-microsoft">Microsoft endpoints</a></li><li><a href="#src-add-ons-microsoft">Microsoft licensing and add-ons</a></li><li><a href="#src-add-ons-paloalto">Palo Alto Networks subscriptions</a></li></ul></li><li><a href="glossary.html">Glossary</a></li></ul>
+    </details>
+  </nav>
+
+  <main id="main" class="content">
+    <div class="page-head"><p class="eyebrow">Reference</p><h1>Sources</h1><p class="lede">Every vendor guide, government publication and advisory these checklists are based on, grouped by page and product.</p></div>
+<nav class="on-page" aria-label="On this page"><p class="on-page__label">On this page</p><ul><li><a href="#general">General</a></li><li><a href="#src-current-threats-microsoft">Current threats: Microsoft</a></li><li><a href="#src-networking-cisco">Cisco networking</a></li><li><a href="#src-networking-paloalto">Palo Alto Networks SASE</a></li><li><a href="#src-hybrid-cloud-cisco">Cisco data centre</a></li><li><a href="#src-hybrid-cloud-microsoft">Microsoft servers and Azure</a></li><li><a href="#src-cybersecurity-cisco">Cisco security appliances</a></li><li><a href="#src-cybersecurity-microsoft-identity">Microsoft identity</a></li><li><a href="#src-cybersecurity-microsoft-secops">Microsoft security operations</a></li><li><a href="#src-cybersecurity-paloalto">Palo Alto Networks network security</a></li><li><a href="#src-cybersecurity-paloalto-cortex">Palo Alto Networks Cortex</a></li><li><a href="#src-collaboration-cisco">Cisco collaboration</a></li><li><a href="#src-collaboration-microsoft">Microsoft 365 collaboration</a></li><li><a href="#src-end-user-computing-microsoft">Microsoft endpoints</a></li><li><a href="#src-add-ons-microsoft">Microsoft licensing and add-ons</a></li><li><a href="#src-add-ons-paloalto">Palo Alto Networks subscriptions</a></li></ul></nav>
+<p>Every checklist links to its sources. This page lists them all in one place. Titles match the publishers’ own document titles; versions are the latest available as at December 2026. Specific vulnerabilities and fixes are cited on the current threats pages for <a href="current-threats-cisco.html">Cisco</a>, <a href="current-threats-microsoft.html">Microsoft</a> and <a href="current-threats-paloalto.html">Palo Alto Networks</a>.</p>
+<h2 id="general">General</h2>
+<p><strong>Australian Government</strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight" rel="noopener noreferrer">Essential Eight (Australian Signals Directorate)</a></li>
+<li><a href="https://blueprint.asd.gov.au/" rel="noopener noreferrer">Blueprint for Secure Cloud (Australian Signals Directorate)</a></li>
+</ul>
+<p><strong>Vendor advisories</strong></p>
+<ul>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/publicationListing.x" rel="noopener noreferrer">Cisco Security Advisories</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/softwarechecker.x" rel="noopener noreferrer">Cisco Software Checker</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide" rel="noopener noreferrer">Microsoft Security Update Guide</a></li>
+<li><a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></li>
+</ul>
+<p><strong>United States Government</strong></p>
+<ul>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba-project" rel="noopener noreferrer">CISA Secure Cloud Business Applications (SCuBA)</a></li>
+</ul>
+<h2 id="src-current-threats-microsoft">Current threats: Microsoft</h2>
+<p><strong><a href="current-threats-microsoft.html#end-user-computing">End-user computing</a></strong></p>
+<ul>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities catalogue</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide" rel="noopener noreferrer">Microsoft Security Update Guide</a></li>
+<li><a href="https://www.cyber.gov.au/alert/critical-vulnerability-in-microsoft-net-framework" rel="noopener noreferrer">ASD’s ACSC: Critical vulnerability in Microsoft .NET Framework</a></li>
+<li><a href="https://www.cyber.gov.au/alert/further-critical-vulnerabilities-in-microsoft-web-applications" rel="noopener noreferrer">ASD’s ACSC: Further critical vulnerabilities in Microsoft web applications</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025" rel="noopener noreferrer">Ending Support in 2025</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026" rel="noopener noreferrer">Ending Support in 2026</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027" rel="noopener noreferrer">Ending Support in 2027</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates" rel="noopener noreferrer">Extended Security Updates for Windows 10</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/exchange/reminder-exchange-2016-and-2019-esu-program-ends-in-october-2026/4539033" rel="noopener noreferrer">Reminder: Exchange 2016 and 2019 ESU program ends in October 2026</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal" rel="noopener noreferrer">Microsoft Sentinel in the Microsoft Defender portal</a></li>
+</ul>
+<h2 id="src-networking-cisco">Cisco networking</h2>
+<p><strong><a href="networking-cisco.html#catalyst-standalone">Standalone Catalyst switches</a></strong></p>
+<ul>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening" rel="noopener noreferrer">Cisco IOS XE Software Hardening Guide</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-iosxe-V8NMuMZJ" rel="noopener noreferrer">Cisco IOS XE Software Security Hardening Release: August 2026</a></li>
+<li><a href="https://www.cisco.com/c/en/us/about/security-center/ios-xe-integrity-assurance.html" rel="noopener noreferrer">Cisco IOS XE Integrity Assurance</a></li>
+</ul>
+<p><strong><a href="networking-cisco.html#catalyst-center">Catalyst Center</a></strong></p>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/hardening_guide/b_cisco_catalyst_center_security_best_practices_guide.html" rel="noopener noreferrer">Cisco Catalyst Center Security Best Practices Guide</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/admin-guide/cisco-catalyst-center-admin-guide-3-3-x.html" rel="noopener noreferrer">Cisco Catalyst Center Administrator Guide (3.3.x)</a></li>
+</ul>
+<p><strong><a href="networking-cisco.html#catalyst-meraki">Catalyst switches in Meraki Dashboard</a></strong></p>
+<ul>
+<li><a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Menu/Organization_Settings" rel="noopener noreferrer">Meraki Organization Settings</a></li>
+<li><a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide" rel="noopener noreferrer">Cisco Live Protect Configuration Guide (Meraki)</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe_infodis-6J847uEB" rel="noopener noreferrer">cisco-sa-iosxe_infodis-6J847uEB</a></li>
+<li><a href="https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE/Operate_and_Maintain/Schedule_and_Monitor_IOS_XE_Firmware_Upgrades_for_Device_Config_Mode_Switches" rel="noopener noreferrer">Schedule IOS XE Upgrades for Device Config Mode Switches</a></li>
+<li><a href="https://documentation.meraki.com/Cloud_Monitoring_for_Catalyst/End-of-Service_for_cloud_monitoring_and_onboarding_application" rel="noopener noreferrer">Cloud Monitoring for Catalyst end of service</a></li>
+</ul>
+<p><strong><a href="networking-cisco.html#meraki">Meraki organisations</a></strong></p>
+<ul>
+<li><a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Managing_Dashboard_Access/Managing_Dashboard_Administrators_and_Permissions" rel="noopener noreferrer">Managing Dashboard Administrators and Permissions</a></li>
+<li><a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Cisco_Meraki_Large_Scale_Design_Best_Practice" rel="noopener noreferrer">Cisco Meraki Large Scale Design Best Practice</a></li>
+</ul>
+<h2 id="src-networking-paloalto">Palo Alto Networks SASE</h2>
+<p><strong><a href="networking-paloalto.html#prisma-access">Prisma Access</a></strong></p>
+<ul>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-overview/prisma-access-infrastructure-management" rel="noopener noreferrer">Prisma Access Infrastructure Management</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-releases-and-upgrades/upgrade-your-prisma-access-dataplane" rel="noopener noreferrer">Prisma Access Dataplane Upgrades</a></li>
+<li><a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary" rel="noopener noreferrer">End-of-Life Summary</a></li>
+<li><a href="https://docs.paloaltonetworks.com/common-services/identity-and-access-access-management/manage-identity-and-access/about-roles-and-permissions" rel="noopener noreferrer">About Roles and Permissions Through Common Services</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/system-settings/system-settings-scope-management" rel="noopener noreferrer">System Settings: Scope Management</a></li>
+<li><a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/common-services/identity-and-access-access-management/manage-third-party-identity-provider-integrations/configure-entra-id-saml-integration.html" rel="noopener noreferrer">Configure Third-Party Identity Provider Integration with Microsoft Entra ID</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/integration/microsoft-integrations-with-prisma-access/azure-ad-saml-authentication-for-mobile-user-deployments/configure-mobile-users-using-cloud-identity-engine" rel="noopener noreferrer">Configure Mobile Users using Cloud Identity Engine (Recommended)</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-mobile-users/mobile-users-globalprotect/set-up-globalprotect-mobile-users" rel="noopener noreferrer">Set Up GlobalProtect Mobile Users</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-agent/administration/migrate-gp-to-paa" rel="noopener noreferrer">Migrate from GlobalProtect to Prisma Agent</a></li>
+<li><a href="https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/hip-objects/add-a-hip-object-cm" rel="noopener noreferrer">Add a HIP Object (Strata Cloud Manager)</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-mobile-users/mobile-users-explicit-proxy/explicit-proxy-best-practices" rel="noopener noreferrer">Explicit Proxy Best Practices</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-remote-networks/connect-a-remote-network-site-to-prisma-access" rel="noopener noreferrer">Connect a Remote Network Site to Prisma Access</a></li>
+<li><a href="https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn/define-cryptographic-profiles/define-ike-crypto-profiles-prisma-access-cloud-management" rel="noopener noreferrer">Define IKE Crypto Profiles (Strata Cloud Manager)</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/administration/ztna-connector-in-prisma-access" rel="noopener noreferrer">ZTNA Connector in Prisma Access</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/activation-and-onboarding/your-prisma-access-license/all-available-apps-and-services" rel="noopener noreferrer">All Available Apps and Services</a></li>
+<li><a href="https://docs.paloaltonetworks.com/dns-security/activation-and-onboarding/dns-security-license-options" rel="noopener noreferrer">Advanced DNS Security License Options</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-logging-service/administration/forward-logs" rel="noopener noreferrer">Log Forwarding from Strata Logging Service</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/operations/push-config" rel="noopener noreferrer">Configuration: Push Config</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/operations/push-status" rel="noopener noreferrer">Configuration: Push Status</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/configuration-scm/operations/config-snapshot" rel="noopener noreferrer">Configuration: Config Version Snapshots</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model</a></li>
+</ul>
+<p><strong><a href="networking-paloalto.html#prisma-sdwan">Prisma SD-WAN</a></strong></p>
+<ul>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/get-started-with-prisma-sd-wan/prisma-sd-wan-releases-and-upgrades" rel="noopener noreferrer">Prisma SD-WAN Releases and Upgrades</a></li>
+<li><a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/release-notes/new-features/prisma-sd-wan-release-information/prisma-sd-wan-features-introduced-in-2026/features-introduced-in-february-2026.html" rel="noopener noreferrer">Features Introduced in February 2026</a></li>
+<li><a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates" rel="noopener noreferrer">Hardware End-of-Life Dates</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication" rel="noopener noreferrer">Prisma SD-WAN Administrator Authorization and Authentication</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/role-based-access-control/system-roles" rel="noopener noreferrer">System Roles</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/tacacs-authentication" rel="noopener noreferrer">TACACS+ Authentication</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/tacacs-authentication/add-tacacs-profile" rel="noopener noreferrer">Add TACACS+ Profile</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/audit-logs" rel="noopener noreferrer">Audit Logs</a></li>
+<li><a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/configure-the-ion-at-a-branch-site.html" rel="noopener noreferrer">Configure the ION Device at a Branch Site</a></li>
+<li><a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-devices/configure-device-access-otp.html" rel="noopener noreferrer">Configure Device Access One-Time Password</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-devices/claim-the-ion" rel="noopener noreferrer">Claim the ION Device</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-stacked-security-policies/prisma-sd-wan-security-policies/prisma-sd-wan-zbfw" rel="noopener noreferrer">Prisma SD-WAN ZBFW</a></li>
+<li><a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-stacked-policies/configure-device-management-policies.html" rel="noopener noreferrer">Device Management Policies</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-sites/configure-ciphers" rel="noopener noreferrer">Configure Ciphers</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-native-integrations" rel="noopener noreferrer">Prisma SD-WAN SASE Easy Onboarding</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-sites/configure-a-site-protection-profile" rel="noopener noreferrer">Configure a Site Protection Profile</a></li>
+<li><a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/use-external-services-for-monitoring/syslog-server-support-in-prisma-sd-wan/configure-syslog-server-support.html" rel="noopener noreferrer">Configure Syslog Server Support</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/use-external-services-for-monitoring/configure-ipfix-profiles" rel="noopener noreferrer">Configure IPFIX Profiles and Templates</a></li>
+</ul>
+<h2 id="src-hybrid-cloud-cisco">Cisco data centre</h2>
+<p><strong><a href="hybrid-cloud-cisco.html#nexus-standalone">Standalone Nexus switches</a></strong></p>
+<ul>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/securing_nx_os.html" rel="noopener noreferrer">Cisco NX-OS Software Hardening Guide</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x.html" rel="noopener noreferrer">Cisco Nexus 9000 Series NX-OS Security Configuration Guide, Release 10.6(x)</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/switches/nexus-9000-series-switches/products-release-notes-list.html" rel="noopener noreferrer">Cisco Nexus 9000 Series release notes, including NX-OS Live Protect shield release notes</a></li>
+</ul>
+<p><strong><a href="hybrid-cloud-cisco.html#nexus-dashboard">Nexus Dashboard and ACI</a></strong></p>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuring-users-and-security.html" rel="noopener noreferrer">Configuring Users, Roles, and Security, Release 4.3.1</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-certificates.html" rel="noopener noreferrer">Managing Certificates in your Nexus Dashboard, Release 4.3.1</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-hardening.html" rel="noopener noreferrer">Cisco ACI Hardening</a></li>
+</ul>
+<p><strong><a href="hybrid-cloud-cisco.html#ucs">UCS servers, UCS Manager and Intersight</a></strong></p>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-security-hardening-guide-standalone-wp.html" rel="noopener noreferrer">Cisco Compute Security Hardening Guide for Standalone Systems</a></li>
+<li><a href="https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/intersight/compute-intersight-hardening-guide-wp.html" rel="noopener noreferrer">Cisco Compute Intersight Hardening Guide</a></li>
+<li><a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-ucs-manager-hardening-guide.html" rel="noopener noreferrer">Cisco Compute UCS Manager Hardening Guide</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/ipmi_vulnerabilities.html" rel="noopener noreferrer">IPMI Security Vulnerabilities</a></li>
+</ul>
+<h2 id="src-hybrid-cloud-microsoft">Microsoft servers and Azure</h2>
+<p><strong><a href="hybrid-cloud-microsoft.html#windows-server">Windows Server</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016" rel="noopener noreferrer">Windows Server 2016 - Microsoft Lifecycle</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/install-upgrade-migrate" rel="noopener noreferrer">Plan Your Windows Server Upgrade Path</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates" rel="noopener noreferrer">Prepare to deliver Extended Security Updates for Windows Server through Azure Arc</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/hotpatch" rel="noopener noreferrer">Hotpatch for Windows Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/update-manager-faq" rel="noopener noreferrer">Azure Update Manager FAQ</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/windows-server-management-overview" rel="noopener noreferrer">Windows Server Management enabled by Azure Arc</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" rel="noopener noreferrer">Windows LAPS Overview: Manage Admin Passwords</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/remote-credential-guard" rel="noopener noreferrer">Remote Credential Guard</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/plan/user-access-options" rel="noopener noreferrer">User access options with Windows Admin Center</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview" rel="noopener noreferrer">OSConfig Overview for Windows Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-app-control-for-business" rel="noopener noreferrer">Configure App Control policies in Windows Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security-hardening" rel="noopener noreferrer">SMB security hardening in Windows Server and Windows Client</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing" rel="noopener noreferrer">Control SMB signing behavior</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" rel="noopener noreferrer">Features Removed or No Longer Developed in Windows Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/" rel="noopener noreferrer">Credential Guard</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-servers-overview" rel="noopener noreferrer">Overview of Defender for Servers</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview" rel="noopener noreferrer">Security overview - Azure Arc</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model</a></li>
+</ul>
+<p><strong><a href="hybrid-cloud-microsoft.html#hyper-v">Hyper-V</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-hyper-v-security-in-windows-server" rel="noopener noreferrer">Plan for Hyper-V security in Windows Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/generation-2-virtual-machine-security-features" rel="noopener noreferrer">Hyper-V Generation 2 Virtual Machine Security Features</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack" rel="noopener noreferrer">Securing Domain Controllers Against Attack</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">Detecting and mitigating Active Directory compromises</a></li>
+</ul>
+<p><strong><a href="hybrid-cloud-microsoft.html#sql-server">SQL Server</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016" rel="noopener noreferrer">SQL Server 2016 - Microsoft Lifecycle</a></li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/sql/releases/servicing-models-sql-server" rel="noopener noreferrer">Servicing Models for SQL Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/sql-server-security-best-practices" rel="noopener noreferrer">SQL Server Security Best Practices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/choose-an-authentication-mode" rel="noopener noreferrer">Choose an Authentication Mode</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/server-level-roles" rel="noopener noreferrer">Server-Level Roles</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/networking/tds-8" rel="noopener noreferrer">TDS 8.0</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/transparent-data-encryption" rel="noopener noreferrer">Transparent Data Encryption (TDE)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/xp-cmdshell-server-configuration-option" rel="noopener noreferrer">Server Configuration: xp_cmdshell</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/clr-strict-security" rel="noopener noreferrer">Server Configuration: clr strict security</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-sql-usage" rel="noopener noreferrer">Enable Microsoft Defender for SQL Servers on Machines</a></li>
+</ul>
+<p><strong><a href="hybrid-cloud-microsoft.html#azure">Azure subscriptions</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups" rel="noopener noreferrer">Management groups - Cloud Adoption Framework</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication" rel="noopener noreferrer">Plan for mandatory Microsoft Entra multifactor authentication (MFA)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices" rel="noopener noreferrer">Best practices for Azure RBAC</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-regulatory-compliance-standards" rel="noopener noreferrer">Regulatory compliance in Defender for Cloud</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/bastion/bastion-overview" rel="noopener noreferrer">What is Azure Bastion?</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview" rel="noopener noreferrer">Understand Just-in-time Virtual Machine Access</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/key-vault/general/secure-key-vault" rel="noopener noreferrer">Secure your Azure Key Vault</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/backup/backup-azure-immutable-vault-concept" rel="noopener noreferrer">Concept of Immutable Vault for Azure Backup</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/backup/security-overview" rel="noopener noreferrer">Overview of security and cyber recovery in Azure Backup</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources" rel="noopener noreferrer">Lock your Azure resources to protect your infrastructure</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log" rel="noopener noreferrer">Activity Log in Azure Monitor</a></li>
+</ul>
+<h2 id="src-cybersecurity-cisco">Cisco security appliances</h2>
+<p><strong><a href="cybersecurity-cisco.html#firewall">Firewalls (Secure Firewall, ASA and Management Center)</a></strong></p>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/threat_defense/cisco-secure-firewall-threat-defense-hardening-guide-v10.html" rel="noopener noreferrer">Cisco Secure Firewall Threat Defense Hardening Guide, Version 10.0</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/management_center/cisco-secure-firewall-management-center-hardening-guide-v10.html" rel="noopener noreferrer">Secure Firewall Management Center Hardening Guide 10.0</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/firewall_best_practices" rel="noopener noreferrer">Cisco Firewall Best Practices</a></li>
+<li><a href="https://media.defense.gov/2023/Aug/02/2003272858/-1/-1/0/CTR_CISCO_FIREPOWER_HARDENING_GUIDE.PDF" rel="noopener noreferrer">NSA Cisco Firepower Hardening Guide</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks" rel="noopener noreferrer">Continued Attacks Against Cisco Firewalls</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-persist-CISAED25-03" rel="noopener noreferrer">Cisco advisory cisco-sa-asaftd-persist-CISAED25-03</a></li>
+<li><a href="https://www.cisa.gov/news-events/directives/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices" rel="noopener noreferrer">CISA ED 25-03: Identify and Mitigate Potential Compromise of Cisco Devices</a></li>
+</ul>
+<p><strong><a href="cybersecurity-cisco.html#remote-access-vpn">Remote access VPN</a></strong></p>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/security/secure-firewall-threat-defense/221806-password-spray-attacks-impacting-custome.html" rel="noopener noreferrer">Mitigate Password Spray Attacks on Remote VPN Secure Firewall</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/security/secure-client/221880-implement-hardening-measures-for-secure.html" rel="noopener noreferrer">Implement Hardening Measures for Secure Client AnyConnect VPN</a></li>
+</ul>
+<p><strong><a href="cybersecurity-cisco.html#email-gateway">Email gateway</a></strong></p>
+<ul>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-inj-2bLVGmhX" rel="noopener noreferrer">Cisco advisory cisco-sa-esa-inj-2bLVGmhX</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-afw-zqYJkjxp" rel="noopener noreferrer">Cisco advisory cisco-sa-esa-afw-zqYJkjxp</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW" rel="noopener noreferrer">Cisco advisory cisco-sa-esa-code-inj-8zUTerfW</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hardening-esa-dfCrfXkm.html" rel="noopener noreferrer">Secure Email Gateway and Secure Email and Web Manager Security Hardening Release (cisco-sa-hardening-esa-dfCrfXkm)</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sma-attack-N9bf4" rel="noopener noreferrer">Cisco advisory cisco-sa-sma-attack-N9bf4</a></li>
+<li><a href="https://cisco.com/c/en/us/support/docs/security/cloud-email-security/210890-Configuration-Best-Practices-for-CES-ESA.html" rel="noopener noreferrer">Configuration Best Practices for CES/ESA (TechNote 210890)</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+</ul>
+<p><strong><a href="cybersecurity-cisco.html#web-appliance">Web appliance</a></strong></p>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/security/secure-web-appliance/220375-use-secure-web-appliance-best-practices.html" rel="noopener noreferrer">Cisco Secure Web Appliance Best Practices</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0.html" rel="noopener noreferrer">User Guide for AsyncOS 16.0 for Cisco Secure Web Appliance</a></li>
+</ul>
+<h2 id="src-cybersecurity-microsoft-identity">Microsoft identity</h2>
+<p><strong><a href="cybersecurity-microsoft-identity.html#active-directory">On-premises Active Directory Domain Services</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD: Detecting and mitigating Active Directory compromises</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model" rel="noopener noreferrer">Microsoft: Enterprise access model</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group" rel="noopener noreferrer">Protected Users security group</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" rel="noopener noreferrer">Windows LAPS overview</a></li>
+<li><a href="https://www.microsoft.com/en-us/windows-server/blog/2025/12/03/beyond-rc4-for-windows-authentication" rel="noopener noreferrer">Beyond RC4 for Windows authentication</a></li>
+<li><a href="https://support.microsoft.com/en-us/kb/5073381" rel="noopener noreferrer">KB5073381: Kerberos KDC usage of RC4 (CVE-2026-20833)</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/advancing-windows-security-disabling-ntlm-by-default/4489526" rel="noopener noreferrer">Advancing Windows security: disabling NTLM by default</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing" rel="noopener noreferrer">LDAP signing overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding" rel="noopener noreferrer">LDAP channel binding</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3" rel="noopener noreferrer">Detect, enable, and disable SMBv1, SMBv2, and SMBv3</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password" rel="noopener noreferrer">AD Forest Recovery: reset the krbtgt password</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10" rel="noopener noreferrer">Microsoft Security Compliance Toolkit</a></li>
+</ul>
+<p><strong><a href="cybersecurity-microsoft-identity.html#ad-cs">Active Directory Certificate Services</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates" rel="noopener noreferrer">Certificate security posture assessments (Defender for Identity)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn786436(v=ws.11)" rel="noopener noreferrer">Securing PKI: Planning a CA Hierarchy</a></li>
+<li><a href="https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16" rel="noopener noreferrer">KB5014754: Certificate-based authentication changes on Windows domain controllers</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/prerequisites" rel="noopener noreferrer">Microsoft Defender for Identity sensor prerequisites</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/securing-ad-cs-microsoft-defender-for-identitys-sensor-unveiled/3980265" rel="noopener noreferrer">Securing AD CS: Microsoft Defender for Identity’s sensor unveiled</a></li>
+</ul>
+<p><strong><a href="cybersecurity-microsoft-identity.html#ad-fs">Active Directory Federation Services</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs" rel="noopener noreferrer">Best practices for securing AD FS and Web Application Proxy</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/migrate-from-federation-to-cloud-authentication" rel="noopener noreferrer">Migrate from federation to cloud authentication</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/architecture/migration-best-practices" rel="noopener noreferrer">Best practices to migrate applications and authentication to Microsoft Entra ID</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-monitor-federation-changes" rel="noopener noreferrer">Monitor changes to federation configuration</a></li>
+</ul>
+<p><strong><a href="cybersecurity-microsoft-identity.html#entra-connect">Microsoft Entra Connect and Cloud Sync</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate" rel="noopener noreferrer">Hardening updates for Microsoft Entra Connect Sync</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history" rel="noopener noreferrer">Microsoft Entra Connect: Version release history</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites" rel="noopener noreferrer">Microsoft Entra Connect: Prerequisites and hardware</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-syncservice-features" rel="noopener noreferrer">Microsoft Entra Connect Sync service features</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync" rel="noopener noreferrer">What is Microsoft Entra Cloud Sync?</a></li>
+</ul>
+<p><strong><a href="cybersecurity-microsoft-identity.html#entra-id">Microsoft Entra ID</a></strong></p>
+<ul>
+<li><a href="https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html" rel="noopener noreferrer">CISA SCuBA Microsoft Entra ID baseline</a></li>
+<li><a href="https://blueprint.asd.gov.au/design/platform/identity/conditional-access/" rel="noopener noreferrer">ASD’s Blueprint for Secure Cloud: Conditional Access</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication" rel="noopener noreferrer">Block legacy authentication with Conditional Access</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths" rel="noopener noreferrer">Conditional Access authentication strengths</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access" rel="noopener noreferrer">Manage emergency access admin accounts</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/managed-policies" rel="noopener noreferrer">Microsoft-managed Conditional Access policies</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults" rel="noopener noreferrer">Security defaults</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication" rel="noopener noreferrer">Plan for mandatory Microsoft Entra MFA</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent" rel="noopener noreferrer">Configure how users consent to applications</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure" rel="noopener noreferrer">Configure external collaboration</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/fundamentals/licensing" rel="noopener noreferrer">Microsoft Entra licensing</a></li>
+</ul>
+<h2 id="src-cybersecurity-microsoft-secops">Microsoft security operations</h2>
+<p><strong><a href="cybersecurity-microsoft-secops.html#defender-xdr">Microsoft Defender XDR portal and RBAC</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/manage-rbac" rel="noopener noreferrer">Microsoft Defender unified role-based access control (RBAC)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/m365d-configure-auto-investigation-response" rel="noopener noreferrer">Configure automated investigation and response capabilities in Microsoft Defender XDR</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption" rel="noopener noreferrer">Configure automatic attack disruption in Microsoft Defender XDR</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score" rel="noopener noreferrer">Microsoft Secure Score</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts" rel="noopener noreferrer">Investigate alerts in Microsoft Defender XDR</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/prerequisites" rel="noopener noreferrer">Microsoft Defender XDR prerequisites</a></li>
+</ul>
+<p><strong><a href="cybersecurity-microsoft-secops.html#defender-endpoint">Microsoft Defender for Endpoint</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-overview" rel="noopener noreferrer">Tamper protection overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference" rel="noopener noreferrer">ASR rules reference</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/edr-in-block-mode" rel="noopener noreferrer">Endpoint detection and response in block mode</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/network-protection" rel="noopener noreferrer">Use network protection to help prevent connections to malicious or suspicious sites</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/device-discovery" rel="noopener noreferrer">Microsoft Defender for Endpoint device discovery overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/advanced-features" rel="noopener noreferrer">Configure Advanced Features in Microsoft Defender for Endpoint</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/onboard-server" rel="noopener noreferrer">Onboard servers to Microsoft Defender</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/secure-controlled-configuration" rel="noopener noreferrer">Configuration protection in Microsoft Defender for Endpoint</a></li>
+<li><a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD Essential Eight maturity model</a></li>
+</ul>
+<p><strong><a href="cybersecurity-microsoft-secops.html#defender-office">Microsoft Defender for Office 365 and Exchange Online Protection</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/preset-security-policies" rel="noopener noreferrer">Preset security policies</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/mdo-about" rel="noopener noreferrer">Why do I need Microsoft Defender for Office 365?</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-for-spo-odfb-teams-configure" rel="noopener noreferrer">Turn on Safe Attachments for SharePoint, OneDrive, and Microsoft Teams</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" rel="noopener noreferrer">Set up DMARC to validate email in Microsoft 365</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener noreferrer">Configure user reported message settings</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/priority-accounts-turn-on-priority-account-protection" rel="noopener noreferrer">Configure and review priority account protection</a></li>
+<li><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/securitysuite.md" rel="noopener noreferrer">CISA M365 Secure Configuration Security Suite Baseline</a></li>
+<li><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/exo.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Exchange Online</a></li>
+</ul>
+<p><strong><a href="cybersecurity-microsoft-secops.html#defender-identity">Microsoft Defender for Identity</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/deploy-sensor-v3" rel="noopener noreferrer">Deploy the Microsoft Defender for Identity sensor v3.x</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/prerequisites-sensor-version-2" rel="noopener noreferrer">Microsoft Defender for Identity sensor v2.x prerequisites</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/manage-action-accounts" rel="noopener noreferrer">Manage action accounts in Microsoft Defender for Identity</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/health-alerts" rel="noopener noreferrer">Identity security health issues in Microsoft Defender</a></li>
+<li><a href="https://www.cyber.gov.au/publication/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD Detecting and mitigating Active Directory compromises</a></li>
+</ul>
+<p><strong><a href="cybersecurity-microsoft-secops.html#sentinel">Microsoft Sentinel</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal" rel="noopener noreferrer">Microsoft Sentinel in the Microsoft Defender portal</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender" rel="noopener noreferrer">Transition your Microsoft Sentinel environment to the Defender portal</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/roles" rel="noopener noreferrer">Roles and permissions in the Microsoft Sentinel platform</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/manage-table-tiers-retention" rel="noopener noreferrer">Manage tables, tiers, and retention in Sentinel</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/health-audit" rel="noopener noreferrer">Auditing and health monitoring in Microsoft Sentinel</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/billing" rel="noopener noreferrer">Plan costs and understand pricing and billing</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/windows-security-event-id-reference" rel="noopener noreferrer">Windows security event sets that can be sent to Microsoft Sentinel</a></li>
+<li><a href="https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection" rel="noopener noreferrer">ASD Best practices for event logging and threat detection</a></li>
+</ul>
+<p><strong><a href="cybersecurity-microsoft-secops.html#purview">Microsoft Purview</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/purview/audit-solutions-overview" rel="noopener noreferrer">Learn about auditing solutions in Microsoft Purview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/audit-log-enable-disable" rel="noopener noreferrer">Turn auditing on or off</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/audit-mailboxes" rel="noopener noreferrer">Manage mailbox auditing</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files" rel="noopener noreferrer">Enable sensitivity labels for files in SharePoint and OneDrive</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/dlp-simulation-mode-learn" rel="noopener noreferrer">Learn about data loss prevention simulation mode</a></li>
+<li><a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description" rel="noopener noreferrer">Microsoft Purview service description</a></li>
+</ul>
+<h2 id="src-cybersecurity-paloalto">Palo Alto Networks network security</h2>
+<p><strong><a href="cybersecurity-paloalto.html#ngfw">Next-generation firewalls (PAN-OS on PA-Series and VM-Series)</a></strong></p>
+<ul>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/administration" rel="noopener noreferrer">PAN-OS Administrator’s Guide</a></li>
+<li><a href="https://docs.paloaltonetworks.com/best-practices/10-1/administrative-access-best-practices" rel="noopener noreferrer">Administrative Access Best Practices</a></li>
+<li><a href="https://docs.paloaltonetworks.com/best-practices/internet-gateway-best-practices" rel="noopener noreferrer">Internet Gateway Best Practice Security Policy</a></li>
+<li><a href="https://docs.paloaltonetworks.com/best-practices/dos-and-zone-protection-best-practices" rel="noopener noreferrer">DoS and Zone Protection Best Practices</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/administration/certificate-management/master-key-encryption/configure-master-key/configure-the-master-key-panorama-and-pan-os" rel="noopener noreferrer">Configure the Master Key</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/administration/firewall-administration/manage-firewall-administrators/administrative-authentication" rel="noopener noreferrer">Administrative Authentication</a></li>
+<li><a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary" rel="noopener noreferrer">End-of-Life Summary</a></li>
+<li><a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates" rel="noopener noreferrer">Hardware End-of-Life Dates</a></li>
+<li><a href="https://live.paloaltonetworks.com/t5/Customer-Resources/Support-PAN-OS-Software-Release-Guidance/ta-p/258304" rel="noopener noreferrer">Support PAN-OS Software Release Guidance</a></li>
+<li><a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+</ul>
+<p><strong><a href="cybersecurity-paloalto.html#panorama">Panorama and Strata Cloud Manager</a></strong></p>
+<ul>
+<li><a href="https://docs.paloaltonetworks.com/panorama/administration" rel="noopener noreferrer">Panorama Administrator’s Guide</a></li>
+<li><a href="https://docs.paloaltonetworks.com/best-practices/10-1/best-practices-for-managing-firewalls-with-panorama" rel="noopener noreferrer">Best Practices for Managing Firewalls with Panorama</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started" rel="noopener noreferrer">Strata Cloud Manager Getting Started</a></li>
+<li><a href="https://docs.paloaltonetworks.com/common-services/identity-and-access-access-management" rel="noopener noreferrer">Common Services: Identity &amp; Access</a></li>
+</ul>
+<p><strong><a href="cybersecurity-paloalto.html#globalprotect">GlobalProtect</a></strong></p>
+<ul>
+<li><a href="https://docs.paloaltonetworks.com/globalprotect/administration" rel="noopener noreferrer">GlobalProtect Administrator’s Guide</a></li>
+<li><a href="https://security.paloaltonetworks.com/CVE-2026-0257" rel="noopener noreferrer">Palo Alto advisory CVE-2026-0257: GlobalProtect Authentication Bypass</a></li>
+<li><a href="https://security.paloaltonetworks.com/CVE-2026-0342" rel="noopener noreferrer">Palo Alto advisory CVE-2026-0342: Improper Signature Validation</a></li>
+</ul>
+<h2 id="src-cybersecurity-paloalto-cortex">Palo Alto Networks Cortex</h2>
+<p><strong><a href="cybersecurity-paloalto-cortex.html#cortex-xdr">Cortex XDR and Cortex XSIAM</a></strong></p>
+<ul>
+<li><a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary" rel="noopener noreferrer">End-of-Life Summary</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/endpoint-protection/guidelines-for-keeping-cortex-xdr-agents-and-content-updated" rel="noopener noreferrer">Guidelines for keeping Cortex XDR agents and content updated</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/protect-your-endpoints/endpoint-security/install-and-manage-endpoints/harden-endpoint-security/set-a-cortex-xdr-agent-critical-environment-version" rel="noopener noreferrer">Set a Cortex XDR agent Critical Environment version</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/configure-global-agent-settings" rel="noopener noreferrer">Configure global agent settings</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles" rel="noopener noreferrer">Set up agent settings profiles</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-malware-prevention-profiles" rel="noopener noreferrer">Set up malware prevention profiles</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-exploit-prevention-profiles" rel="noopener noreferrer">Set up exploit prevention profiles</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-restrictions-prevention-profiles" rel="noopener noreferrer">Set up restrictions prevention profiles</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/deployment-steps/set-up-authentication/authenticate-users-using-sso" rel="noopener noreferrer">Authenticate users using SSO</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/set-up-your-environment/configure-security-settings" rel="noopener noreferrer">Configure security settings</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/manage-user-roles-and-access-management/manage-user-scope" rel="noopener noreferrer">Manage user scope</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/manage-api-keys" rel="noopener noreferrer">Manage API keys</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/reference-and-developer-docs/role-based-access-control/investigation-and-response-permissions/response-permissions/live-terminal-permissions" rel="noopener noreferrer">Live Terminal permissions</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/reference-and-developer-docs/role-based-access-control/investigation-and-response-permissions/response-permissions/agent-scripts-library-permissions" rel="noopener noreferrer">Agent Scripts Library permissions</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/manage-user-roles-and-access-management/manage-access-to-objects/manage-access-to-playbooks-and-scripts" rel="noopener noreferrer">Manage access to playbooks and scripts</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/set-up-your-environment/data-and-log-forwarding/forward-logs-and-data-from-cortex-xdr-to-external-services/monitor-administrative-activity" rel="noopener noreferrer">Monitor administrative activity</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/manage-endpoint-protection/monitor-agent-operational-status" rel="noopener noreferrer">Monitor agent operational status</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/deployment-steps/configure-xdr-analytics" rel="noopener noreferrer">Configure XDR Analytics</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/configure-cortex-xdr/cortex-xdr-data-sources/palo-alto-networks-integrations/next-generation-firewall/ingest-data-from-next-generation-firewall" rel="noopener noreferrer">Ingest data from Next-Generation Firewall</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/insights-and-tips-cortex-xdr/data-and-platform-administration/data-ingestion-health" rel="noopener noreferrer">Data ingestion health</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses/data-retention" rel="noopener noreferrer">Data retention (Cortex XSIAM)</a></li>
+<li><a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD Essential Eight maturity model</a></li>
+</ul>
+<p><strong><a href="cybersecurity-paloalto-cortex.html#cortex-cloud">Cortex Cloud (formerly Prisma Cloud)</a></strong></p>
+<ul>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/get-started/what-is-cortex-cloud" rel="noopener noreferrer">What is Cortex Cloud?</a></li>
+<li><a href="https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security" rel="noopener noreferrer">Palo Alto Networks introduces Cortex Cloud</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/upgrade-from-prisma-cloud-to-cortex-cloud" rel="noopener noreferrer">Upgrade from Prisma Cloud to Cortex Cloud</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/get-started/understand-license-plans" rel="noopener noreferrer">Understand license plans</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/insights-and-tips-cortex-cloud/data-and-platform-administration/access-control-and-authentication" rel="noopener noreferrer">Access control and authentication</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/manage-api-keys" rel="noopener noreferrer">Manage API keys</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/cloud-service-provider-csp-onboarding/amazon-web-services-cloud-onboarding/onboard-amazon-web-services" rel="noopener noreferrer">Onboard Amazon Web Services</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/cloud-service-provider-csp-onboarding/amazon-web-services-cloud-onboarding/aws-security-model-and-authentication" rel="noopener noreferrer">AWS security model and authentication</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/cloud-service-provider-csp-onboarding/amazon-web-services-cloud-onboarding/amazon-web-services-aws-provider-permissions" rel="noopener noreferrer">Amazon Web Services (AWS) provider permissions</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/compliance/monitor-and-track-compliance-adherence/choose-compliance-standards-from-the-compliance-catalog/standards-catalog" rel="noopener noreferrer">Standards catalog</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/compliance/monitor-and-track-compliance-adherence/use-an-assessment-profile-to-run-compliance-checks-on-your-assets" rel="noopener noreferrer">Use an assessment profile to run compliance checks on your assets</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/endpoint-security/install-and-manage-endpoints" rel="noopener noreferrer">Install and manage endpoints</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/deployment-steps-and-checklist/onboard-the-kubernetes-connector" rel="noopener noreferrer">Onboard the Kubernetes Connector</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/investigate-issues/issue-syncing" rel="noopener noreferrer">Issue syncing</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/automation/create-an-automation-rule" rel="noopener noreferrer">Create an automation rule</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/post-deployment-steps/set-up-your-environment/data-and-log-forwarding/forward-logs-and-data-from-cortex-cloud-to-external-services/configure-notification-forwarding" rel="noopener noreferrer">Configure notification forwarding</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/insights-and-tips-cortex-cloud/data-and-platform-administration/audit-logs" rel="noopener noreferrer">Audit logs</a></li>
+</ul>
+<h2 id="src-collaboration-cisco">Cisco collaboration</h2>
+<p><strong><a href="collaboration-cisco.html#unified-cm">Unified Communications Manager</a></strong></p>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a></li>
+<li><a href="https://www.cisco.com/c/dam/en/us/td/docs/solutions/PA/overview/15x/clbpa15x.pdf" rel="noopener noreferrer">Preferred Architecture for Cisco Collaboration 15 On-Premises Deployments, Design Overview</a></li>
+</ul>
+<p><strong><a href="collaboration-cisco.html#webex-calling">Webex Calling</a></strong></p>
+<ul>
+<li><a href="https://help.webex.com/en-us/article/q94e8c" rel="noopener noreferrer">Configure call permissions in Control Hub</a></li>
+<li><a href="https://help.webex.com/en-us/article/nt2lz3d" rel="noopener noreferrer">Outgoing call permissions for Webex Calling locations</a></li>
+<li><a href="https://help.webex.com/en-us/article/7uuvuz" rel="noopener noreferrer">Set up your organization in Control Hub</a></li>
+</ul>
+<p><strong><a href="collaboration-cisco.html#dedicated-instance">Webex Calling Dedicated Instance</a></strong></p>
+<ul>
+<li><a href="https://help.webex.com/en-us/article/ntqlhe1/Partner-operations-guide" rel="noopener noreferrer">Dedicated Instance Partner operations guide</a></li>
+</ul>
+<p><strong><a href="collaboration-cisco.html#contact-center">Webex Contact Center</a></strong></p>
+<ul>
+<li><a href="https://help.webex.com/en-us/article/3srgv1" rel="noopener noreferrer">Set up security for Webex Contact Center</a></li>
+<li><a href="https://help.webex.com/en-us/article/n5595zd" rel="noopener noreferrer">Webex Contact Center Set up and Administrator’s Guide</a></li>
+</ul>
+<p><strong><a href="collaboration-cisco.html#video-devices">Cisco video devices (RoomOS)</a></strong></p>
+<ul>
+<li><a href="https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-2602/api-reference-guide-roomos-2602.pdf" rel="noopener noreferrer">Cisco Board, Desk, and Room Series API Reference Guide (RoomOS 26.2)</a></li>
+<li><a href="https://help.webex.com/en-us/article/n959q76" rel="noopener noreferrer">Add certificates on Board, Desk, and Room Series devices</a></li>
+</ul>
+<p><strong><a href="collaboration-cisco.html#calling-edge">Calling edge: Expressway, CUBE and Local Gateway</a></strong></p>
+<ul>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/unified-communications/unified-border-element/220380-cisco-guide-to-harden-cisco-unified-bord.html" rel="noopener noreferrer">Cisco Guide to Harden Cisco Unified Border Element (CUBE) Enterprise Devices</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155.html" rel="noopener noreferrer">Cisco Expressway Administrator Guide (X15.5)</a></li>
+<li><a href="https://help.webex.com/en-us/article/jr1i3r" rel="noopener noreferrer">Configure Local Gateway on IOS XE for Webex Calling</a></li>
+</ul>
+<h2 id="src-collaboration-microsoft">Microsoft 365 collaboration</h2>
+<p><strong><a href="collaboration-microsoft.html#exchange-server">Exchange Server (on-premises)</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/sites/default/files/2025-10/Microsoft_Exchange_Server_Security_Best_Practices.pdf" rel="noopener noreferrer">Microsoft Exchange Server Security Best Practices (NSA, CISA, ASD’s ACSC, Cyber Centre)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates" rel="noopener noreferrer">Exchange Server build numbers and release dates</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/exchange/reminder-exchange-2016-and-2019-esu-program-ends-in-october-2026/4539033" rel="noopener noreferrer">Reminder: Exchange 2016 and 2019 ESU Program Ends in October 2026</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-emergency-mitigation-service" rel="noopener noreferrer">Exchange Emergency Mitigation Service (Exchange EM Service)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-extended-protection" rel="noopener noreferrer">Exchange Server support for Windows Extended Protection</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/antispam-and-antimalware/amsi-integration-with-exchange" rel="noopener noreferrer">AMSI integration with Exchange Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/clients/client-access-rules/client-access-rules" rel="noopener noreferrer">Client Access Rules in Exchange 2019</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/hybrid-deployment/deploy-dedicated-hybrid-app" rel="noopener noreferrer">Deploy dedicated Exchange hybrid app</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/exchange/exchange-server-security-changes-for-hybrid-deployments/4396833" rel="noopener noreferrer">Exchange Server Security Changes for Hybrid Deployments</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/manage-hybrid-exchange-recipients-with-management-tools" rel="noopener noreferrer">Manage recipients in Exchange Hybrid environments using Management tools</a></li>
+<li><a href="https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/" rel="noopener noreferrer">HealthChecker</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/exchange/control-remote-powershell-access-to-exchange-servers" rel="noopener noreferrer">Control remote PowerShell access to Exchange servers</a></li>
+</ul>
+<p><strong><a href="collaboration-microsoft.html#exchange-online">Exchange Online</a></strong></p>
+<ul>
+<li><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/exo.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Exchange Online</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission" rel="noopener noreferrer">Enable or disable SMTP AUTH in Exchange Online</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/Exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835" rel="noopener noreferrer">Updated Exchange Online SMTP AUTH Basic Authentication Deprecation Timeline</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361" rel="noopener noreferrer">Exchange Online EWS, Your Time is Almost Up</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" rel="noopener noreferrer">Deprecation of Basic authentication in Exchange Online</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding" rel="noopener noreferrer">Control external email forwarding and fix 5.7.520 errors</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" rel="noopener noreferrer">Set up DMARC to validate email in Microsoft 365</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/email-hardening/how-to-combat-fake-emails" rel="noopener noreferrer">How to combat fake emails (ASD)</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/exchange/reject-direct-send-now-generally-available-in-exchange-online/4573787" rel="noopener noreferrer">Reject Direct Send now Generally Available in Exchange Online</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/audit-mailboxes" rel="noopener noreferrer">Manage mailbox auditing</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/audit-solutions-overview" rel="noopener noreferrer">Learn about auditing solutions in Microsoft Purview</a></li>
+</ul>
+<p><strong><a href="collaboration-microsoft.html#sharepoint-server">SharePoint Server (on-premises)</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026" rel="noopener noreferrer">Ending Support in 2026</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-subscription-edition" rel="noopener noreferrer">SharePoint Server Subscription Edition - Microsoft Lifecycle</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/product-servicing-policy/updated-product-servicing-policy-for-sharepoint-server-se" rel="noopener noreferrer">Updated Product Servicing Policy for SharePoint Server Subscription Edition</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/configure-amsi-integration" rel="noopener noreferrer">Configure AMSI integration with SharePoint Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/improved-asp-net-view-state-security-key-management" rel="noopener noreferrer">Improved ASP.NET view state security and key management</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770" rel="noopener noreferrer">Customer guidance for SharePoint vulnerability CVE-2025-53770 (MSRC)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/plan-for-least-privileged-administration" rel="noopener noreferrer">Plan for least-privileged administration in SharePoint Server</a></li>
+</ul>
+<p><strong><a href="collaboration-microsoft.html#sharepoint-online">SharePoint Online and OneDrive</a></strong></p>
+<ul>
+<li><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/sharepoint.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for SharePoint Online and OneDrive</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off" rel="noopener noreferrer">Manage sharing settings for SharePoint and OneDrive in Microsoft 365</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices" rel="noopener noreferrer">Control access from unmanaged devices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/allow-syncing-only-on-specific-domains" rel="noopener noreferrer">Allow syncing only on computers joined to specific domains</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites" rel="noopener noreferrer">Use sensitivity labels to protect collaborative workspaces (groups and sites)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/advanced-management" rel="noopener noreferrer">SharePoint Advanced Management overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites" rel="noopener noreferrer">Prerequisites for SharePoint Advanced Management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing" rel="noopener noreferrer">Secure &amp; Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance</a></li>
+<li><a href="https://devblogs.microsoft.com/microsoft365dev/migrating-from-idcrl-authentication-to-modern-authentication-in-sharepoint/" rel="noopener noreferrer">Migrating from IDCRL authentication to modern authentication in SharePoint</a></li>
+</ul>
+<p><strong><a href="collaboration-microsoft.html#teams">Microsoft Teams</a></strong></p>
+<ul>
+<li><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/teams.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Teams</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener noreferrer">Manage external meetings and chat with people and organizations using Microsoft identities</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/guest-access" rel="noopener noreferrer">Guest access in Microsoft Teams</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/who-can-bypass-meeting-lobby" rel="noopener noreferrer">Manage lobby options in Microsoft Teams</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/manage-apps" rel="noopener noreferrer">Manage your apps in the Microsoft Teams admin center</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/outbound-calling-restriction-policies" rel="noopener noreferrer">Outbound call restrictions - Audio Conferencing &amp; PSTN calls</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/security" rel="noopener noreferrer">Microsoft Teams Rooms on Windows and Teams Android device security</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/pstn-usage-report" rel="noopener noreferrer">Microsoft Teams PSTN usage report</a></li>
+</ul>
+<h2 id="src-end-user-computing-microsoft">Microsoft endpoints</h2>
+<p><strong><a href="end-user-computing-microsoft.html#windows-11">Windows 11</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/system-hardening/hardening-microsoft-windows-11-workstations" rel="noopener noreferrer">Hardening Microsoft Windows 11 workstations (ASD, September 2025)</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/system-hardening/hardening-microsoft-365-office-2021-office-2019-and-office-2016" rel="noopener noreferrer">Hardening Microsoft 365, Office 2021, Office 2019 and Office 2016 (ASD)</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/system-hardening/restricting-microsoft-office-macros" rel="noopener noreferrer">Restricting Microsoft Office macros (ASD)</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model (ASD)</a></li>
+<li><a href="https://blueprint.asd.gov.au/design/endpoints/windows/security/windows-hardening/" rel="noopener noreferrer">Windows hardening (ASD’s Blueprint for Secure Cloud)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information" rel="noopener noreferrer">Windows 11 release information</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines" rel="noopener noreferrer">Security baselines guide</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol" rel="noopener noreferrer">App Control for Business</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview" rel="noopener noreferrer">Windows LAPS overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/" rel="noopener noreferrer">Credential Guard</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked" rel="noopener noreferrer">Macros from the internet are blocked by default in Office</a></li>
+<li><a href="https://support.microsoft.com/help/5062710" rel="noopener noreferrer">Windows Secure Boot certificate expiration and CA updates</a></li>
+</ul>
+<p><strong><a href="end-user-computing-microsoft.html#intune">Microsoft Intune</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/overview" rel="noopener noreferrer">Role-based access control with Microsoft Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval" rel="noopener noreferrer">Use Multi Admin Approval in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-security/compliance/overview" rel="noopener noreferrer">Device compliance policies in Microsoft Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-windows-settings" rel="noopener noreferrer">Windows compliance settings in Microsoft Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview" rel="noopener noreferrer">Learn about Intune security baselines for Windows devices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-enrollment/restrictions" rel="noopener noreferrer">Overview of enrollment restrictions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/autopilot/profiles" rel="noopener noreferrer">Configure Windows Autopilot profiles</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/overview/windows-autopatch-overview" rel="noopener noreferrer">What is Windows Autopatch?</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates" rel="noopener noreferrer">Hotpatch updates</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/epm/overview" rel="noopener noreferrer">Endpoint Privilege Management overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/governance/configure-cleanup-rules" rel="noopener noreferrer">Automatically hide devices with cleanup rules</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-365/enterprise/security" rel="noopener noreferrer">Overview of security concepts in Windows 365</a></li>
+<li><a href="https://blueprint.asd.gov.au/design/platform/client/device-updates/" rel="noopener noreferrer">Device updates (ASD’s Blueprint for Secure Cloud)</a></li>
+<li><a href="https://blueprint.asd.gov.au/design/platform/client/device-enrolment/" rel="noopener noreferrer">Device enrolment (ASD’s Blueprint for Secure Cloud)</a></li>
+</ul>
+<p><strong><a href="end-user-computing-microsoft.html#virtual-desktops">Azure Virtual Desktop and Windows 365</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/security-recommendations" rel="noopener noreferrer">Security recommendations for Azure Virtual Desktop</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/licensing" rel="noopener noreferrer">Licensing Azure Virtual Desktop</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-mfa" rel="noopener noreferrer">Enforce Microsoft Entra multifactor authentication for Azure Virtual Desktop using Conditional Access</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-365/enterprise/set-conditional-access-policies" rel="noopener noreferrer">Set Conditional Access policies for Windows 365</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/screen-capture-protection" rel="noopener noreferrer">Screen capture protection in Azure Virtual Desktop</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/watermarking" rel="noopener noreferrer">Watermarking in Azure Virtual Desktop</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/clipboard-transfer-direction-data-types" rel="noopener noreferrer">Configure the clipboard transfer direction in Azure Virtual Desktop</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-365/enterprise/manage-rdp-device-redirections" rel="noopener noreferrer">Manage device redirections for Cloud PCs</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update" rel="noopener noreferrer">Session host update</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites" rel="noopener noreferrer">Prerequisites for Azure Virtual Desktop</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-multi-session-device" rel="noopener noreferrer">Onboard Windows devices in Azure Virtual Desktop to Defender for Endpoint</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/" rel="noopener noreferrer">Administrator protection</a></li>
+</ul>
+<h2 id="src-add-ons-microsoft">Microsoft licensing and add-ons</h2>
+<p><strong><a href="add-ons-microsoft.html#secure-the-tools">Secure the security tools</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access" rel="noopener noreferrer">Manage emergency access admin accounts</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/roles" rel="noopener noreferrer">Roles and permissions in the Microsoft Sentinel platform</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites" rel="noopener noreferrer">Microsoft Entra Connect: Prerequisites and hardware</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/fundamentals/licensing" rel="noopener noreferrer">Microsoft Entra licensing</a></li>
+</ul>
+<h2 id="src-add-ons-paloalto">Palo Alto Networks subscriptions</h2>
+<p><strong><a href="add-ons-paloalto.html#secure-the-tools">Secure the security tools</a></strong></p>
+<ul>
+<li><a href="https://docs.paloaltonetworks.com/best-practices/10-1/administrative-access-best-practices/administrative-access-best-practices/deploy-administrative-access-best-practices" rel="noopener noreferrer">Deploy Administrative Access Best Practices</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/insights-and-tips-cortex-xdr/data-and-platform-administration/access-control-and-authentication" rel="noopener noreferrer">Cortex XDR access control and authentication</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/set-up-your-environment/configure-security-settings" rel="noopener noreferrer">Cortex XDR: Configure security settings</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/deployment-steps/manage-api-keys" rel="noopener noreferrer">Cortex XDR: Manage API keys</a></li>
+<li><a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/common-services/identity-and-access-access-management/manage-identity-and-access/add-service-accounts.html" rel="noopener noreferrer">Common Services: Add a Service Account</a></li>
+<li><a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/common-services/identity-and-access-access-management/manage-third-party-identity-provider-integrations/add-identity-federations.html" rel="noopener noreferrer">Common Services: Add an Identity Federation</a></li>
+<li><a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates" rel="noopener noreferrer">Hardware End-of-Life Dates</a></li>
+<li><a href="https://security.paloaltonetworks.com/PAN-SA-2025-0001" rel="noopener noreferrer">PAN-SA-2025-0001</a></li>
+</ul>
+
+    <nav class="pager" aria-label="Previous and next">
+      <a class="prev" href="add-ons-paloalto.html"><small>Previous</small>Palo Alto subscriptions</a><a class="next" href="glossary.html"><small>Next</small>Glossary</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

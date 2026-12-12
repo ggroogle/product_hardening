@@ -1,0 +1,11 @@
+# Not published in this repo
+*.pptx
+brand/
+*.zip
+
+# Python / editor noise
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
