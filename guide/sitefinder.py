@@ -131,10 +131,10 @@ def finder_html(entries):
             disabled = "" if n else " disabled"
             tiles.append(f'<button type="button" class="tile tile--{row_key}" data-practice="{key}" aria-pressed="false"{disabled}>'
                          f'<span class="tile__name">{esc(label)}</span><span class="tile__meta" data-meta="{key}">{state}</span></button>')
-        rows.append(f'<div class="practice-row"><p class="practice-row__label">{esc(row_label)}</p>'
+        rows.append(f'<div class="practice-row" aria-label="{esc(row_label)}">'
                     f'<div class="practice-row__tiles practice-row__tiles--{row_key}">{"".join(tiles)}</div></div>')
 
-    chips = ['<button type="button" class="chip" data-vendor="" aria-pressed="true">All vendors</button>']
+    chips = ['<button type="button" class="chip" data-vendor="" aria-pressed="false">All vendors</button>']
     for key, label in VENDORS:
         chips.append(f'<button type="button" class="chip" data-vendor="{key}" aria-pressed="false">{esc(label)}'
                      f' <span class="chip__count" data-vcount="{key}">{count(vendor=key)}</span></button>')
@@ -178,7 +178,8 @@ def finder_html(entries):
     </form>
   </div>
   <p class="finder__status" id="finder-status" aria-live="polite"></p>
-  <div class="finder__results" id="finder-results">{"".join(static)}</div>
+  <div class="finder__results" id="finder-results"></div>
+  <noscript><div class="finder__results">{"".join(static)}</div></noscript>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/finder.js"></script>

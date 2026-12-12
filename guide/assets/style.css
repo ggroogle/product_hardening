@@ -167,8 +167,7 @@ td:first-child { font-weight: 600; min-width: 9rem; width: 32%; }
 .finder__title { color: #fff; margin: 0 0 .25rem; font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
 .finder__lede { color: #c9d1ea; margin: 0 0 1.5rem; max-width: 52rem; }
 .practices { display: grid; gap: 1rem; }
-.practice-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 1rem; }
-.practice-row__label { margin: 0; font-weight: 800; font-size: 1.15rem; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; }
+.practice-row { display: block; }
 .practice-row__tiles { display: grid; gap: .9rem; }
 .practice-row__tiles--innovation { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .practice-row__tiles--foundation { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -241,7 +240,6 @@ mark { background: var(--mark); color: inherit; padding: 0 .05em; border-radius:
 @media (max-width: 900px) {
   .finder__hero { padding: 1.25rem 1rem; border-radius: 12px; }
   .practice-row { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-  .practice-row__label { font-size: .95rem; }
   .practice-row__tiles--innovation, .practice-row__tiles--foundation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile { min-height: 76px; }
   .practice-row__tiles .tile:last-child:nth-child(odd) { grid-column: span 2; }

@@ -13,7 +13,8 @@
   var input = document.getElementById("q");
   var results = document.getElementById("finder-results");
   var status = document.getElementById("finder-status");
-  var state = { practice: "", vendor: "", q: "" };
+  // all: the visitor chose "All vendors" (or "Show all"); until they search or click something, nothing is listed
+  var state = { practice: "", vendor: "", q: "", all: false };
   var CONTROL_LIMIT = 40, MAX_QUERY = 200, MAX_TERMS = 12;
 
   // Pre-compute lower-case search text
@@ -93,6 +94,11 @@
   }
 
   function renderBrowse() {
+    if (!state.practice && !state.vendor && !state.all) {
+      status.textContent = "";
+      results.innerHTML = "";
+      return;
+    }
     var guides = INDEX.filter(function (e) { return e.t === "guide" && matchesFilters(e); });
     var html = "";
     Object.keys(PRACTICES).forEach(function (p) {
@@ -182,7 +188,7 @@
     });
     root.querySelectorAll(".chip").forEach(function (c) {
       var v = c.dataset.vendor;
-      c.setAttribute("aria-pressed", String(state.vendor === v));
+      c.setAttribute("aria-pressed", String(v ? state.vendor === v : state.all && !state.vendor));
       var span = c.querySelector(".chip__count");
       if (span) {
         span.textContent = INDEX.filter(function (e) { return e.t === "guide" && e.v === v && (!state.practice || e.p === state.practice); }).length;
@@ -194,6 +200,7 @@
     var params = new URLSearchParams();
     if (state.practice) params.set("practice", state.practice);
     if (state.vendor) params.set("vendor", state.vendor);
+    else if (state.all) params.set("vendor", "all");
     if (state.q) params.set("q", state.q);
     var qs = params.toString();
     try { history.replaceState(null, "", qs ? "?" + qs : location.pathname); } catch (e) { /* file:// in some browsers */ }
@@ -213,9 +220,10 @@
       render();
     } else if (chip) {
       state.vendor = chip.dataset.vendor;
+      state.all = !state.vendor;
       render();
     } else if (ev.target.closest("[data-reset]")) {
-      state.practice = ""; state.vendor = "";
+      state.practice = ""; state.vendor = ""; state.all = true;
       render();
     } else if (ev.target.closest("[data-more]")) {
       CONTROL_LIMIT = 100000;
@@ -236,6 +244,7 @@
   var params = new URLSearchParams(location.search);
   state.practice = PRACTICES[params.get("practice")] ? params.get("practice") : "";
   state.vendor = VENDORS[params.get("vendor")] ? params.get("vendor") : "";
+  state.all = params.get("vendor") === "all";
   state.q = (params.get("q") || "").slice(0, MAX_QUERY);
   input.value = state.q;
   render();
