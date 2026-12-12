@@ -26,6 +26,13 @@ Scope: build.py, sitefinder.py, check_external_links.py, template.html, assets/f
 - No personal data, local paths, credentials, HTML comments or internal notes in the published site or zip. Placeholders such as `<mailbox>` are inside code formatting and render correctly.
 - Pandoc 3.1.3 has known CVEs (CVE-2023-35936, CVE-2023-38745), but they need `--extract-media`, which the build doesn't use. Upgrading is still a good idea.
 
-## Hosting notes
+## Hosting (own server), added 12 December 2026
 
-- GitHub Pages can't set response headers, so the CSP is a `<meta>` tag. That can't express `frame-ancestors`, so clickjacking protection (`X-Frame-Options: DENY` / `frame-ancestors 'none'`) needs a host that sets headers (Azure Static Web Apps, Cloudflare Pages, Netlify), with HSTS and `X-Content-Type-Options: nosniff`.
+| # | Issue | Fix |
+|---|---|---|
+| 9 | A `<meta>` CSP can't block framing, and HSTS, `nosniff` and `X-Frame-Options` can only be sent as headers. | `guide/deploy/` has nginx, Apache (`.htaccess`) and IIS (`web.config`) settings that send all of these, plus a Permissions-Policy and Cross-Origin policies. Directory listing is off, only GET/HEAD is allowed, the server version is hidden, and hidden files and the other server's config file are not served. The build copies `.htaccess` and `web.config` into `site/` and warns if any config's CSP differs from `template.html`. |
+| 10 | Assets had no cache-busting, so long caching would serve stale scripts (including the search index) after an update. | The build adds a content hash (`?v=`) to every asset link. Pages revalidate every time and assets are cached for 30 days. |
+| 11 | Pandoc 3.1.3 is below the fixed version for CVE-2023-35936 / CVE-2023-38745 (not exploitable here, as `--extract-media` isn't used). | The build warns if pandoc is older than 3.1.6. Upgrading pandoc on the build machine is still to do. |
+| 12 | Six icon SVGs in `assets/` were no longer used. | Removed. |
+
+Not tested on a live server: nginx, Apache and IIS aren't installed on the build machine. `web.config` is checked as valid XML, and each file's CSP is checked by the build. Run `nginx -t` (or `apachectl configtest`) when installing, and check the headers once it's live.

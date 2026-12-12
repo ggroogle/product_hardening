@@ -3,7 +3,23 @@
 A static website built from Markdown. The finished site is in `site/`.
 
 ## Publish
-Upload the **contents of `site/`** to any static web host: an Azure Static Web App or Storage static website, AWS S3 with CloudFront, a folder on the Data#3 web server, or SharePoint. No server-side code, database or build step is needed on the host. The site works from any sub-folder, because all links are relative.
+Copy the **contents of `site/`** to the web root on your server. No server-side code, database or build step is needed. The site works from any sub-folder, because all links are relative.
+
+### Server security settings
+
+`deploy/` has ready-made settings for the main web servers. Each one sets the same security headers: a Content-Security-Policy that also blocks framing (clickjacking), HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, a referrer policy and a permissions policy. Each also turns off directory listings, allows only GET and HEAD, hides the server version, and sets caching (pages always revalidate; assets are cached for 30 days, which is safe because the build adds a content hash, `?v=…`, to every asset link).
+
+| Server | File | What to do |
+|---|---|---|
+| nginx | `deploy/nginx.conf` | Copy to `/etc/nginx/conf.d/`, set `server_name`, certificate paths and `root`, then `nginx -t` and reload. |
+| Apache | `deploy/.htaccess` | Already in `site/` (the build copies it). Needs `AllowOverride All` and mod_headers. |
+| IIS 10 | `deploy/web.config` | Already in `site/` (the build copies it). Add an HTTPS binding and turn on HSTS/redirect in IIS Manager. |
+
+After deploying, check the headers with `curl -sI https://your-site/ | grep -i -E 'content-security|strict-transport|x-frame|x-content'`, or an online header scanner.
+
+If you change the Content-Security-Policy in `template.html`, change it in all three files in `deploy/` too; the build warns if they differ.
+
+The build also warns if pandoc is older than 3.1.6. Older versions have published vulnerabilities, but only in a feature this build doesn't use. To upgrade, install the latest `.deb` from https://github.com/jgm/pandoc/releases.
 
 ## Update
 1. Edit the Markdown in `content/`:
@@ -16,7 +32,7 @@ Upload the **contents of `site/`** to any static web host: an Azure Static Web A
 3. Change `EDITION` at the top of `build.py` when you publish a new edition.
 4. Run `python3 build.py`. Optionally run `python3 check_external_links.py` to find dead external links (cisco.com and cisa.gov block automated checks, so check those by hand).
    The build needs [pandoc](https://pandoc.org/installing.html). It rebuilds `site/` and warns about any broken internal links or anchors.
-5. Upload `site/` again.
+5. Copy `site/` to the server again (including the hidden `.htaccess` file if you use Apache).
 
 ## Formatting cheatsheet
 ```
