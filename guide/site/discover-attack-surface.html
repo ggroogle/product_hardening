@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Attack surface and asset discovery | Data#3 Security Hardening Guides</title>
+<meta name="description" content="A live, owned inventory of every asset and internet-facing service (on premises, cloud, SaaS and OT), so each new advisory can be matched to what you run the same day.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=discover">1 Discover</a> <span aria-hidden="true">›</span> Attack surface and asset discovery</nav><div class="page-head__row"><h1>Attack surface and asset discovery</h1><a class="print-link" href="print-discover-attack-surface.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>A live, owned inventory of every asset and internet-facing service (on premises, cloud, SaaS and OT), so each new advisory can be matched to what you run the same day.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Give every system a named owner.</strong> Each system has a designated system owner (ISM-1071); the CISO keeps a register of systems (ISM-1966).</li>
+<li id="own-it-c2"><strong>Keep the registers the ISM expects, with owner, version, criticality and internet exposure for each entry.</strong> Networked IT equipment (ISM-0336); software versions and patch histories (ISM-1493, ISM-1643); managed services (ISM-1736); outsourced cloud services, including SaaS (ISM-1637).</li>
+<li id="own-it-c3"><strong>Bring OT into scope where you run it (CISA and ASD’s ACSC OT asset inventory guidance).</strong> Define scope; collect criticality, role, IP and MAC address, manufacturer, model and operating system; group into zones and conduits.</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Run automated asset discovery at least daily.</strong> ISM-1807 (December 2026); the Essential Eight minimum is fortnightly, and ASD lets you align it with daily or weekly vulnerability scans. (E8: patch applications, patch operating systems)</li>
+<li id="cadence-and-triggers-c2"><strong>Include the external attack surface in every discovery run.</strong> Discover from inside and outside the network (ISM-2170). CISA BOD 23-01 sets every 7 days for US federal agencies.</li>
+<li id="cadence-and-triggers-c3"><strong>Investigate every unknown asset as soon as discovery finds it.</strong> ASD: treat it as suspicious until confirmed otherwise.</li>
+<li id="cadence-and-triggers-c4"><strong>Update the inventory whenever a device is added or removed, including emergency changes.</strong> Also on every new cloud subscription, SaaS app or internet-facing service.</li>
+<li id="cadence-and-triggers-c5"><strong>Verify each register on a fixed cycle.</strong> The ISM says “regularly verified” without a number: set and record a target.</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Find unmanaged endpoints, network devices and IoT (Microsoft Defender for Endpoint device discovery).</strong> <code>System &gt; Settings &gt; Device discovery</code>: Standard discovery (default); add authenticated network scans (SNMP) for switches, routers, firewalls and VPN gateways; onboard what you find.</li>
+<li id="do-it-c2"><strong>Add OT and enterprise IoT devices (Microsoft Defender for IoT).</strong> <code>System &gt; Settings &gt; Device discovery &gt; Enterprise IoT</code>. Vulnerability assessment for IoT needs the Enterprise IoT Security licence (Microsoft 365 E5 or standalone).</li>
+<li id="do-it-c3"><strong>Map the internet-facing estate from outside (Microsoft Defender External Attack Surface Management).</strong> Seeds: domains, IP blocks, hosts, ASNs, Whois organisations, email contacts. Approved inventory is rescanned daily; review every <code>Candidate</code> and <code>Requires investigation</code> asset.</li>
+<li id="do-it-c4"><strong>Track certificates and domains before they expire (Defender EASM inventory filters).</strong> <code>Kind = SSL Cert</code>; save a query for domains expiring within 30 days.</li>
+<li id="do-it-c5"><strong>Flag internet-facing Windows devices (Microsoft Defender for Endpoint).</strong> <code>Assets &gt; Devices</code>, <code>internet facing</code> tag; hunt with <code>DeviceInfo | where IsInternetFacing</code>. The tag drops after 48 hours with no new events.</li>
+<li id="do-it-c6"><strong>Find exposed management interfaces, VPN portals and other edge devices.</strong> ASD: audit what sits across the network edge and scan for undocumented edge devices. CISA BOD 23-02: off the internet, or behind a separate policy enforcement point, within 14 days of discovery. Palo Alto devices: <a href="current-threats-paloalto.html#cybersecurity">Customer Support Portal check</a>.</li>
+<li id="do-it-c7"><strong>Watch your internet-facing services from outside (Cortex Xpanse).</strong> Active attack surface management; Palo Alto says it indexes all IPv4 addresses multiple times a day.</li>
+<li id="do-it-c8"><strong>Discover shadow IT SaaS (Microsoft Defender for Cloud Apps Cloud Discovery).</strong> Catalogue of 31,000+ apps scored on 90+ risk factors. Feed it from Defender for Endpoint or a log collector for Cisco and Palo Alto firewall logs; data is analysed four times a day.</li>
+<li id="do-it-c9"><strong>Pull endpoints, identities, cloud and external assets into one view (Microsoft Security Exposure Management).</strong> Attack surface map and exposure graph; connectors for third-party CMDBs and vulnerability scanners. Public cloud only.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Show dated discovery scans and their scope.</strong> ASD assessors ask for a demonstration plus evidence of previous scans, checking the date and time stamp and scope.</li>
+<li id="prove-it-c2"><strong>Report coverage: assets with an owner, version and exposure status, against total discovered.</strong> Include devices discovered but not onboarded (<code>Assets &gt; Devices</code>).</li>
+<li id="prove-it-c3"><strong>Reconcile discovery results with the register (Defender EASM inventory changes dashboard).</strong> ISM-2171. Every <code>Approved</code> host and IP maps to an owner; no <code>Candidate</code> older than your target; added and removed counts per asset type, last 7 or 30 days.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-defender-endpoint.html#discover">Microsoft Defender for Endpoint</a> — Unmanaged devices, internet-facing tag, network device scans</li>
+<li><a href="cisco-catalyst-center.html#discover">Catalyst Center</a> — Scheduled device discovery and inventory export</li>
+<li><a href="cisco-firewall.html#discover">Firewalls (Secure Firewall, ASA and Management Center)</a> — Firewall inventory and interfaces that accept management</li>
+<li><a href="paloalto-ngfw.html#discover">Next-generation firewalls</a> — Firewall inventory and exposed management interfaces</li>
+<li><a href="paloalto-cortex-cloud.html#discover">Cortex Cloud</a> — Onboarded cloud accounts and asset owners</li>
+<li><a href="discover-azure-posture.html">Azure and hybrid cloud posture review</a> — Cloud resources and internet exposure</li>
+<li><a href="discover-end-of-life.html">End-of-life hardware and software review</a> — Versions against vendor support dates</li>
+<li><a href="prioritise-vuln-scanning.html">Vulnerability scanning and pen testing</a> — Scan what discovery finds</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-assessment-process-guide" rel="noopener noreferrer">ASD: Essential Eight assessment process guide</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ISM: Guidelines for cyber security roles (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-information-technology-equipment" rel="noopener noreferrer">ISM: Guidelines for information technology equipment (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ISM: Guidelines for system management (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-procurement-and-outsourcing" rel="noopener noreferrer">ISM: Guidelines for procurement and outsourcing (December 2026)</a> · <a href="https://www.cyber.gov.au/publication/mitigation-strategies-for-edge-devices-practitioner-guidance" rel="noopener noreferrer">ASD: Mitigation strategies for edge devices</a> · <a href="https://www.cisa.gov/resources-tools/resources/foundations-ot-cybersecurity-asset-inventory-guidance-owners-and-operators" rel="noopener noreferrer">CISA: Foundations for OT cybersecurity: asset inventory guidance</a> · <a href="https://www.cisa.gov/news-events/directives/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks" rel="noopener noreferrer">CISA BOD 23-01</a> · <a href="https://www.cisa.gov/news-events/directives/binding-operational-directive-23-02" rel="noopener noreferrer">CISA BOD 23-02</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/device-discovery" rel="noopener noreferrer">Defender for Endpoint device discovery</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines" rel="noopener noreferrer">Investigate devices: internet-facing devices</a> · <a href="https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview" rel="noopener noreferrer">Defender EASM overview</a> · <a href="https://learn.microsoft.com/en-us/azure/external-attack-surface-management/understanding-inventory-assets" rel="noopener noreferrer">Defender EASM: understand inventory assets</a> · <a href="https://learn.microsoft.com/en-us/azure/external-attack-surface-management/inventory-filters" rel="noopener noreferrer">Defender EASM inventory filters</a> · <a href="https://learn.microsoft.com/en-us/defender-cloud-apps/set-up-cloud-discovery" rel="noopener noreferrer">Defender for Cloud Apps: cloud discovery</a> · <a href="https://learn.microsoft.com/en-us/security-exposure-management/microsoft-security-exposure-management" rel="noopener noreferrer">What is Microsoft Security Exposure Management?</a> · <a href="https://www.paloaltonetworks.com/cortex/cortex-xpanse" rel="noopener noreferrer">Cortex Xpanse</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Attack surface and asset discovery.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

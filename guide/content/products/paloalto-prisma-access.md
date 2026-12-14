@@ -11,6 +11,21 @@ Prisma Access managed from Strata Cloud Manager (Panorama-managed differences no
 **GlobalProtect app 6.0 and 6.1 are past end of life (31 Dec 2025).** Extensions for 6.0 in FIPS-CC mode and 6.1 on iOS, Android and ChromeOS end 31 Dec 2026.
 :::
 
+## Discover
+
+::: checklist
+- **Record the tenant's versions.** `Configuration > NGFW and Prisma Access > Overview > General Information` (Prisma Access scope): Prisma Access Version, PAN-OS dataplane version, Release Type, Applications & Threat content. Panorama-managed: `Panorama > Cloud Services > Configuration > Service Setup`, which adds Cloud Services plugin and active GlobalProtect app versions.
+- **Track the GlobalProtect app versions on endpoints.** Log Viewer, GlobalProtect logs: GlobalProtect Client Version and Endpoint OS Version. ([End-of-life hardware and software review](discover-end-of-life.html))
+- **Scan what Prisma Access exposes on your behalf.** Portal and gateway addresses, remote network and service connection tunnel endpoints in your external scan scope ([Attack surface and asset discovery](discover-attack-surface.html)).
+:::
+
+## Prioritise
+
+::: checklist
+- **Subscribe to advisories for Prisma Access, Prisma Access Agent and GlobalProtect App.** [RSS feed](https://security.paloaltonetworks.com/rss.xml) into your ticketing tool, or email via Customer Support Portal preferences. Prisma Access upgrade emails: Strata Cloud Manager notification profile.
+- **Check each PAN-OS advisory's Prisma Access row the same day.** Match against your dataplane version; record a decision and owner. ([Rapid Exposure Assessment](prioritise-rapid-exposure.html); [Current threats](current-threats-paloalto.html#networking))
+:::
+
 ## Patch
 
 ::: checklist
@@ -19,9 +34,13 @@ Prisma Access managed from Strata Cloud Manager (Panorama-managed differences no
 - **Let urgent security upgrades go ahead.** CVE/PSIRT fixes: aim of 48 hours' notice, sometimes less. Exceptions via your account representative leave you exposed. [Current threats](current-threats-paloalto.html#networking).
 - **Keep the active GlobalProtect app version supported (Prisma Access).** You choose the active version from those hosted. 6.2 EoL 30 Jun 2027; Linux engineering support ends 30 Dec 2026. (E8: patch applications)
 - **Panorama-managed: upgrade the Cloud Services plugin when notified.** If a dataplane upgrade needs it, upgrade once the dataplane upgrade completes.
+- **Before each dataplane upgrade, confirm your allow lists cover every Mobile Users GlobalProtect address.** Retrieve all active gateway and portal IP addresses and add any missing; urgent CVE upgrades run under a pre-approved emergency change.
+- **Panorama-managed: stagger GlobalProtect app updates by user group.** `Network > GlobalProtect > Portals` (Mobile_User_Template) > GlobalProtect_Portal > Agent: clone DEFAULT for a pilot group, Allow Transparently, move it above DEFAULT; Disallow for the rest until the pilot passes. ([Patch and config automation](patch-automation.html))
 :::
 
-## Admin access
+## Harden
+
+### Admin access
 
 ::: checklist
 - **Admin SSO with MFA (Common Services Identity Federations).** Verify your domain (DNS TXT record), add the federation under Identity & Access, enforce MFA in the IdP for every Strata Cloud Manager account. (E8: multi-factor authentication)
@@ -32,7 +51,7 @@ Prisma Access managed from Strata Cloud Manager (Panorama-managed differences no
 - **Override Security Check Block Action permission for a few admins only.** Failed blocking best-practice checks stop a push; only this permission allows Ignore Security Check Failures (off by default).
 :::
 
-## Hardening
+### Configuration
 
 ::: checklist
 - **Mobile users: SAML with MFA via Cloud Identity Engine.** `GlobalProtect > Infrastructure > User Authentication` (recommended by Palo Alto Networks). Prisma Agent (also documented as Prisma Access Agent) requires Cloud Identity Engine SAML 2.0. (E8: multi-factor authentication)
@@ -44,7 +63,14 @@ Prisma Access managed from Strata Cloud Manager (Panorama-managed differences no
 - **Private apps through ZTNA Connector with explicit allow rules.** Denied by default. Rules by user, group and posture. Connectors in the app's subnet; separate connector groups per app; service connections for dynamic-port apps (active FTP, VoIP).
 :::
 
-## Monitoring
+### Drift checks
+
+::: checklist
+- **Track the Essential Eight framework in Compliance Center (Strata Cloud Manager Pro).** `Insights > Posture > Compliance Center` covers NGFW and Prisma Access; failed checks raise incidents. ([Microsoft, Cisco and Palo Alto hardening baselines](harden-baselines.html))
+- **Email the daily Best Practices report to the SASE team (Strata Cloud Manager).** Best Practices dashboard under `Insights > Posture`: share as PDF and schedule delivery; ticket each failed check.
+:::
+
+## Validate
 
 ::: checklist
 - **Logs to your SIEM (Strata Logging Service).** Microsoft Sentinel, syslog over TLS (RFC 5425), HTTPS (Splunk HEC, Google Chronicle). TLS 1.2; receiver must present its full certificate chain.
@@ -53,8 +79,10 @@ Prisma Access managed from Strata Cloud Manager (Panorama-managed differences no
 - **Check Push Status after every push.** Shows result and admin. Broken push: revert to the last running config.
 - **Confirm mobile users sign in through SAML.** Log Viewer: successful Cloud Identity Engine logins after any authentication change.
 - **Quarterly: review admin roles, service accounts, scopes and identity federations.** (E8: restrict administrative privileges)
+- **After each upgrade, prove the fixed release is running.** `Configuration > Prisma Access Upgrades > Upgrade Status by Tenants` = Success; General Information shows the PAN-OS version from the advisory's Prisma Access row.
+- **Confirm mobile users run the fixed app.** Log Viewer, GlobalProtect logs: GlobalProtect Client Version at or above the fixed release. ([Vulnerability management as a service](validate-vmaas.html))
 :::
 
 ::: sources
-**Sources:** [Prisma Access Infrastructure Management](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-overview/prisma-access-infrastructure-management) · [Prisma Access Dataplane Upgrades](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-releases-and-upgrades/upgrade-your-prisma-access-dataplane) · [End-of-Life Summary](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary) · [About Roles and Permissions Through Common Services](https://docs.paloaltonetworks.com/common-services/identity-and-access-access-management/manage-identity-and-access/about-roles-and-permissions) · [System Settings: Scope Management](https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/system-settings/system-settings-scope-management) · [Configure Third-Party Identity Provider Integration with Microsoft Entra ID](https://docs.paloaltonetworks.com/content/techdocs/en_US/common-services/identity-and-access-access-management/manage-third-party-identity-provider-integrations/configure-entra-id-saml-integration.html) · [Configure Mobile Users using Cloud Identity Engine (Recommended)](https://docs.paloaltonetworks.com/prisma-access/integration/microsoft-integrations-with-prisma-access/azure-ad-saml-authentication-for-mobile-user-deployments/configure-mobile-users-using-cloud-identity-engine) · [Set Up GlobalProtect Mobile Users](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-mobile-users/mobile-users-globalprotect/set-up-globalprotect-mobile-users) · [Migrate from GlobalProtect to Prisma Agent](https://docs.paloaltonetworks.com/prisma-agent/administration/migrate-gp-to-paa) · [Add a HIP Object (Strata Cloud Manager)](https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/hip-objects/add-a-hip-object-cm) · [Explicit Proxy Best Practices](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-mobile-users/mobile-users-explicit-proxy/explicit-proxy-best-practices) · [Connect a Remote Network Site to Prisma Access](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-remote-networks/connect-a-remote-network-site-to-prisma-access) · [Define IKE Crypto Profiles (Strata Cloud Manager)](https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn/define-cryptographic-profiles/define-ike-crypto-profiles-prisma-access-cloud-management) · [ZTNA Connector in Prisma Access](https://docs.paloaltonetworks.com/prisma-access/administration/ztna-connector-in-prisma-access) · [All Available Apps and Services](https://docs.paloaltonetworks.com/prisma-access/activation-and-onboarding/your-prisma-access-license/all-available-apps-and-services) · [Advanced DNS Security License Options](https://docs.paloaltonetworks.com/dns-security/activation-and-onboarding/dns-security-license-options) · [Log Forwarding from Strata Logging Service](https://docs.paloaltonetworks.com/strata-logging-service/administration/forward-logs) · [Configuration: Push Config](https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/operations/push-config) · [Configuration: Push Status](https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/operations/push-status) · [Configuration: Config Version Snapshots](https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/configuration-scm/operations/config-snapshot) · [Essential Eight maturity model](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model) (ASD)
+**Sources:** [Prisma Access Infrastructure Management](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-overview/prisma-access-infrastructure-management) · [Prisma Access Dataplane Upgrades](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-releases-and-upgrades/upgrade-your-prisma-access-dataplane) · [End-of-Life Summary](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary) · [About Roles and Permissions Through Common Services](https://docs.paloaltonetworks.com/common-services/identity-and-access-access-management/manage-identity-and-access/about-roles-and-permissions) · [System Settings: Scope Management](https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/system-settings/system-settings-scope-management) · [Configure Third-Party Identity Provider Integration with Microsoft Entra ID](https://docs.paloaltonetworks.com/content/techdocs/en_US/common-services/identity-and-access-access-management/manage-third-party-identity-provider-integrations/configure-entra-id-saml-integration.html) · [Configure Mobile Users using Cloud Identity Engine (Recommended)](https://docs.paloaltonetworks.com/prisma-access/integration/microsoft-integrations-with-prisma-access/azure-ad-saml-authentication-for-mobile-user-deployments/configure-mobile-users-using-cloud-identity-engine) · [Set Up GlobalProtect Mobile Users](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-mobile-users/mobile-users-globalprotect/set-up-globalprotect-mobile-users) · [Migrate from GlobalProtect to Prisma Agent](https://docs.paloaltonetworks.com/prisma-agent/administration/migrate-gp-to-paa) · [Add a HIP Object (Strata Cloud Manager)](https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/hip-objects/add-a-hip-object-cm) · [Explicit Proxy Best Practices](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-mobile-users/mobile-users-explicit-proxy/explicit-proxy-best-practices) · [Connect a Remote Network Site to Prisma Access](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-remote-networks/connect-a-remote-network-site-to-prisma-access) · [Define IKE Crypto Profiles (Strata Cloud Manager)](https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn/define-cryptographic-profiles/define-ike-crypto-profiles-prisma-access-cloud-management) · [ZTNA Connector in Prisma Access](https://docs.paloaltonetworks.com/prisma-access/administration/ztna-connector-in-prisma-access) · [All Available Apps and Services](https://docs.paloaltonetworks.com/prisma-access/activation-and-onboarding/your-prisma-access-license/all-available-apps-and-services) · [Advanced DNS Security License Options](https://docs.paloaltonetworks.com/dns-security/activation-and-onboarding/dns-security-license-options) · [Log Forwarding from Strata Logging Service](https://docs.paloaltonetworks.com/strata-logging-service/administration/forward-logs) · [Configuration: Push Config](https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/operations/push-config) · [Configuration: Push Status](https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/operations/push-status) · [Configuration: Config Version Snapshots](https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/configuration-scm/operations/config-snapshot) · [Essential Eight maturity model](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model) (ASD) · [View Prisma Access Software Versions](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-releases-and-upgrades/view-prisma-access-software-versions) · [Use the Prisma Access App to Get Upgrade Alerts and Updates](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-releases-and-upgrades/use-the-prisma-access-app-to-get-upgrade-alerts-and-updates) · [Stagger GlobalProtect App Updates](https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-mobile-users/mobile-users-globalprotect/globalprotect-app-upgrades/stagger-globalprotect-app-updates-panorama) · [GlobalProtect Log Fields](https://docs.paloaltonetworks.com/ngfw/administration/monitoring/use-syslog-for-monitoring/syslog-field-descriptions/globalprotect-log-fields) · [Palo Alto Networks Security Advisories](https://security.paloaltonetworks.com/) · [Security advisories RSS feed](https://security.paloaltonetworks.com/rss.xml) · [Insights: Compliance Center](https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/compliance-center) · [Built-In Best Practices in Strata Cloud Manager](https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/overview/built-in-best-practices) · [GlobalProtect log fields (Strata Logging Service)](https://docs.paloaltonetworks.com/strata-logging-service/log-reference/network-logs/network-globalprotect-log)
 :::

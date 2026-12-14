@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Microsoft Defender for Identity (print) | Data#3 Security Hardening Guides</title>
-<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body>
@@ -18,6 +18,21 @@
 </header>
 <main>
 <p>Sensors on identity servers detect attacks on on-premises Active Directory (Kerberoasting, DCSync, golden tickets) and let automatic attack disruption disable compromised accounts. A domain controller without a sensor is a blind spot. AD hardening: <a href="microsoft-active-directory.html">Active Directory checklist</a>.</p>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>List every sensor with its type, version and health (Defender for Identity).</strong> <strong>Settings</strong> &gt; <strong>Identities</strong> &gt; <strong>On-premises</strong> &gt; <strong>Sensor management</strong>: <strong>Type</strong>, <strong>Version</strong>, <strong>Health status</strong>, <strong>Delayed update</strong>; export. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+<li id="discover-c2"><strong>Find identity servers with no sensor.</strong> Secure Score recommended actions <strong>Unmonitored domain controllers</strong>, <strong>Unmonitored ADCS servers</strong>, <strong>Unmonitored ADFS servers</strong>, <strong>Unmonitored Microsoft Entra Connect servers</strong>.</li>
+<li id="discover-c3"><strong>Tag sensitive accounts, groups and devices that aren’t tagged automatically.</strong> <strong>Settings</strong> &gt; <strong>Identities</strong> &gt; <strong>Sensitive</strong>; check the <strong>Tags</strong> column in <strong>Assets</strong> &gt; <strong>Identities</strong>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Work identity posture assessments by points and exposed entities (Defender for Identity).</strong> Secure Score <strong>Recommended actions</strong>, category <strong>Identity</strong>: hybrid security, identity infrastructure, certificates, Group Policy, accounts. See <a href="prioritise-e8-gap.html">Essential Eight gap analysis</a>.</li>
+<li id="prioritise-c2"><strong>Send health issues to the on-call team.</strong> <strong>Settings</strong> &gt; <strong>Identities</strong> &gt; <strong>Health issues notifications</strong> (v2.x sensors). See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -25,38 +40,44 @@
 <li id="patch-c2"><strong>Keep v2.x sensors on supported versions.</strong> Act on <strong>Sensor outdated (v2)</strong> health issues at once; an outdated sensor stops communicating with the cloud service.</li>
 <li id="patch-c3"><strong>Replace domain controllers on Windows Server 2012 R2 or 2016.</strong> Sensors keep reporting, but OS-dependent features may not work. Windows Server 2016 extended support ends 12 January 2027.</li>
 <li id="patch-c4"><strong>Run <code>Test-MdiReadiness.ps1</code> before every deployment or upgrade.</strong> Checks your environment against the prerequisites. Also on <strong>Identities</strong> &gt; <strong>Tools</strong> (preview).</li>
+<li id="patch-c5"><strong>Stage v2.x sensor updates (Defender for Identity).</strong> Leave a pilot set on automatic updates; set <strong>Delayed update</strong> (72 hours later) on the rest. See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c6"><strong>Update v3.x sensors with the domain controller’s Windows updates.</strong> Delivered as part of the cumulative update: same ring and emergency change as the DC.</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Keep the action account as the domain controller’s local system account.</strong> Microsoft’s recommended default and the only option on v3.x: <strong>Automatically use the sensor’s local system account</strong>.</li>
-<li id="admin-access-c2"><strong>v2.x gMSA action account: separate and scoped.</strong> Don’t reuse it as the Directory Service Account or on servers that aren’t domain controllers. Only reset password and read/write <code>pwdLastSet</code> and <code>userAccountControl</code> on users (optionally group <code>members</code>).</li>
-<li id="admin-access-c3"><strong>Read-only gMSA as the Directory Service Account for v2.x sensors.</strong> Remove the workspace Directory Service Account once every sensor runs v3.x (local system account).</li>
-<li id="admin-access-c4"><strong>Limit who can change identity settings (unified RBAC, scoped access).</strong> Changing sensors, action accounts or exclusions can blind detection. (E8: restrict administrative privileges)</li>
+<li id="harden-c1"><strong>Keep the action account as the domain controller’s local system account.</strong> Microsoft’s recommended default and the only option on v3.x: <strong>Automatically use the sensor’s local system account</strong>.</li>
+<li id="harden-c2"><strong>v2.x gMSA action account: separate and scoped.</strong> Don’t reuse it as the Directory Service Account or on servers that aren’t domain controllers. Only reset password and read/write <code>pwdLastSet</code> and <code>userAccountControl</code> on users (optionally group <code>members</code>).</li>
+<li id="harden-c3"><strong>Read-only gMSA as the Directory Service Account for v2.x sensors.</strong> Remove the workspace Directory Service Account once every sensor runs v3.x (local system account).</li>
+<li id="harden-c4"><strong>Limit who can change identity settings (unified RBAC, scoped access).</strong> Changing sensors, action accounts or exclusions can blind detection. (E8: restrict administrative privileges)</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Install a sensor on every domain controller, including read-only domain controllers.</strong></li>
-<li id="hardening-c2"><strong>Install sensors on AD FS, AD CS and Entra Connect servers.</strong> AD FS federation servers (not Web Application Proxy), online AD CS servers with the Certification Authority role, active and staging Entra Connect servers.</li>
-<li id="hardening-c3"><strong>Turn on Automatic Windows auditing configuration (v3.x).</strong> <strong>Settings</strong> &gt; <strong>Identities</strong> &gt; <strong>Advanced features</strong>. Otherwise configure by hand: advanced audit policy, NTLM auditing (event 8004), object auditing, AD FS and AD CS auditing.</li>
-<li id="hardening-c4"><strong>Grant v2.x sensors access to the Entra Connect (ADSync) database when it’s on an external SQL Server.</strong> Also grant execute on its stored procedures; without them the sensor can’t read the Entra Connect configuration and raises a health issue.</li>
-<li id="hardening-c5"><strong>Size sensor hosts correctly.</strong> Power plan <strong>High Performance</strong>; fully reserved memory for virtual domain controllers (no dynamic memory); disable Large Send Offload on VMware.</li>
+<li id="harden-c5"><strong>Install a sensor on every domain controller, including read-only domain controllers.</strong></li>
+<li id="harden-c6"><strong>Install sensors on AD FS, AD CS and Entra Connect servers.</strong> AD FS federation servers (not Web Application Proxy), online AD CS servers with the Certification Authority role, active and staging Entra Connect servers.</li>
+<li id="harden-c7"><strong>Turn on Automatic Windows auditing configuration (v3.x).</strong> <strong>Settings</strong> &gt; <strong>Identities</strong> &gt; <strong>Advanced features</strong>. Otherwise configure by hand: advanced audit policy, NTLM auditing (event 8004), object auditing, AD FS and AD CS auditing.</li>
+<li id="harden-c8"><strong>Grant v2.x sensors access to the Entra Connect (ADSync) database when it’s on an external SQL Server.</strong> Also grant execute on its stored procedures; without them the sensor can’t read the Entra Connect configuration and raises a health issue.</li>
+<li id="harden-c9"><strong>Size sensor hosts correctly.</strong> Power plan <strong>High Performance</strong>; fully reserved memory for virtual domain controllers (no dynamic memory); disable Large Send Offload on VMware.</li>
+<li id="harden-c10"><strong>Re-run <code>Test-MdiReadiness.ps1</code> after audit-policy or GPO changes.</strong> See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h2 id="validate">Validate</h2>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Clear every open health issue.</strong> <strong>Settings</strong> &gt; <strong>Identities</strong> &gt; <strong>Health issues</strong>. Prioritise <strong>Sensor stopped communicating</strong>, <strong>Sensor service failed to start</strong> and any “auditing is not enabled” issue.</li>
-<li id="monitoring-c2"><strong>Suppress health issues only for planned maintenance.</strong> Suppression lasts seven days. Reopen when the server returns so the issue closes automatically.</li>
-<li id="monitoring-c3"><strong>Test detections against the techniques in ASD’s Active Directory guidance.</strong> E.g. Kerberoasting and password spraying; confirm each technique you test raises an alert.</li>
-<li id="monitoring-c4"><strong>Stream identity alerts and events to Microsoft Sentinel.</strong> Defender XDR connector: <code>IdentityDirectoryEvents</code>, <code>IdentityLogonEvents</code>, <code>IdentityQueryEvents</code>. (E8: privileged user account and security group management events are centrally logged)</li>
+<li id="validate-c1"><strong>Clear every open health issue.</strong> <strong>Settings</strong> &gt; <strong>Identities</strong> &gt; <strong>Health issues</strong>. Prioritise <strong>Sensor stopped communicating</strong>, <strong>Sensor service failed to start</strong> and any “auditing is not enabled” issue.</li>
+<li id="validate-c2"><strong>Suppress health issues only for planned maintenance.</strong> Suppression lasts seven days. Reopen when the server returns so the issue closes automatically.</li>
+<li id="validate-c3"><strong>Test detections against the techniques in ASD’s Active Directory guidance.</strong> E.g. Kerberoasting and password spraying; confirm each technique you test raises an alert.</li>
+<li id="validate-c4"><strong>Stream identity alerts and events to Microsoft Sentinel.</strong> Defender XDR connector: <code>IdentityDirectoryEvents</code>, <code>IdentityLogonEvents</code>, <code>IdentityQueryEvents</code>. (E8: privileged user account and security group management events are centrally logged)</li>
+<li id="validate-c5"><strong>Confirm each posture fix shows Completed.</strong> Exposed entities clear within minutes; statuses and scores update every 24 hours. See <a href="validate-vmaas.html">Vulnerability management as a service</a>.</li>
+<li id="validate-c6"><strong>Confirm every sensor reports the current version after each update.</strong> <strong>Sensor management</strong> <strong>Version</strong> column; no <strong>Sensor outdated (v2)</strong> or <strong>Sensor outdated (v3)</strong> health issue. See <a href="validate-mdr.html">MDR and managed SOC</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/deploy-sensor-v3" rel="noopener noreferrer">Deploy the Microsoft Defender for Identity sensor v3.x</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/prerequisites-sensor-version-2" rel="noopener noreferrer">Microsoft Defender for Identity sensor v2.x prerequisites</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/manage-action-accounts" rel="noopener noreferrer">Manage action accounts in Microsoft Defender for Identity</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/health-alerts" rel="noopener noreferrer">Identity security health issues in Microsoft Defender</a> · <a href="https://www.cyber.gov.au/publication/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD Detecting and mitigating Active Directory compromises</a></p>
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/deploy-sensor-v3" rel="noopener noreferrer">Deploy the Microsoft Defender for Identity sensor v3.x</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/prerequisites-sensor-version-2" rel="noopener noreferrer">Microsoft Defender for Identity sensor v2.x prerequisites</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/manage-action-accounts" rel="noopener noreferrer">Manage action accounts in Microsoft Defender for Identity</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/health-alerts" rel="noopener noreferrer">Identity security health issues in Microsoft Defender</a> · <a href="https://www.cyber.gov.au/publication/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD Detecting and mitigating Active Directory compromises</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/sensor-settings" rel="noopener noreferrer">Manage and update Defender for Identity sensors</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure" rel="noopener noreferrer">Identity infrastructure security assessments</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/identity-inventory" rel="noopener noreferrer">Identity inventory</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/security-assessment" rel="noopener noreferrer">Identity security posture assessments</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/notifications" rel="noopener noreferrer">Defender for Identity notifications</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/entity-tags" rel="noopener noreferrer">Defender for Identity entity tags</a></p>
 </div>
 
 </main>

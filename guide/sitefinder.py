@@ -2,10 +2,14 @@
 
 build.py calls:
   number_controls(body_html)        -> body with an id on every checklist item
-  index_product(page)               -> search entries for one product page
+  index_product(page)               -> search entries for one product page (controls tagged by pillar)
+  index_topic(page)                 -> search entries for one capability (topic) page
   index_page(page)                  -> search entries for a reference or glossary page
-  finder_html(pages, entries)       -> the home page finder (with a no-JS fallback list)
+  finder_html(entries)              -> the home page finder (with a no-JS fallback list)
   write_index(entries, path)        -> assets/search-index.js
+
+Search entry fields: t type (guide, topic, control, ref, term, page), ti title, s snippet, u url, g context,
+p practice, v vendor (products); pr practices, vs vendors (topics; empty = all); pl pillar; pc pillar counts.
 """
 import html
 import json
@@ -28,6 +32,17 @@ PRACTICE_ROWS = [
 PRACTICE_LABEL = {k: l for _, _, items in PRACTICE_ROWS for k, l in items}
 VENDORS = [("cisco", "Cisco"), ("microsoft", "Microsoft"), ("paloalto", "Palo Alto Networks")]
 VENDOR_LABEL = dict(VENDORS)
+
+# The framework: every product page is grouped by these, in this order (## Discover … ## Validate)
+PILLARS = [
+    ("discover", 1, "Discover", "Know what is exposed"),
+    ("prioritise", 2, "Prioritise", "Rank by risk"),
+    ("patch", 3, "Patch", "Close known gaps"),
+    ("harden", 4, "Harden", "Lock it down"),
+    ("validate", 5, "Validate", "Test it, then watch it"),
+]
+PILLAR_LABEL = {k: n for k, _, n, _ in PILLARS}
+PILLAR_NUMBER = {k: i for k, i, _, _ in PILLARS}
 
 
 def strip_tags(s):
@@ -67,19 +82,36 @@ def _sections(body):
     return chunks
 
 
-def index_product(p):
-    """One 'guide' entry for the product, plus one entry per checklist control."""
-    base = dict(p=p["practice"], v=p["vendor"])
-    n = len(re.findall(r'<li id="[^"]+-c\d+"', p["body"]))
-    entries = [dict(base, t="guide", ti=p["title"], s=clip(p["summary"]), u=p["file"], g="", n=n)]
+def _controls(p, base, pillar_of):
+    """Entries for every checklist item; pillar_of(section id) gives the control's pillar."""
+    out = []
     for sid, stitle, chunk in _sections(p["body"]):
         for lid, li in re.findall(r'<li id="([\w-]+-c\d+)">(.*?)</li>', chunk, flags=re.S):
             strong = re.match(r"\s*(?:<p>)?\s*<strong>(.*?)</strong>(.*)", li, flags=re.S)
             title = strip_tags(strong.group(1)) if strong else clip(strip_tags(li), 120)
             rest = strip_tags(strong.group(2)) if strong else ""
             where = f'{p["title"]} › {stitle}' if stitle else p["title"]
-            entries.append(dict(base, t="control", ti=title, s=clip(rest), u=f'{p["file"]}#{lid}', g=where))
-    return entries
+            out.append(dict(base, t="control", ti=title, s=clip(rest), u=f'{p["file"]}#{lid}', g=where, pl=pillar_of(sid)))
+    return out
+
+
+def index_product(p):
+    """One 'guide' entry for the product (with per-pillar control counts), plus one entry per control."""
+    base = dict(p=p["practice"], v=p["vendor"])
+    controls = _controls(p, base, lambda sid: sid if sid in PILLAR_LABEL else "")
+    pc = {k: sum(1 for c in controls if c["pl"] == k) for k in PILLAR_LABEL}
+    guide = dict(base, t="guide", ti=p["title"], s=clip(p["summary"]), u=p["file"], g="", n=len(controls),
+                 pc={k: n for k, n in pc.items() if n})
+    return [guide] + controls
+
+
+def index_topic(p):
+    """One 'topic' entry for a capability page, plus its controls (all in the topic's pillar)."""
+    base = dict(pr=p["practices"], vs=p["vendors"], p="", v="")
+    controls = _controls(p, base, lambda sid: p["pillar"])
+    topic = dict(base, t="topic", ti=p["title"], s=clip(p["summary"]), u=p["file"], pl=p["pillar"],
+                 g=f'{PILLAR_NUMBER[p["pillar"]]} {PILLAR_LABEL[p["pillar"]]}', n=len(controls))
+    return [topic] + controls
 
 
 def index_page(p):
@@ -122,6 +154,16 @@ def finder_html(entries):
     def count(practice=None, vendor=None):
         return sum(1 for g in guides if (practice is None or g["p"] == practice) and (vendor is None or g["v"] == vendor))
 
+    topics = [e for e in entries if e["t"] == "topic"]
+    pillar_tiles = []
+    for key, num, name, tagline in PILLARS:
+        n = sum(1 for t in topics if t["pl"] == key)
+        pillar_tiles.append(f'<button type="button" class="pillar" data-pillar="{key}" aria-pressed="false">'
+                            f'<span class="pillar__num">{num}</span><span class="pillar__name">{esc(name)}</span>'
+                            f'<span class="pillar__tag">{esc(tagline)}</span></button>')
+    pillar_strip = (f'<div class="pillars" role="group" aria-label="Filter by framework step">{"".join(pillar_tiles)}</div>'
+                    '<p class="pillars__more"><a href="framework.html">How the framework works</a></p>')
+
     rows = []
     for row_label, row_key, items in PRACTICE_ROWS:
         tiles = []
@@ -140,8 +182,17 @@ def finder_html(entries):
                      f' <span class="chip__count" data-vcount="{key}">{count(vendor=key)}</span></button>')
 
 
-    # Static (no-JS) list: guides grouped by practice, then vendor
+    # Static (no-JS) list: capabilities by pillar, then guides by practice
     static = []
+    for key, num, name, _ in PILLARS:
+        ts = [t for t in topics if t["pl"] == key]
+        if not ts:
+            continue
+        static.append(f'<section class="result-group"><h2 class="result-group__title">{num} {esc(name)}</h2><div class="guide-grid">')
+        for t in ts:
+            static.append(f'<a class="guide-card guide-card--topic" href="{t["u"]}"><span class="guide-card__title">{esc(t["ti"])}</span>'
+                          f'<span class="guide-card__meta">{t["n"]} controls</span></a>')
+        static.append("</div></section>")
     for _, _, items in PRACTICE_ROWS:
         for key, label in items:
             gs = [g for g in guides if g["p"] == key]
@@ -167,7 +218,8 @@ def finder_html(entries):
 <div class="finder" id="finder" data-total-controls="{total_controls}">
   <div class="finder__hero">
     <h1 class="finder__title">Security Hardening Guides</h1>
-    <p class="finder__lede">Practical checklists to secure your Cisco, Microsoft and Palo Alto Networks environments, organised by Data#3 practice.</p>
+    <p class="finder__lede">A framework you run continuously to find, prioritise, patch, harden and validate your Cisco, Microsoft and Palo Alto Networks environments.</p>
+    {pillar_strip}
     <div class="practices" role="group" aria-label="Filter by practice">{"".join(rows)}</div>
   </div>
   <div class="finder__controls">

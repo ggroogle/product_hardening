@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Remote access VPN | Data#3 Security Hardening Guides</title>
 <meta name="description" content="ASA and FTD remote access VPN headends with Cisco Secure Client (formerly AnyConnect). Where you can, replace the VPN with zero trust access (Cisco Secure Access).">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -34,6 +34,22 @@
 <div class="warning">
 <p><strong>Actively attacked.</strong> Large password spray campaigns against VPN login pages; in 2026, exploited VPN denial-of-service flaws, one triggered through secondary authentication on the default connection profiles. Fixed releases and interim mitigations: <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</p>
 </div>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>List every VPN headend, release and public address.</strong> Management Center: Devices &gt; Device Management; ASA and FTD: <code>show version</code>.</li>
+<li id="discover-c2"><strong>List which interfaces run VPN services.</strong> ASA: <code>show running-config webvpn</code>, <code>show running-config crypto ikev2</code>.</li>
+<li id="discover-c3"><strong>Know who is connected.</strong> <code>show vpn-sessiondb anyconnect</code>.</li>
+<li id="discover-c4"><strong>Find VPN portals exposed by mistake.</strong> External scan of your public ranges for SSL VPN and IKE. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Check headend releases against every VPN advisory.</strong> Cisco Software Checker (ASA, FTD), or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a>.</li>
+<li id="prioritise-c2"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#cybersecurity">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -43,40 +59,52 @@
 <li id="patch-c4"><strong>Control-plane ACL to block known bad sources from VPN services.</strong> FTD needs FlexConfig. Syntax: <a href="cisco-firewall.html">firewall checklist</a>.</li>
 <li id="patch-c5"><strong>Hide the connection profile list.</strong> Group URLs instead of group aliases. ASA, under <code>tunnel-group &lt;name&gt; webvpn-attributes</code>: <code>no group-alias &lt;name&gt;</code>, <code>group-url https://&lt;fqdn&gt;/&lt;name&gt; enable</code>; under <code>webvpn</code>: <code>no tunnel-group-list enable</code>. FTD: connection profile Aliases tab.</li>
 <li id="patch-c6"><strong>Keep Cisco Secure Client current on every endpoint.</strong> Update it with the headend.</li>
+<li id="patch-c7"><strong>Pre-approve an emergency change: headends are internet-facing.</strong> 48 hours. <a href="framework.html#e8">Essential Eight timeframes</a>.</li>
+<li id="patch-c8"><strong>FTD HA pairs: upgrade the standby first (Management Center wizard).</strong> Administration &gt; Upgrades &amp; updates &gt; Product Upgrades. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
 </ul>
 </div>
-<h2 id="user-authentication">User authentication</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="user-authentication">User authentication</h3>
 <div class="checklist">
 <ul>
-<li id="user-authentication-c1"><strong>MFA on every VPN connection (Cisco Duo).</strong></li>
-<li id="user-authentication-c2"><strong>Certificate authentication for managed devices.</strong></li>
-<li id="user-authentication-c3"><strong>Lock DefaultRAGroup and DefaultWEBVPNGroup.</strong> Certificate-only (or a sinkhole AAA server) and no secondary authentication. ASA: <code>authentication certificate</code> under <code>tunnel-group &lt;DefaultRAGroup|DefaultWEBVPNGroup&gt; webvpn-attributes</code>.</li>
-<li id="user-authentication-c4"><strong>Optional (per Cisco): turn off HostScan/Secure Firewall Posture on the unused default profiles.</strong> ASA: <code>without-csd</code>. Stops unauthenticated attackers forcing endpoint scans that exhaust the headend.</li>
-<li id="user-authentication-c5"><strong>Tie VPN access to group membership.</strong> Access ends when someone leaves or changes role.</li>
-<li id="user-authentication-c6"><strong>One session per user.</strong> ASA group policy: <code>vpn-simultaneous-logins 1</code>. A second simultaneous session signals a stolen credential.</li>
+<li id="harden-c1"><strong>MFA on every VPN connection (Cisco Duo).</strong></li>
+<li id="harden-c2"><strong>Certificate authentication for managed devices.</strong></li>
+<li id="harden-c3"><strong>Lock DefaultRAGroup and DefaultWEBVPNGroup.</strong> Certificate-only (or a sinkhole AAA server) and no secondary authentication. ASA: <code>authentication certificate</code> under <code>tunnel-group &lt;DefaultRAGroup|DefaultWEBVPNGroup&gt; webvpn-attributes</code>.</li>
+<li id="harden-c4"><strong>Optional (per Cisco): turn off HostScan/Secure Firewall Posture on the unused default profiles.</strong> ASA: <code>without-csd</code>. Stops unauthenticated attackers forcing endpoint scans that exhaust the headend.</li>
+<li id="harden-c5"><strong>Tie VPN access to group membership.</strong> Access ends when someone leaves or changes role.</li>
+<li id="harden-c6"><strong>One session per user.</strong> ASA group policy: <code>vpn-simultaneous-logins 1</code>. A second simultaneous session signals a stolen credential.</li>
 </ul>
 </div>
-<h2 id="access-control">Access control</h2>
+<h3 id="access-control">Access control</h3>
 <div class="checklist">
 <ul>
-<li id="access-control-c1"><strong>Check device posture before granting access (Cisco ISE).</strong></li>
-<li id="access-control-c2"><strong>Per-group access lists to only the apps each group needs.</strong> Not full network access.</li>
-<li id="access-control-c3"><strong>Idle and maximum session timeouts.</strong> ASA group policy: <code>vpn-idle-timeout</code>, <code>vpn-session-timeout</code>. No longer than a working day.</li>
-<li id="access-control-c4"><strong>Minimum TLS 1.2; remove weak ciphers.</strong> Device-wide, not per profile: ASA <code>ssl server-version</code> and <code>ssl cipher</code>; FTD SSL platform settings.</li>
+<li id="harden-c7"><strong>Check device posture before granting access (Cisco ISE).</strong></li>
+<li id="harden-c8"><strong>Per-group access lists to only the apps each group needs.</strong> Not full network access.</li>
+<li id="harden-c9"><strong>Idle and maximum session timeouts.</strong> ASA group policy: <code>vpn-idle-timeout</code>, <code>vpn-session-timeout</code>. No longer than a working day.</li>
+<li id="harden-c10"><strong>Minimum TLS 1.2; remove weak ciphers.</strong> Device-wide, not per profile: ASA <code>ssl server-version</code> and <code>ssl cipher</code>; FTD SSL platform settings.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h3 id="drift">Drift</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Enable VPN threat detection to shun repeat failures.</strong> ASA: <code>threat-detection service invalid-vpn-access</code>, <code>threat-detection service remote-access-client-initiations hold-down &lt;minutes&gt; threshold &lt;count&gt;</code>, <code>threat-detection service remote-access-authentication hold-down &lt;minutes&gt; threshold &lt;count&gt;</code>.</li>
-<li id="monitoring-c2"><strong>Alert on bursts of failed logins (syslog 113005, 113015, 716039) at level 6 (informational).</strong> 113015: local user database only; RADIUS, LDAP and SAML rejections: 113005; WebVPN group rejections: 716039.</li>
-<li id="monitoring-c3"><strong>VPN syslog and session records to your SIEM (Splunk).</strong> Enough history to trace a compromised account’s sessions.</li>
-<li id="monitoring-c4"><strong>Investigate any unexpected headend reload.</strong> Recent attacks have caused reloads.</li>
-<li id="monitoring-c5"><strong>Quarterly: review VPN users and connection profiles.</strong></li>
+<li id="harden-c11"><strong>Compare connection profiles and group policies with the baseline on a schedule.</strong> ASA: <code>show running-config tunnel-group</code>, <code>show running-config group-policy</code>; FTD: Compare Policies and Deploy &gt; Deployment History. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Enable VPN threat detection to shun repeat failures.</strong> ASA: <code>threat-detection service invalid-vpn-access</code>, <code>threat-detection service remote-access-client-initiations hold-down &lt;minutes&gt; threshold &lt;count&gt;</code>, <code>threat-detection service remote-access-authentication hold-down &lt;minutes&gt; threshold &lt;count&gt;</code>.</li>
+<li id="validate-c2"><strong>Alert on bursts of failed logins (syslog 113005, 113015, 716039) at level 6 (informational).</strong> 113015: local user database only; RADIUS, LDAP and SAML rejections: 113005; WebVPN group rejections: 716039.</li>
+<li id="validate-c3"><strong>VPN syslog and session records to your SIEM (Splunk).</strong> Enough history to trace a compromised account’s sessions.</li>
+<li id="validate-c4"><strong>Investigate any unexpected headend reload.</strong> Recent attacks have caused reloads.</li>
+<li id="validate-c5"><strong>Quarterly: review VPN users and connection profiles.</strong></li>
+<li id="validate-c6"><strong>After each patch window, confirm every headend runs the fixed release.</strong> <code>show version</code>; Devices &gt; Device Management.</li>
+<li id="validate-c7"><strong>After each upgrade, confirm the default profiles are still locked.</strong> <code>show run tunnel-group</code> for DefaultRAGroup and DefaultWEBVPNGroup.</li>
+<li id="validate-c8"><strong>Rescan the VPN addresses from the internet.</strong> See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-firewall-threat-defense/221806-password-spray-attacks-impacting-custome.html" rel="noopener noreferrer">Mitigate Password Spray Attacks on Remote VPN Secure Firewall</a> · <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-client/221880-implement-hardening-measures-for-secure.html" rel="noopener noreferrer">Implement Hardening Measures for Secure Client AnyConnect VPN</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/threat_defense/cisco-secure-firewall-threat-defense-hardening-guide-v10.html" rel="noopener noreferrer">Cisco Secure Firewall Threat Defense Hardening Guide, Version 10.0</a></p>
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-firewall-threat-defense/221806-password-spray-attacks-impacting-custome.html" rel="noopener noreferrer">Mitigate Password Spray Attacks on Remote VPN Secure Firewall</a> · <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-client/221880-implement-hardening-measures-for-secure.html" rel="noopener noreferrer">Implement Hardening Measures for Secure Client AnyConnect VPN</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/threat_defense/cisco-secure-firewall-threat-defense-hardening-guide-v10.html" rel="noopener noreferrer">Cisco Secure Firewall Threat Defense Hardening Guide, Version 10.0</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/upgrade/management-center/100/upgrade-management-center-10-0/upgrade-threat-defense.html" rel="noopener noreferrer">Threat Defense Upgrade Guide for Management Center 10.0: Upgrade Threat Defense</a> · <a href="https://docs.manage.security.cisco.com/t_verify-remote-access-vpn-configuration-of-asa.html" rel="noopener noreferrer">Verify ASA Remote Access VPN Configuration</a> · <a href="https://docs.manage.security.cisco.com/cdfmc/t_view_deployment_history.html" rel="noopener noreferrer">View Deployment History</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
 </div>
 
   </main>

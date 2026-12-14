@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Webex Calling Dedicated Instance | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Unified CM and related applications run by Cisco in the Webex cloud. Cisco patches the applications; you own admin access, the dial plan and anything on-premises that connects to it.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -31,54 +31,79 @@
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Webex Calling Dedicated Instance</nav><div class="page-head__row"><h1>Webex Calling Dedicated Instance</h1><a class="print-link" href="print-cisco-dedicated-instance.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Unified CM and related applications run by Cisco in the Webex cloud. Cisco patches the applications; you own admin access, the dial plan and anything on-premises that connects to it.</p>
-<h2 id="patch-and-ownership">Patch and ownership</h2>
+<h2 id="discover">Discover</h2>
 <div class="checklist">
 <ul>
-<li id="patch-and-ownership-c1"><strong>Agree which controls Cisco, your partner and you each own.</strong> Cisco patches Dedicated Instance applications and owns its vulnerability management; partners and customers aren’t permitted to scan it. You (or your managed service provider) patch the linked on-premises servers and gateways.</li>
-<li id="patch-and-ownership-c2"><strong>Respond to Cisco upgrade notices within 2–3 days.</strong> Fixed regional maintenance windows, at least 10 days’ notice. On a conflict, your partner can reschedule a UC application upgrade once, at least a week ahead, by service request. Don’t defer security upgrades; infrastructure maintenance and urgent security fixes can’t be moved.</li>
-<li id="patch-and-ownership-c3"><strong>Secure on-premises servers still linked to Dedicated Instance.</strong> Apply the <a href="cisco-unified-cm.html">Unified CM</a> and <a href="cisco-calling-edge.html">calling edge</a> checklists.</li>
+<li id="discover-c1"><strong>Record every Dedicated Instance application and its version.</strong> Control Hub: Services &gt; Calling &gt; Dedicated Instance &gt; Manage (Version per UC application).</li>
+<li id="discover-c2"><strong>List every on-premises component linked to it.</strong> Gateways, CUBE, Expressway and any on-premises Unified CM: inventory them with the <a href="cisco-calling-edge.html">calling edge</a> and <a href="cisco-unified-cm.html">Unified CM</a> checklists.</li>
+<li id="discover-c3"><strong>Confirm any on-premises admin interface isn’t reachable from the internet.</strong> External scan of your public ranges. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="prioritise">Prioritise</h2>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>SSO with MFA for every admin login (Cisco Duo).</strong> No shared or password-only admin accounts.</li>
-<li id="admin-access-c2"><strong>Named admin accounts with narrow roles.</strong></li>
-<li id="admin-access-c3"><strong>A few Control Hub full administrators only.</strong> Every full admin can change settings for the whole organisation.</li>
-<li id="admin-access-c4"><strong>Remove admin access the day people leave.</strong> Unified CM and Control Hub accounts.</li>
-<li id="admin-access-c5"><strong>Admin pages from management networks only.</strong> Block them from user and guest networks.</li>
+<li id="prioritise-c1"><strong>Subscribe to advisories for what you own.</strong> IOS XE (gateways, CUBE), Expressway, on-premises UC: Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory.</li>
+<li id="prioritise-c2"><strong>Exploited UC flaws and CISA KEV entries: the same day, confirm Cisco’s status for Dedicated Instance and match your on-premises parts.</strong> <a href="current-threats-cisco.html#collaboration">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Allow only the on-premises sites and subnets that need Dedicated Instance.</strong></li>
-<li id="hardening-c2"><strong>TLS and SRTP on trunks to on-premises PSTN gateways.</strong></li>
-<li id="hardening-c3"><strong>Disable the PC port on IP desk phones where unused.</strong> Phone’s product-specific configuration in Unified CM.</li>
+<li id="patch-c1"><strong>Agree which controls Cisco, your partner and you each own.</strong> Cisco patches Dedicated Instance applications and owns its vulnerability management; partners and customers aren’t permitted to scan it. You (or your managed service provider) patch the linked on-premises servers and gateways.</li>
+<li id="patch-c2"><strong>Respond to Cisco upgrade notices within 2–3 days.</strong> Fixed regional maintenance windows, at least 10 days’ notice. On a conflict, your partner can reschedule a UC application upgrade once, at least a week ahead, by service request. Don’t defer security upgrades; infrastructure maintenance and urgent security fixes can’t be moved.</li>
+<li id="patch-c3"><strong>Secure on-premises servers still linked to Dedicated Instance.</strong> Apply the <a href="cisco-unified-cm.html">Unified CM</a> and <a href="cisco-calling-edge.html">calling edge</a> checklists.</li>
+<li id="patch-c4"><strong>Patch linked on-premises gateways and Expressways on the Essential Eight clock.</strong> Internet-facing: 48 hours. <a href="framework.html#e8">Essential Eight timeframes</a>. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
 </ul>
 </div>
-<h2 id="toll-fraud">Toll fraud</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="toll-fraud-c1"><strong>Bar international and premium calls by default.</strong> Block 0011 (international) and 19xx (premium); allow them only for users who need them.</li>
-<li id="toll-fraud-c2"><strong>Calling search spaces per device.</strong> Each phone, line and trunk gets only the partitions it needs.</li>
-<li id="toll-fraud-c3"><strong>Block off-net to off-net transfers and conferences.</strong> System &gt; Service Parameters &gt; Cisco CallManager: <code>Block OffNet to OffNet Transfer</code> = <code>True</code> (default False); <code>Drop Ad Hoc Conference</code> = <code>When No OnNet Parties Remain in the Conference</code>. The transfer block works only once gateways and trunks are marked on-net or off-net.</li>
-<li id="toll-fraud-c4"><strong>Disable auto-registration of new phones.</strong> System &gt; Cisco Unified CM: tick <code>Auto-registration Disabled on this Cisco Unified Communications Manager</code>. Register phones deliberately.</li>
-<li id="toll-fraud-c5"><strong>Rewrite Unity Connection restriction tables for Australian dialling.</strong> Defaults assume North American dialling with access code 9 and block nothing here. Block 0011 and 19xx, set voicemail PIN rules, and restrict the rerouting and out-of-dialog REFER calling search spaces on the Unified CM trunk to Unity Connection.</li>
+<li id="harden-c1"><strong>SSO with MFA for every admin login (Cisco Duo).</strong> No shared or password-only admin accounts.</li>
+<li id="harden-c2"><strong>Named admin accounts with narrow roles.</strong></li>
+<li id="harden-c3"><strong>A few Control Hub full administrators only.</strong> Every full admin can change settings for the whole organisation.</li>
+<li id="harden-c4"><strong>Remove admin access the day people leave.</strong> Unified CM and Control Hub accounts.</li>
+<li id="harden-c5"><strong>Admin pages from management networks only.</strong> Block them from user and guest networks.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>CDRs and admin audit logs to your SIEM (Splunk).</strong></li>
-<li id="monitoring-c2"><strong>Alert on international calls outside business hours.</strong> Toll fraud usually runs overnight and at weekends.</li>
-<li id="monitoring-c3"><strong>Alert on admin logins and dial plan changes.</strong> Especially new route patterns and calling search space changes.</li>
-<li id="monitoring-c4"><strong>Enrol for Control Hub Maintenance and Outages alerts and act on them.</strong> Cisco uses them for upgrades, maintenance and incidents.</li>
-<li id="monitoring-c5"><strong>Quarterly: review admins and the dial plan.</strong> Remove stale accounts and permissions.</li>
+<li id="harden-c6"><strong>Allow only the on-premises sites and subnets that need Dedicated Instance.</strong></li>
+<li id="harden-c7"><strong>TLS and SRTP on trunks to on-premises PSTN gateways.</strong></li>
+<li id="harden-c8"><strong>Disable the PC port on IP desk phones where unused.</strong> Phone’s product-specific configuration in Unified CM.</li>
+</ul>
+</div>
+<h3 id="toll-fraud">Toll fraud</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c9"><strong>Bar international and premium calls by default.</strong> Block 0011 (international) and 19xx (premium); allow them only for users who need them.</li>
+<li id="harden-c10"><strong>Calling search spaces per device.</strong> Each phone, line and trunk gets only the partitions it needs.</li>
+<li id="harden-c11"><strong>Block off-net to off-net transfers and conferences.</strong> System &gt; Service Parameters &gt; Cisco CallManager: <code>Block OffNet to OffNet Transfer</code> = <code>True</code> (default False); <code>Drop Ad Hoc Conference</code> = <code>When No OnNet Parties Remain in the Conference</code>. The transfer block works only once gateways and trunks are marked on-net or off-net.</li>
+<li id="harden-c12"><strong>Disable auto-registration of new phones.</strong> System &gt; Cisco Unified CM: tick <code>Auto-registration Disabled on this Cisco Unified Communications Manager</code>. Register phones deliberately.</li>
+<li id="harden-c13"><strong>Rewrite Unity Connection restriction tables for Australian dialling.</strong> Defaults assume North American dialling with access code 9 and block nothing here. Block 0011 and 19xx, set voicemail PIN rules, and restrict the rerouting and out-of-dialog REFER calling search spaces on the Unified CM trunk to Unity Connection.</li>
+</ul>
+</div>
+<h3 id="drift">Drift</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c14"><strong>Compare calling search spaces and route patterns with the baseline on a schedule.</strong> Unified CM Administration, cross-launched from Services &gt; Calling &gt; Dedicated Instance &gt; Manage; ask Cisco or your partner which export tools your role can use. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>CDRs and admin audit logs to your SIEM (Splunk).</strong></li>
+<li id="validate-c2"><strong>Alert on international calls outside business hours.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="validate-c3"><strong>Alert on admin logins and dial plan changes.</strong> Especially new route patterns and calling search space changes.</li>
+<li id="validate-c4"><strong>Enrol for Control Hub Maintenance and Outages alerts and act on them.</strong> Cisco uses them for upgrades, maintenance and incidents.</li>
+<li id="validate-c5"><strong>Quarterly: review admins and the dial plan.</strong> Remove stale accounts and permissions.</li>
+<li id="validate-c6"><strong>After each Cisco upgrade, confirm the new version.</strong> Services &gt; Calling &gt; Dedicated Instance &gt; Manage (Version).</li>
+<li id="validate-c7"><strong>After each patch window, confirm linked gateways and Expressways run the fixed release.</strong> <code>show version</code>; Expressway Overview page. See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a> · <a href="https://help.webex.com/en-us/article/ntqlhe1/Partner-operations-guide" rel="noopener noreferrer">Dedicated Instance Partner operations guide</a></p>
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a> · <a href="https://help.webex.com/en-us/article/ntqlhe1/Partner-operations-guide" rel="noopener noreferrer">Dedicated Instance Partner operations guide</a> · <a href="https://help.webex.com/en-us/article/n2hzeox" rel="noopener noreferrer">Access Dedicated Instance applications from Control Hub</a> · <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155/exwy_m_maintenance.html" rel="noopener noreferrer">Expressway Administrator Guide X15.5: Maintenance</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
 </div>
 
   </main>

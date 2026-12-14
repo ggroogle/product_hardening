@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Standalone Catalyst switches | Data#3 Security Hardening Guides</title>
 <meta name="description" content="CLI-managed Catalyst switches. Also applies to device-configured switches in Meraki Dashboard.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -34,6 +34,23 @@
 <div class="warning">
 <p><strong>Replace Catalyst 3650 and 3850.</strong> Cisco won’t release a hardened 16.12 for them. Support ended 31 Oct 2026 (3650) and 31 Oct 2025 (3850 copper: 24T/P/U, 48T/P/F/U, 24XU, 12X48U); 3850 fibre (12S, 24S, 12XS, 16XS, 24XS, 32XS, 48XS) ends 30 Apr 2027.</p>
 </div>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Keep a live inventory of every switch, model and release (Catalyst Center).</strong> Provision &gt; Inventory: add the Software Image column, then Export. Without Catalyst Center: <code>show version</code> and <code>show inventory</code> collected by your NCM tool.</li>
+<li id="discover-c2"><strong>Find unmanaged switches on a schedule (Catalyst Center).</strong> Tools &gt; Discovery: CDP, LLDP, IP address range or CIDR, with a Daily or Weekly recurrence.</li>
+<li id="discover-c3"><strong>Record install or bundle mode and support dates per switch.</strong> <code>show install summary</code>; Catalyst Center EoX compliance. See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c4"><strong>Confirm switch management (SSH, HTTP/HTTPS, Telnet, SNMP) isn’t reachable from the internet.</strong> External scan of your public ranges. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Subscribe to IOS and IOS XE advisories.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory.</li>
+<li id="prioritise-c2"><strong>Check every advisory against your releases.</strong> Cisco Software Checker (IOS, IOS XE); Catalyst Center: Tools &gt; Security Advisories &gt; Scan Network, Daily or Weekly.</li>
+<li id="prioritise-c3"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -43,40 +60,53 @@
 <li id="patch-c4"><strong>Run the IOS XE integrity checks.</strong> Signature checks don’t detect implants. Follow <a href="https://sec.cloudapps.cisco.com/security/center/resources/ios_xe_integrity_assurance.html" rel="noopener noreferrer">IOS XE Integrity Assurance</a>.</li>
 <li id="patch-c5"><strong>Smart Switches: apply shields until patched (Cisco Live Protect).</strong> C9350, C9550, C9610 on IOS XE 26.2.1+ with Network Essentials. Download from software.cisco.com, load on the CLI like an SMU, retire once patched. Check with Cisco for current device support.</li>
 <li id="patch-c6"><strong>Back up configs automatically.</strong> <code>archive</code> with <code>path</code> and <code>write-memory</code>, the Catalyst Center archive, or your NCM tool.</li>
+<li id="patch-c7"><strong>One standard image per platform, rolled out in waves (Catalyst Center SWIM).</strong> Provision &gt; Software Image Management: Mark as standard; Update Devices with distribution and activation checks and a Device Activation Order. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+<li id="patch-c8"><strong>Keep a rollback path on every install-mode upgrade.</strong> <code>install add file bootflash:&lt;image&gt;</code>, <code>install activate auto-abort-timer &lt;30-1200&gt;</code>, <code>install commit</code> only after checks pass; <code>install rollback to id &lt;id&gt;</code>.</li>
+<li id="patch-c9"><strong>Pre-approve an emergency change for exploited flaws.</strong> Internet-facing network devices: 48 hours; other network devices: 1 month (48 hours at ML3). <a href="framework.html#e8">Essential Eight timeframes</a>.</li>
 </ul>
 </div>
-<h2 id="management-access">Management access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="management-access">Management access</h3>
 <div class="checklist">
 <ul>
-<li id="management-access-c1"><strong>AAA via TACACS+ (Cisco ISE) with MFA (Cisco Duo).</strong> One login source and command log for every switch. Remove shared local logins.</li>
-<li id="management-access-c2"><strong>One local fallback account with a type 9 (scrypt) secret.</strong> <code>username &lt;name&gt; privilege 15 algorithm-type scrypt secret &lt;secret&gt;</code>. Use only when TACACS+ is unreachable.</li>
-<li id="management-access-c3"><strong>SSHv2 only, from the management subnet.</strong> <code>ip ssh version 2</code>; under <code>line vty 0 15</code>: <code>transport input ssh</code> and <code>access-class &lt;mgmt-acl&gt; in</code>.</li>
-<li id="management-access-c4"><strong>Disable the web UI, Telnet and Smart Install.</strong> <code>no ip http server</code>, <code>no ip http secure-server</code>, <code>no vstack</code>. If ISE needs HTTP redirects: <code>ip http active-session-modules none</code>, <code>ip http secure-active-session-modules none</code>, plus an access-class ACL.</li>
-<li id="management-access-c5"><strong>SNMPv3 only, behind an ACL.</strong> Remove default communities; v1/v2c send communities in clear text.</li>
+<li id="harden-c1"><strong>AAA via TACACS+ (Cisco ISE) with MFA (Cisco Duo).</strong> One login source and command log for every switch. Remove shared local logins.</li>
+<li id="harden-c2"><strong>One local fallback account with a type 9 (scrypt) secret.</strong> <code>username &lt;name&gt; privilege 15 algorithm-type scrypt secret &lt;secret&gt;</code>. Use only when TACACS+ is unreachable.</li>
+<li id="harden-c3"><strong>SSHv2 only, from the management subnet.</strong> <code>ip ssh version 2</code>; under <code>line vty 0 15</code>: <code>transport input ssh</code> and <code>access-class &lt;mgmt-acl&gt; in</code>.</li>
+<li id="harden-c4"><strong>Disable the web UI, Telnet and Smart Install.</strong> <code>no ip http server</code>, <code>no ip http secure-server</code>, <code>no vstack</code>. If ISE needs HTTP redirects: <code>ip http active-session-modules none</code>, <code>ip http secure-active-session-modules none</code>, plus an access-class ACL.</li>
+<li id="harden-c5"><strong>SNMPv3 only, behind an ACL.</strong> Remove default communities; v1/v2c send communities in clear text.</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Keep CoPP attached.</strong> Catalyst 9000 attaches <code>system-cpp-policy</code> by default; confirm with <code>show policy-map control-plane</code>.</li>
-<li id="hardening-c2"><strong>802.1X or MAB on every access port (Cisco ISE).</strong></li>
-<li id="hardening-c3"><strong>DHCP snooping and Dynamic ARP Inspection on user VLANs.</strong> <code>ip dhcp snooping</code>, <code>ip dhcp snooping vlan &lt;list&gt;</code>, <code>ip arp inspection vlan &lt;list&gt;</code>; trust uplinks only.</li>
-<li id="hardening-c4"><strong>BPDU guard and port security on access ports.</strong> <code>spanning-tree portfast bpduguard default</code> (applies to PortFast ports).</li>
-<li id="hardening-c5"><strong>Shut unused ports into a blackhole VLAN.</strong></li>
+<li id="harden-c6"><strong>Keep CoPP attached.</strong> Catalyst 9000 attaches <code>system-cpp-policy</code> by default; confirm with <code>show policy-map control-plane</code>.</li>
+<li id="harden-c7"><strong>802.1X or MAB on every access port (Cisco ISE).</strong></li>
+<li id="harden-c8"><strong>DHCP snooping and Dynamic ARP Inspection on user VLANs.</strong> <code>ip dhcp snooping</code>, <code>ip dhcp snooping vlan &lt;list&gt;</code>, <code>ip arp inspection vlan &lt;list&gt;</code>; trust uplinks only.</li>
+<li id="harden-c9"><strong>BPDU guard and port security on access ports.</strong> <code>spanning-tree portfast bpduguard default</code> (applies to PortFast ports).</li>
+<li id="harden-c10"><strong>Shut unused ports into a blackhole VLAN.</strong></li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h3 id="drift">Drift</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Authenticated NTP.</strong> <code>ntp authenticate</code>, <code>ntp authentication-key</code> and <code>ntp trusted-key</code>. Timestamps must correlate across devices.</li>
-<li id="monitoring-c2"><strong>Syslog and command accounting off the switch (Splunk).</strong> <code>logging host &lt;ip&gt;</code>; <code>aaa accounting commands 15 default start-stop group tacacs+</code>.</li>
-<li id="monitoring-c3"><strong>Alert on config changes, reloads and new admins.</strong></li>
-<li id="monitoring-c4"><strong>Export NetFlow/IPFIX (Cisco Secure Network Analytics).</strong> Detects scanning, exfiltration and unusual traffic.</li>
-<li id="monitoring-c5"><strong>Quarterly: review local accounts and port config drift.</strong></li>
+<li id="harden-c11"><strong>Compare the running config with the approved baseline on a schedule.</strong> <code>show archive config differences &lt;baseline-file&gt; system:running-config</code>. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c12"><strong>Investigate every out-of-band change (Catalyst Center).</strong> Startup versus Running Configuration and Network Profile compliance: Policy &gt; Compliance Overview.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Authenticated NTP.</strong> <code>ntp authenticate</code>, <code>ntp authentication-key</code> and <code>ntp trusted-key</code>. Timestamps must correlate across devices.</li>
+<li id="validate-c2"><strong>Syslog and command accounting off the switch (Splunk).</strong> <code>logging host &lt;ip&gt;</code>; <code>aaa accounting commands 15 default start-stop group tacacs+</code>.</li>
+<li id="validate-c3"><strong>Alert on config changes, reloads and new admins.</strong></li>
+<li id="validate-c4"><strong>Export NetFlow/IPFIX (Cisco Secure Network Analytics).</strong> Detects scanning, exfiltration and unusual traffic.</li>
+<li id="validate-c5"><strong>Quarterly: review local accounts and port config drift.</strong></li>
+<li id="validate-c6"><strong>After each patch window, confirm every switch runs the fixed release.</strong> Catalyst Center Software Image compliance (no device Outdated), or <code>show version</code> and <code>show install summary</code> (state C, committed) on each switch.</li>
+<li id="validate-c7"><strong>Alert on drift from the standard image and on Critical Security (PSIRT) compliance failures (Catalyst Center).</strong> Provision &gt; Inventory, Compliance column. See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening" rel="noopener noreferrer">IOS XE Software Hardening Guide</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-iosxe-V8NMuMZJ" rel="noopener noreferrer">IOS XE Security Hardening Release, Aug 2026</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/ios_xe_integrity_assurance.html" rel="noopener noreferrer">IOS XE Integrity Assurance</a></p>
+<p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening" rel="noopener noreferrer">IOS XE Software Hardening Guide</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-iosxe-V8NMuMZJ" rel="noopener noreferrer">IOS XE Security Hardening Release, Aug 2026</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/ios_xe_integrity_assurance.html" rel="noopener noreferrer">IOS XE Integrity Assurance</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x.html" rel="noopener noreferrer">Catalyst Center User Guide 3.3.x</a> · <a href="https://cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/216231-upgrade-guide-for-cisco-catalyst-9000-sw.html" rel="noopener noreferrer">Upgrade Guide for Catalyst 9000 Switches</a> · <a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-16/config-mgmt-xe-16-book/cm-config-diff.html" rel="noopener noreferrer">IOS XE Configuration Replace and Configuration Rollback: config diff</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
 </div>
 
   </main>

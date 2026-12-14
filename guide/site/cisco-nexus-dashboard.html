@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nexus Dashboard and ACI | Data#3 Security Hardening Guides</title>
 <meta name="description" content="The Nexus Dashboard cluster, plus the ACI fabrics and APIC controllers it manages. Treat Nexus Dashboard and APIC as tier 0 systems.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -31,6 +31,23 @@
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Nexus Dashboard and ACI</nav><div class="page-head__row"><h1>Nexus Dashboard and ACI</h1><a class="print-link" href="print-cisco-nexus-dashboard.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>The Nexus Dashboard cluster, plus the ACI fabrics and APIC controllers it manages. Treat Nexus Dashboard and APIC as tier 0 systems.</p>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Keep a live inventory of every fabric, switch and release.</strong> Manage &gt; Inventory; Manage &gt; Fabric Software: Current version column (NX-OS) and the ACI tab.</li>
+<li id="discover-c2"><strong>Track end-of-life and end-of-sale per switch.</strong> Analyze &gt; Advisories. See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c3"><strong>Confirm Nexus Dashboard or APIC management isn’t reachable from the internet.</strong> External scan of your public ranges. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Keep advisory metadata current.</strong> Register Nexus Dashboard with Intersight; air-gapped: upload the metadata file. Check the version under Admin &gt; System Settings &gt; General.</li>
+<li id="prioritise-c2"><strong>Review advisories matched to your fabrics and the cluster.</strong> Analyze &gt; Advisories; Admin &gt; System Status &gt; Advisories tab.</li>
+<li id="prioritise-c3"><strong>Subscribe to Nexus Dashboard, APIC and NX-OS advisories.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory. Scheduled ACI and NX-OS advisory bundles: fourth Wednesday of February and August.</li>
+<li id="prioritise-c4"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#hybrid-cloud">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -39,40 +56,53 @@
 <li id="patch-c3"><strong>Push shields to eligible switches in managed-mode NX-OS fabrics (Cisco Live Protect).</strong> Nexus Dashboard supports Live Protect on fabrics deployed in managed mode only. Needs telemetry, and Intersight connectivity or air-gapped shield upload. ACI-mode support isn’t documented. Check with Cisco for current device support.</li>
 <li id="patch-c4"><strong>Back up the cluster and APIC off-box; validate the backups.</strong> Scheduled Nexus Dashboard encrypted remote backups and APIC configuration backups, or <a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party).</li>
 <li id="patch-c5"><strong>Yearly: test a cluster restore.</strong></li>
+<li id="patch-c6"><strong>Upgrade NX-OS fabrics in groups.</strong> Manage &gt; Fabric Software &gt; Update groups: Auto-generate groups (Even odd keeps vPC peers apart), Prepare &gt; Stage and validate, Serial or Parallel. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+<li id="patch-c7"><strong>ACI fabrics: upgrade to the recommended version, then run post-upgrade analysis.</strong> Manage &gt; Fabric Software &gt; ACI tab; Upgrade assist.</li>
+<li id="patch-c8"><strong>Pre-approve an emergency change for exploited flaws.</strong> <a href="framework.html#e8">Essential Eight timeframes</a>.</li>
 </ul>
 </div>
-<h2 id="cluster">Cluster</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="cluster-c1"><strong>Management interfaces on an isolated out-of-band network.</strong> Nexus Dashboard and APIC, never the internet. The Nexus Dashboard data interface still has to reach the fabrics.</li>
-<li id="cluster-c2"><strong>Replace the self-signed certificate with a CA-signed one.</strong></li>
-<li id="cluster-c3"><strong>Enable peer certificate checks for every fabric.</strong> <code>Verify Peer Certificate</code> at fabric onboarding.</li>
-<li id="cluster-c4"><strong>Minimum TLS 1.2 (1.3 where clients allow); trim weak ciphers.</strong> Minimum TLS version (default TLSv1.2, option TLSv1.3) is set separately from the SSL cipher list. Trim weak TLS and SSH ciphers, MACs and key exchanges.</li>
-<li id="cluster-c5"><strong>Short idle and session timeouts.</strong> Web session timeout defaults to 20 minutes; shorten if policy requires.</li>
+<li id="harden-c1"><strong>Central sign-in with MFA (Cisco Duo, Cisco ISE).</strong> OIDC IdP (Okta or Microsoft Entra ID) with Duo, TACACS+ (ISE), RADIUS or LDAP over SSL; map roles by AV pair. Duo is the only supported MFA client, via the OIDC IdP. APIC: Duo MFA from 5.0(1), plus TACACS+, LDAP, RADIUS, SAML and OAuth 2.0.</li>
+<li id="harden-c2"><strong>A security domain and narrow role per team.</strong> Scoped to the fabrics and objects they run.</li>
+<li id="harden-c3"><strong>Full admin for a named few only.</strong></li>
+<li id="harden-c4"><strong>Hold fabric credentials in a vault integration.</strong> External credential store such as CyberArk, not the cluster.</li>
+<li id="harden-c5"><strong>One vaulted break-glass local admin.</strong> Only when the identity provider is unreachable.</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h3 id="cluster">Cluster</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Central sign-in with MFA (Cisco Duo, Cisco ISE).</strong> OIDC IdP (Okta or Microsoft Entra ID) with Duo, TACACS+ (ISE), RADIUS or LDAP over SSL; map roles by AV pair. Duo is the only supported MFA client, via the OIDC IdP. APIC: Duo MFA from 5.0(1), plus TACACS+, LDAP, RADIUS, SAML and OAuth 2.0.</li>
-<li id="admin-access-c2"><strong>A security domain and narrow role per team.</strong> Scoped to the fabrics and objects they run.</li>
-<li id="admin-access-c3"><strong>Full admin for a named few only.</strong></li>
-<li id="admin-access-c4"><strong>Hold fabric credentials in a vault integration.</strong> External credential store such as CyberArk, not the cluster.</li>
-<li id="admin-access-c5"><strong>One vaulted break-glass local admin.</strong> Only when the identity provider is unreachable.</li>
+<li id="harden-c6"><strong>Management interfaces on an isolated out-of-band network.</strong> Nexus Dashboard and APIC, never the internet. The Nexus Dashboard data interface still has to reach the fabrics.</li>
+<li id="harden-c7"><strong>Replace the self-signed certificate with a CA-signed one.</strong></li>
+<li id="harden-c8"><strong>Enable peer certificate checks for every fabric.</strong> <code>Verify Peer Certificate</code> at fabric onboarding.</li>
+<li id="harden-c9"><strong>Minimum TLS 1.2 (1.3 where clients allow); trim weak ciphers.</strong> Minimum TLS version (default TLSv1.2, option TLSv1.3) is set separately from the SSL cipher list. Trim weak TLS and SSH ciphers, MACs and key exchanges.</li>
+<li id="harden-c10"><strong>Short idle and session timeouts.</strong> Web session timeout defaults to 20 minutes; shorten if policy requires.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h3 id="drift">Drift</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Audit and event logs to your SIEM (Splunk); APIC TACACS+ accounting to Cisco ISE.</strong></li>
-<li id="monitoring-c2"><strong>Alert on admin logins and policy changes.</strong> Especially contracts, VRFs and admin roles.</li>
-<li id="monitoring-c3"><strong>Daily: check fabric anomalies and compliance in Nexus Dashboard.</strong> Catches config drift early.</li>
-<li id="monitoring-c4"><strong>Keep ACI VRFs in enforced mode (default); alert on any change.</strong> An unenforced VRF lets every endpoint reach every other.</li>
-<li id="monitoring-c5"><strong>Quarterly: review users, roles and security domains.</strong></li>
+<li id="harden-c11"><strong>NX-OS fabrics: fix every Out-of-Sync switch (Configuration Compliance).</strong> Checks every 24 hours by default; Resync on demand. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c12"><strong>ACI: snapshot before and after each change; compare with the approved snapshot.</strong> APIC: Admin &gt; Config Rollbacks, Compare with previous snapshot.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Audit and event logs to your SIEM (Splunk); APIC TACACS+ accounting to Cisco ISE.</strong></li>
+<li id="validate-c2"><strong>Alert on admin logins and policy changes.</strong> Especially contracts, VRFs and admin roles.</li>
+<li id="validate-c3"><strong>Daily: check fabric anomalies and compliance in Nexus Dashboard.</strong> Catches config drift early.</li>
+<li id="validate-c4"><strong>Keep ACI VRFs in enforced mode (default); alert on any change.</strong> An unenforced VRF lets every endpoint reach every other.</li>
+<li id="validate-c5"><strong>Quarterly: review users, roles and security domains.</strong></li>
+<li id="validate-c6"><strong>After each patch window, confirm every switch reports the fixed release.</strong> Manage &gt; Fabric Software &gt; Devices, Current version; History tab for failed updates.</li>
+<li id="validate-c7"><strong>Review post-update reports for new anomalies.</strong> Update groups tab, Analysis column (telemetry-enabled fabrics). See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuring-users-and-security.html" rel="noopener noreferrer">Configuring Users, Roles, and Security, Release 4.3.1</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-certificates.html" rel="noopener noreferrer">Managing Certificates in your Nexus Dashboard, Release 4.3.1</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-hardening.html" rel="noopener noreferrer">Cisco ACI Hardening</a></p>
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuring-users-and-security.html" rel="noopener noreferrer">Configuring Users, Roles, and Security, Release 4.3.1</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-certificates.html" rel="noopener noreferrer">Managing Certificates in your Nexus Dashboard, Release 4.3.1</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-hardening.html" rel="noopener noreferrer">Cisco ACI Hardening</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/identifying-advisories.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Advisories</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-your-fabric-software.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Fabric Software</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuration-compliance.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Configuration Compliance</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/basic-configuration/cisco-apic-basic-configuration-guide-60x/management-60x.html" rel="noopener noreferrer">Cisco APIC Basic Configuration Guide, Release 6.0(x): Management</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
 </div>
 
   </main>

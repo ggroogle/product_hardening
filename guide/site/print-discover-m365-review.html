@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Exchange, SharePoint and M365 review (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Framework step 1: Discover</p>
+  <h1>Exchange, SharePoint and M365 review</h1>
+</header>
+<main>
+<p>Measure each Microsoft 365 tenant against CISA SCuBA baselines and Secure Score, find oversharing, forwarding and legacy sign-ins, and find exposed on-premises Exchange and SharePoint.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Name owners for the tenant, Exchange, SharePoint and OneDrive, and Teams.</strong> Secure Score: Security Administrator, Exchange Administrator and SharePoint Administrator can act on it; give reviewers <code>Exposure Management (read)</code> in Defender Unified RBAC.</li>
+<li id="own-it-c2"><strong>List every tenant you own, with its owner.</strong> Record each in the outsourced cloud service register (ISM-1637); CISA BOD 25-01 had US federal agencies refresh their tenant list every year.</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Run ScubaGear on a fixed cycle and after major tenant changes.</strong> CISA BOD 25-01 requires US federal agencies to report results continuously or quarterly; set and record your own target.</li>
+<li id="cadence-and-triggers-c2"><strong>Run the site permissions snapshot quarterly and the sharing activity reports monthly (SharePoint data access governance).</strong> Microsoft’s recommended rhythm.</li>
+<li id="cadence-and-triggers-c3"><strong>Check Secure Score after every tenant change.</strong> Syncs daily; Entra recommendations refresh weekly and Teams monthly, or when the configuration changes.</li>
+<li id="cadence-and-triggers-c4"><strong>Investigate new external forwarders and forwarding domains as they appear (Exchange Online mail flow insights).</strong> <code>New domains being forwarded email</code>, <code>New users forwarding email</code>.</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Assess the tenant against SCuBA baselines (CISA ScubaGear).</strong> <code>Install-Module -Name ScubaGear</code>, <code>Install-ScubaDependencies</code>, <code>Invoke-SCuBA -ProductNames *</code>. Covers Entra ID, Security Suite (Defender), Exchange Online, Power BI, Power Platform, SharePoint and Teams; HTML, JSON and CSV output.</li>
+<li id="do-it-c2"><strong>Work through Microsoft Secure Score recommended actions (Microsoft Defender portal).</strong> <code>security.microsoft.com/securescore</code>; covers Entra ID, Exchange Online, SharePoint Online, Teams and Defender for Office 365. Record accepted risks and third-party mitigations.</li>
+<li id="do-it-c3"><strong>Find mail auto-forwarded outside the organisation (Exchange admin center, Auto forwarded messages report).</strong> By type: mail flow rules, inbox rules, SMTP forwarding; summary covers 90 days; export to CSV.</li>
+<li id="do-it-c4"><strong>Find oversharing (SharePoint admin center &gt; Reports &gt; Data access governance).</strong> Site permissions across your organization; Sharing links (Anyone, People in your organisation, Specific people); Shared with ‘Everyone except external users’. Full reports need SharePoint Advanced Management; E5 gets activity reports only.</li>
+<li id="do-it-c5"><strong>Find legacy authentication sign-ins (Microsoft Entra sign-in logs).</strong> <code>Entra ID &gt; Monitoring &amp; health &gt; Sign-in logs</code>, filter <code>Client App</code> on the legacy protocols, interactive and non-interactive; or the <code>Sign-ins using legacy authentication</code> workbook.</li>
+<li id="do-it-c6"><strong>List apps with consent to tenant data (Microsoft Entra enterprise apps).</strong> <code>Entra ID &gt; Enterprise apps &gt; All applications &gt; Permissions</code>: <code>Admin consent</code> and <code>User consent</code> tabs.</li>
+<li id="do-it-c7"><strong>Find on-premises Exchange and SharePoint servers reachable from the internet.</strong> Defender for Endpoint <code>internet facing</code> tag; Defender EASM hosts. Unsupported versions: <a href="current-threats-microsoft.html#collaboration">Current threats</a>.</li>
+<li id="do-it-c8"><strong>Check every Exchange server in one pass (Exchange Server Health Checker).</strong> <code>.\HealthChecker.ps1 -Server EXCH1,EXCH2,EXCH3</code>; <code>-VulnerabilityReport</code> exports vulnerability findings for all servers to JSON. Per-update checks: <a href="microsoft-exchange-server.html#patch">Exchange Server</a>.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Keep every ScubaGear report and compare runs (<code>Invoke-SCuBADiff</code>).</strong> Each failed SCuBA policy has a fix date or an accepted risk.</li>
+<li id="prove-it-c2"><strong>Track Secure Score history and compare with similar organisations (Microsoft Secure Score).</strong> Explain every drop.</li>
+<li id="prove-it-c3"><strong>Show no external forwarding without an approved business reason.</strong> Auto forwarded messages report, exported each review.</li>
+<li id="prove-it-c4"><strong>Show no legacy authentication sign-ins, then block it.</strong> Sign-in logs filtered on <code>Client App</code> are empty for the period.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-exchange-online.html#discover">Exchange Online</a> — Domains, connectors, and SMTP AUTH, POP and IMAP use</li>
+<li><a href="microsoft-sharepoint-online.html#discover">SharePoint Online and OneDrive</a> — Site inventory with owners, sharing settings and labels</li>
+<li><a href="microsoft-teams.html#discover">Microsoft Teams</a> — Devices, apps in use and federation settings</li>
+<li><a href="microsoft-entra-id.html#discover">Microsoft Entra ID</a> — App permissions, privileged roles and Conditional Access gaps</li>
+<li><a href="microsoft-defender-office.html#discover">Microsoft Defender for Office 365</a> — Accepted domains, connectors and mail flow routes</li>
+<li><a href="microsoft-exchange-server.html#discover">Exchange Server (on-premises)</a> — Server builds and internet-facing endpoints</li>
+<li><a href="microsoft-sharepoint-server.html#discover">SharePoint Server (on-premises)</a> — Farm patch levels and published web applications</li>
+<li><a href="prioritise-copilot-access.html">Copilot data access review</a> — Fix oversharing before Copilot finds it</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://github.com/cisagov/ScubaGear" rel="noopener noreferrer">CISA ScubaGear</a> · <a href="https://www.cisa.gov/news-events/directives/bod-25-01-implementing-secure-practices-cloud-services" rel="noopener noreferrer">CISA BOD 25-01</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score" rel="noopener noreferrer">Microsoft Secure Score</a> · <a href="https://learn.microsoft.com/en-us/exchange/monitoring/mail-flow-reports/mfr-auto-forwarded-messages-report" rel="noopener noreferrer">Auto forwarded messages report</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports" rel="noopener noreferrer">Data access governance reports for SharePoint sites</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication" rel="noopener noreferrer">Block legacy authentication with Conditional Access</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions" rel="noopener noreferrer">Review permissions granted to enterprise applications</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines" rel="noopener noreferrer">Investigate devices: internet-facing devices</a> · <a href="https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview" rel="noopener noreferrer">Defender EASM overview</a> · <a href="https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/" rel="noopener noreferrer">Exchange Server Health Checker</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-procurement-and-outsourcing" rel="noopener noreferrer">ISM: Guidelines for procurement and outsourcing (December 2026)</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Exchange, SharePoint and M365 review.</p>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

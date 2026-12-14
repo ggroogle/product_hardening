@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Network firmware and appliance updates (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Framework step 3: Patch</p>
+  <h1>Network firmware and appliance updates</h1>
+</header>
+<main>
+<p>Patch switches, routers, firewalls, wireless and data-centre fabrics at scale: release register, advisory feeds, standard images, staged rollout, HA order and rollback.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Keep a release register: every device, model, running release, owner and internet exposure.</strong> Catalyst Center, Meraki Dashboard, Nexus Dashboard and Panorama inventories. E8: automated asset discovery at least fortnightly. (E8: patch operating systems)</li>
+<li id="own-it-c2"><strong>Set one standard release per platform.</strong> Catalyst Center <code>Mark as standard</code> (3.3.x; “golden” in 2.3.7). PAN-OS: <code>Preferred Releases</code> filter in <code>Device &gt; Software</code>, per Palo Alto’s release guidance.</li>
+<li id="own-it-c3"><strong>Subscribe the network team to every vendor feed.</strong> Cisco: My Notifications (advisories, field notices, EoL), RSS or cust-security-announce. Palo Alto Networks: Customer Support Portal email and <code>security.paloaltonetworks.com/rss.xml</code>.</li>
+<li id="own-it-c4"><strong>Pre-approve an emergency change for internet-facing devices, valid during change freezes.</strong> ASD: patch within 48 hours through freezes. No fix yet: apply the vendor workaround or restrict access to the vulnerable service, then patch.</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Internet-facing devices: patch within 48 hours if critical or exploited, otherwise two weeks; scan daily.</strong> Firewalls, VPN gateways, edge routers. (E8: patch operating systems)</li>
+<li id="cadence-and-triggers-c2"><strong>Other network devices: patch within one month; scan fortnightly.</strong> ML3: 48 hours if critical or exploited, and firmware scanned fortnightly. (E8: patch operating systems)</li>
+<li id="cadence-and-triggers-c3"><strong>Triage each advisory drop the same day.</strong> Cisco publishes Wednesdays 1600 GMT, with IOS/IOS XE and NX-OS/FXOS in semiannual bundles. Palo Alto Networks: second Wednesday monthly, 09:00 US Pacific; actively exploited critical flaws can land any day. Threats: <a href="current-threats-cisco.html">Cisco</a>, <a href="current-threats-paloalto.html">Palo Alto Networks</a>.</li>
+<li id="cadence-and-triggers-c4"><strong>Match advisories to the register automatically.</strong> Catalyst Center <code>Tools &gt; Security Advisories</code> with a Daily or Weekly recurring scan. Cisco openVuln API by software version. Strata Cloud Manager upgrade recommendations, including for devices hit by a chosen advisory (AIOps for NGFW Premium or Strata Cloud Manager Pro).</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Verify every image before staging it.</strong> IOS XE: <code>verify /sha512</code> against Cisco.com or the Bulk Hash File. Catalyst Center Integrity Verification against Known Good Values. Nexus Dashboard image status <code>Verified</code>. PAN-OS checks the image signature before installing.</li>
+<li id="do-it-c2"><strong>Distribute early, activate in the window (Catalyst Center SWIM).</strong> <code>Check Image Update Readiness</code> prechecks; activation <code>Now</code> or <code>Later</code>; automatic postchecks (CPU, route summary).</li>
+<li id="do-it-c3"><strong>Upgrade NX-OS fabrics in update groups (Nexus Dashboard <code>Manage &gt; Fabric Software</code>).</strong> vPC peers go in different groups by default. Pre- and post-update reports; optional maintenance-mode isolation.</li>
+<li id="do-it-c4"><strong>Schedule Meraki upgrades by stage.</strong> <code>Organization &gt; Monitor &gt; Firmware upgrades &gt; Schedule Upgrades</code>, up to a month ahead. MS: <code>Switch &gt; Staged Upgrades</code> (not for template-bound networks). MR: <code>Minimize client downtime</code>.</li>
+<li id="do-it-c5"><strong>Upgrade Panorama and Log Collectors first, then deploy to firewalls.</strong> Panorama can’t manage firewalls on a later release train. <code>Panorama &gt; Device Deployment &gt; Software</code>; <code>Group HA Peers</code>; <code>HA Upgrade Orchestration</code> from PAN-OS 12.1.2.</li>
+<li id="do-it-c6"><strong>Upgrade HA pairs one peer at a time.</strong> Disable preemption on one peer; suspend, upgrade and restore each peer in turn; re-enable preemption. Manual procedure: active (or active-primary) peer first; Panorama HA Upgrade Orchestration: passive first. Check <code>show high-availability interface ha2</code> and sessions.</li>
+<li id="do-it-c7"><strong>Keep a rollback path for every upgrade.</strong> Before: export a named config snapshot (PAN-OS) and back up Nexus Dashboard. After: Meraki rolls back to the previous version within 14 days; a PAN-OS feature-release downgrade restores the pre-upgrade config and loses later changes.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Show image and advisory compliance per device (Catalyst Center Compliance).</strong> <code>Software Image</code> (running vs standard) and <code>Critical Security (PSIRT)</code>; Nexus Dashboard post-update reports.</li>
+<li id="prove-it-c2"><strong>Rescan after every rollout and measure advisory-to-fixed time.</strong> Internet-facing: 48 hours for critical or exploited. Report misses with an owner and a date.</li>
+<li id="prove-it-c3"><strong>Track end-of-life for every model.</strong> Cisco End-of-Sale and End-of-Life Products; replace devices that can’t run a fixed release. See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>. (E8: patch operating systems)</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="cisco-catalyst-standalone.html#patch">Standalone Catalyst switches</a> — IOS XE fixes, integrity checks, Live Protect</li>
+<li><a href="cisco-catalyst-center.html#patch">Catalyst Center</a> — Appliance release, SWIM, backups</li>
+<li><a href="cisco-catalyst-meraki.html#patch">Catalyst in Meraki Dashboard</a> — Dashboard-scheduled IOS XE upgrades</li>
+<li><a href="cisco-nexus-standalone.html#patch">Standalone Nexus switches</a> — Recommended NX-OS releases and shields</li>
+<li><a href="cisco-nexus-dashboard.html#patch">Nexus Dashboard and ACI</a> — Dashboard, APIC and fabric releases</li>
+<li><a href="cisco-firewall.html#patch">Firewalls (Secure Firewall, ASA and Management Center)</a> — ASA, FTD and Management Center fixes</li>
+<li><a href="cisco-remote-access-vpn.html#patch">Remote access VPN</a> — Internet-facing VPN fixes</li>
+<li><a href="cisco-ucs.html#patch">UCS servers, UCS Manager and Intersight</a> — CIMC, BIOS and fabric interconnect firmware</li>
+<li><a href="paloalto-ngfw.html#patch">Next-generation firewalls (PAN-OS on PA-Series and VM-Series)</a> — PAN-OS releases, EoL, content updates</li>
+<li><a href="paloalto-panorama.html#patch">Panorama and Strata Cloud Manager</a> — Panorama patching and config export</li>
+<li><a href="paloalto-globalprotect.html#patch">GlobalProtect</a> — Gateway fixes and app versions</li>
+<li><a href="paloalto-prisma-sdwan.html#patch">Prisma SD-WAN</a> — ION releases and end-of-life</li>
+<li><a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a> — Same-day triage of new advisories</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cyber.gov.au/publication/patching-applications-and-operating-systems" rel="noopener noreferrer">ASD: Patching applications and operating systems</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">Cisco PSIRT openVuln API</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_0100.html" rel="noopener noreferrer">Catalyst Center 3.3.x: Manage software images</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/b_cisco_dna_center_ug_2_3_7_chapter_0100.html" rel="noopener noreferrer">Catalyst Center 2.3.7: Manage software images</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_01011.html" rel="noopener noreferrer">Catalyst Center 3.3.x: Security advisories</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/m-compliance-audit-for-network-devices.html" rel="noopener noreferrer">Catalyst Center 3.3.x: Compliance audit</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/forensic_guides/iosxe_forensic_guide.html" rel="noopener noreferrer">Cisco IOS XE Software Forensic Data Collection Procedures</a> · <a href="https://www.cisco.com/c/en/us/products/eos-eol-listing.html" rel="noopener noreferrer">Cisco End-of-Sale and End-of-Life Products</a> · <a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Managing_Firmware_Upgrades" rel="noopener noreferrer">Meraki: Managing firmware upgrades</a> · <a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Meraki_Switching_Firmware_Upgrades" rel="noopener noreferrer">Meraki: Switching firmware upgrades</a> · <a href="https://documentation.meraki.com/Wireless/Product_Information/Compatibility_and_Firmware/Access_Point_Firmware_Upgrade_Strategy" rel="noopener noreferrer">Meraki: Access point firmware upgrade strategy</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-your-fabric-software.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Managing your fabric software</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-your-system-software.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Managing your system software</a> · <a href="https://www.paloaltonetworks.com/product-security-assurance" rel="noopener noreferrer">Palo Alto Networks product security assurance</a> · <a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-device-deployment/manage-software-and-content-updates" rel="noopener noreferrer">Panorama: Manage software and content updates</a> · <a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-panorama/deploy-updates-to-firewalls-log-collectors-and-wildfire-appliances-using-panorama/upgrade-firewalls-when-panorama-is-internet-connected" rel="noopener noreferrer">Upgrade firewalls when Panorama is internet-connected</a> · <a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-pan-os/upgrade-the-firewall-pan-os/upgrade-an-ha-firewall-pair/manual-upgrade" rel="noopener noreferrer">PAN-OS: Upgrade an HA firewall pair (manual)</a> · <a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-pan-os/downgrade-pan-os/downgrade-a-firewall-to-a-previous-feature-release" rel="noopener noreferrer">PAN-OS: Downgrade to a previous feature release</a> · <a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/device/device-software" rel="noopener noreferrer">PAN-OS web help: Device &gt; Software</a> · <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/aiops/health-and-software-management/upgrade-recommendations-ngfw" rel="noopener noreferrer">Strata Cloud Manager: NGFW upgrade recommendations</a> · <a href="https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000PMVi" rel="noopener noreferrer">KB: Support PAN-OS Software Release Guidance</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Network firmware and appliance updates.</p>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

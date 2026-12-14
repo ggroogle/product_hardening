@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Backup, restore and DR testing | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Backups an attacker can’t delete and you have proven you can restore: servers, Microsoft 365, Entra ID and network devices, tested in DR exercises.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=validate">5 Validate</a> <span aria-hidden="true">›</span> Backup, restore and DR testing</nav><div class="page-head__row"><h1>Backup, restore and DR testing</h1><a class="print-link" href="print-validate-backup-dr.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>Backups an attacker can’t delete and you have proven you can restore: servers, Microsoft 365, Entra ID and network devices, tested in DR exercises.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Name a backup owner and a DR owner.</strong> System owners set each system’s business criticality and resilience objectives (ISM-1633); the CISO contributes to business continuity and DR plans (ISM-0734).</li>
+<li id="own-it-c2"><strong>Document backup and restore procedures.</strong> Backup processes and procedures (ISM-1547); restoration processes and procedures (ISM-1548).</li>
+<li id="own-it-c3"><strong>Set retention, RPO and RTO for each system from its business criticality.</strong> Back up data, applications and settings, retained to business continuity requirements; set and record a target per system. (E8: regular backups)</li>
+<li id="own-it-c4"><strong>Run backup infrastructure apart from production, with its own admin sign-in.</strong> Backup servers, repositories and management consoles segregated from production, with separate authentication for admin access (ISM-2152).</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Back up as often as each system’s RPO needs; synchronise to a common point in time.</strong> The Essential Eight sets no frequency: set and record a target. (E8: regular backups)</li>
+<li id="cadence-and-triggers-c2"><strong>Test restores to a common point in time in every DR exercise.</strong> No set frequency in the Essential Eight or ISM: set and record a target. (E8: regular backups)</li>
+<li id="cadence-and-triggers-c3"><strong>Check network device firmware and running configs against a known-good baseline at least monthly.</strong> Also after patching and on anomalous behaviour (ISM-2161). Keep the approved config backup as the baseline.</li>
+<li id="cadence-and-triggers-c4"><strong>Add backup cover whenever a system joins the register of systems.</strong> The CISO keeps and verifies the register (ISM-1966).</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Make backups immutable for their whole retention period.</strong> Technically enforced immutability (ISM-2151). ML3: even backup admins can’t modify or delete backups during retention. Azure Backup: <a href="microsoft-azure.html#harden">Azure subscriptions</a>. (E8: regular backups)</li>
+<li id="do-it-c2"><strong>Stop every other account reading, changing or deleting backups.</strong> ML1: unprivileged accounts can’t access other users’ backups or modify or delete any. ML2: the same for privileged accounts other than backup admins. ML3: no account other than backup admins can access even its own backups. (E8: regular backups)</li>
+<li id="do-it-c3"><strong>Keep offline, encrypted copies of critical data and golden images of critical systems.</strong> CISA #StopRansomware Guide.</li>
+<li id="do-it-c4"><strong>Back up Exchange Online, SharePoint and OneDrive (Microsoft 365 Backup, pay-as-you-go).</strong> Recovery window 3 months to 10 years (Exchange up to 2 years); append-only storage, but not fully immutable: offboarding deletes backups; data stays inside the Microsoft 365 boundary. Billed to an Azure subscription.</li>
+<li id="do-it-c5"><strong>Turn on multi-admin email notifications (Microsoft 365 Backup).</strong> Backup Notification List, up to 20 recipients: alerts on disabling backup, pausing policies, removing protection units and offboarding. Offboarding deletes backups; they stay recoverable for 90 days.</li>
+<li id="do-it-c6"><strong>Run Microsoft 365 Backup with the Microsoft 365 Backup Administrator role, not Global Administrator.</strong> Covers OneDrive, SharePoint and Exchange in the tool; Microsoft recommends least-privilege roles. (E8: restrict administrative privileges)</li>
+<li id="do-it-c7"><strong>Check Entra ID objects are backed up (Microsoft Entra Backup and Recovery).</strong> Standard plan included with Entra ID P1 or P2: automatic daily backups, kept up to seven days; no admin can turn off, modify or delete them.</li>
+<li id="do-it-c8"><strong>Back up network device and management-platform configs off the box.</strong> Native method on each product page, or a validated backup tool (<a href="add-ons-cisco.html#backup-assure">Backup Assure</a>, third-party) for Catalyst Center, ISE, APIC, Nexus Dashboard, Management Center, Unified CM, Unity Connection and UCCX, with validation and alerts. (E8: regular backups)</li>
+<li id="do-it-c9"><strong>Write data portability into SaaS and cloud contracts.</strong> Data stored portably enough for backups, migration and decommissioning without loss (ISM-1574).</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Record every restore test.</strong> Systems, restore point, time to restore against RTO, failures found and fixed. (E8: regular backups)</li>
+<li id="prove-it-c2"><strong>Try to delete a backup with a production admin account; it must fail.</strong> Proves segregation and immutability (ISM-2151, ISM-2152). (E8: regular backups)</li>
+<li id="prove-it-c3"><strong>Report backup coverage against the register of systems.</strong> Each system: backup policy, last successful backup, last restore test (ISM-1966).</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-azure.html#harden">Azure subscriptions</a> — Immutable vaults, multi-user authorisation, cross-subscription restore tests</li>
+<li><a href="microsoft-hyper-v.html#patch">Hyper-V</a> — VM backups and common-point-in-time restores</li>
+<li><a href="microsoft-active-directory.html#patch">On-premises Active Directory Domain Services</a> — Encrypted DC backups and forest recovery plan</li>
+<li><a href="microsoft-sql-server.html#patch">SQL Server</a> — Database and TDE certificate backups</li>
+<li><a href="cisco-unified-cm.html#patch">Unified Communications Manager</a> — DRS backups for Unified CM, Unity Connection, UCCX</li>
+<li><a href="cisco-catalyst-center.html#patch">Catalyst Center</a> — Encrypted backups stored off the appliance</li>
+<li><a href="cisco-firewall.html#patch">Firewalls (Secure Firewall, ASA and Management Center)</a> — Management Center backups and restore tests</li>
+<li><a href="cisco-catalyst-standalone.html#patch">Standalone Catalyst switches</a> — Automatic config archive</li>
+<li><a href="paloalto-panorama.html#patch">Panorama and Strata Cloud Manager</a> — Daily scheduled config export for every firewall</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM: Guidelines for system management (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-networking" rel="noopener noreferrer">ASD ISM: Guidelines for networking (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-procurement-and-outsourcing" rel="noopener noreferrer">ASD ISM: Guidelines for procurement and outsourcing (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ASD ISM: Guidelines for cyber security roles (December 2026)</a> · <a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener noreferrer">CISA: #StopRansomware Guide</a> · <a href="https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview" rel="noopener noreferrer">Overview of Microsoft 365 Backup</a> · <a href="https://learn.microsoft.com/en-us/microsoft-365/backup/backup-setup" rel="noopener noreferrer">Set up Microsoft 365 Backup</a> · <a href="https://learn.microsoft.com/en-us/entra/backup/overview" rel="noopener noreferrer">Microsoft Entra Backup and Recovery overview</a> · <a href="https://backupassure.io/" rel="noopener noreferrer">Backup Assure</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Backup, restore and DR testing.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

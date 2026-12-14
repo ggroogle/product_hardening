@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Azure and hybrid cloud posture review | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Find every subscription, cloud account and hybrid server, then see what is misconfigured, internet-exposed or over-privileged, so the gaps go straight into Prioritise.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=discover">1 Discover</a> <span aria-hidden="true">›</span> Azure and hybrid cloud posture review</nav><div class="page-head__row"><h1>Azure and hybrid cloud posture review</h1><a class="print-link" href="print-discover-azure-posture.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>Find every subscription, cloud account and hybrid server, then see what is misconfigured, internet-exposed or over-privileged, so the gaps go straight into Prioritise.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Name an owner for every subscription, management group and cloud account.</strong> Record them in the outsourced cloud service register (ISM-1637); each system has a designated owner (ISM-1071).</li>
+<li id="own-it-c2"><strong>Put on-premises and other-cloud servers in the same view (Azure Arc-enabled servers).</strong> Each machine gets an Azure resource ID; Foundational CSPM covers Arc machines in asset inventory, recommendations and secure score.</li>
+<li id="own-it-c3"><strong>Connect AWS and GCP to one posture tool (Defender for Cloud connectors, or Cortex Cloud).</strong> From 30 June 2026, over 200 more AWS and GCP recommendations count towards Defender for Cloud secure score. Cortex Cloud Posture Management covers CSPM, CIEM, DSPM and cloud attack surface management.</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Review posture on a fixed cycle.</strong> Defender for Cloud recalculates secure score controls every eight hours; Azure Policy re-evaluates every 24 hours. No standard sets a review interval: set and record a target.</li>
+<li id="cadence-and-triggers-c2"><strong>Check every new or moved subscription as it lands (Azure Policy).</strong> Policy targeting subscriptions evaluates in about 30 minutes; force a scan with <code>az policy state trigger-scan</code> or <code>Start-AzPolicyComplianceScan</code>.</li>
+<li id="cadence-and-triggers-c3"><strong>Act on every PIM alert for Azure roles.</strong> “Roles are being assigned outside of Privileged Identity Management” is High severity. Privileged access is disabled after 12 months unless revalidated, and after 45 days unused. (E8: restrict administrative privileges)</li>
+<li id="cadence-and-triggers-c4"><strong>Chase Arc servers that stop reporting.</strong> <code>Azure Arc &gt; Machines</code>: status goes to Disconnected 15–30 minutes after heartbeats stop, and can go to Expired after 45 days.</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Inventory every resource across subscriptions (Azure Resource Graph).</strong> Free; KQL across subscriptions and management groups; 14 days of resource change history.</li>
+<li id="do-it-c2"><strong>Report secure score for every subscription in one query (Azure Resource Graph).</strong> <code>SecurityResources | where type == 'microsoft.security/securescores'</code>; highest-value controls: Enable MFA (10), Secure management ports (8), Apply system updates (6), Remediate vulnerabilities (6).</li>
+<li id="do-it-c3"><strong>Find what the internet can reach (Defender CSPM internet exposure analysis).</strong> Cloud security explorer query for internet-exposed resources; attack paths from exposed IPs. Includes Defender EASM outside-in scanning with no separate EASM licence.</li>
+<li id="do-it-c4"><strong>Prioritise by risk, not count (Cloud Secure Score, Defender portal).</strong> <code>Exposure Management &gt; Secure score</code>, Cloud initiative; weights internet exposure, data sensitivity and asset criticality.</li>
+<li id="do-it-c5"><strong>Report policy compliance by assignment (Azure Policy).</strong> <code>az policy state summarize</code> or <code>Get-AzPolicyStateSummary</code>; export with Azure Resource Graph.</li>
+<li id="do-it-c6"><strong>Find privileged role sprawl (Microsoft Entra PIM alerts, Entra ID P2 or Entra ID Governance).</strong> <code>ID Governance &gt; Privileged Identity Management &gt; Azure resources &gt; Alerts</code>: Too many owners, Too many permanent owners, Roles assigned outside PIM.</li>
+<li id="do-it-c7"><strong>Trace attack paths across on-premises and cloud (Microsoft Security Exposure Management).</strong> Hybrid attack paths and choke points; Azure, AWS and GCP through Defender for Cloud.</li>
+<li id="do-it-c8"><strong>Review multi-cloud exposure and entitlements (Cortex Cloud Posture Management).</strong> Cloud attack surface management and CIEM for every account onboarded to Cortex Cloud.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Trend secure score over time (Secure Score Over Time workbook).</strong> Defender for Cloud workbooks; explain every drop.</li>
+<li id="prove-it-c2"><strong>Show every subscription and cloud account in scope.</strong> Resource Graph subscription list matches Defender for Cloud environments and the register.</li>
+<li id="prove-it-c3"><strong>Close each review with no open PIM alerts and no unexplained internet exposure.</strong> Anything left gets an owner and an expiry date.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-azure.html#discover">Azure subscriptions</a> — Subscriptions, public IP addresses and attack paths</li>
+<li><a href="microsoft-windows-server.html#discover">Windows Server</a> — Arc server inventory and servers not onboarded</li>
+<li><a href="microsoft-entra-id.html#discover">Microsoft Entra ID</a> — Privileged role holders and Conditional Access gaps</li>
+<li><a href="microsoft-sentinel.html#discover">Microsoft Sentinel</a> — Data connector health and servers not logging</li>
+<li><a href="paloalto-cortex-cloud.html#discover">Cortex Cloud</a> — Onboarded cloud accounts and asset owners</li>
+<li><a href="discover-attack-surface.html">Attack surface and asset discovery</a> — External exposure beyond the cloud</li>
+<li><a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a> — Act on what the review finds</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management" rel="noopener noreferrer">What is Cloud Security Posture Management (CSPM)?</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls" rel="noopener noreferrer">Cloud secure score in Defender for Cloud</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/internet-exposure-analysis" rel="noopener noreferrer">Internet exposure analysis</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-easm" rel="noopener noreferrer">External attack surface management in Defender for Cloud</a> · <a href="https://learn.microsoft.com/en-us/azure/governance/policy/how-to/get-compliance-data" rel="noopener noreferrer">Get policy compliance data</a> · <a href="https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview" rel="noopener noreferrer">Overview of Azure Resource Graph</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview" rel="noopener noreferrer">Azure Arc-enabled servers overview</a> · <a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts" rel="noopener noreferrer">Configure security alerts for Azure roles in PIM</a> · <a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources" rel="noopener noreferrer">Discover Azure resources to manage in PIM</a> · <a href="https://learn.microsoft.com/en-us/security-exposure-management/microsoft-security-exposure-management" rel="noopener noreferrer">What is Microsoft Security Exposure Management?</a> · <a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/get-started/understand-license-plans" rel="noopener noreferrer">Cortex Cloud: understand license plans</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-procurement-and-outsourcing" rel="noopener noreferrer">ISM: Guidelines for procurement and outsourcing (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ISM: Guidelines for cyber security roles (December 2026)</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Azure and hybrid cloud posture review.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

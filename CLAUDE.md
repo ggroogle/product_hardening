@@ -22,7 +22,7 @@ Run these steps in order. Stop and report if any check fails; never publish a pa
 1. **Update the clone.**
    `git -C <clone> fetch origin && git -C <clone> checkout main && git -C <clone> pull --ff-only`.
    If the clone doesn't exist yet, see "First-time setup" below.
-2. **Check the artifact is present.** `guide/site/index.html`, `guide/site/assets/search-index.js` and the product pages must exist (`ls guide/site/*.html | wc -l` should be about 100: product, print and reference pages). Don't rebuild on the server unless the user asks: `site/` is built and checked before every commit.
+2. **Check the artifact is present.** `guide/site/index.html`, `guide/site/assets/search-index.js` and the product pages must exist (`ls guide/site/*.html | wc -l` should be about 140: product, capability, print and reference pages). Don't rebuild on the server unless the user asks: `site/` is built and checked before every commit.
 3. **Back up the current site.**
    `tar -czf ~/hardening-guides-backup-$(date +%Y%m%d-%H%M).tgz -C <web root> .`
    Keep the last 5 backups and delete older ones.
@@ -61,7 +61,7 @@ Run these steps in order. Stop and report if any check fails; never publish a pa
 
 ## Updating content (authoring machine, not the server)
 
-1. Edit the Markdown: `guide/content/products/<vendor>-<product>.md` (one product per file) or the reference pages in `guide/content/`. Follow `guide/STYLE.md`.
+1. Edit the Markdown: `guide/content/products/<vendor>-<product>.md` (one product per file, grouped Discover / Prioritise / Patch / Harden / Validate), `guide/content/topics/<pillar>-<id>.md` (capability pages) or the reference pages in `guide/content/`. Follow `guide/STYLE.md`.
 2. Run `cd guide && python3 build.py`. It must print `Built … pages` with no "broken link", "missing anchor", "unsafe HTML" or CSP-mismatch warnings. The only acceptable warning is the pandoc version notice.
 3. Commit the content and the rebuilt `guide/site/` together, then push. Then publish as above.
 

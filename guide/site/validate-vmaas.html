@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Vulnerability management as a service | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Run vulnerability management as a programme: severity SLAs on the Essential Eight clock, named owners, expiring exceptions, and metrics executives act on.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=validate">5 Validate</a> <span aria-hidden="true">›</span> Vulnerability management as a service</nav><div class="page-head__row"><h1>Vulnerability management as a service</h1><a class="print-link" href="print-validate-vmaas.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>Run vulnerability management as a programme: severity SLAs on the Essential Eight clock, named owners, expiring exceptions, and metrics executives act on.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Write the vulnerability management process and procedures.</strong> Identify, prioritise, mitigate or remediate, then verify (ISM-2172, December 2026).</li>
+<li id="own-it-c2"><strong>Give every system an owner who fixes its findings.</strong> Each system has a designated owner (ISM-1071) who monitors its security and manages its risks (ISM-1526).</li>
+<li id="own-it-c3"><strong>Rank on more than CVSS.</strong> Active exploitation, working exploits, vendor severity, preconditions, asset criticality and exposure, existing controls, attack paths and deadlines (ISM-2173, ISM-2174). Exploited flaws: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA KEV</a>.</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>SLA: online services and internet-facing servers and network devices: 48 hours if critical or a working exploit exists, otherwise two weeks.</strong> ML1 and up. (E8: patch applications; patch operating systems)</li>
+<li id="cadence-and-triggers-c2"><strong>SLA: office suites, browsers and extensions, email clients, PDF software and security products: two weeks.</strong> ML1 and up; ML3: 48 hours if critical or a working exploit exists. (E8: patch applications)</li>
+<li id="cadence-and-triggers-c3"><strong>SLA: workstations, internal servers and network devices, and other applications: one month.</strong> Operating systems ML1 and up, other applications ML2 and up. ML3: 48 hours if critical or a working exploit exists, for these operating systems, drivers and firmware. (E8: patch operating systems; patch applications)</li>
+<li id="cadence-and-triggers-c4"><strong>Exploited against you: mitigate within one hour, fix within 24 hours, and look for compromise.</strong> ISM-2183, ISM-2184 (December 2026). Response: <a href="validate-mdr.html">MDR and managed SOC</a>.</li>
+<li id="cadence-and-triggers-c5"><strong>Working exploit: internet-facing or high-risk apps, mitigate in 4 hours and fix in 24; other assets, mitigate in 24 hours and fix in 48.</strong> Internet-facing here means online services and internet-facing servers and network devices. ISM-2185, ISM-2186 (December 2026). Where several timeframes apply, use the shortest (ISM-2176).</li>
+<li id="cadence-and-triggers-c6"><strong>No known exploit: critical internet-facing or high-risk apps, mitigate in 4 hours and fix in 48; critical elsewhere, fix in 7 days; non-critical, 7 days internet-facing and two weeks elsewhere.</strong> ISM-2187 to ISM-2190 (December 2026).</li>
+<li id="cadence-and-triggers-c7"><strong>Start the clock when you knew, or should have known.</strong> Events count from awareness (ISM-2178); fix timeframes from when a fix is available (ISM-2180). The Essential Eight counts from release.</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Record every exception with an owner, compensating control, approver and expiry date.</strong> ASD: minimise exceptions and their scope, document and approve them, review them regularly. Set and record a maximum term.</li>
+<li id="do-it-c2"><strong>Apply an ongoing mitigation when no fix exists.</strong> Within the fix timeframe (ISM-2193); re-verify it periodically (ISM-2196); keep the finding open until a permanent fix is verified (ISM-2200).</li>
+<li id="do-it-c3"><strong>Let security fixes through change freezes.</strong> ISM: patch processes provide for emergency changes during freezes; a rollback that reintroduces a flaw doesn’t extend the deadline.</li>
+<li id="do-it-c4"><strong>Give a bundled patch the earliest deadline of the flaws it fixes.</strong> Less urgent fixes in the bundle don’t extend it (ISM).</li>
+<li id="do-it-c5"><strong>Count a fix only when a rescan proves it.</strong> Verified inside the timeframe (ISM-2195, ISM-2198). How: <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Measure SLA compliance and time to remediate by severity, asset class and owner.</strong> Share of findings inside SLA, e.g. SLA efficiency in Exposure View (Tenable Exposure Management). Report overdue findings by owner.</li>
+<li id="prove-it-c2"><strong>Measure the exploited-flaw exposure window.</strong> Time from KEV listing or awareness to verified mitigation, per asset; target the timeframes above.</li>
+<li id="prove-it-c3"><strong>Report expiring and expired exceptions.</strong> ASD: review exceptions and their compensating controls regularly.</li>
+<li id="prove-it-c4"><strong>Brief the board or executive committee regularly.</strong> SLA compliance, exploited-flaw exposure, overdue exceptions and trend. Boards seek regular reporting (ISM-2000); the CISO sets metrics (ISM-0724) and reports to the board (ISM-0718) and the audit, risk and compliance committee (ISM-1918). Set and record a cadence.</li>
+<li id="prove-it-c5"><strong>Review the programme after each missed SLA on an exploited flaw.</strong> The CISO regularly reviews and updates the security program (ISM-1617).</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a> — Same-day triage of new exploited flaws</li>
+<li><a href="prioritise-e8-gap.html">Essential Eight gap analysis</a> — Maturity assessment and an owned, dated gap register</li>
+<li><a href="patch-automation.html">Patch and config automation</a> — Exceptions, dashboards and time-to-patch reporting</li>
+<li><a href="discover-end-of-life.html">End-of-life hardware and software review</a> — Unsupported products that can’t meet any SLA</li>
+<li><a href="validate-exposure-tenable.html">Exposure validation</a> — Rescans that prove each fix landed</li>
+<li><a href="microsoft-defender-xdr.html#validate">Microsoft Defender XDR portal and RBAC</a> — Secure Score actions with owners</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM: Guidelines for system management (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ASD ISM: Guidelines for cyber security roles (December 2026)</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://docs.tenable.com/exposure-management/Content/exposure-view/exposure-view.htm" rel="noopener noreferrer">Tenable: Exposure View</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Vulnerability management as a service.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>GlobalProtect | Data#3 Security Hardening Guides</title>
 <meta name="description" content="GlobalProtect portals and gateways on PA-Series and VM-Series firewalls, and the app on endpoints. Moving remote access to the cloud? See Prisma Access.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -34,6 +34,21 @@
 <div class="warning">
 <p><strong>One of the most attacked Palo Alto services.</strong> Exploited: command injection (2024, firewall takeover); authentication override cookie bypass (2026, ransomware per CISA); SAML signature validation flaw that crashes or reboots SAML portals and gateways (2026). Fixed releases and workarounds: <a href="current-threats-paloalto.html#cybersecurity">Current threats</a>.</p>
 </div>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>List every portal and gateway and where it listens.</strong> <code>Network &gt; GlobalProtect &gt; Portals</code> and <code>Gateways</code> on each firewall or Panorama template: interface, IP address, zone. Add every public address to external scanning (<a href="discover-attack-surface.html">Attack surface and asset discovery</a>).</li>
+<li id="discover-c2"><strong>Record the features each portal and gateway uses.</strong> SAML, authentication override cookies, Clientless VPN, portal login page: advisories’ Required Configuration sections key on these.</li>
+<li id="discover-c3"><strong>Track the app versions in use.</strong> GlobalProtect logs: Client Version, Client OS and Client OS Version per Host ID. Version offered to users: <code>Device &gt; GlobalProtect Client</code> (Currently Activated), or the GlobalProtect Client column in <code>Panorama &gt; Managed Devices &gt; Summary</code>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Subscribe to PAN-OS and GlobalProtect App advisories.</strong> <a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">RSS feed</a> into your ticketing tool, or email via Customer Support Portal preferences.</li>
+<li id="prioritise-c2"><strong>Match each new advisory and CISA KEV entry against your portals and gateways the same day.</strong> Affected PAN-OS and app versions plus Required Configuration; record a decision and owner. Exploited = emergency change. (<a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>; <a href="current-threats-paloalto.html#cybersecurity">Current threats</a>)</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -41,41 +56,52 @@
 <li id="patch-c2"><strong>Can’t patch yet? Apply the advisory’s workarounds and Threat IDs.</strong> Threat Prevention signatures are a stopgap, not a fix.</li>
 <li id="patch-c3"><strong>Keep the app on a supported version (<code>Device &gt; GlobalProtect Client</code>).</strong> 6.0 and 6.1 EoL 31 Dec 2025 (6.0 FIPS-CC mode and 6.1 on iOS, Android, ChromeOS: 31 Dec 2026). 6.2 EoL 30 Jun 2027. (E8: patch applications)</li>
 <li id="patch-c4"><strong>Auto-upgrade the app after a pilot.</strong> Portal agent config: Allow User to Upgrade GlobalProtect App = Allow Transparently.</li>
+<li id="patch-c5"><strong>Pilot app upgrades by user group.</strong> <code>Network &gt; GlobalProtect &gt; Portals &gt; &lt;portal&gt; &gt; Agent</code>: clone DEFAULT, add the pilot group in Config Selection Criteria, Allow Transparently, move it above DEFAULT; DEFAULT = Disallow until the pilot passes.</li>
+<li id="patch-c6"><strong>Pre-approve an emergency change for portal and gateway firewalls (E8: 48 hours).</strong> Named approver and window agreed in advance; HA pairs one peer at a time (<a href="paloalto-ngfw.html">firewall checklist</a>). (<a href="patch-network-firmware.html">Network firmware and appliance updates</a>)</li>
 </ul>
 </div>
-<h2 id="user-authentication">User authentication</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="user-authentication">User authentication</h3>
 <div class="checklist">
 <ul>
-<li id="user-authentication-c1"><strong>MFA on every connection (SAML or RADIUS).</strong> Portals and gateways support MFA only via SAML or RADIUS, not MFA vendor APIs. (E8: multi-factor authentication)</li>
-<li id="user-authentication-c2"><strong>Device certificate plus user credentials on managed devices.</strong> Keep Allow Authentication with User Credentials OR Client Certificate at its default, No (User Credentials AND Client Certificate Required); add a certificate profile.</li>
-<li id="user-authentication-c3"><strong>Dedicated certificate for authentication override cookies, or turn them off.</strong> Never reuse the portal or gateway certificate as Certificate to Encrypt/Decrypt Cookie. Short Cookie Lifetime: typical 24 hours (gateway), 15 days (portal).</li>
-<li id="user-authentication-c4"><strong>Gateway session limits.</strong> Login Lifetime and Inactivity Logout in the gateway’s Connection Settings.</li>
-<li id="user-authentication-c5"><strong>Block quarantined devices.</strong> Gateway: Block login for quarantined devices. Quarantine lost or compromised endpoints.</li>
+<li id="harden-c1"><strong>MFA on every connection (SAML or RADIUS).</strong> Portals and gateways support MFA only via SAML or RADIUS, not MFA vendor APIs. (E8: multi-factor authentication)</li>
+<li id="harden-c2"><strong>Device certificate plus user credentials on managed devices.</strong> Keep Allow Authentication with User Credentials OR Client Certificate at its default, No (User Credentials AND Client Certificate Required); add a certificate profile.</li>
+<li id="harden-c3"><strong>Dedicated certificate for authentication override cookies, or turn them off.</strong> Never reuse the portal or gateway certificate as Certificate to Encrypt/Decrypt Cookie. Short Cookie Lifetime: typical 24 hours (gateway), 15 days (portal).</li>
+<li id="harden-c4"><strong>Gateway session limits.</strong> Login Lifetime and Inactivity Logout in the gateway’s Connection Settings.</li>
+<li id="harden-c5"><strong>Block quarantined devices.</strong> Gateway: Block login for quarantined devices. Quarantine lost or compromised endpoints.</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Disable the portal login page if users don’t download the app from it.</strong> <code>Network &gt; GlobalProtect &gt; Portals &gt; &lt;portal&gt; &gt; General</code>: Portal Login Page = Disable. Deploy the app with your software distribution tool.</li>
-<li id="hardening-c2"><strong>Clientless VPN for one trusted app only, never multiple websites.</strong> Page rewriting bypasses the browser’s Same Origin Policy.</li>
-<li id="hardening-c3"><strong>Check device posture (Host Information Profile, GlobalProtect subscription).</strong> HIP profiles in Security rules. The gateway rechecks posture hourly.</li>
-<li id="hardening-c4"><strong>Terminate tunnels in their own zone (e.g. <code>corp-vpn</code>).</strong> Rules by user group and App-ID with best-practice security profiles.</li>
-<li id="hardening-c5"><strong>Block known malicious IPs from the portal and gateways (built-in external dynamic lists, Advanced Threat Prevention).</strong> Deny <code>Palo Alto Networks - Known malicious IP addresses</code> above the rules allowing GlobalProtect.</li>
-<li id="hardening-c6"><strong>TLS 1.2 minimum on portal and gateway (SSL/TLS service profile).</strong> Min Version TLSv1.2 in each profile they use.</li>
+<li id="harden-c6"><strong>Disable the portal login page if users don’t download the app from it.</strong> <code>Network &gt; GlobalProtect &gt; Portals &gt; &lt;portal&gt; &gt; General</code>: Portal Login Page = Disable. Deploy the app with your software distribution tool.</li>
+<li id="harden-c7"><strong>Clientless VPN for one trusted app only, never multiple websites.</strong> Page rewriting bypasses the browser’s Same Origin Policy.</li>
+<li id="harden-c8"><strong>Check device posture (Host Information Profile, GlobalProtect subscription).</strong> HIP profiles in Security rules. The gateway rechecks posture hourly.</li>
+<li id="harden-c9"><strong>Terminate tunnels in their own zone (e.g. <code>corp-vpn</code>).</strong> Rules by user group and App-ID with best-practice security profiles.</li>
+<li id="harden-c10"><strong>Block known malicious IPs from the portal and gateways (built-in external dynamic lists, Advanced Threat Prevention).</strong> Deny <code>Palo Alto Networks - Known malicious IP addresses</code> above the rules allowing GlobalProtect.</li>
+<li id="harden-c11"><strong>TLS 1.2 minimum on portal and gateway (SSL/TLS service profile).</strong> Min Version TLSv1.2 in each profile they use.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h3 id="drift-checks">Drift checks</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>GlobalProtect and authentication logs to your SIEM.</strong> GlobalProtect events: <code>Monitor &gt; Logs &gt; GlobalProtect</code>; authentication service events stay in System logs. Forward both from <code>Device &gt; Log Settings</code>. (E8: multi-factor authentication)</li>
-<li id="monitoring-c2"><strong>Alert on bursts of failed logins.</strong> Many failures from one address, or one address trying many usernames (password spraying).</li>
-<li id="monitoring-c3"><strong>Alert on logins from unusual places or devices.</strong> New countries, unfamiliar host IDs or app versions, failed HIP checks in HIP Match logs.</li>
-<li id="monitoring-c4"><strong>Investigate unexpected reboots and maintenance mode.</strong> Repeated exploitation of the 2026 SAML flaw causes them.</li>
-<li id="monitoring-c5"><strong>Quarterly: review VPN users and portal and gateway config.</strong> Remove users who no longer need access; confirm authentication override, Clientless VPN and login page settings.</li>
+<li id="harden-c12"><strong>Keep portal and gateway settings in Panorama templates and check they stay in sync.</strong> <code>Panorama &gt; Managed Devices &gt; Summary</code>: Template status synchronised on every GlobalProtect firewall; investigate local overrides. (<a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>)</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>GlobalProtect and authentication logs to your SIEM.</strong> GlobalProtect events: <code>Monitor &gt; Logs &gt; GlobalProtect</code>; authentication service events stay in System logs. Forward both from <code>Device &gt; Log Settings</code>. (E8: multi-factor authentication)</li>
+<li id="validate-c2"><strong>Alert on bursts of failed logins.</strong> Many failures from one address, or one address trying many usernames (password spraying).</li>
+<li id="validate-c3"><strong>Alert on logins from unusual places or devices.</strong> New countries, unfamiliar host IDs or app versions, failed HIP checks in HIP Match logs.</li>
+<li id="validate-c4"><strong>Investigate unexpected reboots and maintenance mode.</strong> Repeated exploitation of the 2026 SAML flaw causes them.</li>
+<li id="validate-c5"><strong>Quarterly: review VPN users and portal and gateway config.</strong> Remove users who no longer need access; confirm authentication override, Clientless VPN and login page settings.</li>
+<li id="validate-c6"><strong>After each patch window, prove the fix landed.</strong> Fixed release on every portal and gateway firewall in <code>Panorama &gt; Managed Devices &gt; Summary</code>; GlobalProtect logs show Client Version at or above the fixed app release; rescan portal and gateway addresses (<a href="validate-exposure-tenable.html">Exposure validation</a>).</li>
+<li id="validate-c7"><strong>Where you rely on Threat IDs, prove they’re active.</strong> Apps and Threat content at or above the advisory’s version; signature action block in the Vulnerability Protection profile on the rule allowing portal and gateway traffic (<code>Objects &gt; Security Profiles &gt; Vulnerability Protection &gt; Exceptions</code>); hits in <code>Monitor &gt; Logs &gt; Threat</code>. PAN-OS 12.2.2+: PAN-OS Shield enabled (off by default).</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://docs.paloaltonetworks.com/globalprotect/administration" rel="noopener noreferrer">GlobalProtect Administrator’s Guide</a> (last revised March 2026) · <a href="https://docs.paloaltonetworks.com/ngfw/administration" rel="noopener noreferrer">PAN-OS Administrator’s Guide</a> · <a href="https://security.paloaltonetworks.com/CVE-2026-0257" rel="noopener noreferrer">Palo Alto advisory CVE-2026-0257: GlobalProtect Authentication Bypass</a> · <a href="https://security.paloaltonetworks.com/CVE-2026-0342" rel="noopener noreferrer">Palo Alto advisory CVE-2026-0342: Improper Signature Validation</a> · <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary" rel="noopener noreferrer">End-of-Life Summary</a> (GlobalProtect app) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></p>
+<p><strong>Sources:</strong> <a href="https://docs.paloaltonetworks.com/globalprotect/administration" rel="noopener noreferrer">GlobalProtect Administrator’s Guide</a> (last revised March 2026) · <a href="https://docs.paloaltonetworks.com/ngfw/administration" rel="noopener noreferrer">PAN-OS Administrator’s Guide</a> · <a href="https://security.paloaltonetworks.com/CVE-2026-0257" rel="noopener noreferrer">Palo Alto advisory CVE-2026-0257: GlobalProtect Authentication Bypass</a> · <a href="https://security.paloaltonetworks.com/CVE-2026-0342" rel="noopener noreferrer">Palo Alto advisory CVE-2026-0342: Improper Signature Validation</a> · <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary" rel="noopener noreferrer">End-of-Life Summary</a> (GlobalProtect app) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">Security advisories RSS feed</a> · <a href="https://security.paloaltonetworks.com/CVE-2024-0012" rel="noopener noreferrer">Palo Alto advisory CVE-2024-0012 (Required Configuration, Threat IDs)</a> · <a href="https://docs.paloaltonetworks.com/ngfw/administration/monitoring/use-syslog-for-monitoring/syslog-field-descriptions/globalprotect-log-fields" rel="noopener noreferrer">GlobalProtect Log Fields</a> · <a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/globalprotect/device-globalprotect-client/managing-the-globalprotect-agent-software" rel="noopener noreferrer">Managing the GlobalProtect App Software</a> · <a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-managed-devices-summary/managed-firewall-information" rel="noopener noreferrer">Managed Firewall Information</a> · <a href="https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-mobile-users/mobile-users-globalprotect/globalprotect-app-upgrades/stagger-globalprotect-app-updates-panorama" rel="noopener noreferrer">Stagger GlobalProtect App Updates</a> · <a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/globalprotect/network-globalprotect-portals/globalprotect-portals-agent-configuration-tab/globalprotect-portals-agent-app-tab" rel="noopener noreferrer">GlobalProtect Portals Agent App Tab</a> · <a href="https://docs.paloaltonetworks.com/advanced-threat-prevention/administration/configure-threat-prevention/create-threat-exceptions" rel="noopener noreferrer">Create Threat Exceptions</a> · <a href="https://docs.paloaltonetworks.com/ngfw/administration/security-settings/panos-shield" rel="noopener noreferrer">PAN-OS Shield</a></p>
 </div>
 
   </main>

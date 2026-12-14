@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Isolate or retire Server 2012 | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Every Windows Server 2012 and 2012 R2 server: find it, give it a decommission date, upgrade or retire it, and contain it until then.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=harden">4 Harden</a> <span aria-hidden="true">›</span> Isolate or retire Server 2012</nav><div class="page-head__row"><h1>Isolate or retire Server 2012</h1><a class="print-link" href="print-harden-legacy-server.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>Every Windows Server 2012 and 2012 R2 server: find it, give it a decommission date, upgrade or retire it, and contain it until then.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Give every 2012 and 2012 R2 server a named owner and a decommission date.</strong> One register for all of them. ASD: report the aggregate risk of legacy IT to management regularly.</li>
+<li id="own-it-c2"><strong>Treat each one as a time-limited exception.</strong> Extended support ended 10 Oct 2023; ESU Year 3, the last, ended 13 Oct 2026 (US Pacific): no more security updates. Replace unsupported operating systems (ISM-1501); until then, compensating controls (ISM-1809). Microsoft: third-party application control is no replacement for security fixes. (E8: patch operating systems)</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Rescan for 2012 and 2012 R2 at least fortnightly.</strong> E8: automated asset discovery at least fortnightly. Method: <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="cadence-and-triggers-c2"><strong>Treat every new exploited Windows flaw as unfixable here.</strong> Mitigate a credible attack path to critical or high-value servers within 4 hours if it starts from the internet, otherwise 24 hours (ISM-2191, ISM-2192). Flaws: <a href="current-threats-microsoft.html#hybrid-cloud">Current threats</a>.</li>
+<li id="cadence-and-triggers-c3"><strong>Re-test isolation after every firewall, routing or server change.</strong> ASD: rule creation, new routes, onboarding and decommissioning should trigger review of the related rules and paths.</li>
+<li id="cadence-and-triggers-c4"><strong>Track each server against its decommission date: set and record a target.</strong> Report the remaining count and the next dates to the risk owner.</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Record each server’s role, application, owner, internet exposure and target platform.</strong> Azure Arc shows ESU coverage for Arc-enabled servers; Azure Migrate assesses Azure readiness and cost.</li>
+<li id="do-it-c2"><strong>Upgrade in place where the role allows.</strong> 2012 R2 to Windows Server 2025 directly (non-clustered); 2012 only to 2012 R2 or 2016. Clusters: one version at a time (cluster OS rolling upgrade). Check role support and back up first.</li>
+<li id="do-it-c3"><strong>Rebuild and migrate the rest, or retire the application.</strong> Moving to Azure no longer buys time: free 2012 ESUs in Azure covered three years from end of support, now passed.</li>
+<li id="do-it-c4"><strong>Put each server in its own segment; allow only the flows its application needs.</strong> Network firewall rules plus a host firewall (ISM-1416); keep servers functionally separate and minimise server-to-server traffic (ISM-0385, ISM-1479). See <a href="harden-segmentation.html">Network segmentation and firewall rules</a>.</li>
+<li id="do-it-c5"><strong>Take it off the internet.</strong> Internalise any external-facing service (ASD); block outbound except a proxy to the Defender for Endpoint service (ISM-2068).</li>
+<li id="do-it-c6"><strong>Administer only through an MFA-protected jump server.</strong> ASD: where a legacy host can’t do MFA, enforce it at the jump server and do all administration there. Block RDP, WinRM and SMB from everywhere else (ISM-1386, ISM-1387). (E8: restrict administrative privileges)</li>
+<li id="do-it-c7"><strong>Strip accounts and services.</strong> Remove unused and test accounts; limit access to a named subset; disable unused services and ports, e.g. Print Spooler (ASD).</li>
+<li id="do-it-c8"><strong>Lock down what runs (AppLocker, 2012 R2 only).</strong> Executable, Windows Installer, script, DLL and packaged app rules; AppLocker isn’t supported on 2012. Internet-facing servers at ML2, all servers at ML3. (E8: application control)</li>
+<li id="do-it-c9"><strong>Keep EDR on it and log centrally (Microsoft Defender for Endpoint, Microsoft Sentinel).</strong> Defender for Endpoint supports 2012 R2, not 2012; needs a server licence (Defender for Servers or Defender for Endpoint Server). Its product updates continue after OS support ends. Log the jump server too (ASD).</li>
+<li id="do-it-c10"><strong>Power it on only while it’s needed.</strong> ASD: legacy IT used for periodic events runs only while in use, with extra monitoring.</li>
+<li id="do-it-c11"><strong>On the decommission date, shut it down and remove its rules, DNS records and accounts.</strong> ASD: decommissioning should trigger review of related firewall rules and network objects.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Show the register: every legacy server has an owner, compensating controls and a decommission date.</strong> No server without all three (ISM-1809).</li>
+<li id="prove-it-c2"><strong>Test real reachability, not the design.</strong> From a user subnet and from another server, RDP, SMB and WinRM must fail; only the jump server succeeds. ASD: assess actual communication paths.</li>
+<li id="prove-it-c3"><strong>Check configuration against the CIS benchmark (Microsoft Defender Vulnerability Management baselines assessment).</strong> CIS for Windows Server 2008 R2 and later. Needs Defender Vulnerability Management Standalone or the add-on; not supported on 2012 R2 with Dynamic Fair Share Scheduling on.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-windows-server.html#harden">Windows Server</a> — Baseline and admin access for replacement servers</li>
+<li><a href="microsoft-hyper-v.html#harden">Hyper-V</a> — Host hardening where legacy guests still run</li>
+<li><a href="microsoft-defender-endpoint.html#harden">Microsoft Defender for Endpoint</a> — Tamper protection, ASR rules, EDR in block mode</li>
+<li><a href="cisco-firewall.html#harden">Firewalls (Secure Firewall, ASA and Management Center)</a> — Deny by default, outbound filtering, rule hygiene</li>
+<li><a href="paloalto-ngfw.html#harden">Next-generation firewalls (PAN-OS on PA-Series and VM-Series)</a> — App-ID rules, Zone Protection, threat prevention profiles</li>
+<li><a href="discover-end-of-life.html">End-of-life hardware and software review</a> — Finding every unsupported system</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2" rel="noopener noreferrer">Windows Server 2012 R2 - Microsoft Lifecycle</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012" rel="noopener noreferrer">Windows Server 2012 - Microsoft Lifecycle</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates" rel="noopener noreferrer">Lifecycle FAQ: Extended Security Updates</a> · <a href="https://learn.microsoft.com/en-us/windows-server/get-started/install-upgrade-migrate" rel="noopener noreferrer">Plan your Windows Server upgrade path</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/minimum-requirements" rel="noopener noreferrer">Minimum requirements for Microsoft Defender for Endpoint</a> · <a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/requirements-to-use-applocker" rel="noopener noreferrer">Requirements to use AppLocker</a> · <a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-security-baselines" rel="noopener noreferrer">Defender Vulnerability Management: security baselines assessment</a> · <a href="https://www.cyber.gov.au/publication/managing-the-risks-of-legacy-it-practitioner-guidance" rel="noopener noreferrer">ASD: Managing the risks of legacy IT: practitioner guidance</a> · <a href="https://www.cyber.gov.au/publication/network-segmentation-and-segregation-anti-patterns" rel="noopener noreferrer">ASD: Network segmentation and segregation: anti-patterns</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-management" rel="noopener noreferrer">ISM: Guidelines for system management</a> · <a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-hardening" rel="noopener noreferrer">ISM: Guidelines for system hardening</a> · <a href="https://www.cyber.gov.au/ism/latest/guidelines-for-networking" rel="noopener noreferrer">ISM: Guidelines for networking</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Isolate or retire Server 2012.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

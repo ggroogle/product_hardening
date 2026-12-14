@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How the framework works | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Five steps you run continuously, not once: Discover, Prioritise, Patch, Harden, Validate. Every product page and capability checklist follows them.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--other">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> How the framework works</nav><h1>How the framework works</h1><p class="lede">Five steps you run continuously, not once: Discover, Prioritise, Patch, Harden, Validate. Every product page and capability checklist follows them.</p></div>
+<nav class="jump" aria-label="On this page"><ul><li><a href="#loop">The loop</a></li><li><a href="#rhythm">Operating rhythm</a></li><li><a href="#e8">Essential Eight timeframes</a></li></ul></nav>
+<h2 id="loop">The loop</h2>
+<ol type="1">
+<li><strong>Discover: know what is exposed.</strong> A live inventory of every asset, version and internet-facing service.</li>
+<li><strong>Prioritise: rank by risk.</strong> Match each new advisory and exploited vulnerability against that inventory, the same day.</li>
+<li><strong>Patch: close known gaps.</strong> Fix at scale, inside the Essential Eight timeframes, through a pre-approved process.</li>
+<li><strong>Harden: lock it down.</strong> Apply a baseline, remove what you don’t need, and watch for drift.</li>
+<li><strong>Validate: test it, then watch it.</strong> Prove the fix landed, test restores and controls, and monitor around the clock.</li>
+</ol>
+<p>What Validate finds feeds straight back into Discover and Prioritise. The goal is a standing capability: when the next exploited flaw lands, you already know where it is, who fixes it, and how fast.</p>
+<h2 id="rhythm">Operating rhythm</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-12">
+<col class="w-31">
+<col class="w-25">
+<col class="w-31">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Runs</th>
+<th>Trigger</th>
+<th>Evidence it works</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Discover</td>
+<td>Automated discovery at least daily, from inside and outside the network (ISM); at least fortnightly for the Essential Eight</td>
+<td>New asset, cloud subscription, SaaS app or internet-facing service</td>
+<td>Inventory coverage: every asset has an owner, version and exposure status</td>
+</tr>
+<tr class="even">
+<td>Prioritise</td>
+<td>On every new CISA KEV entry or vendor critical advisory; vulnerability scans at the Essential Eight frequencies below (daily or weekly under the ISM)</td>
+<td>Advisory or scan finding</td>
+<td>Each advisory triaged against the inventory, with a decision and owner recorded</td>
+</tr>
+<tr class="odd">
+<td>Patch</td>
+<td>Monthly cycle, plus an emergency path</td>
+<td>Fix released; exploited or critical flaw</td>
+<td>Share of the estate on the fixed release within the timeframe; time to remediate exploited flaws</td>
+</tr>
+<tr class="even">
+<td>Harden</td>
+<td>Baseline at build; drift measured continuously</td>
+<td>New system, baseline change, failed check</td>
+<td>Configuration compliance against the baseline; exceptions with owners and expiry dates</td>
+</tr>
+<tr class="odd">
+<td>Validate</td>
+<td>Monitoring 24/7; restore and DR tests on a schedule; vulnerability assessment and penetration test before deployment, before significant changes and at least every six months (ISM)</td>
+<td>Alert, test schedule, change</td>
+<td>Rescans confirm fixes; restore test results; incidents detected and contained</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="e8">Essential Eight timeframes</h2>
+<p>The Essential Eight sets the clock for Prioritise and Patch. Targets for Maturity Level Two unless stated.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col class="w-40">
+<col class="w-18">
+<col class="w-22">
+<col class="w-18">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Scan for missing patches</th>
+<th>Patch when critical or a working exploit exists</th>
+<th>Patch otherwise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Internet-facing services and online services</td>
+<td>Daily</td>
+<td>48 hours</td>
+<td>2 weeks</td>
+</tr>
+<tr class="even">
+<td>Office suites, web browsers, email clients, PDF software, security products</td>
+<td>Weekly</td>
+<td>2 weeks (48 hours at ML3)</td>
+<td>2 weeks</td>
+</tr>
+<tr class="odd">
+<td>Operating systems of internet-facing servers and network devices</td>
+<td>Daily</td>
+<td>48 hours</td>
+<td>2 weeks</td>
+</tr>
+<tr class="even">
+<td>Operating systems of workstations, other servers and network devices</td>
+<td>Fortnightly</td>
+<td>1 month (48 hours at ML3)</td>
+<td>1 month</td>
+</tr>
+<tr class="odd">
+<td>Other applications</td>
+<td>Fortnightly</td>
+<td>1 month</td>
+<td>1 month</td>
+</tr>
+<tr class="even">
+<td>Drivers and firmware (ML3 only)</td>
+<td>Fortnightly</td>
+<td>48 hours</td>
+<td>1 month</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ISM (December 2026) now sets much shorter vulnerability response timeframes than the Essential Eight: for example, mitigate within one hour and remediate within 24 hours when a flaw is exploited against you, and mitigate within four hours and remediate within 24 hours when a working exploit exists for an internet-facing asset (<a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ISM-2183 to ISM-2190</a>). The Essential Eight maturity model (November 2023) hasn’t changed.</p>
+<p>Remove applications, operating systems and devices the vendor no longer supports. See <a href="current-threats-cisco.html">Current threats</a> for exploited flaws and end-of-life dates.</p>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/ism/2026-12" rel="noopener noreferrer">ASD: Information security manual (December 2026)</a> · <a href="https://www.cyber.gov.au/sites/default/files/2026-11/ISM%20December%202026%20changes%20%28December%202026%29.pdf" rel="noopener noreferrer">ASD: ISM December 2026 changes</a></p>
+</div>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

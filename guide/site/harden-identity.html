@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Identity: MFA and admin access review | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Who can administer what, and how they prove it: phishing-resistant MFA, separate and just-in-time admin accounts, break-glass and service accounts, and regular access reviews.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=harden">4 Harden</a> <span aria-hidden="true">›</span> Identity: MFA and admin access review</nav><div class="page-head__row"><h1>Identity: MFA and admin access review</h1><a class="print-link" href="print-harden-identity.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>Who can administer what, and how they prove it: phishing-resistant MFA, separate and just-in-time admin accounts, break-glass and service accounts, and regular access reviews.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Name one owner for privileged access across every platform.</strong> Entra ID, Active Directory, network devices, firewalls, backup. One register of privileged accounts, roles and approvers.</li>
+<li id="own-it-c2"><strong>Validate every privileged access request when it’s first made.</strong> E8 Maturity Level One. (E8: restrict administrative privileges)</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Revalidate privileged access at least every 12 months; disable it after 45 days unused.</strong> E8 Maturity Level Two. (E8: restrict administrative privileges)</li>
+<li id="cadence-and-triggers-c2"><strong>Run recurring access reviews of admin roles: set and record a target.</strong> Entra access reviews recur weekly, monthly, quarterly or annually; reviews of Entra and Azure roles run in PIM (Entra ID P2 or Entra ID Governance); group and app reviews need Entra ID Governance or Entra Suite.</li>
+<li id="cadence-and-triggers-c3"><strong>Remove access when people move or leave.</strong> Microsoft: moves and departures leave old access behind; review the affected groups and roles at that point.</li>
+<li id="cadence-and-triggers-c4"><strong>Test break-glass accounts at least every 90 days, and after staff or subscription changes.</strong> Microsoft emergency access guidance. Test emergency access again whenever core infrastructure changes (ISM-1610).</li>
+<li id="cadence-and-triggers-c5"><strong>Review accounts with DCSync rights at least every six months.</strong> Remove them where there’s no ongoing need (ISM-1934).</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Require phishing-resistant MFA for every admin, on every platform.</strong> Entra: Conditional Access with the Phishing-resistant MFA authentication strength (Entra ID P1). Network and firewall consoles: sign in through your identity provider where supported. E8 Maturity Level Two: phishing-resistant MFA for users of online services and systems. (E8: multi-factor authentication)</li>
+<li id="do-it-c2"><strong>Require MFA on every remote access path.</strong> VPN, virtual desktops, remote support. ASD: SMS and voice-call MFA are weaker. Keep a list of authorised remote access and RMM tools (ISM-2149).</li>
+<li id="do-it-c3"><strong>Give admins separate accounts with no email or web access.</strong> E8 Maturity Level One. Entra admins: cloud-only accounts, not synchronised from AD (ISM-1952; SCuBA MS.AAD.7.3v1). (E8: restrict administrative privileges)</li>
+<li id="do-it-c4"><strong>Make admin roles eligible, not permanent (Microsoft Entra Privileged Identity Management, Entra ID P2 or Entra ID Governance).</strong> MFA and justification on activation; approval for Global Administrator (SCuBA MS.AAD.7.4v1, 7.6v1). Just-in-time administration is E8 Maturity Level Three.</li>
+<li id="do-it-c5"><strong>Administer from secure admin workstations through jump servers.</strong> Jump servers at Maturity Level Two; Secure Admin Workstations at Maturity Level Three (ISM-1898, ISM-1387).</li>
+<li id="do-it-c6"><strong>Route network device logins through Cisco ISE (TACACS+) with Cisco Duo, then close the phishing-resistant gap.</strong> ISE 3.3 Patch 1+ native Duo (ISE Advantage or Premier; Duo Essentials, Advantage or Premier) offers only Duo Push and phone call; the RADIUS proxy adds passcodes. None is phishing-resistant (ISM-1682): reach device CLIs only from a jump server that requires phishing-resistant MFA.</li>
+<li id="do-it-c7"><strong>Keep break-glass accounts few, strong and watched.</strong> Entra: two or more cloud-only <code>.onmicrosoft.com</code> accounts, passkey (FIDO2) or certificate-based authentication, alert on every sign-in. Devices: one vaulted local account each. Credentials long, unique, unpredictable and managed (E8 Maturity Level Two).</li>
+<li id="do-it-c8"><strong>Move services off user accounts.</strong> Entra: managed identities or service principals (workload identities). AD: gMSA, or dMSA on Windows Server 2025 (machine-bound; disables the old account’s password). No service accounts in Domain Admins or Enterprise Admins (ISM-1940).</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Show phishing-resistant MFA coverage for every admin.</strong> Entra sign-in logs show MFA details for each sign-in; report exclusions by name.</li>
+<li id="prove-it-c2"><strong>Keep review and activation history.</strong> Completed access reviews with decisions; PIM audit history download.</li>
+<li id="prove-it-c3"><strong>Investigate every break-glass sign-in.</strong> Microsoft: alert on every use, then a post-mortem: drill, real emergency or misuse.</li>
+<li id="prove-it-c4"><strong>Log privileged access centrally.</strong> Privileged access events and privileged account and group changes (E8 Maturity Level Two).</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-entra-id.html#harden">Microsoft Entra ID</a> — Admin MFA, roles, PIM and emergency access settings</li>
+<li><a href="microsoft-active-directory.html#harden">On-premises Active Directory Domain Services</a> — Tiering, privileged groups, Protected Users</li>
+<li><a href="microsoft-azure.html#harden">Azure subscriptions</a> — Azure admin MFA, eligible roles, subscription owners</li>
+<li><a href="microsoft-intune.html#harden">Microsoft Intune</a> — Scoped roles and just-in-time Intune admins</li>
+<li><a href="microsoft-windows-server.html#harden">Windows Server</a> — LAPS, jump servers and Remote Credential Guard</li>
+<li><a href="cisco-catalyst-standalone.html#harden">Standalone Catalyst switches</a> — TACACS+ with Duo and local fallback account</li>
+<li><a href="cisco-nexus-standalone.html#harden">Standalone Nexus switches</a> — TACACS+ with Duo and break-glass account</li>
+<li><a href="cisco-firewall.html#harden">Firewalls (Secure Firewall, ASA and Management Center)</a> — Central admin authentication with MFA</li>
+<li><a href="cisco-remote-access-vpn.html#harden">Remote access VPN</a> — MFA on every VPN connection</li>
+<li><a href="paloalto-panorama.html#harden">Panorama and Strata Cloud Manager</a> — Central admin authentication, roles and access domains</li>
+<li><a href="paloalto-globalprotect.html#harden">GlobalProtect</a> — MFA on every remote connection</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://www.cyber.gov.au/publication/implementing-multi-factor-authentication" rel="noopener noreferrer">ASD: Implementing multi-factor authentication</a> · <a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-management" rel="noopener noreferrer">ISM: Guidelines for system management</a> · <a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-hardening" rel="noopener noreferrer">ISM: Guidelines for system hardening</a> · <a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-access" rel="noopener noreferrer">ISM: Guidelines for system access</a> · <a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" rel="noopener noreferrer">CISA: Implementing phishing-resistant MFA</a> · <a href="https://www.cyber.gov.au/publication/network-segmentation-and-segregation-anti-patterns" rel="noopener noreferrer">ASD: Network segmentation and segregation: anti-patterns</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa" rel="noopener noreferrer">Require phishing-resistant MFA for Microsoft Entra administrator roles</a> · <a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure" rel="noopener noreferrer">What is Privileged Identity Management?</a> · <a href="https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview" rel="noopener noreferrer">What are access reviews?</a> · <a href="https://learn.microsoft.com/en-us/entra/id-governance/licensing-fundamentals" rel="noopener noreferrer">Microsoft Entra ID Governance licensing fundamentals</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access" rel="noopener noreferrer">Manage emergency access admin accounts</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication" rel="noopener noreferrer">Plan for mandatory Microsoft Entra MFA</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-overview" rel="noopener noreferrer">Delegated Managed Service Accounts overview</a> · <a href="https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html" rel="noopener noreferrer">CISA SCuBA Microsoft Entra ID baseline</a> · <a href="https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine-33/221232-configure-ise-3-3-native-multi-factor-au.html" rel="noopener noreferrer">ISE 3.3 native multi-factor authentication</a> · <a href="https://duo.com/docs/ciscoise-api" rel="noopener noreferrer">Duo for Cisco ISE</a> · <a href="https://duo.com/docs/ciscoise-radius" rel="noopener noreferrer">Duo for Cisco ISE (RADIUS)</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Identity: MFA and admin access review.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

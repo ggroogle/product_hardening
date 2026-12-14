@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>MDR and managed SOC (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Framework step 5: Validate</p>
+  <h1>MDR and managed SOC</h1>
+</header>
+<main>
+<p>Detect and respond around the clock, in-house or through a managed SOC: the right logs kept and protected, a tested response plan, and containment agreed in advance.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Name an incident owner and 24/7 contacts.</strong> Primary and secondary internal contacts reachable 24/7 (ASD); the CISO oversees incident response (ISM-1618).</li>
+<li id="own-it-c2"><strong>Keep an incident response plan, with hard copies.</strong> ISM-0576. Store up-to-date hard copies of the plan and playbooks securely (ASD, CISA). ML2: enact the plan when an incident is identified. (E8: incident response requirements, ML2)</li>
+<li id="own-it-c3"><strong>Write the SOC’s scope into the contract.</strong> Your access to all logs about your data (ISM-1573); the provider reports incidents to your named contact as soon as possible (ISM-0141); provider access logged where it can’t alter the logs (ISM-2125).</li>
+<li id="own-it-c4"><strong>Pre-approve containment actions and name who decides the rest.</strong> ASD: document decision authorities, escalation triggers, and partial or full, temporary or permanent containment. Automate the approved actions (SecurityHQ uses logic apps for Microsoft environments).</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Monitor 24/7 (in-house SOC, or a managed SOC such as SecurityHQ).</strong> ML2: analyse internet-facing server logs and security events in a timely manner; ML3 adds other servers and workstations. SecurityHQ: 24/7/365 from six global SOCs. (E8: event logging requirements, ML2)</li>
+<li id="cadence-and-triggers-c2"><strong>Hunt for threats at least every three months.</strong> Informed by current threat intelligence (ISM-2153).</li>
+<li id="cadence-and-triggers-c3"><strong>Exercise the plan at least annually, with the board.</strong> ISM-1784; boards take part in exercises (ISM-2006). Tabletop or functional exercises (ASD), run in-house or by a provider (SecurityHQ offers tabletop exercises).</li>
+<li id="cadence-and-triggers-c4"><strong>Review the plan after each incident and significant change.</strong> Post-incident review; ASD suggests a time-bound review, such as annually.</li>
+<li id="cadence-and-triggers-c5"><strong>Report incidents to the CISO and to ASD’s ACSC as soon as possible.</strong> <a href="https://www.cyber.gov.au/submit-a-report" rel="noopener noreferrer">cyber.gov.au report</a> or 1300 CYBER1 (1300 292 371), 24/7. (E8: incident reporting requirements, ML2)</li>
+<li id="cadence-and-triggers-c6"><strong>Report ransomware or extortion payments within 72 hours.</strong> Cyber Security Act 2024: businesses with annual turnover of $3 million or more, and responsible entities for critical infrastructure assets.</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Onboard EDR, network device and domain controller logs first.</strong> ASD SIEM priority: EDR, network devices, domain controllers and Active Directory, Windows endpoints, then virtualisation, operational technology and cloud. ASD also prioritises identity servers, edge devices and email servers.</li>
+<li id="do-it-c2"><strong>Centrally log the Essential Eight events.</strong> MFA successes and failures, privileged access, privileged account and group changes, application control, PowerShell and command-line process creation. (E8: event logging requirements, ML2)</li>
+<li id="do-it-c3"><strong>Send logs promptly and encrypted, with synchronised time; protect them from access, change and deletion.</strong> ISM-1983, ISM-1984, ISM-0988, ISM-1985, ISM-1815; ASD prefers UTC. (E8: event logs are protected from unauthorised modification and deletion)</li>
+<li id="do-it-c4"><strong>Keep logs searchable for at least 12 months.</strong> ISM-1988; the Essential Eight sets no period. ASD: some incidents take up to 18 months to discover.</li>
+<li id="do-it-c5"><strong>Write playbooks for phishing, data breach, malware, ransomware and denial of service.</strong> ASD; store them with the plan. Tune detections and playbooks after each incident (SecurityHQ tunes them continuously).</li>
+<li id="do-it-c6"><strong>Agree out-of-band communications.</strong> Phone or a separate channel when the network may be compromised (ASD, CISA).</li>
+<li id="do-it-c7"><strong>After eradication, watch closely until the attacker is shown to be gone.</strong> ISM-1213; plan remediation on trusted systems separate from the compromised one (ISM-1731).</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Keep an incident register.</strong> Date occurred, date discovered, description, actions taken, who it was reported to (ISM-0125, ISM-1803).</li>
+<li id="prove-it-c2"><strong>Track every action from incidents and exercises to closure.</strong> Action register (ASD).</li>
+<li id="prove-it-c3"><strong>Test that detections fire on each priority log source.</strong> Purple team or simulated attacks (SecurityHQ offers purple team assessments); set and record a target.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-sentinel.html#validate">Microsoft Sentinel</a> — Connector health, rule-change alerts, UEBA</li>
+<li><a href="microsoft-defender-xdr.html#validate">Microsoft Defender XDR portal and RBAC</a> — Action center approvals, alert classification, retention</li>
+<li><a href="microsoft-defender-endpoint.html#validate">Microsoft Defender for Endpoint</a> — Sensor health and tampering alerts</li>
+<li><a href="paloalto-cortex-xdr.html#validate">Cortex XDR and Cortex XSIAM</a> — Log ingestion, agent health and retention</li>
+<li><a href="microsoft-entra-id.html#validate">Microsoft Entra ID</a> — Sign-in logs and emergency access alerts</li>
+<li><a href="microsoft-azure.html#validate">Azure subscriptions</a> — Activity and resource logs to a central workspace</li>
+<li><a href="paloalto-panorama.html#validate">Panorama and Strata Cloud Manager</a> — Firewall and admin logs to your SIEM</li>
+<li><a href="microsoft-defender-office.html#validate">Microsoft Defender for Office 365 and Exchange Online Protection</a> — User-reported phishing and email alerts</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance" rel="noopener noreferrer">ASD ISM: Guidelines for security assurance (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-incidents" rel="noopener noreferrer">ASD ISM: Guidelines for cyber security incidents (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-procurement-and-outsourcing" rel="noopener noreferrer">ASD ISM: Guidelines for procurement and outsourcing (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ASD ISM: Guidelines for cyber security roles (December 2026)</a> · <a href="https://www.cyber.gov.au/publication/cyber-security-incident-response-planning-practitioner-guidance" rel="noopener noreferrer">ASD: Cyber security incident response planning: Practitioner guidance</a> · <a href="https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection" rel="noopener noreferrer">ASD: Best practices for event logging and threat detection</a> · <a href="https://www.cyber.gov.au/publication/priority-logs-for-siem-ingestion-practitioner-guidance" rel="noopener noreferrer">ASD: Priority logs for SIEM ingestion</a> · <a href="https://www.cyber.gov.au/submit-a-report" rel="noopener noreferrer">ASD: Submit a report</a> · <a href="https://www.cyber.gov.au/ransomware-payment-and-cyber-extortion-payment-reporting" rel="noopener noreferrer">ASD: Ransomware payment and cyber extortion payment reporting</a> · <a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener noreferrer">CISA: #StopRansomware Guide</a> · <a href="https://www.securityhq.com/services/managed-detection-response/" rel="noopener noreferrer">SecurityHQ: Managed Detection and Response</a> · <a href="https://www.securityhq.com/technologies/managed-microsoft-security-solutions/" rel="noopener noreferrer">SecurityHQ: Managed Microsoft security</a> · <a href="https://www.securityhq.com/services/digital-forensics-incident-response/" rel="noopener noreferrer">SecurityHQ: Digital Forensics and Incident Response</a> · <a href="https://www.securityhq.com/solutions/" rel="noopener noreferrer">SecurityHQ: Solutions</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: MDR and Managed SOC with SecurityHQ.</p>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

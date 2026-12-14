@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Microsoft Defender XDR portal and RBAC | Data#3 Security Hardening Guides</title>
 <meta name="description" content="The Microsoft Defender portal (security.microsoft.com): RBAC and automation for Defender for Endpoint, Office 365, Identity and Cloud Apps, Microsoft Sentinel and Exposure Management. Apply before tuning the individual products.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -31,6 +31,20 @@
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Defender XDR portal and RBAC</nav><div class="page-head__row"><h1>Microsoft Defender XDR portal and RBAC</h1><a class="print-link" href="print-microsoft-defender-xdr.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>The Microsoft Defender portal (security.microsoft.com): RBAC and automation for Defender for Endpoint, Office 365, Identity and Cloud Apps, Microsoft Sentinel and Exposure Management. Apply before tuning the individual products.</p>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Keep device and identity inventories complete.</strong> <strong>Assets</strong> &gt; <strong>Devices</strong> (filter <strong>Onboarding status</strong>: <em>Can be onboarded</em>); <strong>Assets</strong> &gt; <strong>Identities</strong>. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+<li id="discover-c2"><strong>Map how assets connect to critical assets (Exposure Management).</strong> <strong>Attack surface</strong> &gt; <strong>Attack path</strong> &gt; <strong>Graph</strong> &gt; <strong>View in map</strong>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Set target scores on Exposure Management initiatives and track them (Exposure Management).</strong> <strong>Exposure management</strong> &gt; <strong>Exposure insights</strong> &gt; <strong>Initiatives</strong>; set a custom target score. See <a href="prioritise-e8-gap.html">Essential Eight gap analysis</a>.</li>
+<li id="prioritise-c2"><strong>Fix attack-path choke points first (Exposure Management).</strong> <strong>Attack surface</strong> &gt; <strong>Attack path</strong> &gt; <strong>Choke points</strong>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -38,43 +52,50 @@
 <li id="patch-c2"><strong>Track Defender changes in the Microsoft 365 Message center.</strong> Defaults change outside your release control, e.g. unified RBAC is the default for new Defender for Office 365 Plan 2 organisations from July 2026.</li>
 <li id="patch-c3"><strong>Review threat analytics for exposed devices and outstanding mitigations (Defender for Endpoint P2).</strong> Check fixes against <a href="current-threats-microsoft.html#cybersecurity">Current threats</a>.</li>
 <li id="patch-c4"><strong>Pilot preview features on a small scope first.</strong> Previews can change or be withdrawn; don’t depend on one.</li>
+<li id="patch-c5"><strong>Keep every Defender agent and sensor you own on automatic, staged updates.</strong> Defender Antivirus update channels (<a href="microsoft-defender-endpoint.html">Defender for Endpoint checklist</a>); Defender for Identity <strong>Delayed update</strong> (<a href="microsoft-defender-identity.html">Defender for Identity checklist</a>). See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c6"><strong>Pre-approve an emergency change for Defender security fixes.</strong> Two weeks; 48 hours at ML3 when critical or exploited. (E8: patch applications)</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Activate unified RBAC for every workload (Microsoft Defender portal).</strong> The old permission model applies until you do. Activate Microsoft Sentinel separately for each workspace. (E8: restrict administrative privileges)</li>
-<li id="admin-access-c2"><strong>Give analysts custom unified RBAC roles, not Microsoft Entra global roles.</strong> Security Administrators keep their rights after activation: remove standing Entra roles from custom-role holders. Global Administrator for emergencies only.</li>
-<li id="admin-access-c3"><strong>Delegate role management with the Authorization permission.</strong> A custom role with <strong>Authorization</strong> lets a named group manage Defender roles without an Entra global role.</li>
-<li id="admin-access-c4"><strong>Scope access with device groups (Defender for Endpoint) and scoped access (Defender for Identity).</strong> Regional or outsourced teams see and act on their own assets only.</li>
-<li id="admin-access-c5"><strong>Remove excess Azure (ARM) roles on Sentinel workspaces.</strong> Sentinel pages in the Defender portal still honour them. Unified RBAC doesn’t support service principals; keep those on Azure RBAC.</li>
-<li id="admin-access-c6"><strong>Phishing-resistant MFA and just-in-time elevation for security admins.</strong> See the <a href="microsoft-entra-id.html">Entra ID checklist</a>. (E8: multi-factor authentication)</li>
+<li id="harden-c1"><strong>Activate unified RBAC for every workload (Microsoft Defender portal).</strong> The old permission model applies until you do. Activate Microsoft Sentinel separately for each workspace. (E8: restrict administrative privileges)</li>
+<li id="harden-c2"><strong>Give analysts custom unified RBAC roles, not Microsoft Entra global roles.</strong> Security Administrators keep their rights after activation: remove standing Entra roles from custom-role holders. Global Administrator for emergencies only.</li>
+<li id="harden-c3"><strong>Delegate role management with the Authorization permission.</strong> A custom role with <strong>Authorization</strong> lets a named group manage Defender roles without an Entra global role.</li>
+<li id="harden-c4"><strong>Scope access with device groups (Defender for Endpoint) and scoped access (Defender for Identity).</strong> Regional or outsourced teams see and act on their own assets only.</li>
+<li id="harden-c5"><strong>Remove excess Azure (ARM) roles on Sentinel workspaces.</strong> Sentinel pages in the Defender portal still honour them. Unified RBAC doesn’t support service principals; keep those on Azure RBAC.</li>
+<li id="harden-c6"><strong>Phishing-resistant MFA and just-in-time elevation for security admins.</strong> See the <a href="microsoft-entra-id.html">Entra ID checklist</a>. (E8: multi-factor authentication)</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Set every device group to Full - remediate threats automatically (Defender for Endpoint P2).</strong> <strong>System</strong> &gt; <strong>Settings</strong> &gt; <strong>Endpoints</strong> &gt; <strong>Device groups</strong>. Microsoft recommends Full; <strong>Semi</strong> still lets attack disruption act without approval.</li>
-<li id="hardening-c2"><strong>Meet every automatic attack disruption prerequisite (Defender for Endpoint P2).</strong> Device discovery on <strong>Standard discovery</strong>; Defender for Identity acts through the domain controller’s local system account; Microsoft 365 connected to Defender for Cloud Apps with every option selected.</li>
-<li id="hardening-c3"><strong>Set No automated response only on a small number of devices.</strong> It removes attack disruption containment from that device group.</li>
-<li id="hardening-c4"><strong>Check that automation can’t undo containment.</strong> Scripts that re-enable disabled accounts reverse attack disruption’s user containment.</li>
-<li id="hardening-c5"><strong>Tune noisy alerts with narrow alert tuning rules, not by disabling detections.</strong> Review the built-in tuning rules too.</li>
-<li id="hardening-c6"><strong>Set Entra ID Protection alert levels deliberately.</strong> <strong>Settings</strong> &gt; <strong>Microsoft Defender XDR</strong> &gt; <strong>Alert service settings</strong>; default <strong>High-risk detections only</strong>. Use <strong>High + Medium</strong> or <strong>All detections</strong> if your team can handle the volume.</li>
+<li id="harden-c7"><strong>Set every device group to Full - remediate threats automatically (Defender for Endpoint P2).</strong> <strong>System</strong> &gt; <strong>Settings</strong> &gt; <strong>Endpoints</strong> &gt; <strong>Device groups</strong>. Microsoft recommends Full; <strong>Semi</strong> still lets attack disruption act without approval.</li>
+<li id="harden-c8"><strong>Meet every automatic attack disruption prerequisite (Defender for Endpoint P2).</strong> Device discovery on <strong>Standard discovery</strong>; Defender for Identity acts through the domain controller’s local system account; Microsoft 365 connected to Defender for Cloud Apps with every option selected.</li>
+<li id="harden-c9"><strong>Set No automated response only on a small number of devices.</strong> It removes attack disruption containment from that device group.</li>
+<li id="harden-c10"><strong>Check that automation can’t undo containment.</strong> Scripts that re-enable disabled accounts reverse attack disruption’s user containment.</li>
+<li id="harden-c11"><strong>Tune noisy alerts with narrow alert tuning rules, not by disabling detections.</strong> Review the built-in tuning rules too.</li>
+<li id="harden-c12"><strong>Set Entra ID Protection alert levels deliberately.</strong> <strong>Settings</strong> &gt; <strong>Microsoft Defender XDR</strong> &gt; <strong>Alert service settings</strong>; default <strong>High-risk detections only</strong>. Use <strong>High + Medium</strong> or <strong>All detections</strong> if your team can handle the volume.</li>
+<li id="harden-c13"><strong>Review initiative and score drops; set and record a review interval (Exposure Management).</strong> <strong>Exposure management</strong> &gt; <strong>Exposure insights</strong> &gt; <strong>Events</strong>: initiative and metric score drops; Secure Score <strong>Metrics &amp; trends</strong> &gt; <strong>Regression trend</strong>. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c14"><strong>Re-review recommended actions marked risk accepted, third party or alternate mitigation; set and record a review interval.</strong> Secure Score <strong>Recommended actions</strong>, filter by status.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h2 id="validate">Validate</h2>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Review Microsoft Secure Score monthly (Microsoft Defender portal).</strong> Assign owners to recommended actions. Mark an action as third party or alternate mitigation only when true.</li>
-<li id="monitoring-c2"><strong>Grant Secure Score access with unified RBAC.</strong> <strong>Exposure Management (read)</strong> and <strong>Exposure Management (manage)</strong>; no Entra admin role needed.</li>
-<li id="monitoring-c3"><strong>Approve or reject pending actions in the Action center daily.</strong> Automated investigation never remediates email automatically; every email action waits for approval.</li>
-<li id="monitoring-c4"><strong>Classify every resolved alert.</strong> True positive, informational (expected activity) or false positive.</li>
-<li id="monitoring-c5"><strong>Tag critical assets (Exposure Management).</strong> Critical devices and identities are tagged automatically; add your own crown-jewel assets.</li>
-<li id="monitoring-c6"><strong>Keep Defender data beyond 30 days in Microsoft Sentinel.</strong> Advanced hunting keeps 30 days by default (90 days for supported data with Integrated Security Operations Center on Defender Suite, Microsoft 365 E5 or E7). Retention: <a href="microsoft-sentinel.html">Sentinel checklist</a>. (E8: event logging requirements)</li>
+<li id="validate-c1"><strong>Review Microsoft Secure Score monthly (Microsoft Defender portal).</strong> Assign owners to recommended actions. Mark an action as third party or alternate mitigation only when true.</li>
+<li id="validate-c2"><strong>Grant Secure Score access with unified RBAC.</strong> <strong>Exposure Management (read)</strong> and <strong>Exposure Management (manage)</strong>; no Entra admin role needed.</li>
+<li id="validate-c3"><strong>Approve or reject pending actions in the Action center daily.</strong> Automated investigation never remediates email automatically; every email action waits for approval.</li>
+<li id="validate-c4"><strong>Classify every resolved alert.</strong> True positive, informational (expected activity) or false positive.</li>
+<li id="validate-c5"><strong>Tag critical assets (Exposure Management).</strong> Critical devices and identities are tagged automatically; add your own crown-jewel assets.</li>
+<li id="validate-c6"><strong>Keep Defender data beyond 30 days in Microsoft Sentinel.</strong> Advanced hunting keeps 30 days by default (90 days for supported data with Integrated Security Operations Center on Defender Suite, Microsoft 365 E5 or E7). Retention: <a href="microsoft-sentinel.html">Sentinel checklist</a>. (E8: event logging requirements)</li>
+<li id="validate-c7"><strong>Confirm fixes register.</strong> Secure Score action status <strong>Completed</strong> (allow 24 to 48 hours); exposure score recalculates daily. See <a href="validate-vmaas.html">Vulnerability management as a service</a>.</li>
+<li id="validate-c8"><strong>Test detection and response end to end.</strong> Run the detection test on a test device; confirm the alert appears within about 10 minutes and reaches the on-call team. See <a href="validate-mdr.html">MDR and managed SOC</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/defender-xdr/manage-rbac" rel="noopener noreferrer">Microsoft Defender unified role-based access control (RBAC)</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/m365d-configure-auto-investigation-response" rel="noopener noreferrer">Configure automated investigation and response capabilities in Microsoft Defender XDR</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption" rel="noopener noreferrer">Configure automatic attack disruption in Microsoft Defender XDR</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score" rel="noopener noreferrer">Microsoft Secure Score</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts" rel="noopener noreferrer">Investigate alerts in Microsoft Defender XDR</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/prerequisites" rel="noopener noreferrer">Microsoft Defender XDR prerequisites</a></p>
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/defender-xdr/manage-rbac" rel="noopener noreferrer">Microsoft Defender unified role-based access control (RBAC)</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/m365d-configure-auto-investigation-response" rel="noopener noreferrer">Configure automated investigation and response capabilities in Microsoft Defender XDR</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption" rel="noopener noreferrer">Configure automatic attack disruption in Microsoft Defender XDR</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score" rel="noopener noreferrer">Microsoft Secure Score</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts" rel="noopener noreferrer">Investigate alerts in Microsoft Defender XDR</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/prerequisites" rel="noopener noreferrer">Microsoft Defender XDR prerequisites</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/machines-view-overview" rel="noopener noreferrer">Device inventory</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/identity-inventory" rel="noopener noreferrer">Identity inventory</a> · <a href="https://learn.microsoft.com/en-us/security-exposure-management/work-attack-paths-overview" rel="noopener noreferrer">Exposure Management attack paths</a> · <a href="https://learn.microsoft.com/en-us/security-exposure-management/initiatives" rel="noopener noreferrer">Exposure Management security initiatives</a> · <a href="https://learn.microsoft.com/en-us/security-exposure-management/prerequisites" rel="noopener noreferrer">Exposure Management prerequisites</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/manage-gradual-rollout" rel="noopener noreferrer">Manage the gradual rollout of Defender updates</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/sensor-settings" rel="noopener noreferrer">Manage and update Defender for Identity sensors</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score-history-metrics-trends" rel="noopener noreferrer">Secure Score history, metrics and trends</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score-improvement-actions" rel="noopener noreferrer">Secure Score recommended actions</a> · <a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-exposure-score" rel="noopener noreferrer">Exposure score</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/run-detection-test" rel="noopener noreferrer">Run a detection test</a></p>
 </div>
 
   </main>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Exposure validation | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Scan continuously from inside and outside, rescan to prove each fix landed, audit configurations against your baseline and trend exposure. Works with any scanner.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=validate">5 Validate</a> <span aria-hidden="true">›</span> Exposure validation</nav><div class="page-head__row"><h1>Exposure validation</h1><a class="print-link" href="print-validate-exposure-tenable.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>Scan continuously from inside and outside, rescan to prove each fix landed, audit configurations against your baseline and trend exposure. Works with any scanner.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Name a scanning owner; keep testers independent.</strong> Operators may run routine scans; vulnerability assessments and penetration tests need people independent of the system (ISM).</li>
+<li id="own-it-c2"><strong>Scan everything in the asset inventory.</strong> Feed discovered assets into scan scope; reconcile discovery results with asset registers (ISM-2171). Discovery: <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+<li id="own-it-c3"><strong>Use a scanner with an up-to-date vulnerability database (Tenable One Vulnerability Management).</strong> ISM-1808. (E8: patch applications; patch operating systems)</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Daily: online services, internet-facing servers and internet-facing network devices.</strong> ML1 and up. The ISM (December 2026) adds high-risk applications (ISM-2202). (E8: patch applications; patch operating systems)</li>
+<li id="cadence-and-triggers-c2"><strong>Weekly: office suites, browsers and extensions, email clients, PDF software and security products.</strong> ML1 and up. The ISM (December 2026) scans every other asset weekly too (ISM-2203). (E8: patch applications)</li>
+<li id="cadence-and-triggers-c3"><strong>Fortnightly: other applications, and operating systems of workstations, internal servers and internal network devices.</strong> Operating systems ML1 and up, other applications ML2 and up; ML3 adds drivers and firmware. (E8: patch applications; patch operating systems)</li>
+<li id="cadence-and-triggers-c4"><strong>Scan on demand when a new exploited flaw lands.</strong> Targeted identification fast enough to meet the response timeframe (ISM-2204). See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+<li id="cadence-and-triggers-c5"><strong>Vulnerability assessment and penetration test before go-live, after significant change and at least every six months.</strong> ISM-2118, ISM-2209 (December 2026).</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Scan from inside and outside the network.</strong> ISM-2201. Find internet-facing assets from DNS records, IP addresses and ASNs (Tenable One Attack Surface Management).</li>
+<li id="do-it-c2"><strong>Use credentials or agents for local checks.</strong> A local finding closes only after another successful authenticated scan (Tenable One Vulnerability Management). Agents cover laptops off the network, reporting over the internet without VPN (Tenable Agent).</li>
+<li id="do-it-c3"><strong>Audit configurations against your baseline (compliance audits).</strong> Add compliance checks to the scan; each needs specific credentials. CIS and DISA audit files, or upload a custom audit for your own baseline. Baseline: <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="do-it-c4"><strong>Map credible attack paths to critical servers, admin infrastructure and high-value data daily.</strong> Automated; covers vulnerabilities, configurations, credentials, privileges, trust relationships and reachability (ISM-2205, ISM-2206).</li>
+<li id="do-it-c5"><strong>Group findings by solution; raise one ticket per fix (Tenable Exposure Management).</strong> <code>Inventory &gt; Findings</code>, filter by VPR, pick a solution that fixes many findings, <code>Take Action</code> &gt; <code>Create Jira Ticket</code> or <code>Create SNOW ticket</code>; due date from your SLA.</li>
+<li id="do-it-c6"><strong>Rescan to prove each fix landed (remediation scan).</strong> <code>Launch Remediation Scan</code> from the asset’s Findings tab; checks only the affected plugins; confirm the state is Fixed. Verify inside the fix timeframe (ISM-2195, ISM-2198).</li>
+<li id="do-it-c7"><strong>Reopen the ticket when the finding stays Active.</strong> Note what remains, e.g. a service not restarted. ISM: verification confirms restarts and other steps were done.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Close tickets on scan evidence, not on the fixer’s word.</strong> State Fixed after a rescan; Active means not fixed.</li>
+<li id="prove-it-c2"><strong>Treat Resurfaced findings as failed fixes.</strong> Fixed earlier, detected again: find the cause, e.g. a rollback that reintroduced the flaw.</li>
+<li id="prove-it-c3"><strong>Report scan coverage and authentication success.</strong> Assets scanned against the inventory; hosts where authentication failed can’t close local findings.</li>
+<li id="prove-it-c4"><strong>Trend exposure and SLA efficiency (Tenable Exposure Management Exposure View; Tenable One Advanced or ratio-based Tenable One).</strong> Cyber Exposure Score trend over 1, 3, 6 or 12 months; SLA efficiency = findings inside SLA ÷ findings inside and outside SLA, counting active findings and those fixed in time; only VPR-rated findings count. Set and record a reporting cadence.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="validate-vmaas.html">Vulnerability management as a service</a> — SLAs, exceptions and metrics for what scans find</li>
+<li><a href="prioritise-vuln-scanning.html">Vulnerability scanning and pen testing</a> — Scan frequencies, risk ranking and penetration tests</li>
+<li><a href="microsoft-defender-endpoint.html#validate">Microsoft Defender for Endpoint</a> — Device discovery finds assets missing from scans</li>
+<li><a href="microsoft-defender-xdr.html#validate">Microsoft Defender XDR portal and RBAC</a> — Secure Score owners and critical asset tags</li>
+<li><a href="microsoft-entra-id.html#validate">Microsoft Entra ID</a> — SCuBA baseline assessment with ScubaGear</li>
+<li><a href="paloalto-cortex-cloud.html#validate">Cortex Cloud (formerly Prisma Cloud)</a> — Cloud compliance results, drift and ticket sync</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance" rel="noopener noreferrer">ASD ISM: Guidelines for security assurance (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM: Guidelines for system management (December 2026)</a> · <a href="https://docs.tenable.com/vulnerability-management/Content/getting-started/VulnerabilityMitigation.htm" rel="noopener noreferrer">Tenable: Vulnerability Mitigation</a> · <a href="https://docs.tenable.com/vulnerability-management/Content/Scans/launch-remediation-scan.htm" rel="noopener noreferrer">Tenable: Launch a Remediation Scan</a> · <a href="https://docs.tenable.com/vulnerability-management/Content/Explore/Findings/VulnerabilityStates.htm" rel="noopener noreferrer">Tenable: Vulnerability States</a> · <a href="https://docs.tenable.com/exposure-management/Content/getting-started/manage-remediation-lifecycle.htm" rel="noopener noreferrer">Tenable: Manage the Remediation Lifecycle</a> · <a href="https://docs.tenable.com/vulnerability-management/Content/Scans/Compliance.htm" rel="noopener noreferrer">Tenable: Compliance in scans</a> · <a href="https://www.tenable.com/audits/documentation" rel="noopener noreferrer">Tenable: Audit documentation</a> · <a href="https://docs.tenable.com/vulnerability-management/Content/Settings/Sensors/Agents.htm" rel="noopener noreferrer">Tenable: Agents</a> · <a href="https://docs.tenable.com/attack-surface-management/Content/Topics/Welcome/GettingStarted.htm" rel="noopener noreferrer">Tenable: Get Started with Tenable One Attack Surface Management</a> · <a href="https://docs.tenable.com/exposure-management/Content/exposure-view/exposure-view.htm" rel="noopener noreferrer">Tenable: Exposure View</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Exposure validation with Tenable.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

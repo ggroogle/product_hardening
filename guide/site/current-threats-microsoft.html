@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Current threats: Microsoft | Data#3 Security Hardening Guides</title>
 <meta name="description" content="The Microsoft vulnerabilities being exploited now, the security updates that fix them, and the Microsoft products that have reached or are nearing end of support.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--reference">
@@ -46,13 +46,6 @@
 <h3 id="active-directory-ad-fs-and-microsoft-entra">Active Directory, AD FS and Microsoft Entra</h3>
 <p>No Microsoft vulnerabilities in AD DS, AD CS or Entra ID were added to the KEV catalogue between June 2025 and December 2026. These are the identity-related entries:</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -85,12 +78,6 @@
 <h3 id="microsoft-defender">Microsoft Defender</h3>
 <p>Three Defender Antivirus flaws were exploited in 2026. Defender updates its platform and engine automatically by default. Check that every device reports at least the fixed version.</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -123,10 +110,6 @@
 <p>Microsoft says devices with Defender Antivirus disabled aren’t exploitable, even if vulnerability scanners flag the files on disk.</p>
 <h3 id="end-of-support-and-end-of-service">End of support and end of service</h3>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-50">
-<col class="w-50">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Product</th>
@@ -158,13 +141,6 @@
 <p>ASD’s ACSC published critical alerts on <a href="https://www.cyber.gov.au/alert/critical-vulnerability-in-microsoft-net-framework" rel="noopener noreferrer">10 December</a> and <a href="https://www.cyber.gov.au/alert/further-critical-vulnerabilities-in-microsoft-web-applications" rel="noopener noreferrer">11 December 2026</a>. It is aware of active exploitation of Australian organisations through CVE-2026-142748. ASD lists Exchange Server (Outlook on the web), SharePoint, Remote Desktop Web Access, WSUS and custom ASP.NET applications among the products that may be affected. .NET 5 and later, .NET Core and ASP.NET Core are not affected.</p>
 </div>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -224,12 +200,6 @@
 <p>No Hyper-V vulnerabilities were added to the KEV catalogue between June 2025 and December 2026. Hyper-V hosts still need every monthly Windows Server update. They also need the 2023 Secure Boot certificates (see <a href="#secure-boot-certificates">Secure Boot certificates</a>).</p>
 <h3 id="sql-server">SQL Server</h3>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -250,12 +220,6 @@
 <p>This 2019 flaw was only added to the KEV catalogue in 2026. Old SQL Server builds stay exploitable for years. Keep every instance on a supported build with current updates.</p>
 <h3 id="azure">Azure</h3>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -276,10 +240,6 @@
 <p><strong>Source:</strong> <a href="https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478" rel="noopener noreferrer">Rotating credentials in Azure API Management</a></p>
 <h3 id="end-of-support-and-end-of-service-1">End of support and end of service</h3>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-50">
-<col class="w-50">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Product</th>
@@ -323,13 +283,6 @@
 <p><strong>CVE-2026-145693 is being exploited and has no permanent fix yet.</strong> It affects Exchange Server Subscription Edition (SE) at every update level. Exchange 2016 and 2019 are out of support, and Microsoft describes them as permanently vulnerable. Microsoft no longer tests them for vulnerabilities or releases updates for them. Exchange Online is not affected.</p>
 </div>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -388,12 +341,6 @@
 <p><strong>Source:</strong> <a href="https://www.microsoft.com/en-us/security/blog/2025/07/22/disrupting-active-exploitation-of-on-premises-sharepoint-vulnerabilities/" rel="noopener noreferrer">Disrupting active exploitation of on-premises SharePoint vulnerabilities</a></p>
 <p><strong>Exploited in 2026.</strong> Eight more SharePoint Server flaws were added to the KEV catalogue in 2026. Install the latest security update for your version, and confirm each farm is at or above the build in each MSRC entry. MSRC lists the matching SharePoint 2019 and 2016 packages for every flaw.</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -462,10 +409,6 @@
 </ul>
 <h3 id="end-of-support-and-end-of-service-2">End of support and end of service</h3>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-50">
-<col class="w-50">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Product</th>
@@ -503,10 +446,6 @@
 <h3 id="windows-11-and-windows-10">Windows 11 and Windows 10</h3>
 <p>Microsoft fixed exploited Windows vulnerabilities in most monthly security updates in this period. You don’t need to track each one. Install every monthly cumulative update within your patching timeframe (Essential Eight: patch operating systems). These Windows client vulnerabilities from this period are in the KEV catalogue:</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-50">
-<col class="w-50">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Security update</th>
@@ -562,13 +501,6 @@
 <p>The Microsoft Secure Boot certificates from 2011 expired in 2026: Microsoft Corporation KEK CA 2011 on 24 June, Microsoft UEFI CA 2011 on 27 June, and Microsoft Windows Production PCA 2011 on 19 October. Devices without the 2023 replacement certificates still start and install normal Windows updates. They no longer receive new protections for the early boot process, such as Boot Manager, DB and DBX updates. Update both the KEK and the DB on every Windows device and server. Microsoft manages this for many devices. If you manage updates yourself, follow <a href="https://support.microsoft.com/help/5062710" rel="noopener noreferrer">Windows Secure Boot certificate expiration and CA updates</a>.</p>
 <h3 id="office-and-microsoft-365-apps">Office and Microsoft 365 Apps</h3>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -605,12 +537,6 @@
 <h3 id="intune-and-configuration-manager">Intune and Configuration Manager</h3>
 <p>No Intune vulnerabilities were added to the KEV catalogue in this period.</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -630,10 +556,6 @@
 </table></div>
 <h3 id="end-of-support-and-end-of-service-3">End of support and end of service</h3>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-50">
-<col class="w-50">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Product</th>

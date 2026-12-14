@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cisco video devices (RoomOS) | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Board, Desk and Room Series on RoomOS, registered to Control Hub or on-premises. Settings are RoomOS xConfiguration paths; live reference: roomos.cisco.com/xapi.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -31,6 +31,22 @@
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Cisco video devices (RoomOS)</nav><div class="page-head__row"><h1>Cisco video devices (RoomOS)</h1><a class="print-link" href="print-cisco-video-devices.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Board, Desk and Room Series on RoomOS, registered to Control Hub or on-premises. Settings are RoomOS <code>xConfiguration</code> paths; live reference: <a href="https://roomos.cisco.com/xapi" rel="noopener noreferrer">roomos.cisco.com/xapi</a>.</p>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Keep a live inventory of every device, model and software lifecycle.</strong> Control Hub &gt; Devices: add Software Lifecycle and Software upgrade channel columns; select devices &gt; Edit &gt; Export device information to CSV.</li>
+<li id="discover-c2"><strong>Bring on-premises devices into Control Hub.</strong> Webex Edge for Devices.</li>
+<li id="discover-c3"><strong>Track end of software support.</strong> Software Lifecycle column. See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c4"><strong>Confirm any device web interface or SSH isn’t reachable from the internet.</strong> External scan of your public ranges. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Subscribe to RoomOS advisories.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory.</li>
+<li id="prioritise-c2"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#collaboration">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -39,39 +55,50 @@
 <li id="patch-c3"><strong>Replace devices past end of software support.</strong></li>
 <li id="patch-c4"><strong>Remove unknown macros, extensions and integrations.</strong></li>
 <li id="patch-c5"><strong>Factory reset before reuse or disposal.</strong> <code>xCommand SystemUnit FactoryReset</code> without <code>Keep</code>, so certificates, uploaded files and settings are all removed.</li>
+<li id="patch-c6"><strong>Pilot each release before the estate.</strong> Devices &gt; Software &gt; Management: Advanced Software Upgrade; put pilot devices on the Trial channel, then pin the tested release to the Stable channel.</li>
+<li id="patch-c7"><strong>On-premises devices: turn on cloud upgrades.</strong> Webex Edge for Devices: <code>Webex CloudUpgrades Mode: On</code>. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+<li id="patch-c8"><strong>Alert before a pinned release expires.</strong> Alerts center &gt; Manage &gt; All rules &gt; Create rule (Software version expiry). Releases expire six months after release; the channel then reverts to automatic upgrades.</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Strong, unique admin passphrase on every device.</strong> Current RoomOS forces one at first sign-in; check older devices for blank or shared passphrases.</li>
-<li id="admin-access-c2"><strong>Lock the Settings menu behind the admin passphrase.</strong> <code>UserInterface SettingsMenu Mode: Locked</code> (default <code>Unlocked</code>).</li>
-<li id="admin-access-c3"><strong>Remove unused local user accounts.</strong></li>
-<li id="admin-access-c4"><strong>Web interface off, or HTTPS only.</strong> <code>NetworkServices HTTP Mode: Off</code> or <code>HTTPS</code>.</li>
-<li id="admin-access-c5"><strong>SSH and SNMP off unless in use.</strong> <code>NetworkServices SSH Mode: Off</code> (default <code>On</code>); <code>NetworkServices SNMP Mode: Off</code>.</li>
+<li id="harden-c1"><strong>Strong, unique admin passphrase on every device.</strong> Current RoomOS forces one at first sign-in; check older devices for blank or shared passphrases.</li>
+<li id="harden-c2"><strong>Lock the Settings menu behind the admin passphrase.</strong> <code>UserInterface SettingsMenu Mode: Locked</code> (default <code>Unlocked</code>).</li>
+<li id="harden-c3"><strong>Remove unused local user accounts.</strong></li>
+<li id="harden-c4"><strong>Web interface off, or HTTPS only.</strong> <code>NetworkServices HTTP Mode: Off</code> or <code>HTTPS</code>.</li>
+<li id="harden-c5"><strong>SSH and SNMP off unless in use.</strong> <code>NetworkServices SSH Mode: Off</code> (default <code>On</code>); <code>NetworkServices SNMP Mode: Off</code>.</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Keep auto-answer off.</strong> <code>Conference AutoAnswer Mode: Off</code> is the default; check nobody turned it on.</li>
-<li id="hardening-c2"><strong>Accept SIP calls only from the registrar.</strong> <code>SIP ListenPort: Off</code>.</li>
-<li id="hardening-c3"><strong>802.1X on device switch ports; shut unused ports.</strong> RoomOS has no PC-port setting and doesn’t pass traffic between its LAN and peripheral ports, so control access at the switch. Desk phones: <a href="cisco-unified-cm.html">Unified CM</a>.</li>
-<li id="hardening-c4"><strong>Own network segment (Cisco ISE profiling).</strong> Apart from user and server networks.</li>
+<li id="harden-c6"><strong>Keep auto-answer off.</strong> <code>Conference AutoAnswer Mode: Off</code> is the default; check nobody turned it on.</li>
+<li id="harden-c7"><strong>Accept SIP calls only from the registrar.</strong> <code>SIP ListenPort: Off</code>.</li>
+<li id="harden-c8"><strong>802.1X on device switch ports; shut unused ports.</strong> RoomOS has no PC-port setting and doesn’t pass traffic between its LAN and peripheral ports, so control access at the switch. Desk phones: <a href="cisco-unified-cm.html">Unified CM</a>.</li>
+<li id="harden-c9"><strong>Own network segment (Cisco ISE profiling).</strong> Apart from user and server networks.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h3 id="drift">Drift</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Device audit logs to your SIEM (Splunk).</strong></li>
-<li id="monitoring-c2"><strong>Alert on admin logins and configuration changes.</strong></li>
-<li id="monitoring-c3"><strong>Alert when devices go offline or reset.</strong> A reset can wipe settings you rely on.</li>
-<li id="monitoring-c4"><strong>Weekly: check device health in Control Hub.</strong> Out-of-date devices and reported problems.</li>
-<li id="monitoring-c5"><strong>Quarterly: review device inventory and owners.</strong> Every device has a known location and owner.</li>
+<li id="harden-c10"><strong>Apply settings through Control Hub configuration templates; re-apply after changes.</strong> Devices: configuration templates. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Device audit logs to your SIEM (Splunk).</strong></li>
+<li id="validate-c2"><strong>Alert on admin logins and configuration changes.</strong></li>
+<li id="validate-c3"><strong>Alert when devices go offline or reset.</strong> A reset can wipe settings you rely on.</li>
+<li id="validate-c4"><strong>Weekly: check device health in Control Hub.</strong> Out-of-date devices and reported problems.</li>
+<li id="validate-c5"><strong>Quarterly: review device inventory and owners.</strong> Every device has a known location and owner.</li>
+<li id="validate-c6"><strong>After each release, confirm every device moved to it.</strong> Devices list: Software Lifecycle and Software upgrade channel columns; Devices &gt; Software tab. See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-2602/api-reference-guide-roomos-2602.pdf" rel="noopener noreferrer">Cisco Board, Desk, and Room Series API Reference Guide (RoomOS 26.2)</a> · <a href="https://help.webex.com/en-us/article/n959q76" rel="noopener noreferrer">Add certificates on Board, Desk, and Room Series devices</a></p>
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-2602/api-reference-guide-roomos-2602.pdf" rel="noopener noreferrer">Cisco Board, Desk, and Room Series API Reference Guide (RoomOS 26.2)</a> · <a href="https://help.webex.com/en-us/article/n959q76" rel="noopener noreferrer">Add certificates on Board, Desk, and Room Series devices</a> · <a href="https://help.webex.com/z3elky/Devices-page-in-Control-Hub" rel="noopener noreferrer">Devices page in Control Hub</a> · <a href="https://help.webex.com/en-us/article/idba5c/RoomOS-software-upgrades" rel="noopener noreferrer">RoomOS software upgrades</a> · <a href="https://help.webex.com/en-us/cy2l2z/Webex-Edge-for-Devices" rel="noopener noreferrer">Webex Edge for Devices</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></p>
 </div>
 
   </main>

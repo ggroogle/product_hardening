@@ -3,7 +3,8 @@
 
 Usage:  python3 build.py
 Needs:  pandoc (https://pandoc.org) on PATH. No other dependencies.
-Input:  content/products/*.md (one file per product) and content/*.md (home and reference pages)
+Input:  content/products/*.md (one per product), content/topics/*.md (one per framework capability),
+        content/*.md (home, framework and reference pages)
 Output: site/ (upload the whole folder to any static web host)
 """
 import html
@@ -31,10 +32,12 @@ PRINT_TEMPLATE = (ROOT / "template-print.html").read_text(encoding="utf-8")
 SITE_NAME = "Data#3 Security Hardening Guides"
 EDITION = "December 2026 edition"
 PRODUCTS = CONTENT / "products"
+TOPICS = CONTENT / "topics"   # capability pages, one per framework topic
 
 # Pages that aren't products: (slug, label). Products come from content/products/*.md.
 REFERENCE_PAGES = [
     ("index", "Home"),
+    ("framework", "How the framework works"),
     ("current-threats-cisco", "Current threats: Cisco"),
     ("current-threats-microsoft", "Current threats: Microsoft"),
     ("current-threats-paloalto", "Current threats: Palo Alto"),
@@ -97,6 +100,9 @@ def render(name, markdown):
     body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" rel="noopener noreferrer"', body)
     # Column widths as classes, not inline styles, so the CSP can forbid inline styles
     body = re.sub(r'<col style="width: (\d+)%" />', r'<col class="w-\1">', body)
+    # Equal widths say nothing; drop them so the default table styling applies
+    body = re.sub(r"<colgroup>(.*?)</colgroup>\s*",
+                  lambda m: "" if len(set(re.findall(r'w-(\d+)', m.group(1)))) <= 1 else m.group(0), body, flags=re.S)
     unsafe = UNSAFE_HTML.search(body)
     if unsafe:
         sys.exit(f"{name}: unsafe HTML in output ({unsafe.group(0)!r}). Content may only use Markdown and <br>.")
@@ -110,9 +116,20 @@ def sources_links(markdown):
     return links
 
 
-def collect_sources(products, refs):
-    """Markdown listing every ::: sources link, per vendor and product, then reference pages."""
+def listval(meta, key):
+    """Comma-separated front-matter list."""
+    return [x.strip() for x in meta.get(key, "").split(",") if x.strip()]
+
+
+def collect_sources(products, refs, topics=()):
+    """Markdown listing every ::: sources link: capabilities, then per vendor and product, then reference pages."""
     out = []
+    items = [t for t in topics if t["sources"]]
+    if items:
+        out.append("## Framework capabilities {#src-framework}\n")
+        for t in items:
+            out.append(f"**[{t['title']}]({t['file']})**\n")
+            out += [f"- [{x}]({u})" for x, u in t["sources"]] + [""]
     for vendor, vlabel in sitefinder.VENDORS:
         items = [p for p in products if p["vendor"] == vendor and p["sources"]]
         if not items:
@@ -144,7 +161,7 @@ def main():
         print(f"  warning: pandoc {ver.group(0)} is older than {'.'.join(map(str, PANDOC_MIN))}; please upgrade", file=sys.stderr)
 
     # ---- Products: one page each
-    products = []
+    products, missing_pillars = [], []
     for md in PRODUCTS.glob("*.md"):
         meta, text = parse_front_matter(md.read_text(encoding="utf-8"))
         for key in ("title", "vendor", "practice"):
@@ -153,6 +170,12 @@ def main():
         if meta["vendor"] not in sitefinder.VENDOR_LABEL or meta["practice"] not in sitefinder.PRACTICE_LABEL:
             sys.exit(f"{md.name}: unknown vendor or practice ({meta['vendor']}, {meta['practice']})")
         body = sitefinder.number_controls(render(md.name, text))
+        groups = re.findall(r'<h2 id="([^"]+)"', body)
+        order = [k for k, *_ in sitefinder.PILLARS]
+        if any(g not in order for g in groups) or groups != sorted(groups, key=order.index):
+            sys.exit(f"{md.name}: groups must be ## Discover, ## Prioritise, ## Patch, ## Harden, ## Validate in that order "
+                     f"(found {', '.join(groups)})")
+        missing_pillars += [f"{md.stem} ({', '.join(k for k in order if k not in groups)})"] if set(order) - set(groups) else []
         first = re.search(r"<p>(.*?)</p>", body, flags=re.S)
         products.append({
             "kind": "product", "slug": md.stem, "file": f"{md.stem}.html", "title": meta["title"],
@@ -161,6 +184,30 @@ def main():
             "sources": sources_links(text),
         })
     products.sort(key=lambda p: (p["order"], p["title"]))
+    if missing_pillars:
+        print(f"  {len(missing_pillars)} product pages lack some pillars: {'; '.join(missing_pillars[:4])}"
+              f"{' …' if len(missing_pillars) > 4 else ''}", file=sys.stderr)
+
+    # ---- Capability pages (framework topics): one page each
+    topics = []
+    for md in sorted(TOPICS.glob("*.md")) if TOPICS.exists() else []:
+        meta, text = parse_front_matter(md.read_text(encoding="utf-8"))
+        for key in ("title", "pillar", "service"):
+            if not meta.get(key):
+                sys.exit(f"{md.name}: front matter needs '{key}'")
+        pr, vs = listval(meta, "practices"), listval(meta, "vendors")
+        if meta["pillar"] not in sitefinder.PILLAR_LABEL or not set(pr) <= set(sitefinder.PRACTICE_LABEL) \
+                or not set(vs) <= set(sitefinder.VENDOR_LABEL):
+            sys.exit(f"{md.name}: unknown pillar, practice or vendor ({meta['pillar']}; {pr}; {vs})")
+        body = sitefinder.number_controls(render(md.name, text))
+        body += f'\n<p class="service-line">Data#3 can help: {html.escape(meta["service"].rstrip("."))}.</p>\n'
+        first = re.search(r"<p>(.*?)</p>", body, flags=re.S)
+        topics.append({
+            "kind": "topic", "slug": md.stem, "file": f"{md.stem}.html", "title": meta["title"],
+            "pillar": meta["pillar"], "practices": pr, "vendors": vs, "order": int(meta.get("order", 999)),
+            "summary": strip_tags(first.group(1)) if first else "", "body": body, "sources": sources_links(text),
+        })
+    topics.sort(key=lambda t: (sitefinder.PILLAR_NUMBER[t["pillar"]], t["order"], t["title"]))
 
     # ---- Reference pages (home, threats, licensing, sources, glossary)
     refs, raw = [], {}
@@ -181,11 +228,11 @@ def main():
     for r in refs:
         text = raw[r["slug"]][1]
         if "<!-- SOURCES -->" in text:
-            text = text.replace("<!-- SOURCES -->", collect_sources(products, refs))
+            text = text.replace("<!-- SOURCES -->", collect_sources(products, refs, topics))
         r["body"] = render(f"{r['slug']}.md", text)
         r["h2s"] = [(i, strip_tags(t)) for i, t in re.findall(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', r["body"], flags=re.S)]
 
-    pages = products + refs
+    pages = products + topics + refs
 
     # ---- Output folder, assets, server configs
     if OUT.exists():
@@ -202,6 +249,8 @@ def main():
     entries = []
     for p in products:
         entries += sitefinder.index_product(p)
+    for t in topics:
+        entries += sitefinder.index_topic(t)
     for r in refs:
         if r["kind"]:
             entries += sitefinder.index_page(r)
@@ -223,7 +272,14 @@ def main():
             pagehead = (f'<div class="page-head">{head}<div class="page-head__row"><h1>{html.escape(p["title"])}</h1>'
                         f'<a class="print-link" href="print-{p["file"]}" target="_blank" rel="noopener">Print</a></div></div>')
             description = p["summary"]
-            write_print_page(p)
+            write_print_page(p, f'{practice_label} › {sitefinder.VENDOR_LABEL[p["vendor"]]}')
+        elif p["kind"] == "topic":
+            num, name = sitefinder.PILLAR_NUMBER[p["pillar"]], sitefinder.PILLAR_LABEL[p["pillar"]]
+            head = crumbs(("Home", "index.html"), (f"{num} {name}", f"index.html?pillar={p['pillar']}"), (p["title"], None))
+            pagehead = (f'<div class="page-head">{head}<div class="page-head__row"><h1>{html.escape(p["title"])}</h1>'
+                        f'<a class="print-link" href="print-{p["file"]}" target="_blank" rel="noopener">Print</a></div></div>')
+            description = p["summary"]
+            write_print_page(p, f"Framework step {num}: {name}")
         else:
             if p["toc"] and len(p["h2s"]) > 1 and not home:
                 items = "".join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in p["h2s"])
@@ -246,9 +302,9 @@ def main():
         out = re.sub(r"\{\{(\w+)\}\}", lambda m: fills[m.group(1)], TEMPLATE)
         (OUT / p["file"]).write_text(version_assets(out), encoding="utf-8")
 
-    check_links(pages, extra_files=[f"print-{p['file']}" for p in products])
+    check_links(pages, extra_files=[f"print-{p['file']}" for p in products + topics])
     controls = sum(1 for e in entries if e["t"] == "control")
-    print(f"Built {len(pages)} pages ({len(products)} products, {controls} controls) into {OUT}")
+    print(f"Built {len(pages)} pages ({len(products)} products, {len(topics)} capabilities, {controls} controls) into {OUT}")
 
 
 _versions = {}
@@ -278,13 +334,13 @@ def copy_server_configs():
             shutil.copy(DEPLOY / name, OUT / name)
 
 
-def write_print_page(p):
-    """Plain black-on-white copy of a product checklist, opened in a new tab for printing."""
+def write_print_page(p, meta):
+    """Plain black-on-white copy of a product or capability checklist, opened in a new tab for printing."""
     fills = {
         "site": html.escape(SITE_NAME),
         "edition": html.escape(EDITION),
         "title": html.escape(p["title"]),
-        "meta": html.escape(f'{sitefinder.PRACTICE_LABEL[p["practice"]]} › {sitefinder.VENDOR_LABEL[p["vendor"]]}'),
+        "meta": html.escape(meta),
         "body": p["body"],
     }
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: fills[m.group(1)], PRINT_TEMPLATE)

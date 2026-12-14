@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Hyper-V | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Hyper-V hosts on Windows Server, standalone or clustered, and their VMs. A host can read, copy or change every VM on it: secure it at least as strictly as its most sensitive VM.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -31,6 +31,20 @@
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Hyper-V</nav><div class="page-head__row"><h1>Hyper-V</h1><a class="print-link" href="print-microsoft-hyper-v.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Hyper-V hosts on Windows Server, standalone or clustered, and their VMs. A host can read, copy or change every VM on it: secure it at least as strictly as its most sensitive VM.</p>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Inventory every host, cluster and VM with versions.</strong> Arc-enable hosts with the other servers (<a href="microsoft-windows-server.html">Windows Server</a>); per host <code>Get-VM * | Format-Table Name, Version</code> (VM configuration version; vTPM needs 7.0+). See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c2"><strong>Find hosts and guests that aren’t onboarded (Defender for Endpoint device discovery).</strong> <strong>Assets &gt; Devices</strong>, <strong>Onboarding status</strong> = <strong>Can be onboarded</strong>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Mark Hyper-V hosts as critical assets (Microsoft Security Exposure Management).</strong> <strong>Exposure management &gt; Critical assets</strong>: predefined <strong>Hyper-V Server</strong> classification (High); raise hosts that run domain controllers. See <a href="prioritise-vuln-scanning.html">Vulnerability scanning and pen testing</a>.</li>
+<li id="prioritise-c2"><strong>Triage Hyper-V fixes in each Security Update Guide release the same day.</strong> Notifications set up as in <a href="microsoft-windows-server.html">Windows Server</a>; exploited: <a href="current-threats-microsoft.html#hyper-v">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -39,41 +53,47 @@
 <li id="patch-c3"><strong>Patch guests before production; keep integration services current.</strong> Supported Windows guests get integration services through Windows Update.</li>
 <li id="patch-c4"><strong>Back up hosts and VMs where Hyper-V admins can’t delete the copies.</strong> Only backup admins can change or delete backups. Encrypt domain controller backups; access for backup admins only. (E8: regular backups)</li>
 <li id="patch-c5"><strong>Test restoring VMs to a common point in time.</strong> Include domain controller VMs; part of DR exercises. (E8: regular backups)</li>
+<li id="patch-c6"><strong>Patch clusters node by node (Cluster-Aware Updating).</strong> Self-updating mode: <code>Add-CauClusterRole</code>; on demand: <code>Invoke-CauRun</code>. Each node goes into maintenance mode and its roles move off first. Not for SQL Server availability group nodes. See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c7"><strong>Run Cluster-Aware Updating out of cycle for critical or exploited host flaws.</strong> Non-internet-facing servers: one month; 48 hours at ML3 (E8). (E8: patch operating systems)</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Treat hosts that run domain controllers as Tier 0.</strong> Separate hosts, managed by the DC admins, not the virtualisation team; storage out of storage admins’ reach. ASD also classes backup servers as Tier 0.</li>
-<li id="admin-access-c2"><strong>Put host management on its own network and adapter.</strong> Dedicated adapter for host management; private network for VM configuration and virtual disk files.</li>
-<li id="admin-access-c3"><strong>Isolate live migration and storage traffic.</strong> Dedicated live migration network (consider IPsec). SMB 3 encryption and a private network for VM storage on SMB shares.</li>
-<li id="admin-access-c4"><strong>Limit host admins to the Hyper-V Administrators group.</strong> VM admins get no rights on the host OS. (E8: restrict administrative privileges)</li>
-<li id="admin-access-c5"><strong>Manage hosts remotely; never use one as a workstation.</strong> No browsing or unneeded software. Local sign-in: Credential Guard (on by default in 2025 for domain-joined hosts that meet requirements).</li>
+<li id="harden-c1"><strong>Treat hosts that run domain controllers as Tier 0.</strong> Separate hosts, managed by the DC admins, not the virtualisation team; storage out of storage admins’ reach. ASD also classes backup servers as Tier 0.</li>
+<li id="harden-c2"><strong>Put host management on its own network and adapter.</strong> Dedicated adapter for host management; private network for VM configuration and virtual disk files.</li>
+<li id="harden-c3"><strong>Isolate live migration and storage traffic.</strong> Dedicated live migration network (consider IPsec). SMB 3 encryption and a private network for VM storage on SMB shares.</li>
+<li id="harden-c4"><strong>Limit host admins to the Hyper-V Administrators group.</strong> VM admins get no rights on the host OS. (E8: restrict administrative privileges)</li>
+<li id="harden-c5"><strong>Manage hosts remotely; never use one as a workstation.</strong> No browsing or unneeded software. Local sign-in: Credential Guard (on by default in 2025 for domain-joined hosts that meet requirements).</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Install hosts as Server Core.</strong> Manage with PowerShell, Hyper-V Manager or Windows Admin Center from an admin workstation.</li>
-<li id="hardening-c2"><strong>Apply the Windows Server security baseline to every host.</strong> Turn on virtualisation-based protection of code integrity; BitLocker on host volumes that hold VM files.</li>
-<li id="hardening-c3"><strong>Build generation 2 VMs with Secure Boot.</strong> On by default. Template <code>Microsoft Windows</code> for Windows guests, <code>Microsoft UEFI Certificate Authority</code> for Linux: <code>Set-VMFirmware -VMName &lt;vm&gt; -EnableSecureBoot On -SecureBootTemplate MicrosoftUEFICertificateAuthority</code>. Windows Server 2028 (preview) guests require generation 2.</li>
-<li id="hardening-c4"><strong>Add a vTPM and use BitLocker inside the guest.</strong> <code>Set-VMKeyProtector -VMName &lt;vm&gt; -NewLocalKeyProtector</code>, then <code>Enable-VMTPM -VMName &lt;vm&gt;</code>. Moving a vTPM VM to another host needs its key protector updated: plan for clusters and DR.</li>
-<li id="hardening-c5"><strong>Turn on virtualisation-based security in Windows guests.</strong> Credential Guard in a VM needs generation 2 and a host IOMMU. Protects secrets inside the VM, not from the host.</li>
-<li id="hardening-c6"><strong>Turn off what you don’t use.</strong> No nested virtualisation (<code>Set-VMProcessor -VMName &lt;vm&gt; -ExposeVirtualizationExtensions $false</code>) or Discrete Device Assignment in production unless a workload needs it. Don’t mount virtual disks from unknown sources on a host.</li>
-<li id="hardening-c7"><strong>No new Shielded VM or Host Guardian Service deployments.</strong> Guarded Fabric and Shielded VMs no longer developed from Windows Server 2022; Shielded VMs removed in the Windows Server 2028 preview (alternative: Trusted VMs). Plan existing ones around that roadmap.</li>
+<li id="harden-c6"><strong>Install hosts as Server Core.</strong> Manage with PowerShell, Hyper-V Manager or Windows Admin Center from an admin workstation.</li>
+<li id="harden-c7"><strong>Apply the Windows Server security baseline to every host.</strong> Turn on virtualisation-based protection of code integrity; BitLocker on host volumes that hold VM files.</li>
+<li id="harden-c8"><strong>Build generation 2 VMs with Secure Boot.</strong> On by default. Template <code>Microsoft Windows</code> for Windows guests, <code>Microsoft UEFI Certificate Authority</code> for Linux: <code>Set-VMFirmware -VMName &lt;vm&gt; -EnableSecureBoot On -SecureBootTemplate MicrosoftUEFICertificateAuthority</code>. Windows Server 2028 (preview) guests require generation 2.</li>
+<li id="harden-c9"><strong>Add a vTPM and use BitLocker inside the guest.</strong> <code>Set-VMKeyProtector -VMName &lt;vm&gt; -NewLocalKeyProtector</code>, then <code>Enable-VMTPM -VMName &lt;vm&gt;</code>. Moving a vTPM VM to another host needs its key protector updated: plan for clusters and DR.</li>
+<li id="harden-c10"><strong>Turn on virtualisation-based security in Windows guests.</strong> Credential Guard in a VM needs generation 2 and a host IOMMU. Protects secrets inside the VM, not from the host.</li>
+<li id="harden-c11"><strong>Turn off what you don’t use.</strong> No nested virtualisation (<code>Set-VMProcessor -VMName &lt;vm&gt; -ExposeVirtualizationExtensions $false</code>) or Discrete Device Assignment in production unless a workload needs it. Don’t mount virtual disks from unknown sources on a host.</li>
+<li id="harden-c12"><strong>No new Shielded VM or Host Guardian Service deployments.</strong> Guarded Fabric and Shielded VMs no longer developed from Windows Server 2022; Shielded VMs removed in the Windows Server 2028 preview (alternative: Trusted VMs). Plan existing ones around that roadmap.</li>
+<li id="harden-c13"><strong>Audit hosts against the Azure compute security baseline (Azure Machine Configuration through Azure Arc).</strong> <code>Windows machines should meet requirements of the Azure compute security baseline</code>; review <strong>Policy &gt; Compliance</strong>. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h2 id="validate">Validate</h2>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>EDR on hosts and guests (Microsoft Defender for Servers).</strong> On-premises hosts through Azure Arc; Tier 0 hosts get the Arc agent lock-down in <a href="microsoft-windows-server.html">Windows Server</a>.</li>
-<li id="monitoring-c2"><strong>Send host security logs to your SIEM (Microsoft Sentinel).</strong> Privileged access to hosts; changes to Hyper-V Administrators and local Administrators. (E8: restrict administrative privileges)</li>
-<li id="monitoring-c3"><strong>Alert on failed and missed backup jobs.</strong></li>
-<li id="monitoring-c4"><strong>Quarterly: review host administrators.</strong> Remove leavers and anyone who no longer needs host access.</li>
+<li id="validate-c1"><strong>EDR on hosts and guests (Microsoft Defender for Servers).</strong> On-premises hosts through Azure Arc; Tier 0 hosts get the Arc agent lock-down in <a href="microsoft-windows-server.html">Windows Server</a>.</li>
+<li id="validate-c2"><strong>Send host security logs to your SIEM (Microsoft Sentinel).</strong> Privileged access to hosts; changes to Hyper-V Administrators and local Administrators. (E8: restrict administrative privileges)</li>
+<li id="validate-c3"><strong>Alert on failed and missed backup jobs.</strong></li>
+<li id="validate-c4"><strong>Quarterly: review host administrators.</strong> Remove leavers and anyone who no longer needs host access.</li>
+<li id="validate-c5"><strong>Confirm every node completed the updating run.</strong> <code>Get-CauReport -Last -Detailed</code> after each window; re-run failed nodes. See <a href="validate-vmaas.html">Vulnerability management as a service</a>.</li>
+<li id="validate-c6"><strong>Rescan hosts after the window (Defender Vulnerability Management).</strong> Close only when no host appears under the weakness’s exposed devices.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-hyper-v-security-in-windows-server" rel="noopener noreferrer">Plan for Hyper-V security in Windows Server</a> · <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/generation-2-virtual-machine-security-features" rel="noopener noreferrer">Hyper-V Generation 2 Virtual Machine Security Features</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack" rel="noopener noreferrer">Securing Domain Controllers Against Attack</a> · <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" rel="noopener noreferrer">Features Removed or No Longer Developed in Windows Server</a> · <a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/" rel="noopener noreferrer">Credential Guard</a> · <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">Detecting and mitigating Active Directory compromises</a> (ASD) · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model</a> (ASD)</p>
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-hyper-v-security-in-windows-server" rel="noopener noreferrer">Plan for Hyper-V security in Windows Server</a> · <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/generation-2-virtual-machine-security-features" rel="noopener noreferrer">Hyper-V Generation 2 Virtual Machine Security Features</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack" rel="noopener noreferrer">Securing Domain Controllers Against Attack</a> · <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" rel="noopener noreferrer">Features Removed or No Longer Developed in Windows Server</a> · <a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/" rel="noopener noreferrer">Credential Guard</a> · <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">Detecting and mitigating Active Directory compromises</a> (ASD) · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model</a> (ASD) · <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/upgrade-virtual-machine-version-in-hyper-v-on-windows-or-windows-server" rel="noopener noreferrer">Upgrade virtual machine version in Hyper-V</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/device-discovery" rel="noopener noreferrer">Microsoft Defender for Endpoint device discovery overview</a> · <a href="https://learn.microsoft.com/en-us/security-exposure-management/critical-asset-management" rel="noopener noreferrer">Critical asset management (Microsoft Security Exposure Management)</a> · <a href="https://learn.microsoft.com/en-us/security-exposure-management/predefined-classification-rules-and-levels" rel="noopener noreferrer">Predefined classifications (Microsoft Security Exposure Management)</a> · <a href="https://learn.microsoft.com/en-us/windows-server/failover-clustering/cluster-aware-updating" rel="noopener noreferrer">Cluster-Aware Updating overview</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/clusterawareupdating/get-caureport" rel="noopener noreferrer">Get-CauReport</a> · <a href="https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies" rel="noopener noreferrer">Azure Policy built-in policy definitions</a> · <a href="https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview/02-setup-prerequisites" rel="noopener noreferrer">Machine configuration prerequisites</a></p>
 </div>
 
   </main>

@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sources | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Every vendor guide, government publication and advisory these checklists are based on, grouped by page and product.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--other">
@@ -29,7 +29,7 @@
 <div class="layout">
   <main id="main" class="content">
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> Sources</nav><h1>Sources</h1><p class="lede">Every vendor guide, government publication and advisory these checklists are based on, grouped by page and product.</p></div>
-<nav class="jump" aria-label="On this page"><ul><li><a href="#general">General</a></li><li><a href="#src-cisco">Cisco</a></li><li><a href="#src-microsoft">Microsoft</a></li><li><a href="#src-paloalto">Palo Alto Networks</a></li><li><a href="#src-reference">Threats and licensing</a></li></ul></nav>
+<nav class="jump" aria-label="On this page"><ul><li><a href="#general">General</a></li><li><a href="#src-framework">Framework capabilities</a></li><li><a href="#src-cisco">Cisco</a></li><li><a href="#src-microsoft">Microsoft</a></li><li><a href="#src-paloalto">Palo Alto Networks</a></li><li><a href="#src-reference">Threats and licensing</a></li></ul></nav>
 <p>Every checklist links to its sources. This page lists them all in one place. Titles match the publishers’ own document titles; versions are the latest available as at December 2026. Specific vulnerabilities and fixes are cited on the current threats pages for <a href="current-threats-cisco.html">Cisco</a>, <a href="current-threats-microsoft.html">Microsoft</a> and <a href="current-threats-paloalto.html">Palo Alto Networks</a>.</p>
 <h2 id="general">General</h2>
 <p><strong>Australian Government</strong></p>
@@ -49,17 +49,366 @@
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
 <li><a href="https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba-project" rel="noopener noreferrer">CISA Secure Cloud Business Applications (SCuBA)</a></li>
 </ul>
+<h2 id="src-framework">Framework capabilities</h2>
+<p><strong><a href="discover-attack-surface.html">Attack surface and asset discovery</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-assessment-process-guide" rel="noopener noreferrer">ASD: Essential Eight assessment process guide</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ISM: Guidelines for cyber security roles (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-information-technology-equipment" rel="noopener noreferrer">ISM: Guidelines for information technology equipment (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ISM: Guidelines for system management (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-procurement-and-outsourcing" rel="noopener noreferrer">ISM: Guidelines for procurement and outsourcing (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/publication/mitigation-strategies-for-edge-devices-practitioner-guidance" rel="noopener noreferrer">ASD: Mitigation strategies for edge devices</a></li>
+<li><a href="https://www.cisa.gov/resources-tools/resources/foundations-ot-cybersecurity-asset-inventory-guidance-owners-and-operators" rel="noopener noreferrer">CISA: Foundations for OT cybersecurity: asset inventory guidance</a></li>
+<li><a href="https://www.cisa.gov/news-events/directives/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks" rel="noopener noreferrer">CISA BOD 23-01</a></li>
+<li><a href="https://www.cisa.gov/news-events/directives/binding-operational-directive-23-02" rel="noopener noreferrer">CISA BOD 23-02</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/device-discovery" rel="noopener noreferrer">Defender for Endpoint device discovery</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines" rel="noopener noreferrer">Investigate devices: internet-facing devices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview" rel="noopener noreferrer">Defender EASM overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/external-attack-surface-management/understanding-inventory-assets" rel="noopener noreferrer">Defender EASM: understand inventory assets</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/external-attack-surface-management/inventory-filters" rel="noopener noreferrer">Defender EASM inventory filters</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-cloud-apps/set-up-cloud-discovery" rel="noopener noreferrer">Defender for Cloud Apps: cloud discovery</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/microsoft-security-exposure-management" rel="noopener noreferrer">What is Microsoft Security Exposure Management?</a></li>
+<li><a href="https://www.paloaltonetworks.com/cortex/cortex-xpanse" rel="noopener noreferrer">Cortex Xpanse</a></li>
+</ul>
+<p><strong><a href="discover-end-of-life.html">End-of-life hardware and software review</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-assessment-process-guide" rel="noopener noreferrer">ASD: Essential Eight assessment process guide</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ISM: Guidelines for system management (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ISM: Guidelines for cyber security roles (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/publication/managing-the-risks-of-legacy-it-practitioner-guidance" rel="noopener noreferrer">ASD: Managing the risks of legacy IT: practitioner guidance</a></li>
+<li><a href="https://www.cyber.gov.au/publication/mitigation-strategies-for-edge-devices-practitioner-guidance" rel="noopener noreferrer">ASD: Mitigation strategies for edge devices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-software-inventory" rel="noopener noreferrer">Defender Vulnerability Management: software inventory</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/" rel="noopener noreferrer">Microsoft Lifecycle Policy</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates" rel="noopener noreferrer">Prepare to deliver ESUs through Azure Arc</a></li>
+<li><a href="https://www.cisco.com/c/en/us/products/eos-eol-policy.html" rel="noopener noreferrer">Cisco End-of-Life Policy</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/b_cisco_dna_center_ug_2_3_7_chapter_011.html" rel="noopener noreferrer">Catalyst Center: manage your inventory</a></li>
+<li><a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary" rel="noopener noreferrer">Palo Alto Networks End-of-Life Summary</a></li>
+</ul>
+<p><strong><a href="discover-azure-posture.html">Azure and hybrid cloud posture review</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management" rel="noopener noreferrer">What is Cloud Security Posture Management (CSPM)?</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls" rel="noopener noreferrer">Cloud secure score in Defender for Cloud</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/internet-exposure-analysis" rel="noopener noreferrer">Internet exposure analysis</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-easm" rel="noopener noreferrer">External attack surface management in Defender for Cloud</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/policy/how-to/get-compliance-data" rel="noopener noreferrer">Get policy compliance data</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview" rel="noopener noreferrer">Overview of Azure Resource Graph</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview" rel="noopener noreferrer">Azure Arc-enabled servers overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts" rel="noopener noreferrer">Configure security alerts for Azure roles in PIM</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources" rel="noopener noreferrer">Discover Azure resources to manage in PIM</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/microsoft-security-exposure-management" rel="noopener noreferrer">What is Microsoft Security Exposure Management?</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/get-started/understand-license-plans" rel="noopener noreferrer">Cortex Cloud: understand license plans</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-procurement-and-outsourcing" rel="noopener noreferrer">ISM: Guidelines for procurement and outsourcing (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ISM: Guidelines for cyber security roles (December 2026)</a></li>
+</ul>
+<p><strong><a href="discover-m365-review.html">Exchange, SharePoint and M365 review</a></strong></p>
+<ul>
+<li><a href="https://github.com/cisagov/ScubaGear" rel="noopener noreferrer">CISA ScubaGear</a></li>
+<li><a href="https://www.cisa.gov/news-events/directives/bod-25-01-implementing-secure-practices-cloud-services" rel="noopener noreferrer">CISA BOD 25-01</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score" rel="noopener noreferrer">Microsoft Secure Score</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/monitoring/mail-flow-reports/mfr-auto-forwarded-messages-report" rel="noopener noreferrer">Auto forwarded messages report</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports" rel="noopener noreferrer">Data access governance reports for SharePoint sites</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication" rel="noopener noreferrer">Block legacy authentication with Conditional Access</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions" rel="noopener noreferrer">Review permissions granted to enterprise applications</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines" rel="noopener noreferrer">Investigate devices: internet-facing devices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview" rel="noopener noreferrer">Defender EASM overview</a></li>
+<li><a href="https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/" rel="noopener noreferrer">Exchange Server Health Checker</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-procurement-and-outsourcing" rel="noopener noreferrer">ISM: Guidelines for procurement and outsourcing (December 2026)</a></li>
+</ul>
+<p><strong><a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a></strong></p>
+<ul>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc" rel="noopener noreferrer">CISA: Stakeholder-Specific Vulnerability Categorization (SSVC)</a></li>
+<li><a href="https://www.first.org/epss/using-epss" rel="noopener noreferrer">FIRST: Using EPSS</a></li>
+<li><a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD: Information security manual, Guidelines for system management (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance" rel="noopener noreferrer">ASD: Information security manual, Guidelines for security assurance (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-documentation" rel="noopener noreferrer">ASD: Information security manual, Guidelines for cyber security documentation (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/publication/mitigation-strategies-for-edge-devices-practitioner-guidance" rel="noopener noreferrer">ASD: Mitigation strategies for edge devices: practitioner guidance</a></li>
+<li><a href="https://www.cyber.gov.au/alert/vulnerabilities-are-moving-quickly-so-patch-protect-prevent" rel="noopener noreferrer">ASD: Vulnerabilities are moving quickly, so patch, protect, prevent</a></li>
+<li><a href="https://www.cisa.gov/news-events/directives/binding-operational-directive-23-02" rel="noopener noreferrer">CISA: BOD 23-02, Mitigating the Risk from Internet-Exposed Management Interfaces</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/publicationListing.x" rel="noopener noreferrer">Cisco Security Advisories</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide" rel="noopener noreferrer">Microsoft Security Update Guide</a></li>
+<li><a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></li>
+</ul>
+<p><strong><a href="prioritise-vuln-scanning.html">Vulnerability scanning and pen testing</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance" rel="noopener noreferrer">ASD: Information security manual, Guidelines for security assurance (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD: Information security manual, Guidelines for system management (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-documentation" rel="noopener noreferrer">ASD: Information security manual, Guidelines for cyber security documentation (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://www.cyber.gov.au/publication/essential-eight-assessment-process-guide" rel="noopener noreferrer">ASD: Essential Eight assessment process guide</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc" rel="noopener noreferrer">CISA: Stakeholder-Specific Vulnerability Categorization (SSVC)</a></li>
+<li><a href="https://www.first.org/epss/" rel="noopener noreferrer">FIRST: Exploit Prediction Scoring System (EPSS)</a></li>
+<li><a href="https://www.first.org/epss/using-epss" rel="noopener noreferrer">FIRST: Using EPSS</a></li>
+<li><a href="https://www.first.org/cvss/v4-0/specification-document" rel="noopener noreferrer">FIRST: CVSS v4.0 Specification Document</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/network-devices" rel="noopener noreferrer">Set up authenticated network scans in Microsoft Defender for Endpoint</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement" rel="noopener noreferrer">Microsoft Security Testing Rules of Engagement</a></li>
+</ul>
+<p><strong><a href="prioritise-e8-gap.html">Essential Eight gap analysis</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://www.cyber.gov.au/publication/essential-eight-assessment-process-guide" rel="noopener noreferrer">ASD: Essential Eight assessment process guide</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-documentation" rel="noopener noreferrer">ASD: Information security manual, Guidelines for cyber security documentation (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ASD: Information security manual, Guidelines for cyber security roles (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance" rel="noopener noreferrer">ASD: Information security manual, Guidelines for security assurance (December 2026)</a></li>
+</ul>
+<p><strong><a href="prioritise-copilot-access.html">Copilot data access review</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy" rel="noopener noreferrer">Data, Privacy, and Security for Microsoft Copilot</a></li>
+<li><a href="https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance" rel="noopener noreferrer">Secure &amp; Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites" rel="noopener noreferrer">Prerequisites for SharePoint Advanced Management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports" rel="noopener noreferrer">Data access governance reports for SharePoint sites</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/data-access-governance-detailed-eeeu-everyone-permissions-report" rel="noopener noreferrer">Sites and files shared via special SharePoint groups report</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/site-access-review" rel="noopener noreferrer">Initiate site access reviews for Data access governance reports</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery" rel="noopener noreferrer">Restrict discovery of SharePoint sites and content</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/restricted-access-control" rel="noopener noreferrer">Restrict SharePoint site access with Microsoft 365 groups and Microsoft Entra security groups</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/restricted-sharepoint-search" rel="noopener noreferrer">Restricted SharePoint Search</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about" rel="noopener noreferrer">Learn about Microsoft Purview Data Security Posture Management (DSPM)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing" rel="noopener noreferrer">Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener noreferrer">Microsoft Purview DLP for Microsoft 365 Copilot and Cowork</a></li>
+<li><a href="https://learn.microsoft.com/en-us/copilot/plan/copilot-license-options" rel="noopener noreferrer">What you need to use Microsoft Copilot</a></li>
+</ul>
+<p><strong><a href="patch-server-iis-net.html">Server, IIS and .NET patching</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
+<li><a href="https://www.cyber.gov.au/publication/patching-applications-and-operating-systems" rel="noopener noreferrer">ASD: Patching applications and operating systems</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle" rel="noopener noreferrer">Update release cycle for Windows clients</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/overview" rel="noopener noreferrer">Azure Update Manager overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/scheduled-patching" rel="noopener noreferrer">Schedule recurring updates in Azure Update Manager</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/dynamic-scope-overview" rel="noopener noreferrer">Dynamic scoping</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/pre-post-scripts-overview" rel="noopener noreferrer">Pre and post events in Azure Update Manager</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/workbooks" rel="noopener noreferrer">Azure Update Manager workbooks</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">MSRC technical security notifications</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/hotpatch" rel="noopener noreferrer">Hotpatch for Windows Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" rel="noopener noreferrer">Features removed or no longer developed in Windows Server</a></li>
+<li><a href="https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core" rel="noopener noreferrer">.NET support policy</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-framework" rel="noopener noreferrer">Microsoft .NET Framework lifecycle</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/core/install/windows" rel="noopener noreferrer">Install .NET on Windows</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/core/install/how-to-detect-installed-versions" rel="noopener noreferrer">Check installed .NET versions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/core/deploying/" rel="noopener noreferrer">.NET application publishing overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/hosting-bundle" rel="noopener noreferrer">ASP.NET Core Hosting Bundle</a></li>
+</ul>
+<p><strong><a href="patch-endpoints.html">Intune and ConfigMgr endpoint patching</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
+<li><a href="https://www.cyber.gov.au/publication/patching-applications-and-operating-systems" rel="noopener noreferrer">ASD: Patching applications and operating systems</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/configmgr/comanage/workloads" rel="noopener noreferrer">Co-management workloads</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/overview/windows-autopatch-overview" rel="noopener noreferrer">What is Windows Autopatch?</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview" rel="noopener noreferrer">Windows quality updates and .NET Framework updates (Autopatch)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/ref-update-ring-settings" rel="noopener noreferrer">Update rings policy settings</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-update-rings" rel="noopener noreferrer">Manage Windows update ring policies</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle" rel="noopener noreferrer">Update release cycle for Windows clients</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-windows-settings" rel="noopener noreferrer">Windows compliance settings in Microsoft Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/enterprise-app-management" rel="noopener noreferrer">Enterprise App Management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/whats-new/" rel="noopener noreferrer">What’s new in Microsoft Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/configmgr/sum/deploy-use/third-party-software-updates" rel="noopener noreferrer">Third-party software updates in Configuration Manager</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-remediation" rel="noopener noreferrer">Remediate vulnerabilities with Defender Vulnerability Management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-end-of-support-software" rel="noopener noreferrer">End-of-support software in Defender Vulnerability Management</a></li>
+</ul>
+<p><strong><a href="patch-network-firmware.html">Network firmware and appliance updates</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
+<li><a href="https://www.cyber.gov.au/publication/patching-applications-and-operating-systems" rel="noopener noreferrer">ASD: Patching applications and operating systems</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">Cisco PSIRT openVuln API</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_0100.html" rel="noopener noreferrer">Catalyst Center 3.3.x: Manage software images</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/b_cisco_dna_center_ug_2_3_7_chapter_0100.html" rel="noopener noreferrer">Catalyst Center 2.3.7: Manage software images</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_01011.html" rel="noopener noreferrer">Catalyst Center 3.3.x: Security advisories</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/m-compliance-audit-for-network-devices.html" rel="noopener noreferrer">Catalyst Center 3.3.x: Compliance audit</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/forensic_guides/iosxe_forensic_guide.html" rel="noopener noreferrer">Cisco IOS XE Software Forensic Data Collection Procedures</a></li>
+<li><a href="https://www.cisco.com/c/en/us/products/eos-eol-listing.html" rel="noopener noreferrer">Cisco End-of-Sale and End-of-Life Products</a></li>
+<li><a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Managing_Firmware_Upgrades" rel="noopener noreferrer">Meraki: Managing firmware upgrades</a></li>
+<li><a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Meraki_Switching_Firmware_Upgrades" rel="noopener noreferrer">Meraki: Switching firmware upgrades</a></li>
+<li><a href="https://documentation.meraki.com/Wireless/Product_Information/Compatibility_and_Firmware/Access_Point_Firmware_Upgrade_Strategy" rel="noopener noreferrer">Meraki: Access point firmware upgrade strategy</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-your-fabric-software.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Managing your fabric software</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-your-system-software.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Managing your system software</a></li>
+<li><a href="https://www.paloaltonetworks.com/product-security-assurance" rel="noopener noreferrer">Palo Alto Networks product security assurance</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-device-deployment/manage-software-and-content-updates" rel="noopener noreferrer">Panorama: Manage software and content updates</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-panorama/deploy-updates-to-firewalls-log-collectors-and-wildfire-appliances-using-panorama/upgrade-firewalls-when-panorama-is-internet-connected" rel="noopener noreferrer">Upgrade firewalls when Panorama is internet-connected</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-pan-os/upgrade-the-firewall-pan-os/upgrade-an-ha-firewall-pair/manual-upgrade" rel="noopener noreferrer">PAN-OS: Upgrade an HA firewall pair (manual)</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-pan-os/downgrade-pan-os/downgrade-a-firewall-to-a-previous-feature-release" rel="noopener noreferrer">PAN-OS: Downgrade to a previous feature release</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/device/device-software" rel="noopener noreferrer">PAN-OS web help: Device &gt; Software</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/aiops/health-and-software-management/upgrade-recommendations-ngfw" rel="noopener noreferrer">Strata Cloud Manager: NGFW upgrade recommendations</a></li>
+<li><a href="https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000PMVi" rel="noopener noreferrer">KB: Support PAN-OS Software Release Guidance</a></li>
+</ul>
+<p><strong><a href="patch-automation.html">Patch and config automation</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
+<li><a href="https://www.cyber.gov.au/publication/patching-applications-and-operating-systems" rel="noopener noreferrer">ASD: Patching applications and operating systems</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure" rel="noopener noreferrer">Azure Policy exemption structure</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-exception-overview" rel="noopener noreferrer">Defender Vulnerability Management: exceptions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-remediation" rel="noopener noreferrer">Defender Vulnerability Management: remediation</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/templates/microsoft.maintenance/maintenanceconfigurations" rel="noopener noreferrer">Microsoft.Maintenance maintenanceConfigurations (Bicep)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if" rel="noopener noreferrer">Bicep what-if</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/scheduled-patching" rel="noopener noreferrer">Schedule recurring updates in Azure Update Manager</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/overview" rel="noopener noreferrer">Azure Update Manager overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/workbooks" rel="noopener noreferrer">Azure Update Manager workbooks</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview" rel="noopener noreferrer">Windows quality updates (Autopatch)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/monitor/windows-autopatch-windows-quality-update-status-report" rel="noopener noreferrer">Autopatch quality update status report</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/monitor-feature-updates" rel="noopener noreferrer">Monitor Windows feature updates in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/enterprise-app-management" rel="noopener noreferrer">Enterprise App Management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview" rel="noopener noreferrer">OSConfig overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/machine-configuration/concepts/assignments" rel="noopener noreferrer">Azure Machine Configuration assignments</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/m-compliance-audit-for-network-devices.html" rel="noopener noreferrer">Catalyst Center 3.3.x: Compliance audit</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_0100.html" rel="noopener noreferrer">Catalyst Center 3.3.x: Manage software images</a></li>
+<li><a href="https://docs.paloaltonetworks.com/panorama/administration/administer-panorama/manage-panorama-and-firewall-configuration-backups/schedule-export-of-configuration-files" rel="noopener noreferrer">Panorama: Schedule export of configuration files</a></li>
+<li><a href="https://docs.paloaltonetworks.com/panorama/administration/administer-panorama/manage-panorama-and-firewall-configuration-backups/perform-a-config-audit" rel="noopener noreferrer">Panorama: Perform a config audit</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-panorama/deploy-updates-to-firewalls-log-collectors-and-wildfire-appliances-using-panorama/schedule-a-content-update-using-panorama" rel="noopener noreferrer">Panorama: Schedule a content update</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-device-deployment/manage-software-and-content-updates" rel="noopener noreferrer">Panorama: Manage software and content updates</a></li>
+<li><a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Managing_Firmware_Upgrades" rel="noopener noreferrer">Meraki: Managing firmware upgrades</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-your-fabric-software.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Managing your fabric software</a></li>
+</ul>
+<p><strong><a href="harden-legacy-server.html">Isolate or retire Server 2012</a></strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2" rel="noopener noreferrer">Windows Server 2012 R2 - Microsoft Lifecycle</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012" rel="noopener noreferrer">Windows Server 2012 - Microsoft Lifecycle</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates" rel="noopener noreferrer">Lifecycle FAQ: Extended Security Updates</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/install-upgrade-migrate" rel="noopener noreferrer">Plan your Windows Server upgrade path</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/minimum-requirements" rel="noopener noreferrer">Minimum requirements for Microsoft Defender for Endpoint</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/requirements-to-use-applocker" rel="noopener noreferrer">Requirements to use AppLocker</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-security-baselines" rel="noopener noreferrer">Defender Vulnerability Management: security baselines assessment</a></li>
+<li><a href="https://www.cyber.gov.au/publication/managing-the-risks-of-legacy-it-practitioner-guidance" rel="noopener noreferrer">ASD: Managing the risks of legacy IT: practitioner guidance</a></li>
+<li><a href="https://www.cyber.gov.au/publication/network-segmentation-and-segregation-anti-patterns" rel="noopener noreferrer">ASD: Network segmentation and segregation: anti-patterns</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-management" rel="noopener noreferrer">ISM: Guidelines for system management</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-hardening" rel="noopener noreferrer">ISM: Guidelines for system hardening</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-networking" rel="noopener noreferrer">ISM: Guidelines for networking</a></li>
+</ul>
+<p><strong><a href="harden-segmentation.html">Network segmentation and firewall rules</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-networking" rel="noopener noreferrer">ISM: Guidelines for networking</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-management" rel="noopener noreferrer">ISM: Guidelines for system management</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-gateways" rel="noopener noreferrer">ISM: Guidelines for gateways</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-cyber-security-incidents" rel="noopener noreferrer">ISM: Guidelines for cyber security incidents</a></li>
+<li><a href="https://www.cyber.gov.au/publication/network-segmentation-and-segregation-anti-patterns" rel="noopener noreferrer">ASD: Network segmentation and segregation: anti-patterns</a></li>
+<li><a href="https://www.cyber.gov.au/publication/implementing-network-segmentation-and-segregation" rel="noopener noreferrer">ASD: Implementing network segmentation and segregation</a></li>
+<li><a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/best-practices/internet-gateway-best-practices/best-practice-internet-gateway-security-policy/define-the-initial-internet-gateway-security-policy/step-5-enable-logging-for-traffic-that-doesnt-match-any-rules.html" rel="noopener noreferrer">PAN-OS: Enable logging for traffic that doesn’t match any rules</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/app-id/security-policy-rule-optimization" rel="noopener noreferrer">PAN-OS: Security policy rule optimization</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/view-policy-rule-usage" rel="noopener noreferrer">PAN-OS: View policy rule usage</a></li>
+<li><a href="https://docs.manage.security.cisco.com/cdfmc/t_viewing_policy_hit_counts.html" rel="noopener noreferrer">Cisco: View rule hit counts</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/cloud-systems-management/dna-center/215516-trustsec-whitelist-model-with-sda.html" rel="noopener noreferrer">Cisco: TrustSec allow-list model with SDA</a></li>
+</ul>
+<p><strong><a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-hardening" rel="noopener noreferrer">ISM: Guidelines for system hardening</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-gateways" rel="noopener noreferrer">ISM: Guidelines for gateways</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview" rel="noopener noreferrer">Learn about Intune security baselines for Windows devices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10" rel="noopener noreferrer">Microsoft Security Compliance Toolkit</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview" rel="noopener noreferrer">OSConfig overview for Windows Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-security-baselines" rel="noopener noreferrer">Defender Vulnerability Management: security baselines assessment</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-exception" rel="noopener noreferrer">Defender Vulnerability Management: exceptions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-regulatory-compliance-standards" rel="noopener noreferrer">Regulatory compliance in Defender for Cloud</a></li>
+<li><a href="https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba-project" rel="noopener noreferrer">CISA Secure Cloud Business Applications (SCuBA)</a></li>
+<li><a href="https://blueprint.asd.gov.au/" rel="noopener noreferrer">ASD’s Blueprint for Secure Cloud</a></li>
+<li><a href="https://www.cisecurity.org/cis-benchmarks" rel="noopener noreferrer">CIS Benchmarks</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening" rel="noopener noreferrer">IOS XE Software Hardening Guide</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/securing_nx_os.html" rel="noopener noreferrer">Cisco NX-OS Software Hardening Guide</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/threat_defense/cisco-secure-firewall-threat-defense-hardening-guide-v10.html" rel="noopener noreferrer">Cisco Secure Firewall Threat Defense Hardening Guide, Version 10.0</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/management_center/cisco-secure-firewall-management-center-hardening-guide-v10.html" rel="noopener noreferrer">Secure Firewall Management Center Hardening Guide 10.0</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-2-x/user-guide/cisco-catalyst-center-user-guide-3-2-x/m-compliance-audit-for-network-devices.html" rel="noopener noreferrer">Catalyst Center: compliance audit for network devices</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/overview/built-in-best-practices" rel="noopener noreferrer">How best practices are built in to Strata Cloud Manager</a></li>
+</ul>
+<p><strong><a href="harden-identity.html">Identity: MFA and admin access review</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://www.cyber.gov.au/publication/implementing-multi-factor-authentication" rel="noopener noreferrer">ASD: Implementing multi-factor authentication</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-management" rel="noopener noreferrer">ISM: Guidelines for system management</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-hardening" rel="noopener noreferrer">ISM: Guidelines for system hardening</a></li>
+<li><a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-access" rel="noopener noreferrer">ISM: Guidelines for system access</a></li>
+<li><a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" rel="noopener noreferrer">CISA: Implementing phishing-resistant MFA</a></li>
+<li><a href="https://www.cyber.gov.au/publication/network-segmentation-and-segregation-anti-patterns" rel="noopener noreferrer">ASD: Network segmentation and segregation: anti-patterns</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa" rel="noopener noreferrer">Require phishing-resistant MFA for Microsoft Entra administrator roles</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure" rel="noopener noreferrer">What is Privileged Identity Management?</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview" rel="noopener noreferrer">What are access reviews?</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/id-governance/licensing-fundamentals" rel="noopener noreferrer">Microsoft Entra ID Governance licensing fundamentals</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access" rel="noopener noreferrer">Manage emergency access admin accounts</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication" rel="noopener noreferrer">Plan for mandatory Microsoft Entra MFA</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-overview" rel="noopener noreferrer">Delegated Managed Service Accounts overview</a></li>
+<li><a href="https://cisagov.github.io/ScubaGear/PowerShell/ScubaGear/baselines/aad.html" rel="noopener noreferrer">CISA SCuBA Microsoft Entra ID baseline</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine-33/221232-configure-ise-3-3-native-multi-factor-au.html" rel="noopener noreferrer">ISE 3.3 native multi-factor authentication</a></li>
+<li><a href="https://duo.com/docs/ciscoise-api" rel="noopener noreferrer">Duo for Cisco ISE</a></li>
+<li><a href="https://duo.com/docs/ciscoise-radius" rel="noopener noreferrer">Duo for Cisco ISE (RADIUS)</a></li>
+</ul>
+<p><strong><a href="validate-backup-dr.html">Backup, restore and DR testing</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM: Guidelines for system management (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-networking" rel="noopener noreferrer">ASD ISM: Guidelines for networking (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-procurement-and-outsourcing" rel="noopener noreferrer">ASD ISM: Guidelines for procurement and outsourcing (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ASD ISM: Guidelines for cyber security roles (December 2026)</a></li>
+<li><a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener noreferrer">CISA: #StopRansomware Guide</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview" rel="noopener noreferrer">Overview of Microsoft 365 Backup</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/backup/backup-setup" rel="noopener noreferrer">Set up Microsoft 365 Backup</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/backup/overview" rel="noopener noreferrer">Microsoft Entra Backup and Recovery overview</a></li>
+<li><a href="https://backupassure.io/" rel="noopener noreferrer">Backup Assure</a></li>
+</ul>
+<p><strong><a href="validate-exposure-tenable.html">Exposure validation</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance" rel="noopener noreferrer">ASD ISM: Guidelines for security assurance (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM: Guidelines for system management (December 2026)</a></li>
+<li><a href="https://docs.tenable.com/vulnerability-management/Content/getting-started/VulnerabilityMitigation.htm" rel="noopener noreferrer">Tenable: Vulnerability Mitigation</a></li>
+<li><a href="https://docs.tenable.com/vulnerability-management/Content/Scans/launch-remediation-scan.htm" rel="noopener noreferrer">Tenable: Launch a Remediation Scan</a></li>
+<li><a href="https://docs.tenable.com/vulnerability-management/Content/Explore/Findings/VulnerabilityStates.htm" rel="noopener noreferrer">Tenable: Vulnerability States</a></li>
+<li><a href="https://docs.tenable.com/exposure-management/Content/getting-started/manage-remediation-lifecycle.htm" rel="noopener noreferrer">Tenable: Manage the Remediation Lifecycle</a></li>
+<li><a href="https://docs.tenable.com/vulnerability-management/Content/Scans/Compliance.htm" rel="noopener noreferrer">Tenable: Compliance in scans</a></li>
+<li><a href="https://www.tenable.com/audits/documentation" rel="noopener noreferrer">Tenable: Audit documentation</a></li>
+<li><a href="https://docs.tenable.com/vulnerability-management/Content/Settings/Sensors/Agents.htm" rel="noopener noreferrer">Tenable: Agents</a></li>
+<li><a href="https://docs.tenable.com/attack-surface-management/Content/Topics/Welcome/GettingStarted.htm" rel="noopener noreferrer">Tenable: Get Started with Tenable One Attack Surface Management</a></li>
+<li><a href="https://docs.tenable.com/exposure-management/Content/exposure-view/exposure-view.htm" rel="noopener noreferrer">Tenable: Exposure View</a></li>
+</ul>
+<p><strong><a href="validate-vmaas.html">Vulnerability management as a service</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM: Guidelines for system management (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ASD ISM: Guidelines for cyber security roles (December 2026)</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://docs.tenable.com/exposure-management/Content/exposure-view/exposure-view.htm" rel="noopener noreferrer">Tenable: Exposure View</a></li>
+</ul>
+<p><strong><a href="validate-mdr.html">MDR and managed SOC</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance" rel="noopener noreferrer">ASD ISM: Guidelines for security assurance (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-incidents" rel="noopener noreferrer">ASD ISM: Guidelines for cyber security incidents (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-procurement-and-outsourcing" rel="noopener noreferrer">ASD ISM: Guidelines for procurement and outsourcing (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ASD ISM: Guidelines for cyber security roles (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/publication/cyber-security-incident-response-planning-practitioner-guidance" rel="noopener noreferrer">ASD: Cyber security incident response planning: Practitioner guidance</a></li>
+<li><a href="https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection" rel="noopener noreferrer">ASD: Best practices for event logging and threat detection</a></li>
+<li><a href="https://www.cyber.gov.au/publication/priority-logs-for-siem-ingestion-practitioner-guidance" rel="noopener noreferrer">ASD: Priority logs for SIEM ingestion</a></li>
+<li><a href="https://www.cyber.gov.au/submit-a-report" rel="noopener noreferrer">ASD: Submit a report</a></li>
+<li><a href="https://www.cyber.gov.au/ransomware-payment-and-cyber-extortion-payment-reporting" rel="noopener noreferrer">ASD: Ransomware payment and cyber extortion payment reporting</a></li>
+<li><a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener noreferrer">CISA: #StopRansomware Guide</a></li>
+<li><a href="https://www.securityhq.com/services/managed-detection-response/" rel="noopener noreferrer">SecurityHQ: Managed Detection and Response</a></li>
+<li><a href="https://www.securityhq.com/technologies/managed-microsoft-security-solutions/" rel="noopener noreferrer">SecurityHQ: Managed Microsoft security</a></li>
+<li><a href="https://www.securityhq.com/services/digital-forensics-incident-response/" rel="noopener noreferrer">SecurityHQ: Digital Forensics and Incident Response</a></li>
+<li><a href="https://www.securityhq.com/solutions/" rel="noopener noreferrer">SecurityHQ: Solutions</a></li>
+</ul>
 <h2 id="src-cisco">Cisco</h2>
 <p><strong><a href="cisco-catalyst-standalone.html">Standalone Catalyst switches</a></strong></p>
 <ul>
 <li><a href="https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening" rel="noopener noreferrer">IOS XE Software Hardening Guide</a></li>
 <li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-iosxe-V8NMuMZJ" rel="noopener noreferrer">IOS XE Security Hardening Release, Aug 2026</a></li>
 <li><a href="https://sec.cloudapps.cisco.com/security/center/resources/ios_xe_integrity_assurance.html" rel="noopener noreferrer">IOS XE Integrity Assurance</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x.html" rel="noopener noreferrer">Catalyst Center User Guide 3.3.x</a></li>
+<li><a href="https://cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/216231-upgrade-guide-for-cisco-catalyst-9000-sw.html" rel="noopener noreferrer">Upgrade Guide for Catalyst 9000 Switches</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-16/config-mgmt-xe-16-book/cm-config-diff.html" rel="noopener noreferrer">IOS XE Configuration Replace and Configuration Rollback: config diff</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-catalyst-center.html">Catalyst Center</a></strong></p>
 <ul>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/hardening_guide/b_cisco_catalyst_center_security_best_practices_guide.html" rel="noopener noreferrer">Catalyst Center Security Best Practices Guide</a></li>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/admin-guide/cisco-catalyst-center-admin-guide-3-3-x.html" rel="noopener noreferrer">Catalyst Center Administrator Guide 3.3.x</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x.html" rel="noopener noreferrer">Catalyst Center User Guide 3.3.x</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-catalyst-meraki.html">Catalyst in Meraki Dashboard</a></strong></p>
 <ul>
@@ -68,24 +417,56 @@
 <li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe_infodis-6J847uEB" rel="noopener noreferrer">cisco-sa-iosxe_infodis-6J847uEB</a></li>
 <li><a href="https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE/Operate_and_Maintain/Schedule_and_Monitor_IOS_XE_Firmware_Upgrades_for_Device_Config_Mode_Switches" rel="noopener noreferrer">IOS XE upgrades, device config mode</a></li>
 <li><a href="https://documentation.meraki.com/Cloud_Monitoring_for_Catalyst/End-of-Service_for_cloud_monitoring_and_onboarding_application" rel="noopener noreferrer">Cloud Monitoring end of service</a></li>
+<li><a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Inventory_and_Devices/Using_the_Organization_Inventory" rel="noopener noreferrer">Using the Organization Inventory</a></li>
+<li><a href="https://developer.cisco.com/meraki/api-v1/get-organization-devices/" rel="noopener noreferrer">Meraki API: Get Organization Devices</a></li>
+<li><a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Meraki_Switching_Firmware_Upgrades" rel="noopener noreferrer">Meraki Switching Firmware Upgrades (staged upgrades)</a></li>
+<li><a href="https://developer.cisco.com/meraki/api-v1/get-organization-configuration-changes/" rel="noopener noreferrer">Meraki API: Get Organization Configuration Changes</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-meraki.html">Meraki organisations</a></strong></p>
 <ul>
 <li><a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Menu/Organization_Settings" rel="noopener noreferrer">Organization Settings</a></li>
 <li><a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Managing_Dashboard_Access/Managing_Dashboard_Administrators_and_Permissions" rel="noopener noreferrer">Dashboard Administrators and Permissions</a></li>
 <li><a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Cisco_Meraki_Large_Scale_Design_Best_Practice" rel="noopener noreferrer">Large Scale Design Best Practice</a></li>
+<li><a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Inventory_and_Devices/Using_the_Organization_Inventory" rel="noopener noreferrer">Using the Organization Inventory</a></li>
+<li><a href="https://developer.cisco.com/meraki/api-v1/get-organization-devices/" rel="noopener noreferrer">Meraki API: Get Organization Devices</a></li>
+<li><a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Managing_Firmware_Upgrades" rel="noopener noreferrer">Managing Firmware Upgrades</a></li>
+<li><a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Meraki_Switching_Firmware_Upgrades" rel="noopener noreferrer">Meraki Switching Firmware Upgrades (staged upgrades)</a></li>
+<li><a href="https://developer.cisco.com/meraki/api-v1/get-organization-configuration-changes/" rel="noopener noreferrer">Meraki API: Get Organization Configuration Changes</a></li>
+<li><a href="https://developer.cisco.com/meraki/api-v1/get-organization-firmware-upgrades-by-device/" rel="noopener noreferrer">Meraki API: Get Organization Firmware Upgrades By Device</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-nexus-standalone.html">Standalone Nexus switches</a></strong></p>
 <ul>
 <li><a href="https://sec.cloudapps.cisco.com/security/center/resources/securing_nx_os.html" rel="noopener noreferrer">Cisco NX-OS Software Hardening Guide</a></li>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x.html" rel="noopener noreferrer">Cisco Nexus 9000 Series NX-OS Security Configuration Guide, Release 10.6(x)</a></li>
 <li><a href="https://www.cisco.com/c/en/us/support/switches/nexus-9000-series-switches/products-release-notes-list.html" rel="noopener noreferrer">Cisco Nexus 9000 Series release notes, including NX-OS Live Protect shield release notes</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/switches/nexus-9000-series-switches/221034-install-upgrade-on-nexus-switches-in-vpc.html" rel="noopener noreferrer">Install Upgrade on Nexus Switches in vPC</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x/m-configuring-rollback-10x.html" rel="noopener noreferrer">NX-OS 10.6(x) System Management: Rollback</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-your-fabric-software.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Fabric Software</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/identifying-advisories.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Advisories</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuration-compliance.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Configuration Compliance</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-hardening.html" rel="noopener noreferrer">Cisco ACI Hardening</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-nexus-dashboard.html">Nexus Dashboard and ACI</a></strong></p>
 <ul>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuring-users-and-security.html" rel="noopener noreferrer">Configuring Users, Roles, and Security, Release 4.3.1</a></li>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-certificates.html" rel="noopener noreferrer">Managing Certificates in your Nexus Dashboard, Release 4.3.1</a></li>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-hardening.html" rel="noopener noreferrer">Cisco ACI Hardening</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/identifying-advisories.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Advisories</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-your-fabric-software.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Fabric Software</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuration-compliance.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Configuration Compliance</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/basic-configuration/cisco-apic-basic-configuration-guide-60x/management-60x.html" rel="noopener noreferrer">Cisco APIC Basic Configuration Guide, Release 6.0(x): Management</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-ucs.html">UCS servers, UCS Manager and Intersight</a></strong></p>
 <ul>
@@ -93,6 +474,11 @@
 <li><a href="https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/intersight/compute-intersight-hardening-guide-wp.html" rel="noopener noreferrer">Cisco Compute Intersight Hardening Guide</a></li>
 <li><a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-ucs-manager-hardening-guide.html" rel="noopener noreferrer">Cisco Compute UCS Manager Hardening Guide</a></li>
 <li><a href="https://sec.cloudapps.cisco.com/security/center/resources/ipmi_vulnerabilities.html" rel="noopener noreferrer">IPMI Security Vulnerabilities</a></li>
+<li><a href="https://www.cisco.com/c/en/us/customer-success/intersight/getting-started/acknowledge-advisories.html" rel="noopener noreferrer">Acknowledge advisories in Intersight</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/servers-unified-computing/unified-computing-system/223062-video-how-to-upgrade-ucs-manager.html" rel="noopener noreferrer">Upgrade UCS Manager</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-firewall.html">Firewalls (Secure Firewall, ASA and Management Center)</a></strong></p>
 <ul>
@@ -103,12 +489,24 @@
 <li><a href="https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks" rel="noopener noreferrer">Continued Attacks Against Cisco Firewalls</a></li>
 <li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-persist-CISAED25-03" rel="noopener noreferrer">Cisco advisory cisco-sa-asaftd-persist-CISAED25-03</a></li>
 <li><a href="https://www.cisa.gov/news-events/directives/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices" rel="noopener noreferrer">CISA ED 25-03: Identify and Mitigate Potential Compromise of Cisco Devices</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/upgrade/management-center/100/upgrade-management-center-10-0/planning.html" rel="noopener noreferrer">Threat Defense Upgrade Guide for Management Center 10.0: Planning</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/upgrade/management-center/100/upgrade-management-center-10-0/upgrade-threat-defense.html" rel="noopener noreferrer">Threat Defense Upgrade Guide for Management Center 10.0: Upgrade Threat Defense</a></li>
+<li><a href="https://docs.manage.security.cisco.com/cdfmc/t_view_deployment_history.html" rel="noopener noreferrer">View Deployment History</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-remote-access-vpn.html">Remote access VPN</a></strong></p>
 <ul>
 <li><a href="https://www.cisco.com/c/en/us/support/docs/security/secure-firewall-threat-defense/221806-password-spray-attacks-impacting-custome.html" rel="noopener noreferrer">Mitigate Password Spray Attacks on Remote VPN Secure Firewall</a></li>
 <li><a href="https://www.cisco.com/c/en/us/support/docs/security/secure-client/221880-implement-hardening-measures-for-secure.html" rel="noopener noreferrer">Implement Hardening Measures for Secure Client AnyConnect VPN</a></li>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/threat_defense/cisco-secure-firewall-threat-defense-hardening-guide-v10.html" rel="noopener noreferrer">Cisco Secure Firewall Threat Defense Hardening Guide, Version 10.0</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/upgrade/management-center/100/upgrade-management-center-10-0/upgrade-threat-defense.html" rel="noopener noreferrer">Threat Defense Upgrade Guide for Management Center 10.0: Upgrade Threat Defense</a></li>
+<li><a href="https://docs.manage.security.cisco.com/t_verify-remote-access-vpn-configuration-of-asa.html" rel="noopener noreferrer">Verify ASA Remote Access VPN Configuration</a></li>
+<li><a href="https://docs.manage.security.cisco.com/cdfmc/t_view_deployment_history.html" rel="noopener noreferrer">View Deployment History</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-email-gateway.html">Email gateway</a></strong></p>
 <ul>
@@ -119,44 +517,93 @@
 <li><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sma-attack-N9bf4" rel="noopener noreferrer">Cisco advisory cisco-sa-sma-attack-N9bf4</a></li>
 <li><a href="https://cisco.com/c/en/us/support/docs/security/cloud-email-security/210890-Configuration-Best-Practices-for-CES-ESA.html" rel="noopener noreferrer">Configure Cloud Gateway Gold Configuration (TechNote 210890)</a></li>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/esa/esa16-0-2/cli_reference_guide/b_CLI_Reference_Guide_16-0-2/b_CLI_Reference_Guide_chapter_01.html" rel="noopener noreferrer">CLI Reference Guide for AsyncOS 16.0.2 for Secure Email Gateway</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/security/email-security-appliance/118266-technote-esa-00.html" rel="noopener noreferrer">ESA FAQ: How do you upgrade an ESA that is in a cluster?</a></li>
+<li><a href="https://cisco.com/c/en/us/support/docs/security/email-security-appliance/118547-technote-esa-00.html" rel="noopener noreferrer">Validate and Troubleshoot an AsyncOS Upgrade on ESA</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-web-appliance.html">Web appliance</a></strong></p>
 <ul>
 <li><a href="https://www.cisco.com/c/en/us/support/docs/security/secure-web-appliance/220375-use-secure-web-appliance-best-practices.html" rel="noopener noreferrer">Cisco Secure Web Appliance Best Practices</a></li>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0.html" rel="noopener noreferrer">User Guide for AsyncOS 16.0 for Cisco Secure Web Appliance</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0/m-system-settings.html" rel="noopener noreferrer">AsyncOS 16.0 for Secure Web Appliance: System Settings</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0/m_cli_commands.html" rel="noopener noreferrer">AsyncOS 16.0 for Secure Web Appliance: CLI Commands</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-unified-cm.html">Unified Communications Manager</a></strong></p>
 <ul>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a></li>
 <li><a href="https://www.cisco.com/c/dam/en/us/td/docs/solutions/PA/overview/15x/clbpa15x.pdf" rel="noopener noreferrer">Preferred Architecture for Cisco Collaboration 15 On-Premises Deployments, Design Overview</a></li>
+<li><a href="https://help.webex.com/en-us/nzt6c0b/Set-Up-Webex-Cloud-Connected-UC-for-On-Premises-Devices" rel="noopener noreferrer">Set up Webex Cloud-Connected UC for on-premises devices</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/sustaining/cucm_b_readme-15su4a.html" rel="noopener noreferrer">Unified CM 15SU4a ReadMe</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/unified-communications/unified-communications-manager-callmanager/products-command-reference-list.html" rel="noopener noreferrer">Unified CM command references (CLI Reference Guide, Release 15)</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/unified-communications/bulk-administration-tool/200596-Bulk-Configure-Changes-with-Import-Expor.html" rel="noopener noreferrer">Bulk Configure Changes with Import/Export</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-webex-calling.html">Webex Calling</a></strong></p>
 <ul>
 <li><a href="https://help.webex.com/en-us/article/q94e8c" rel="noopener noreferrer">Configure call permissions in Control Hub</a></li>
 <li><a href="https://help.webex.com/en-us/article/nt2lz3d" rel="noopener noreferrer">Outgoing call permissions for Webex Calling locations</a></li>
 <li><a href="https://help.webex.com/en-us/article/7uuvuz" rel="noopener noreferrer">Set up your organization in Control Hub</a></li>
+<li><a href="https://help.webex.com/z3elky/Devices-page-in-Control-Hub" rel="noopener noreferrer">Devices page in Control Hub</a></li>
+<li><a href="https://help.webex.com/en-us/article/db4xxl/MPP-Software-upgrade-channels" rel="noopener noreferrer">MPP software upgrade channels</a></li>
+<li><a href="https://help.webex.com/n0xb944/Configure-trunks,-route-groups,-and-dial-plans-for-Webex-Calling" rel="noopener noreferrer">Configure trunks, route groups and dial plans for Webex Calling</a></li>
+<li><a href="https://help.webex.com/en-us/article/wlgw73/Product-Update-Controls-for-Webex" rel="noopener noreferrer">Webex App desktop update controls</a></li>
+<li><a href="https://help.webex.com/ne3khsm/Webex-App-support-policy" rel="noopener noreferrer">Webex App support policy</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-dedicated-instance.html">Webex Calling Dedicated Instance</a></strong></p>
 <ul>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a></li>
 <li><a href="https://help.webex.com/en-us/article/ntqlhe1/Partner-operations-guide" rel="noopener noreferrer">Dedicated Instance Partner operations guide</a></li>
+<li><a href="https://help.webex.com/en-us/article/n2hzeox" rel="noopener noreferrer">Access Dedicated Instance applications from Control Hub</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155/exwy_m_maintenance.html" rel="noopener noreferrer">Expressway Administrator Guide X15.5: Maintenance</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-contact-center.html">Webex Contact Center</a></strong></p>
 <ul>
 <li><a href="https://help.webex.com/en-us/article/3srgv1" rel="noopener noreferrer">Set up security for Webex Contact Center</a></li>
 <li><a href="https://help.webex.com/en-us/article/n5595zd" rel="noopener noreferrer">Webex Contact Center Set up and Administrator’s Guide</a></li>
 <li><a href="https://help.webex.com/en-us/article/nma0a2v/Webex-Engage-Administration-guide" rel="noopener noreferrer">Webex Engage Administration guide</a></li>
+<li><a href="https://help.webex.com/en-us/article/nhovcy4/Webex-Contact-Center-Flow-Designer" rel="noopener noreferrer">Webex Contact Center Flow Designer</a></li>
+<li><a href="https://help.webex.com/en-us/article/a1gx3h/What&#39;s-New-in-Webex-Contact-Center" rel="noopener noreferrer">What’s new for administrators in Webex Contact Center</a></li>
+<li><a href="https://help.webex.com/en-us/article/besrkt/System-requirements-for-Webex-Contact-Center" rel="noopener noreferrer">System requirements for Webex Contact Center Desktop</a></li>
+<li><a href="https://help.webex.com/en-us/article/wlgw73/Product-Update-Controls-for-Webex" rel="noopener noreferrer">Webex App desktop update controls</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <p><strong><a href="cisco-video-devices.html">Cisco video devices (RoomOS)</a></strong></p>
 <ul>
 <li><a href="https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-2602/api-reference-guide-roomos-2602.pdf" rel="noopener noreferrer">Cisco Board, Desk, and Room Series API Reference Guide (RoomOS 26.2)</a></li>
 <li><a href="https://help.webex.com/en-us/article/n959q76" rel="noopener noreferrer">Add certificates on Board, Desk, and Room Series devices</a></li>
+<li><a href="https://help.webex.com/z3elky/Devices-page-in-Control-Hub" rel="noopener noreferrer">Devices page in Control Hub</a></li>
+<li><a href="https://help.webex.com/en-us/article/idba5c/RoomOS-software-upgrades" rel="noopener noreferrer">RoomOS software upgrades</a></li>
+<li><a href="https://help.webex.com/en-us/cy2l2z/Webex-Edge-for-Devices" rel="noopener noreferrer">Webex Edge for Devices</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
 </ul>
 <p><strong><a href="cisco-calling-edge.html">Calling edge: Expressway, CUBE and Local Gateway</a></strong></p>
 <ul>
 <li><a href="https://www.cisco.com/c/en/us/support/docs/unified-communications/unified-border-element/220380-cisco-guide-to-harden-cisco-unified-bord.html" rel="noopener noreferrer">Cisco Guide to Harden Cisco Unified Border Element (CUBE) Enterprise Devices</a></li>
 <li><a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155.html" rel="noopener noreferrer">Cisco Expressway Administrator Guide (X15.5)</a></li>
 <li><a href="https://help.webex.com/en-us/article/jr1i3r" rel="noopener noreferrer">Configure Local Gateway on IOS XE for Webex Calling</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155/exwy_m_maintenance.html" rel="noopener noreferrer">Expressway Administrator Guide X15.5: Maintenance</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/unified-communications/expressway/226432-upgrade-checklist-for-expressway.html" rel="noopener noreferrer">Upgrade checklist for Expressway</a></li>
+<li><a href="https://help.webex.com/n0xb944/Configure-trunks,-route-groups,-and-dial-plans-for-Webex-Calling" rel="noopener noreferrer">Configure trunks, route groups and dial plans for Webex Calling</a></li>
+<li><a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-16/config-mgmt-xe-16-book/cm-config-diff.html" rel="noopener noreferrer">IOS XE Configuration Replace and Configuration Rollback: config diff</a></li>
+<li><a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
 </ul>
 <h2 id="src-microsoft">Microsoft</h2>
 <p><strong><a href="microsoft-windows-server.html">Windows Server</a></strong></p>
@@ -179,6 +626,23 @@
 <li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-servers-overview" rel="noopener noreferrer">Overview of Defender for Servers</a></li>
 <li><a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview" rel="noopener noreferrer">Security overview - Azure Arc</a></li>
 <li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/resource-graph-samples" rel="noopener noreferrer">Azure Resource Graph sample queries for Azure Arc-enabled servers</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/device-discovery" rel="noopener noreferrer">Microsoft Defender for Endpoint device discovery overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines" rel="noopener noreferrer">Investigate devices: internet-facing devices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-end-of-support-software" rel="noopener noreferrer">End-of-support software and software versions (Defender Vulnerability Management)</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">Technical security notifications (MSRC)</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/faqs-security-update-guide" rel="noopener noreferrer">Security Update Guide FAQs (MSRC)</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/sign-up-for-alerts" rel="noopener noreferrer">Sign up for alerts (ASD)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-weaknesses" rel="noopener noreferrer">Vulnerabilities in my organization (Defender Vulnerability Management)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-zero-day-vulnerabilities" rel="noopener noreferrer">Mitigate zero-day vulnerabilities</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/critical-asset-management" rel="noopener noreferrer">Critical asset management (Microsoft Security Exposure Management)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/dynamic-scope-overview" rel="noopener noreferrer">Overview of dynamic scoping (Azure Update Manager)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/deploy-updates" rel="noopener noreferrer">Deploy updates now (Azure Update Manager)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/pre-post-scripts-overview" rel="noopener noreferrer">Pre and post events in Azure Update Manager</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies" rel="noopener noreferrer">Azure Policy built-in policy definitions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview/02-setup-prerequisites" rel="noopener noreferrer">Machine configuration prerequisites</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/query-logs" rel="noopener noreferrer">Query resources with Azure Resource Graph in Azure Update Manager</a></li>
 </ul>
 <p><strong><a href="microsoft-hyper-v.html">Hyper-V</a></strong></p>
 <ul>
@@ -189,6 +653,14 @@
 <li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/" rel="noopener noreferrer">Credential Guard</a></li>
 <li><a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">Detecting and mitigating Active Directory compromises</a></li>
 <li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/upgrade-virtual-machine-version-in-hyper-v-on-windows-or-windows-server" rel="noopener noreferrer">Upgrade virtual machine version in Hyper-V</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/device-discovery" rel="noopener noreferrer">Microsoft Defender for Endpoint device discovery overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/critical-asset-management" rel="noopener noreferrer">Critical asset management (Microsoft Security Exposure Management)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/predefined-classification-rules-and-levels" rel="noopener noreferrer">Predefined classifications (Microsoft Security Exposure Management)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/failover-clustering/cluster-aware-updating" rel="noopener noreferrer">Cluster-Aware Updating overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/clusterawareupdating/get-caureport" rel="noopener noreferrer">Get-CauReport</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies" rel="noopener noreferrer">Azure Policy built-in policy definitions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview/02-setup-prerequisites" rel="noopener noreferrer">Machine configuration prerequisites</a></li>
 </ul>
 <p><strong><a href="microsoft-sql-server.html">SQL Server</a></strong></p>
 <ul>
@@ -202,6 +674,20 @@
 <li><a href="https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/xp-cmdshell-server-configuration-option" rel="noopener noreferrer">Server Configuration: xp_cmdshell</a></li>
 <li><a href="https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/clr-strict-security" rel="noopener noreferrer">Server Configuration: clr strict security</a></li>
 <li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-sql-usage" rel="noopener noreferrer">Enable Microsoft Defender for SQL Servers on Machines</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/deployment-options" rel="noopener noreferrer">Deployment options for SQL Server enabled by Azure Arc</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/view-inventory" rel="noopener noreferrer">View SQL Server inventory (Azure Arc)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/serverproperty-transact-sql" rel="noopener noreferrer">SERVERPROPERTY (Transact-SQL)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/critical-asset-management" rel="noopener noreferrer">Critical asset management (Microsoft Security Exposure Management)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/predefined-classification-rules-and-levels" rel="noopener noreferrer">Predefined classifications (Microsoft Security Exposure Management)</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">Technical security notifications (MSRC)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/sql-azure-vulnerability-assessment-find" rel="noopener noreferrer">Find vulnerabilities with SQL vulnerability assessment</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/azure-update-manager-sql-vm" rel="noopener noreferrer">Azure Update Manager for SQL Server on Azure VMs</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/automated-patching" rel="noopener noreferrer">Automated Patching for SQL Server on Azure VMs</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/update" rel="noopener noreferrer">Configure automatic updates for SQL Server enabled by Azure Arc</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/database-engine/availability-groups/windows/upgrading-always-on-availability-group-replica-instances" rel="noopener noreferrer">Upgrade availability group replica instances</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-sql-on-machines-vulnerability-assessment" rel="noopener noreferrer">Vulnerability assessment for SQL servers on machines</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases" rel="noopener noreferrer">Back up and restore of SQL Server databases</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/configure-wu-agent" rel="noopener noreferrer">Configure Windows Update settings for Azure Update Manager</a></li>
 </ul>
 <p><strong><a href="microsoft-azure.html">Azure subscriptions</a></strong></p>
 <ul>
@@ -216,6 +702,17 @@
 <li><a href="https://learn.microsoft.com/en-us/azure/backup/security-overview" rel="noopener noreferrer">Overview of security and cyber recovery in Azure Backup</a></li>
 <li><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources" rel="noopener noreferrer">Lock your Azure resources to protect your infrastructure</a></li>
 <li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log" rel="noopener noreferrer">Activity Log in Azure Monitor</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/resource-graph/reference/supported-tables-resources" rel="noopener noreferrer">Azure Resource Graph supported tables</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/resource-graph/samples/starter" rel="noopener noreferrer">Azure Resource Graph starter queries</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/how-to-manage-cloud-security-explorer" rel="noopener noreferrer">Build queries with cloud security explorer</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/risk-prioritization" rel="noopener noreferrer">Risk prioritization in Defender for Cloud</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/service-health/security-advisories-elevated-access" rel="noopener noreferrer">Security advisories in Azure Service Health</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/service-health/alerts-activity-log-service-notifications-portal" rel="noopener noreferrer">Create Service Health alerts in the Azure portal</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/dynamic-scope-overview" rel="noopener noreferrer">Overview of dynamic scoping (Azure Update Manager)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/periodic-assessment-at-scale" rel="noopener noreferrer">Enable periodic assessment at scale using Azure Policy</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/advisor/advisor-workbook-service-retirement" rel="noopener noreferrer">Service Retirement workbook (Azure Advisor)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources" rel="noopener noreferrer">Remediate non-compliant resources with Azure Policy</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/query-logs" rel="noopener noreferrer">Query resources with Azure Resource Graph in Azure Update Manager</a></li>
 </ul>
 <p><strong><a href="microsoft-active-directory.html">On-premises Active Directory Domain Services</a></strong></p>
 <ul>
@@ -232,6 +729,23 @@
 <li><a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3" rel="noopener noreferrer">Detect, enable, and disable SMBv1, SMBv2, and SMBv3</a></li>
 <li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password" rel="noopener noreferrer">AD Forest Recovery: reset the krbtgt password</a></li>
 <li><a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10" rel="noopener noreferrer">Microsoft Security Compliance Toolkit</a></li>
+<li><a href="https://www.cyber.gov.au/publication/patching-applications-and-operating-systems" rel="noopener noreferrer">ASD: Patching applications and operating systems</a></li>
+<li><a href="https://www.cyber.gov.au/alerts-and-advisories" rel="noopener noreferrer">ASD’s ACSC alerts and advisories</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">MSRC technical security notifications</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adforest" rel="noopener noreferrer">Get-ADForest</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adcomputer" rel="noopener noreferrer">Get-ADComputer</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-hotfix" rel="noopener noreferrer">Get-HotFix</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-assessment" rel="noopener noreferrer">Identity security posture assessments</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure" rel="noopener noreferrer">Identity infrastructure security assessments</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/accounts" rel="noopener noreferrer">Accounts security posture assessments</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/overview-recommendations" rel="noopener noreferrer">Microsoft Entra recommendations</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/critical-asset-management" rel="noopener noreferrer">Critical asset management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/work-attack-paths-overview" rel="noopener noreferrer">Exposure Management attack paths</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/initiatives" rel="noopener noreferrer">Exposure Management security initiatives</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score-history-metrics-trends" rel="noopener noreferrer">Secure Score history, metrics and trends</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/update-manager/overview" rel="noopener noreferrer">Azure Update Manager overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/get-started/windows-server-update-services-wsus" rel="noopener noreferrer">Windows Server Update Services (WSUS)</a></li>
 </ul>
 <p><strong><a href="microsoft-ad-cs.html">Active Directory Certificate Services</a></strong></p>
 <ul>
@@ -241,6 +755,14 @@
 <li><a href="https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16" rel="noopener noreferrer">KB5014754: Certificate-based authentication changes on Windows domain controllers</a></li>
 <li><a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/prerequisites" rel="noopener noreferrer">Microsoft Defender for Identity sensor prerequisites</a></li>
 <li><a href="https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/securing-ad-cs-microsoft-defender-for-identitys-sensor-unveiled/3980265" rel="noopener noreferrer">Securing AD CS: Microsoft Defender for Identity’s sensor unveiled</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil" rel="noopener noreferrer">certutil</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-assessment" rel="noopener noreferrer">Identity security posture assessments</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure" rel="noopener noreferrer">Identity infrastructure security assessments</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates" rel="noopener noreferrer">Certificates security posture assessments</a></li>
+<li><a href="https://www.cyber.gov.au/alerts-and-advisories" rel="noopener noreferrer">ASD’s ACSC alerts and advisories</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">MSRC technical security notifications</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
 </ul>
 <p><strong><a href="microsoft-ad-fs.html">Active Directory Federation Services</a></strong></p>
 <ul>
@@ -249,6 +771,19 @@
 <li><a href="https://learn.microsoft.com/en-us/entra/architecture/migration-best-practices" rel="noopener noreferrer">Best practices to migrate applications and authentication to Microsoft Entra ID</a></li>
 <li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-monitor-federation-changes" rel="noopener noreferrer">Monitor changes to federation configuration</a></li>
 <li><a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD: Detecting and mitigating Active Directory compromises</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/adfs/get-adfsfarminformation" rel="noopener noreferrer">Get-AdfsFarmInformation</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/webapplicationproxy/get-webapplicationproxyapplication" rel="noopener noreferrer">Get-WebApplicationProxyApplication</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/adfs/get-adfsrelyingpartytrust" rel="noopener noreferrer">Get-AdfsRelyingPartyTrust</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/migrate-adfs-application-activity" rel="noopener noreferrer">AD FS application migration</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure" rel="noopener noreferrer">Identity infrastructure security assessments</a></li>
+<li><a href="https://www.cyber.gov.au/alerts-and-advisories" rel="noopener noreferrer">ASD’s ACSC alerts and advisories</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">MSRC technical security notifications</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-health-adfs" rel="noopener noreferrer">Monitor AD FS using Microsoft Entra Connect Health</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/adfs/get-adfscertificate" rel="noopener noreferrer">Get-AdfsCertificate</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/adfs/get-adfsendpoint" rel="noopener noreferrer">Get-AdfsEndpoint</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-hotfix" rel="noopener noreferrer">Get-HotFix</a></li>
 </ul>
 <p><strong><a href="microsoft-entra-connect.html">Microsoft Entra Connect and Cloud Sync</a></strong></p>
 <ul>
@@ -258,6 +793,20 @@
 <li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-syncservice-features" rel="noopener noreferrer">Microsoft Entra Connect Sync service features</a></li>
 <li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync" rel="noopener noreferrer">What is Microsoft Entra Cloud Sync?</a></li>
 <li><a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD: Detecting and mitigating Active Directory compromises</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-accounts-permissions" rel="noopener noreferrer">Microsoft Entra Connect: Accounts and permissions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser" rel="noopener noreferrer">Get-ADUser</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-health-sync" rel="noopener noreferrer">Monitor Microsoft Entra Connect Sync with Connect Health</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-staging-server" rel="noopener noreferrer">Microsoft Entra Connect: Staging server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-install" rel="noopener noreferrer">Install the Microsoft Entra provisioning agent</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure" rel="noopener noreferrer">Identity infrastructure security assessments</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/overview-recommendations" rel="noopener noreferrer">Microsoft Entra recommendations</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-use-recommendations" rel="noopener noreferrer">How to use Microsoft Entra recommendations</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/hybrid-security" rel="noopener noreferrer">Hybrid security posture assessments</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-upgrade-previous-version" rel="noopener noreferrer">Microsoft Entra Connect: Upgrade from a previous version</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-automatic-upgrade" rel="noopener noreferrer">Microsoft Entra Cloud Sync agent automatic upgrade</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryonpremisesynchronization" rel="noopener noreferrer">Get-MgDirectoryOnPremiseSynchronization</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-health-alert-catalog" rel="noopener noreferrer">Microsoft Entra Connect Health alert catalog</a></li>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/resources/onpremisesdirectorysynchronizationfeature" rel="noopener noreferrer">onPremisesDirectorySynchronizationFeature resource type</a></li>
 </ul>
 <p><strong><a href="microsoft-entra-id.html">Microsoft Entra ID</a></strong></p>
 <ul>
@@ -273,6 +822,22 @@
 <li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent" rel="noopener noreferrer">Configure how users consent to applications</a></li>
 <li><a href="https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure" rel="noopener noreferrer">Configure external collaboration</a></li>
 <li><a href="https://learn.microsoft.com/en-us/entra/fundamentals/licensing" rel="noopener noreferrer">Microsoft Entra licensing</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/view-applications-portal" rel="noopener noreferrer">View enterprise applications</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-security-wizard" rel="noopener noreferrer">PIM Discovery and insights for Microsoft Entra roles</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-methods-activity" rel="noopener noreferrer">Authentication methods activity</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/workbook-conditional-access-gap-analyzer" rel="noopener noreferrer">Conditional Access gap analyzer workbook</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/overview-recommendations" rel="noopener noreferrer">Microsoft Entra recommendations</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-use-recommendations" rel="noopener noreferrer">How to use Microsoft Entra recommendations</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-identity-secure-score" rel="noopener noreferrer">Identity Secure Score</a></li>
+<li><a href="https://www.cyber.gov.au/alerts-and-advisories" rel="noopener noreferrer">ASD’s ACSC alerts and advisories</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">MSRC technical security notifications</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/work-attack-paths-overview" rel="noopener noreferrer">Exposure Management attack paths</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center" rel="noopener noreferrer">Microsoft 365 Message center</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/fundamentals/whats-new" rel="noopener noreferrer">What’s new in Microsoft Entra</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/troubleshoot-policy-changes-audit-log" rel="noopener noreferrer">Troubleshoot Conditional Access policy changes</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities" rel="noopener noreferrer">Microsoft Entra audit log activity reference</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/workbook-sensitive-operations-report" rel="noopener noreferrer">Sensitive Operations Report workbook</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/what-if-tool" rel="noopener noreferrer">Conditional Access What If tool</a></li>
 </ul>
 <p><strong><a href="microsoft-defender-xdr.html">Microsoft Defender XDR portal and RBAC</a></strong></p>
 <ul>
@@ -282,6 +847,18 @@
 <li><a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score" rel="noopener noreferrer">Microsoft Secure Score</a></li>
 <li><a href="https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts" rel="noopener noreferrer">Investigate alerts in Microsoft Defender XDR</a></li>
 <li><a href="https://learn.microsoft.com/en-us/defender-xdr/prerequisites" rel="noopener noreferrer">Microsoft Defender XDR prerequisites</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/machines-view-overview" rel="noopener noreferrer">Device inventory</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/identity-inventory" rel="noopener noreferrer">Identity inventory</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/work-attack-paths-overview" rel="noopener noreferrer">Exposure Management attack paths</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/initiatives" rel="noopener noreferrer">Exposure Management security initiatives</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/prerequisites" rel="noopener noreferrer">Exposure Management prerequisites</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/manage-gradual-rollout" rel="noopener noreferrer">Manage the gradual rollout of Defender updates</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/sensor-settings" rel="noopener noreferrer">Manage and update Defender for Identity sensors</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score-history-metrics-trends" rel="noopener noreferrer">Secure Score history, metrics and trends</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score-improvement-actions" rel="noopener noreferrer">Secure Score recommended actions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-exposure-score" rel="noopener noreferrer">Exposure score</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/run-detection-test" rel="noopener noreferrer">Run a detection test</a></li>
 </ul>
 <p><strong><a href="microsoft-defender-endpoint.html">Microsoft Defender for Endpoint</a></strong></p>
 <ul>
@@ -294,6 +871,20 @@
 <li><a href="https://learn.microsoft.com/en-us/defender-endpoint/onboard-server" rel="noopener noreferrer">Onboard servers to Microsoft Defender</a></li>
 <li><a href="https://learn.microsoft.com/en-us/defender-endpoint/secure-controlled-configuration" rel="noopener noreferrer">Configuration protection in Microsoft Defender for Endpoint</a></li>
 <li><a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD Essential Eight maturity model</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/machines-view-overview" rel="noopener noreferrer">Device inventory</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/internet-facing-devices" rel="noopener noreferrer">Investigate internet-facing devices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/network-devices" rel="noopener noreferrer">Set up authenticated network scans</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-weaknesses" rel="noopener noreferrer">Vulnerabilities in my organisation (Weaknesses)</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-security-recommendation" rel="noopener noreferrer">Security recommendations</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-remediation" rel="noopener noreferrer">Remediate vulnerabilities</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/defender-vulnerability-management-capabilities" rel="noopener noreferrer">Compare Defender Vulnerability Management plans</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/manage-gradual-rollout" rel="noopener noreferrer">Manage the gradual rollout of Defender updates</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/configure-updates" rel="noopener noreferrer">Create a custom gradual rollout process for Defender updates</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-security-baselines" rel="noopener noreferrer">Security baselines assessment</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-exposure-score" rel="noopener noreferrer">Exposure score</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/run-detection-test" rel="noopener noreferrer">Run a detection test</a></li>
 </ul>
 <p><strong><a href="microsoft-defender-office.html">Microsoft Defender for Office 365 and Exchange Online Protection</a></strong></p>
 <ul>
@@ -305,6 +896,14 @@
 <li><a href="https://learn.microsoft.com/en-us/defender-office-365/priority-accounts-turn-on-priority-account-protection" rel="noopener noreferrer">Configure and review priority account protection</a></li>
 <li><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/securitysuite.md" rel="noopener noreferrer">CISA M365 Secure Configuration Security Suite Baseline</a></li>
 <li><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/exo.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Exchange Online</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/exchange/get-accepteddomain" rel="noopener noreferrer">Get-AcceptedDomain</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/exchange/get-inboundconnector" rel="noopener noreferrer">Get-InboundConnector</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/exchange/get-outboundconnector" rel="noopener noreferrer">Get-OutboundConnector</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/reports-email-security" rel="noopener noreferrer">Email security reports</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-xdr/threat-analytics" rel="noopener noreferrer">Threat analytics in Microsoft Defender XDR</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/configuration-analyzer-for-security-policies" rel="noopener noreferrer">Configuration analyzer for security policies</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/submissions-users-report-message-add-in-configure" rel="noopener noreferrer">Report Message and Report Phishing add-ins</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/tenant-allow-block-list-about" rel="noopener noreferrer">Tenant Allow/Block List</a></li>
 </ul>
 <p><strong><a href="microsoft-defender-identity.html">Microsoft Defender for Identity</a></strong></p>
 <ul>
@@ -313,6 +912,12 @@
 <li><a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/manage-action-accounts" rel="noopener noreferrer">Manage action accounts in Microsoft Defender for Identity</a></li>
 <li><a href="https://learn.microsoft.com/en-us/defender-for-identity/health-alerts" rel="noopener noreferrer">Identity security health issues in Microsoft Defender</a></li>
 <li><a href="https://www.cyber.gov.au/publication/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD Detecting and mitigating Active Directory compromises</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/sensor-settings" rel="noopener noreferrer">Manage and update Defender for Identity sensors</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure" rel="noopener noreferrer">Identity infrastructure security assessments</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/identity-inventory" rel="noopener noreferrer">Identity inventory</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/security-assessment" rel="noopener noreferrer">Identity security posture assessments</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/notifications" rel="noopener noreferrer">Defender for Identity notifications</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-for-identity/entity-tags" rel="noopener noreferrer">Defender for Identity entity tags</a></li>
 </ul>
 <p><strong><a href="microsoft-sentinel.html">Microsoft Sentinel</a></strong></p>
 <ul>
@@ -324,6 +929,13 @@
 <li><a href="https://learn.microsoft.com/en-us/azure/sentinel/billing" rel="noopener noreferrer">Plan costs and understand pricing and billing</a></li>
 <li><a href="https://learn.microsoft.com/en-us/azure/sentinel/windows-security-event-id-reference" rel="noopener noreferrer">Windows security event sets that can be sent to Microsoft Sentinel</a></li>
 <li><a href="https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection" rel="noopener noreferrer">ASD Best practices for event logging and threat detection</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/monitor-data-connector-health" rel="noopener noreferrer">Monitor data connector health</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/heartbeat" rel="noopener noreferrer">Heartbeat table reference</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-manage" rel="noopener noreferrer">Install and manage the Azure Monitor Agent</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/mitre-coverage" rel="noopener noreferrer">MITRE ATT&amp;CK coverage in Microsoft Sentinel</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/ama-migrate" rel="noopener noreferrer">Migrate to the Azure Monitor Agent</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/ci-cd" rel="noopener noreferrer">Manage custom content with repository connections</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sentinel/monitor-analytics-rule-integrity" rel="noopener noreferrer">Monitor analytics rule health</a></li>
 </ul>
 <p><strong><a href="microsoft-purview.html">Microsoft Purview</a></strong></p>
 <ul>
@@ -334,6 +946,15 @@
 <li><a href="https://learn.microsoft.com/en-us/purview/dlp-simulation-mode-learn" rel="noopener noreferrer">Learn about data loss prevention simulation mode</a></li>
 <li><a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description" rel="noopener noreferrer">Microsoft Purview service description</a></li>
 <li><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/securitysuite.md" rel="noopener noreferrer">CISA M365 Secure Configuration Security Suite Baseline</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/exchange/get-dlpcompliancepolicy" rel="noopener noreferrer">Get-DlpCompliancePolicy</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/exchange/get-label" rel="noopener noreferrer">Get-Label</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/exchange/get-labelpolicy" rel="noopener noreferrer">Get-LabelPolicy</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/data-classification-content-explorer" rel="noopener noreferrer">Content explorer</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/compliance-manager-regulations-list" rel="noopener noreferrer">Compliance Manager regulations list</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/compliance-manager-assessments" rel="noopener noreferrer">Build and manage assessments in Compliance Manager</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about" rel="noopener noreferrer">Data Security Posture Management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/compliance-manager-improvement-actions" rel="noopener noreferrer">Compliance Manager improvement actions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center" rel="noopener noreferrer">Microsoft 365 Message center</a></li>
 </ul>
 <p><strong><a href="microsoft-exchange-server.html">Exchange Server (on-premises)</a></strong></p>
 <ul>
@@ -350,6 +971,14 @@
 <li><a href="https://learn.microsoft.com/en-us/exchange/manage-hybrid-exchange-recipients-with-management-tools" rel="noopener noreferrer">Manage recipients in Exchange Hybrid environments using Management tools</a></li>
 <li><a href="https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/" rel="noopener noreferrer">HealthChecker</a></li>
 <li><a href="https://learn.microsoft.com/en-us/powershell/exchange/control-remote-powershell-access-to-exchange-servers" rel="noopener noreferrer">Control remote PowerShell access to Exchange servers</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines" rel="noopener noreferrer">Investigate devices: internet-facing devices</a></li>
+<li><a href="https://techcommunity.microsoft.com/category/exchange/blog/exchange" rel="noopener noreferrer">Exchange Team Blog</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">Technical security notifications (MSRC)</a></li>
+<li><a href="https://www.cyber.gov.au/sign-up-for-alerts" rel="noopener noreferrer">Sign up for alerts (ASD)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/predefined-classification-rules-and-levels" rel="noopener noreferrer">Predefined classifications (Microsoft Security Exposure Management)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/high-availability/manage-ha/manage-dags" rel="noopener noreferrer">Manage database availability groups: performing maintenance on DAG members</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model (ASD)</a></li>
+<li><a href="https://microsoft.github.io/CSS-Exchange/Security/ExchangeExtendedProtectionManagement/" rel="noopener noreferrer">ExchangeExtendedProtectionManagement</a></li>
 </ul>
 <p><strong><a href="microsoft-exchange-online.html">Exchange Online</a></strong></p>
 <ul>
@@ -364,6 +993,14 @@
 <li><a href="https://techcommunity.microsoft.com/blog/exchange/reject-direct-send-now-generally-available-in-exchange-online/4573787" rel="noopener noreferrer">Reject Direct Send now Generally Available in Exchange Online</a></li>
 <li><a href="https://learn.microsoft.com/en-us/purview/audit-mailboxes" rel="noopener noreferrer">Manage mailbox auditing</a></li>
 <li><a href="https://learn.microsoft.com/en-us/purview/audit-solutions-overview" rel="noopener noreferrer">Learn about auditing solutions in Microsoft Purview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-accepteddomain" rel="noopener noreferrer">Get-AcceptedDomain</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-inboundconnector" rel="noopener noreferrer">Get-InboundConnector</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-outboundconnector" rel="noopener noreferrer">Get-OutboundConnector</a></li>
+<li><a href="https://learn.microsoft.com/en-us/exchange/monitoring/mail-flow-reports/mfr-smtp-auth-clients-report" rel="noopener noreferrer">SMTP AUTH clients report</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center" rel="noopener noreferrer">Message center in Microsoft 365</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-office-365/configuration-analyzer-for-security-policies" rel="noopener noreferrer">Configuration analyzer for protection policies</a></li>
+<li><a href="https://github.com/cisagov/ScubaGear/blob/main/docs/configuration/parameters.md" rel="noopener noreferrer">ScubaGear parameters</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview" rel="noopener noreferrer">Microsoft 365 Backup overview</a></li>
 </ul>
 <p><strong><a href="microsoft-sharepoint-server.html">SharePoint Server (on-premises)</a></strong></p>
 <ul>
@@ -374,6 +1011,17 @@
 <li><a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/improved-asp-net-view-state-security-key-management" rel="noopener noreferrer">Improved ASP.NET view state security and key management</a></li>
 <li><a href="https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770" rel="noopener noreferrer">Customer guidance for SharePoint vulnerability CVE-2025-53770 (MSRC)</a></li>
 <li><a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/plan-for-least-privileged-administration" rel="noopener noreferrer">Plan for least-privileged administration in SharePoint Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/sharepoint-server/get-spproduct" rel="noopener noreferrer">Get-SPProduct</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/upgrade-and-update/install-a-software-update" rel="noopener noreferrer">Install a software update (SharePoint Server)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/sharepoint-server/get-spalternateurl" rel="noopener noreferrer">Get-SPAlternateURL</a></li>
+<li><a href="https://learn.microsoft.com/en-us/officeupdates/sharepoint-updates" rel="noopener noreferrer">SharePoint updates</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">Technical security notifications (MSRC)</a></li>
+<li><a href="https://www.cyber.gov.au/sign-up-for-alerts" rel="noopener noreferrer">Sign up for alerts (ASD)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-exposure-management/predefined-classification-rules-and-levels" rel="noopener noreferrer">Predefined classifications (Microsoft Security Exposure Management)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/upgrade-and-update/sharepoint-server-2016-zero-downtime-patching-steps" rel="noopener noreferrer">SharePoint Server zero downtime patching steps</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/administration/back-up-a-farm" rel="noopener noreferrer">Back up farms in SharePoint Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/administration/restore-a-farm" rel="noopener noreferrer">Restore farms in SharePoint Server</a></li>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model (ASD)</a></li>
 </ul>
 <p><strong><a href="microsoft-sharepoint-online.html">SharePoint Online and OneDrive</a></strong></p>
 <ul>
@@ -386,6 +1034,13 @@
 <li><a href="https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites" rel="noopener noreferrer">Prerequisites for SharePoint Advanced Management</a></li>
 <li><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing" rel="noopener noreferrer">Secure &amp; Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance</a></li>
 <li><a href="https://devblogs.microsoft.com/microsoft365dev/migrating-from-idcrl-authentication-to-modern-authentication-in-sharepoint/" rel="noopener noreferrer">Migrating from IDCRL authentication to modern authentication in SharePoint</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/sharepoint-online/get-sposite" rel="noopener noreferrer">Get-SPOSite</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center" rel="noopener noreferrer">Message center in Microsoft 365</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/sync-client-update-process" rel="noopener noreferrer">The OneDrive sync app update process</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/retirement-announcement-for-add-ins" rel="noopener noreferrer">SharePoint Add-In retirement in Microsoft 365</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/retirement-announcement-for-azure-acs" rel="noopener noreferrer">Azure ACS retirement in Microsoft 365</a></li>
+<li><a href="https://github.com/cisagov/ScubaGear/blob/main/docs/configuration/parameters.md" rel="noopener noreferrer">ScubaGear parameters</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview" rel="noopener noreferrer">Microsoft 365 Backup overview</a></li>
 </ul>
 <p><strong><a href="microsoft-teams.html">Microsoft Teams</a></strong></p>
 <ul>
@@ -399,6 +1054,15 @@
 <li><a href="https://learn.microsoft.com/en-us/microsoftteams/outbound-calling-restriction-policies" rel="noopener noreferrer">Outbound call restrictions - Audio Conferencing &amp; PSTN calls</a></li>
 <li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/security" rel="noopener noreferrer">Microsoft Teams Rooms on Windows and Teams Android device security</a></li>
 <li><a href="https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/pstn-usage-report" rel="noopener noreferrer">Microsoft Teams PSTN usage report</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1" rel="noopener noreferrer">Unified device management in the Teams Rooms Pro Management portal</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/app-usage-report" rel="noopener noreferrer">Teams app usage report</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoftteams/get-cstenantfederationconfiguration" rel="noopener noreferrer">Get-CsTenantFederationConfiguration</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center" rel="noopener noreferrer">Message center in Microsoft 365</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/teams-client-update" rel="noopener noreferrer">Teams client updates</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/update-management" rel="noopener noreferrer">Teams Rooms update management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/rooms/androidupdatemanagementinpmp" rel="noopener noreferrer">Android update management in the Pro Management portal</a></li>
+<li><a href="https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/" rel="noopener noreferrer">Retirement of Office 365 connectors within Microsoft Teams</a></li>
+<li><a href="https://github.com/cisagov/ScubaGear/blob/main/docs/configuration/parameters.md" rel="noopener noreferrer">ScubaGear parameters</a></li>
 </ul>
 <p><strong><a href="microsoft-windows-11.html">Windows 11</a></strong></p>
 <ul>
@@ -414,6 +1078,19 @@
 <li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/" rel="noopener noreferrer">Credential Guard</a></li>
 <li><a href="https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked" rel="noopener noreferrer">Macros from the internet are blocked by default in Office</a></li>
 <li><a href="https://support.microsoft.com/help/5062710" rel="noopener noreferrer">Windows Secure Boot certificate expiration and CA updates</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/machines-view-overview" rel="noopener noreferrer">Device inventory (Defender for Endpoint)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-end-of-support-software" rel="noopener noreferrer">End-of-support software and software versions (Defender Vulnerability Management)</a></li>
+<li><a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">Technical security notifications (MSRC)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/update/check-release-health" rel="noopener noreferrer">How to check Windows release health</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-weaknesses" rel="noopener noreferrer">Vulnerabilities in my organization (Defender Vulnerability Management)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-zero-day-vulnerabilities" rel="noopener noreferrer">Mitigate zero-day vulnerabilities</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/deploy/windows-autopatch-groups-overview" rel="noopener noreferrer">Windows Autopatch groups overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview" rel="noopener noreferrer">Windows Autopatch quality updates</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-update-rings" rel="noopener noreferrer">Manage Windows update rings in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/monitor-baselines" rel="noopener noreferrer">Monitor security baselines in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-microsoft-secure-score-devices" rel="noopener noreferrer">Microsoft Secure Score for Devices</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/monitor/windows-autopatch-windows-quality-and-feature-update-reports-overview" rel="noopener noreferrer">Windows Autopatch quality and feature update reports</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/monitor-quality-updates" rel="noopener noreferrer">Monitor Windows quality updates in Intune</a></li>
 </ul>
 <p><strong><a href="microsoft-intune.html">Microsoft Intune</a></strong></p>
 <ul>
@@ -431,6 +1108,17 @@
 <li><a href="https://learn.microsoft.com/en-us/windows-365/enterprise/security" rel="noopener noreferrer">Overview of security concepts in Windows 365</a></li>
 <li><a href="https://blueprint.asd.gov.au/design/platform/client/device-updates/" rel="noopener noreferrer">Device updates (ASD’s Blueprint for Secure Cloud)</a></li>
 <li><a href="https://blueprint.asd.gov.au/design/platform/client/device-enrolment/" rel="noopener noreferrer">Device enrolment (ASD’s Blueprint for Secure Cloud)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-endpoint/machines-view-overview" rel="noopener noreferrer">Device inventory (Defender for Endpoint)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/app-management/discovered-apps" rel="noopener noreferrer">Discovered apps in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-remediation" rel="noopener noreferrer">Remediate vulnerabilities with Defender Vulnerability Management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-security/microsoft-defender/remediate-vulnerabilities" rel="noopener noreferrer">Use Intune to remediate vulnerabilities found by Defender for Endpoint</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/governance/tenant-status" rel="noopener noreferrer">Tenant status in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/ref-update-ring-settings" rel="noopener noreferrer">Windows update ring settings in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-update-rings" rel="noopener noreferrer">Manage Windows update rings in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/enterprise-app-management" rel="noopener noreferrer">Enterprise App Management</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/monitor-baselines" rel="noopener noreferrer">Monitor security baselines in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/monitor-quality-updates" rel="noopener noreferrer">Monitor Windows quality updates in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/monitor/windows-autopatch-windows-quality-and-feature-update-reports-overview" rel="noopener noreferrer">Windows Autopatch quality and feature update reports</a></li>
 </ul>
 <p><strong><a href="microsoft-virtual-desktops.html">Azure Virtual Desktop and Windows 365</a></strong></p>
 <ul>
@@ -447,6 +1135,14 @@
 <li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites" rel="noopener noreferrer">Prerequisites for Azure Virtual Desktop</a></li>
 <li><a href="https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-multi-session-device" rel="noopener noreferrer">Onboard Windows devices in Azure Virtual Desktop to Defender for Endpoint</a></li>
 <li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/" rel="noopener noreferrer">Administrator protection</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.powershell.cmdlets.desktopvirtualization.models.isessionhost" rel="noopener noreferrer">ISessionHost interface (Az.DesktopVirtualization)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-weaknesses" rel="noopener noreferrer">Vulnerabilities in my organization (Defender Vulnerability Management)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update-configure" rel="noopener noreferrer">Configure session host update</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/scheduled-agent-updates" rel="noopener noreferrer">Scheduled Agent Updates for Azure Virtual Desktop</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview" rel="noopener noreferrer">Intune security baselines overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/monitor-baselines" rel="noopener noreferrer">Monitor security baselines in Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies" rel="noopener noreferrer">Azure Policy built-in policy definitions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/monitor-quality-updates" rel="noopener noreferrer">Monitor Windows quality updates in Intune</a></li>
 </ul>
 <h2 id="src-paloalto">Palo Alto Networks</h2>
 <p><strong><a href="paloalto-prisma-access.html">Prisma Access</a></strong></p>
@@ -472,6 +1168,15 @@
 <li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/operations/push-status" rel="noopener noreferrer">Configuration: Push Status</a></li>
 <li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/configuration-scm/operations/config-snapshot" rel="noopener noreferrer">Configuration: Config Version Snapshots</a></li>
 <li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-releases-and-upgrades/view-prisma-access-software-versions" rel="noopener noreferrer">View Prisma Access Software Versions</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-releases-and-upgrades/use-the-prisma-access-app-to-get-upgrade-alerts-and-updates" rel="noopener noreferrer">Use the Prisma Access App to Get Upgrade Alerts and Updates</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-mobile-users/mobile-users-globalprotect/globalprotect-app-upgrades/stagger-globalprotect-app-updates-panorama" rel="noopener noreferrer">Stagger GlobalProtect App Updates</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/administration/monitoring/use-syslog-for-monitoring/syslog-field-descriptions/globalprotect-log-fields" rel="noopener noreferrer">GlobalProtect Log Fields</a></li>
+<li><a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></li>
+<li><a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">Security advisories RSS feed</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/compliance-center" rel="noopener noreferrer">Insights: Compliance Center</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/overview/built-in-best-practices" rel="noopener noreferrer">Built-In Best Practices in Strata Cloud Manager</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-logging-service/log-reference/network-logs/network-globalprotect-log" rel="noopener noreferrer">GlobalProtect log fields (Strata Logging Service)</a></li>
 </ul>
 <p><strong><a href="paloalto-prisma-sdwan.html">Prisma SD-WAN</a></strong></p>
 <ul>
@@ -495,6 +1200,14 @@
 <li><a href="https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/use-external-services-for-monitoring/syslog-server-support-in-prisma-sd-wan/configure-syslog-server-support.html" rel="noopener noreferrer">Configure Syslog Server Support</a></li>
 <li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/use-external-services-for-monitoring/configure-ipfix-profiles" rel="noopener noreferrer">Configure IPFIX Profiles and Templates</a></li>
 <li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/monitor-prisma-sd-wan-ion-devices" rel="noopener noreferrer">Insights: ION Devices</a></li>
+<li><a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></li>
+<li><a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">Security advisories RSS feed</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/upgrade-ion-device-software/bulk-device-software-upgrade" rel="noopener noreferrer">Bulk Device Software Upgrade</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-branch-high-availability/upgrade-ion-devices-in-ha-configuration" rel="noopener noreferrer">Upgrade ION Devices in HA Configuration</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-sites/sase-bulk-site-configuration-template/download-a-site-snapshot" rel="noopener noreferrer">Download a Site Snapshot</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/upgrade-ion-device-software/view-status-of-device-software-upgrade" rel="noopener noreferrer">View Status of Device Software Upgrade</a></li>
 </ul>
 <p><strong><a href="paloalto-ngfw.html">Next-generation firewalls (PAN-OS on PA-Series and VM-Series)</a></strong></p>
 <ul>
@@ -510,6 +1223,23 @@
 <li><a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></li>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
 <li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">Security advisories RSS feed</a></li>
+<li><a href="https://security.paloaltonetworks.com/CVE-2024-0012" rel="noopener noreferrer">Palo Alto advisory CVE-2024-0012 (Remediation Required list)</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/ngfw-devices" rel="noopener noreferrer">Insights: NGFW List</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/pan-os-cve" rel="noopener noreferrer">Insights: PAN-OS CVEs</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/aiops/security-posture/assess-vulnerabilities" rel="noopener noreferrer">Assess Vulnerabilities</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-pan-os/upgrade-the-firewall-pan-os-from-panorama/upgrade-firewalls-when-panorama-is-internet-connected" rel="noopener noreferrer">Upgrade Firewalls When Panorama Is Internet-Connected</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-pan-os/upgrade-the-firewall-pan-os/upgrade-an-ha-firewall-pair" rel="noopener noreferrer">Upgrade an HA Firewall Pair</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-device-deployment/manage-software-and-content-updates" rel="noopener noreferrer">Manage Software and Content Updates (Panorama)</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/getting-started/manage-your-ngfws/upgrade-cloud-managed-ngfws" rel="noopener noreferrer">Upgrade Cloud-Managed NGFWs</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/getting-started/manage-your-ngfws/upgrade-cloud-managed-ngfws/ha-upgrade-orchestration" rel="noopener noreferrer">HA Upgrade Orchestration</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-panorama/deploy-updates-to-firewalls-log-collectors-and-wildfire-appliances-using-panorama/install-a-pan-os-software-patch-panorama-managed-devices" rel="noopener noreferrer">Install a PAN-OS Software Patch</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-pan-os/downgrade-pan-os/downgrade-a-firewall-to-a-previous-maintenance-release" rel="noopener noreferrer">Downgrade to a Previous Maintenance Release</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-device-deployment/panorama-dynamic-updates-revert-content" rel="noopener noreferrer">Revert Content (Panorama)</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/compliance-center" rel="noopener noreferrer">Insights: Compliance Center</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-managed-devices-summary/managed-firewall-information" rel="noopener noreferrer">Managed Firewall Information</a></li>
+<li><a href="https://docs.paloaltonetworks.com/advanced-threat-prevention/administration/configure-threat-prevention/create-threat-exceptions" rel="noopener noreferrer">Create Threat Exceptions</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/administration/security-settings/panos-shield" rel="noopener noreferrer">PAN-OS Shield</a></li>
 </ul>
 <p><strong><a href="paloalto-panorama.html">Panorama and Strata Cloud Manager</a></strong></p>
 <ul>
@@ -520,6 +1250,19 @@
 <li><a href="https://docs.paloaltonetworks.com/common-services/identity-and-access-access-management" rel="noopener noreferrer">Common Services: Identity &amp; Access</a></li>
 <li><a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates" rel="noopener noreferrer">Hardware End-of-Life Dates</a></li>
 <li><a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></li>
+<li><a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">Security advisories RSS feed</a></li>
+<li><a href="https://security.paloaltonetworks.com/CVE-2024-0012" rel="noopener noreferrer">Palo Alto advisory CVE-2024-0012 (Remediation Required list)</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-managed-devices-summary/managed-firewall-information" rel="noopener noreferrer">Managed Firewall Information</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/ngfw-devices" rel="noopener noreferrer">Insights: NGFW List</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/pan-os-cve" rel="noopener noreferrer">Insights: PAN-OS CVEs</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-panorama/install-content-and-software-updates-for-panorama/install-updates-for-panorama-with-ha-configuration" rel="noopener noreferrer">Install Updates for Panorama in an HA Configuration</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-pan-os/upgrade-the-firewall-pan-os-from-panorama/upgrade-firewalls-when-panorama-is-internet-connected" rel="noopener noreferrer">Upgrade Firewalls When Panorama Is Internet-Connected</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-panorama/deploy-updates-to-firewalls-log-collectors-and-wildfire-appliances-using-panorama/deploy-an-update-to-log-collectors-when-panorama-is-internet-connected" rel="noopener noreferrer">Deploy an Update to Log Collectors</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-device-deployment/schedule-dynamic-content-updates" rel="noopener noreferrer">Schedule Dynamic Content Updates (Panorama)</a></li>
+<li><a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/software-and-content-updates/best-practices-for-app-and-threat-content-updates/best-practices-security-first" rel="noopener noreferrer">Best Practices for Content Updates: Security-First</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-device-deployment/panorama-dynamic-updates-revert-content" rel="noopener noreferrer">Revert Content (Panorama)</a></li>
+<li><a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/compliance-center" rel="noopener noreferrer">Insights: Compliance Center</a></li>
 </ul>
 <p><strong><a href="paloalto-globalprotect.html">GlobalProtect</a></strong></p>
 <ul>
@@ -530,6 +1273,15 @@
 <li><a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary" rel="noopener noreferrer">End-of-Life Summary</a></li>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
 <li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a></li>
+<li><a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">Security advisories RSS feed</a></li>
+<li><a href="https://security.paloaltonetworks.com/CVE-2024-0012" rel="noopener noreferrer">Palo Alto advisory CVE-2024-0012 (Required Configuration, Threat IDs)</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/administration/monitoring/use-syslog-for-monitoring/syslog-field-descriptions/globalprotect-log-fields" rel="noopener noreferrer">GlobalProtect Log Fields</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/globalprotect/device-globalprotect-client/managing-the-globalprotect-agent-software" rel="noopener noreferrer">Managing the GlobalProtect App Software</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-managed-devices-summary/managed-firewall-information" rel="noopener noreferrer">Managed Firewall Information</a></li>
+<li><a href="https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-mobile-users/mobile-users-globalprotect/globalprotect-app-upgrades/stagger-globalprotect-app-updates-panorama" rel="noopener noreferrer">Stagger GlobalProtect App Updates</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/globalprotect/network-globalprotect-portals/globalprotect-portals-agent-configuration-tab/globalprotect-portals-agent-app-tab" rel="noopener noreferrer">GlobalProtect Portals Agent App Tab</a></li>
+<li><a href="https://docs.paloaltonetworks.com/advanced-threat-prevention/administration/configure-threat-prevention/create-threat-exceptions" rel="noopener noreferrer">Create Threat Exceptions</a></li>
+<li><a href="https://docs.paloaltonetworks.com/ngfw/administration/security-settings/panos-shield" rel="noopener noreferrer">PAN-OS Shield</a></li>
 </ul>
 <p><strong><a href="paloalto-cortex-xdr.html">Cortex XDR and Cortex XSIAM</a></strong></p>
 <ul>
@@ -555,6 +1307,20 @@
 <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/insights-and-tips-cortex-xdr/data-and-platform-administration/data-ingestion-health" rel="noopener noreferrer">Data ingestion health</a></li>
 <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses/data-retention" rel="noopener noreferrer">Data retention (Cortex XSIAM)</a></li>
 <li><a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD Essential Eight maturity model</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/define-endpoint-groups" rel="noopener noreferrer">Define endpoint groups</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/manage-endpoint-protection/manage-endpoint-tags" rel="noopener noreferrer">Manage endpoint tags</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/gateway-guide/readme" rel="noopener noreferrer">About the Cortex Gateway</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/migrate-to-a-new-broker-vm-image/standalone-broker-vm" rel="noopener noreferrer">Standalone Broker VM</a></li>
+<li><a href="https://security.paloaltonetworks.com/CVE-2026-0304" rel="noopener noreferrer">Palo Alto advisory CVE-2026-0304 (Broker VM automatic upgrades)</a></li>
+<li><a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></li>
+<li><a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">Security advisories RSS feed</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment" rel="noopener noreferrer">Vulnerability Assessment</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/insights-and-tips-cortex-xdr/endpoint-and-cortex-xdr-agent-management/cortex-xdr-agent-upgrade-and-rollout-control" rel="noopener noreferrer">Cortex XDR agent upgrade and rollout control</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/manage-endpoint-protection/monitor-agent-upgrade-status" rel="noopener noreferrer">Monitor agent upgrade status</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/manage-endpoint-protection/manage-endpoint-prevention-profiles" rel="noopener noreferrer">Manage endpoint prevention profiles</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/onboard-cortex-xdr/post-deployment-steps/set-up-your-environment/data-and-log-forwarding/forward-logs-and-data-from-cortex-xdr-to-external-services/set-up-email-notifications-for-tenant-updates" rel="noopener noreferrer">Set up email notifications for tenant updates</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/investigate-and-respond-to-cases/investigate-endpoints/manage-endpoints" rel="noopener noreferrer">Manage endpoints</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/investigate-and-respond-to-cases/investigate-endpoints/overview-of-the-action-center" rel="noopener noreferrer">Overview of the Action Center</a></li>
 </ul>
 <p><strong><a href="paloalto-cortex-cloud.html">Cortex Cloud (formerly Prisma Cloud)</a></strong></p>
 <ul>
@@ -575,8 +1341,25 @@
 <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/cases-and-issues/investigation-and-response/automation/create-an-automation-rule" rel="noopener noreferrer">Create an automation rule</a></li>
 <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/post-deployment-steps/set-up-your-environment/data-and-log-forwarding/forward-logs-and-data-from-cortex-cloud-to-external-services/configure-notification-forwarding" rel="noopener noreferrer">Configure notification forwarding</a></li>
 <li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/insights-and-tips-cortex-cloud/data-and-platform-administration/audit-logs" rel="noopener noreferrer">Audit logs</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/cloud-inventory-and-environment/all-cloud-assets" rel="noopener noreferrer">All cloud assets</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/cloud-inventory-and-environment/asset-ownership" rel="noopener noreferrer">Asset ownership</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/network-exposure-detection/network-exposure-detection" rel="noopener noreferrer">About network exposure detection</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/vulnerability-management/vulnerability-policies/create-a-vulnerability-policy" rel="noopener noreferrer">Create a vulnerability policy</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/vulnerability-management/vulnerability-management-in-cortex-cloud/vulnerability-management-dashboard" rel="noopener noreferrer">Vulnerability Management dashboard</a></li>
+<li><a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></li>
+<li><a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">Security advisories RSS feed</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/vulnerability-management/vulnerability-policies/configure-a-block-grace-period" rel="noopener noreferrer">Configure a block grace period</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/vulnerability-management/vulnerability-policies/update-the-ignored-cves-asset-groups-and-assets-policy" rel="noopener noreferrer">Update the Ignored CVEs, Asset Groups, and Assets policy</a></li>
+<li><a href="https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/insights-and-tips-cortex-cloud/endpoint-and-cortex-xdr-agent-management/cortex-xdr-agent-upgrade-and-rollout-control" rel="noopener noreferrer">Cortex XDR agent upgrade and rollout control (Cortex Cloud)</a></li>
 </ul>
 <h2 id="src-reference">Threats and licensing</h2>
+<p><strong><a href="framework.html">How the framework works</a></strong></p>
+<ul>
+<li><a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></li>
+<li><a href="https://www.cyber.gov.au/ism/2026-12" rel="noopener noreferrer">ASD: Information security manual (December 2026)</a></li>
+<li><a href="https://www.cyber.gov.au/sites/default/files/2026-11/ISM%20December%202026%20changes%20%28December%202026%29.pdf" rel="noopener noreferrer">ASD: ISM December 2026 changes</a></li>
+</ul>
 <p><strong><a href="current-threats-microsoft.html">Current threats: Microsoft</a></strong></p>
 <ul>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities catalogue</a></li>

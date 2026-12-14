@@ -11,6 +11,20 @@ Prisma SD-WAN (formerly CloudGenix) in Strata Cloud Manager: branch and data cen
 **ION releases 5.6 and 6.1 are past end of life (30 Jun 2026); ION 7000 hardware reaches end of life 1 Feb 2027.** No more fixes. Replace the ION 7000 rather than upgrade it.
 :::
 
+## Discover
+
+::: checklist
+- **Keep a live inventory of every ION: type, serial, software version, state, HA role.** Strata Cloud Manager ION Devices list (Device Info, Software, State, Redundancy) and `Configuration > Prisma SD-WAN > ION Devices > Claimed`. Track release and hardware end-of-life dates against it ([End-of-life hardware and software review](discover-end-of-life.html)).
+- **Record every internet-facing ION port.** Public WAN addresses per site into your external scan scope ([Attack surface and asset discovery](discover-attack-surface.html)).
+:::
+
+## Prioritise
+
+::: checklist
+- **Subscribe to Prisma SD-WAN ION and Prisma SD-WAN advisories.** [RSS feed](https://security.paloaltonetworks.com/rss.xml) into your ticketing tool, or email via Customer Support Portal preferences.
+- **Match each new advisory and CISA KEV entry against ION releases the same day.** Affected releases and conditions (e.g. IPv6 enabled); record a decision and owner. ([Rapid Exposure Assessment](prioritise-rapid-exposure.html); [Current threats](current-threats-paloalto.html#networking))
+:::
+
 ## Patch
 
 ::: checklist
@@ -19,9 +33,13 @@ Prisma SD-WAN (formerly CloudGenix) in Strata Cloud Manager: branch and data cen
 - **Replace ION 7000 devices before 1 Feb 2027.** Hardware EoL. Last supported releases: 6.1 (already EoL) and 6.3.
 - **Plan replacement of ION 1000, 2000, 3000 and 9000.** ION 1000, 2000 and 3000 max release 6.5. EoL: ION 1000 and 2000 on 1 Feb 2029; ION 3000 and 9000 on 1 Aug 2029.
 - **Apply urgent fixes quickly.** Urgent controller upgrades can carry zero-day fixes, with an aim of 48 hours' notice, sometimes less. Subscribe to the Palo Alto Networks SASE status page. ION fixed releases: [Current threats](current-threats-paloalto.html#networking).
+- **Upgrade IONs in scheduled batches, pilot sites first.** `Configuration > Prisma SD-WAN > ION Devices > Claimed` > Bulk Software Upgrades: up to 50 devices per batch; Configure Schedule to download ahead and upgrade in the window. ([Network firmware and appliance updates](patch-network-firmware.html))
+- **Upgrade branch HA pairs backup first.** Upgrade the backup ION, raise its priority above the active one (40-point gap, preemption on), upgrade the other, then restore the original roles.
 :::
 
-## Admin access
+## Harden
+
+### Admin access
 
 ::: checklist
 - **Admin SSO with MFA (Common Services).** Same SAML federation and MFA as Prisma Access. (E8: multi-factor authentication)
@@ -32,7 +50,7 @@ Prisma SD-WAN (formerly CloudGenix) in Strata Cloud Manager: branch and data cen
 - **Physically secure every ION in locked rooms or racks.** The default console login for unclaimed devices is in public documentation.
 :::
 
-## Hardening
+### Configuration
 
 ::: checklist
 - **Claim only the IONs you expect.** Match the serial in `Configuration > Prisma SD-WAN > ION Devices > Unclaimed`. Claiming authenticates the device and loads your customer-specific certificates.
@@ -44,7 +62,13 @@ Prisma SD-WAN (formerly CloudGenix) in Strata Cloud Manager: branch and data cen
 - **Limit flows per source (Site Protection Profiles).** Exceeding the threshold raises `FLOW_LIMIT_PER_SOURCE_EXCEEDED`.
 :::
 
-## Monitoring
+### Drift checks
+
+::: checklist
+- **Snapshot each site's config and compare it with your baseline.** `Configuration > Prisma SD-WAN > Branch Sites` (or Data Centers) > site > Download Site Snapshot (YAML); keep in version control and diff at each review. ([Microsoft, Cisco and Palo Alto hardening baselines](harden-baselines.html))
+:::
+
+## Validate
 
 ::: checklist
 - **ION logs to your SIEM over TLS syslog.** Default is UDP: choose TLS (port 6514). TLS 1.2 only; self-signed certificates fail; an FQDN must match the certificate SAN. 5.6.1+: use a syslog profile.
@@ -53,8 +77,9 @@ Prisma SD-WAN (formerly CloudGenix) in Strata Cloud Manager: branch and data cen
 - **Alert on TACACS+ accounting failures.** The ION raises a critical alert when no server in the profile accepts accounting records.
 - **Monthly: check the Devices page for end-of-life software.** Links to release guidance.
 - **Quarterly: review admins, roles and TACACS+ users.** (E8: restrict administrative privileges)
+- **After each upgrade window, prove every ION runs the target release.** Device Software Upgrade screen (`ION Devices > Claimed` > Device Options): Current version; none left in Download Complete or Other. Spot-check with `dump software status` on the ION CLI. ([Vulnerability management as a service](validate-vmaas.html))
 :::
 
 ::: sources
-**Sources:** [Prisma SD-WAN Releases and Upgrades](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/get-started-with-prisma-sd-wan/prisma-sd-wan-releases-and-upgrades) · [Features Introduced in February 2026](https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/release-notes/new-features/prisma-sd-wan-release-information/prisma-sd-wan-features-introduced-in-2026/features-introduced-in-february-2026.html) · [End-of-Life Summary](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary) · [Hardware End-of-Life Dates](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates) · [Prisma SD-WAN Administrator Authorization and Authentication](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication) · [System Roles](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/role-based-access-control/system-roles) · [TACACS+ Authentication](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/tacacs-authentication) · [Add TACACS+ Profile](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/tacacs-authentication/add-tacacs-profile) · [Audit Logs](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/audit-logs) · [Configure the ION Device at a Branch Site](https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/configure-the-ion-at-a-branch-site.html) · [Configure Device Access One-Time Password](https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-devices/configure-device-access-otp.html) · [Claim the ION Device](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-devices/claim-the-ion) · [Prisma SD-WAN ZBFW](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-stacked-security-policies/prisma-sd-wan-security-policies/prisma-sd-wan-zbfw) · [Device Management Policies](https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-stacked-policies/configure-device-management-policies.html) · [Configure Ciphers](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-sites/configure-ciphers) · [Prisma SD-WAN SASE Easy Onboarding](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-native-integrations) · [Configure a Site Protection Profile](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-sites/configure-a-site-protection-profile) · [Configure Syslog Server Support](https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/use-external-services-for-monitoring/syslog-server-support-in-prisma-sd-wan/configure-syslog-server-support.html) · [Configure IPFIX Profiles and Templates](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/use-external-services-for-monitoring/configure-ipfix-profiles) · [Essential Eight maturity model](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model) (ASD)
+**Sources:** [Prisma SD-WAN Releases and Upgrades](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/get-started-with-prisma-sd-wan/prisma-sd-wan-releases-and-upgrades) · [Features Introduced in February 2026](https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/release-notes/new-features/prisma-sd-wan-release-information/prisma-sd-wan-features-introduced-in-2026/features-introduced-in-february-2026.html) · [End-of-Life Summary](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary) · [Hardware End-of-Life Dates](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates) · [Prisma SD-WAN Administrator Authorization and Authentication](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication) · [System Roles](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/role-based-access-control/system-roles) · [TACACS+ Authentication](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/tacacs-authentication) · [Add TACACS+ Profile](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/tacacs-authentication/add-tacacs-profile) · [Audit Logs](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-administrator-authorization-and-authentication/audit-logs) · [Configure the ION Device at a Branch Site](https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/configure-the-ion-at-a-branch-site.html) · [Configure Device Access One-Time Password](https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-devices/configure-device-access-otp.html) · [Claim the ION Device](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-devices/claim-the-ion) · [Prisma SD-WAN ZBFW](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-stacked-security-policies/prisma-sd-wan-security-policies/prisma-sd-wan-zbfw) · [Device Management Policies](https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-stacked-policies/configure-device-management-policies.html) · [Configure Ciphers](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-sites/configure-ciphers) · [Prisma SD-WAN SASE Easy Onboarding](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-native-integrations) · [Configure a Site Protection Profile](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-sites/configure-a-site-protection-profile) · [Configure Syslog Server Support](https://docs.paloaltonetworks.com/content/techdocs/en_US/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/use-external-services-for-monitoring/syslog-server-support-in-prisma-sd-wan/configure-syslog-server-support.html) · [Configure IPFIX Profiles and Templates](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/use-external-services-for-monitoring/configure-ipfix-profiles) · [Essential Eight maturity model](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model) (ASD) · [Insights: ION Devices](https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/monitor-prisma-sd-wan-ion-devices) · [Palo Alto Networks Security Advisories](https://security.paloaltonetworks.com/) · [Security advisories RSS feed](https://security.paloaltonetworks.com/rss.xml) · [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [Bulk Device Software Upgrade](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/upgrade-ion-device-software/bulk-device-software-upgrade) · [Upgrade ION Devices in HA Configuration](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-branch-high-availability/upgrade-ion-devices-in-ha-configuration) · [Download a Site Snapshot](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/set-up-sites/sase-bulk-site-configuration-template/download-a-site-snapshot) · [View Status of Device Software Upgrade](https://docs.paloaltonetworks.com/prisma-sd-wan/administration/prisma-sd-wan-sites-and-devices/upgrade-ion-device-software/view-status-of-device-software-upgrade)
 :::

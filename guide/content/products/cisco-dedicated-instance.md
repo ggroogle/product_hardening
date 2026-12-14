@@ -7,15 +7,33 @@ order: 36
 
 Unified CM and related applications run by Cisco in the Webex cloud. Cisco patches the applications; you own admin access, the dial plan and anything on-premises that connects to it.
 
-## Patch and ownership
+## Discover
+
+::: checklist
+- **Record every Dedicated Instance application and its version.** Control Hub: Services > Calling > Dedicated Instance > Manage (Version per UC application).
+- **List every on-premises component linked to it.** Gateways, CUBE, Expressway and any on-premises Unified CM: inventory them with the [calling edge](cisco-calling-edge.html) and [Unified CM](cisco-unified-cm.html) checklists.
+- **Confirm any on-premises admin interface isn't reachable from the internet.** External scan of your public ranges. See [Attack surface and asset discovery](discover-attack-surface.html).
+:::
+
+## Prioritise
+
+::: checklist
+- **Subscribe to advisories for what you own.** IOS XE (gateways, CUBE), Expressway, on-premises UC: Cisco My Notifications, the advisory RSS feed, or the [openVuln API](https://developer.cisco.com/docs/psirt/) against your inventory.
+- **Exploited UC flaws and CISA KEV entries: the same day, confirm Cisco's status for Dedicated Instance and match your on-premises parts.** [Current threats](current-threats-cisco.html#collaboration). See [Rapid Exposure Assessment](prioritise-rapid-exposure.html).
+:::
+
+## Patch
 
 ::: checklist
 - **Agree which controls Cisco, your partner and you each own.** Cisco patches Dedicated Instance applications and owns its vulnerability management; partners and customers aren't permitted to scan it. You (or your managed service provider) patch the linked on-premises servers and gateways.
 - **Respond to Cisco upgrade notices within 2–3 days.** Fixed regional maintenance windows, at least 10 days' notice. On a conflict, your partner can reschedule a UC application upgrade once, at least a week ahead, by service request. Don't defer security upgrades; infrastructure maintenance and urgent security fixes can't be moved.
 - **Secure on-premises servers still linked to Dedicated Instance.** Apply the [Unified CM](cisco-unified-cm.html) and [calling edge](cisco-calling-edge.html) checklists.
+- **Patch linked on-premises gateways and Expressways on the Essential Eight clock.** Internet-facing: 48 hours. [Essential Eight timeframes](framework.html#e8). See [Network firmware and appliance updates](patch-network-firmware.html).
 :::
 
-## Admin access
+## Harden
+
+### Admin access
 
 ::: checklist
 - **SSO with MFA for every admin login (Cisco Duo).** No shared or password-only admin accounts.
@@ -25,7 +43,7 @@ Unified CM and related applications run by Cisco in the Webex cloud. Cisco patch
 - **Admin pages from management networks only.** Block them from user and guest networks.
 :::
 
-## Hardening
+### Configuration
 
 ::: checklist
 - **Allow only the on-premises sites and subnets that need Dedicated Instance.**
@@ -33,7 +51,7 @@ Unified CM and related applications run by Cisco in the Webex cloud. Cisco patch
 - **Disable the PC port on IP desk phones where unused.** Phone's product-specific configuration in Unified CM.
 :::
 
-## Toll fraud
+### Toll fraud
 
 ::: checklist
 - **Bar international and premium calls by default.** Block 0011 (international) and 19xx (premium); allow them only for users who need them.
@@ -43,7 +61,13 @@ Unified CM and related applications run by Cisco in the Webex cloud. Cisco patch
 - **Rewrite Unity Connection restriction tables for Australian dialling.** Defaults assume North American dialling with access code 9 and block nothing here. Block 0011 and 19xx, set voicemail PIN rules, and restrict the rerouting and out-of-dialog REFER calling search spaces on the Unified CM trunk to Unity Connection.
 :::
 
-## Monitoring
+### Drift
+
+::: checklist
+- **Compare calling search spaces and route patterns with the baseline on a schedule.** Unified CM Administration, cross-launched from Services > Calling > Dedicated Instance > Manage; ask Cisco or your partner which export tools your role can use. See [Microsoft, Cisco and Palo Alto hardening baselines](harden-baselines.html).
+:::
+
+## Validate
 
 ::: checklist
 - **CDRs and admin audit logs to your SIEM (Splunk).**
@@ -51,8 +75,11 @@ Unified CM and related applications run by Cisco in the Webex cloud. Cisco patch
 - **Alert on admin logins and dial plan changes.** Especially new route patterns and calling search space changes.
 - **Enrol for Control Hub Maintenance and Outages alerts and act on them.** Cisco uses them for upgrades, maintenance and incidents.
 - **Quarterly: review admins and the dial plan.** Remove stale accounts and permissions.
+- **After each Cisco upgrade, confirm the new version.** Services > Calling > Dedicated Instance > Manage (Version).
+- **After each patch window, confirm linked gateways and Expressways run the fixed release.** `show version`; Expressway Overview page. See [Exposure validation](validate-exposure-tenable.html).
 :::
 
 ::: sources
 **Sources:** [Security Guide for Cisco Unified Communications Manager, Release 15 and SUs](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html) · [Dedicated Instance Partner operations guide](https://help.webex.com/en-us/article/ntqlhe1/Partner-operations-guide)
+· [Access Dedicated Instance applications from Control Hub](https://help.webex.com/en-us/article/n2hzeox) · [Expressway Administrator Guide X15.5: Maintenance](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155/exwy_m_maintenance.html) · [Cisco Security Vulnerability Policy](https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html) · [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [ASD: Essential Eight Maturity Model](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model)
 :::

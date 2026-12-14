@@ -28,6 +28,8 @@ The build also warns if pandoc is older than 3.1.6. Older versions have publishe
    - `add-ons-*.md`, `current-threats-*.md`, `glossary.md`: reference pages, listed in `REFERENCE_PAGES` in `build.py`.
    - `sources.md`: the General section only. The rest of the page is generated from every `::: sources` block.
    - **To add a product:** add a file in `content/products/`. No other change is needed; it appears on the home page under its practice and vendor.
+   - `topics/<pillar>-<id>.md`: one capability page per framework topic (Discover, Prioritise, Patch, Harden, Validate). Front matter sets `title`, `pillar`, `order`, `practices`, `vendors` and `service`; see `STYLE.md`.
+   - `framework.md`: "How the framework works", linked from the home page pillar strip.
    - Each product also gets a printable copy, `print-<product>.html` (black on white, `template-print.html` + `assets/print.css`), opened by the Print button on the product page.
    - **To add a vendor:** add it to `VENDORS` in `sitefinder.py`.
 2. Follow `STYLE.md`: control-first wording, no CVE numbers in checklists, the Live Protect note, and the Backup Assure (third-party) rules.
@@ -55,6 +57,7 @@ Product headings need a fixed anchor, e.g. `## Catalyst Center {#catalyst-center
 
 The home page (`content/index.md`, `layout: home`) shows the Data#3 practice framework, vendor filters and a search box. The build generates it from `<!-- FINDER -->` using `sitefinder.py`:
 
+- **Pillar strip** (1 Discover … 5 Validate) comes from `PILLARS` in `sitefinder.py`. Clicking a pillar (`?pillar=patch`) shows its capability pages and every product that has controls in that group, linked straight to `product.html#patch`. It combines with the practice, vendor and search filters.
 - **Practice tiles** come from `PRACTICE_ROWS` in `sitefinder.py`; each product's practice comes from its front matter. Practices with no products show as "Guides coming soon".
 - **Vendor** comes from each product's front matter.
 - **Search** runs in the browser over `site/assets/search-index.js`, which the build writes. It covers every checklist control, guide section, current-threats and licensing entry, and glossary term. Each control gets an id (`<group>-c<n>`) so results link straight to it on its product page.

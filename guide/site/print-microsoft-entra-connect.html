@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Microsoft Entra Connect and Cloud Sync (print) | Data#3 Security Hardening Guides</title>
-<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body>
@@ -21,6 +21,22 @@
 <div class="warning">
 <p><strong>Entra Connect Sync stops working on 7 April 2027 unless every server runs 2.6.84.0+ with application-based authentication.</strong> All 1.x versions are already unsupported and no longer sync.</p>
 </div>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Find every sync server, including forgotten and staging ones.</strong> Express-install AD DS Connector accounts start <code>MSOL_</code>: <code>Get-ADUser -Filter 'SamAccountName -like "MSOL_*"' -Properties Description, LastLogonDate</code>; Connect Health &gt; <strong>Sync services</strong>. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+<li id="discover-c2"><strong>Record each server’s mode and version.</strong> <code>Get-ADSyncScheduler</code> (<code>StagingModeEnabled</code>); compare the installed version with the version release history.</li>
+<li id="discover-c3"><strong>Confirm every Cloud Sync agent is active.</strong> <strong>Entra Connect</strong> &gt; <strong>Cloud Sync</strong> &gt; <strong>Agents</strong>.</li>
+<li id="discover-c4"><strong>Find sync servers without a Defender for Identity sensor (Defender for Identity).</strong> Secure Score recommended action <strong>Unmonitored Microsoft Entra Connect servers</strong>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Act on the Entra Connect posture recommendations first (Defender for Identity).</strong> Secure Score, or <strong>Entra ID</strong> &gt; <strong>Overview</strong> &gt; <strong>Recommendations</strong>: <strong>Rotate password for Microsoft Entra Connect AD DS Connector account</strong>, <strong>Remove unsafe permissions on sensitive Microsoft Entra Connect accounts</strong>, <strong>Change password for Microsoft Entra seamless SSO account</strong>. Needs a sensor on each sync server. See <a href="prioritise-e8-gap.html">Essential Eight gap analysis</a>.</li>
+<li id="prioritise-c2"><strong>Triage each new Entra Connect release for security fixes the same day.</strong> Version release history; <a href="current-threats-microsoft.html#cybersecurity">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -29,39 +45,45 @@
 <li id="patch-c3"><strong>Download Entra Connect Sync only from the Microsoft Entra admin center.</strong> Current installers are only there.</li>
 <li id="patch-c4"><strong>Run Entra Connect on Windows Server 2025 or 2022, full GUI, .NET Framework 4.7.2, TLS 1.2.</strong> Server Core isn’t supported.</li>
 <li id="patch-c5"><strong>Move to Entra Cloud Sync where it supports your scenarios.</strong> Microsoft recommends it where eligible; new sync features land there. Guided migration tool: eligible environments only (one forest, up to 2,000 in-scope objects, no custom sync rules).</li>
+<li id="patch-c6"><strong>Upgrade the staging server first, then switch it to active (swing migration).</strong> Microsoft’s recommended method for substantial changes. See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c7"><strong>Leave Cloud Sync agent automatic upgrade on.</strong> Built-in Agent Updater; confirm agents stay active after each release.</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Harden the sync server as Tier 0.</strong> Administer only from privileged access workstations or jump servers, over only the ports administration needs.</li>
-<li id="admin-access-c2"><strong>Admin access for domain administrators or another tightly controlled group only.</strong> Dedicated privileged accounts that never browse the web or read email.</li>
-<li id="admin-access-c3"><strong>Windows LAPS for the server’s local administrator password.</strong> Long, unique, unpredictable, managed. (E8: restrict administrative privileges)</li>
-<li id="admin-access-c4"><strong>Never sync privileged accounts to Entra ID.</strong> Separate cloud-only accounts for Entra ID administration.</li>
-<li id="admin-access-c5"><strong>Use the directory synchronisation account only for sync.</strong> Security defaults and mandatory MFA don’t apply to it.</li>
+<li id="harden-c1"><strong>Harden the sync server as Tier 0.</strong> Administer only from privileged access workstations or jump servers, over only the ports administration needs.</li>
+<li id="harden-c2"><strong>Admin access for domain administrators or another tightly controlled group only.</strong> Dedicated privileged accounts that never browse the web or read email.</li>
+<li id="harden-c3"><strong>Windows LAPS for the server’s local administrator password.</strong> Long, unique, unpredictable, managed. (E8: restrict administrative privileges)</li>
+<li id="harden-c4"><strong>Never sync privileged accounts to Entra ID.</strong> Separate cloud-only accounts for Entra ID administration.</li>
+<li id="harden-c5"><strong>Use the directory synchronisation account only for sync.</strong> Security defaults and mandatory MFA don’t apply to it.</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Block soft matching.</strong> <code>BlockSoftMatchEnabled</code> via <code>Update-MgDirectoryOnPremiseSynchronization</code>. Turn it off only while matching existing cloud accounts or completing a hybrid join, then back on.</li>
-<li id="hardening-c2"><strong>Block hard-match takeover of cloud-managed objects.</strong> <code>BlockCloudObjectTakeoverThroughHardMatchEnabled</code>. Without it, an attacker in AD can take over a cloud account and overwrite its password hash.</li>
-<li id="hardening-c3"><strong>Deny NTLM on the sync server.</strong> <em>Network security: Restrict NTLM</em> policies.</li>
-<li id="hardening-c4"><strong>Run only Entra Connect on the sync server.</strong> No other applications or services.</li>
-<li id="hardening-c5"><strong>Roll over the seamless SSO Kerberos decryption key at least every 30 days.</strong> Manual, on the <code>AZUREADSSO</code> computer account: <code>Update-AzureADSSOForest -OnPremCredentials $creds</code> (AzureADSSO module), once per forest.</li>
+<li id="harden-c6"><strong>Block soft matching.</strong> <code>BlockSoftMatchEnabled</code> via <code>Update-MgDirectoryOnPremiseSynchronization</code>. Turn it off only while matching existing cloud accounts or completing a hybrid join, then back on.</li>
+<li id="harden-c7"><strong>Block hard-match takeover of cloud-managed objects.</strong> <code>BlockCloudObjectTakeoverThroughHardMatchEnabled</code>. Without it, an attacker in AD can take over a cloud account and overwrite its password hash.</li>
+<li id="harden-c8"><strong>Deny NTLM on the sync server.</strong> <em>Network security: Restrict NTLM</em> policies.</li>
+<li id="harden-c9"><strong>Run only Entra Connect on the sync server.</strong> No other applications or services.</li>
+<li id="harden-c10"><strong>Roll over the seamless SSO Kerberos decryption key at least every 30 days.</strong> Manual, on the <code>AZUREADSSO</code> computer account: <code>Update-AzureADSSOForest -OnPremCredentials $creds</code> (AzureADSSO module), once per forest.</li>
+<li id="harden-c11"><strong>Check the sync hardening flags haven’t changed.</strong> <code>(Get-MgDirectoryOnPremiseSynchronization).Features | Select BlockSoftMatchEnabled, BlockCloudObjectTakeoverThroughHardMatchEnabled</code>: both still true. See <a href="harden-identity.html">Identity: MFA and admin access review</a>.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h2 id="validate">Validate</h2>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Defender for Identity sensors on active and staging servers (Defender for Identity).</strong> Both, not just the active server.</li>
-<li id="monitoring-c2"><strong>Monitor sync with Entra Connect Health (Entra ID P1).</strong> Act on alerts fast: stopped sync also stops disabled accounts and password changes reaching Entra ID.</li>
-<li id="monitoring-c3"><strong>Centrally log the Entra Connect server events in ASD’s Appendix B.</strong> 611, 650, 651, 656, 657 and 1102.</li>
-<li id="monitoring-c4"><strong>Alert on tenant domain and federation changes.</strong> Audit events <em>Set federation settings on domain</em> and <em>Set domain authentication</em>. Remove stale or unrecognised domains.</li>
+<li id="validate-c1"><strong>Defender for Identity sensors on active and staging servers (Defender for Identity).</strong> Both, not just the active server.</li>
+<li id="validate-c2"><strong>Monitor sync with Entra Connect Health (Entra ID P1).</strong> Act on alerts fast: stopped sync also stops disabled accounts and password changes reaching Entra ID.</li>
+<li id="validate-c3"><strong>Centrally log the Entra Connect server events in ASD’s Appendix B.</strong> 611, 650, 651, 656, 657 and 1102.</li>
+<li id="validate-c4"><strong>Alert on tenant domain and federation changes.</strong> Audit events <em>Set federation settings on domain</em> and <em>Set domain authentication</em>. Remove stale or unrecognised domains.</li>
+<li id="validate-c5"><strong>Confirm each Entra Connect recommendation closes.</strong> Status <strong>Completed</strong> is set automatically when every impacted resource is fixed; data refreshes every 24 hours. See <a href="validate-vmaas.html">Vulnerability management as a service</a>.</li>
+<li id="validate-c6"><strong>Test the sync alert path in a maintenance window.</strong> Stop the sync service on the active server; confirm Connect Health raises <strong>Microsoft Entra Connect Sync Service isn’t running</strong> and the on-call team gets it. See <a href="validate-mdr.html">MDR and managed SOC</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate" rel="noopener noreferrer">Hardening updates for Microsoft Entra Connect Sync</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history" rel="noopener noreferrer">Microsoft Entra Connect: Version release history</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites" rel="noopener noreferrer">Microsoft Entra Connect: Prerequisites and hardware</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-syncservice-features" rel="noopener noreferrer">Microsoft Entra Connect Sync service features</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync" rel="noopener noreferrer">What is Microsoft Entra Cloud Sync?</a> · <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD: Detecting and mitigating Active Directory compromises</a> (Microsoft Entra Connect compromise)</p>
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate" rel="noopener noreferrer">Hardening updates for Microsoft Entra Connect Sync</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-version-history" rel="noopener noreferrer">Microsoft Entra Connect: Version release history</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites" rel="noopener noreferrer">Microsoft Entra Connect: Prerequisites and hardware</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-syncservice-features" rel="noopener noreferrer">Microsoft Entra Connect Sync service features</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync" rel="noopener noreferrer">What is Microsoft Entra Cloud Sync?</a> · <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD: Detecting and mitigating Active Directory compromises</a> (Microsoft Entra Connect compromise) · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-accounts-permissions" rel="noopener noreferrer">Microsoft Entra Connect: Accounts and permissions</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser" rel="noopener noreferrer">Get-ADUser</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-health-sync" rel="noopener noreferrer">Monitor Microsoft Entra Connect Sync with Connect Health</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-staging-server" rel="noopener noreferrer">Microsoft Entra Connect: Staging server</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-install" rel="noopener noreferrer">Install the Microsoft Entra provisioning agent</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure" rel="noopener noreferrer">Identity infrastructure security assessments</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/overview-recommendations" rel="noopener noreferrer">Microsoft Entra recommendations</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-use-recommendations" rel="noopener noreferrer">How to use Microsoft Entra recommendations</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/hybrid-security" rel="noopener noreferrer">Hybrid security posture assessments</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-upgrade-previous-version" rel="noopener noreferrer">Microsoft Entra Connect: Upgrade from a previous version</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-automatic-upgrade" rel="noopener noreferrer">Microsoft Entra Cloud Sync agent automatic upgrade</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryonpremisesynchronization" rel="noopener noreferrer">Get-MgDirectoryOnPremiseSynchronization</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-health-alert-catalog" rel="noopener noreferrer">Microsoft Entra Connect Health alert catalog</a> · <a href="https://learn.microsoft.com/en-us/graph/api/resources/onpremisesdirectorysynchronizationfeature" rel="noopener noreferrer">onPremisesDirectorySynchronizationFeature resource type</a></p>
 </div>
 
 </main>

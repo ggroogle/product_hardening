@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Vulnerability scanning and pen testing | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Scan the whole estate for missing patches at the Essential Eight frequencies, rank findings by real-world risk, and test your defences the way an attacker would.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=prioritise">2 Prioritise</a> <span aria-hidden="true">›</span> Vulnerability scanning and pen testing</nav><div class="page-head__row"><h1>Vulnerability scanning and pen testing</h1><a class="print-link" href="print-prioritise-vuln-scanning.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>Scan the whole estate for missing patches at the Essential Eight frequencies, rank findings by real-world risk, and test your defences the way an attacker would.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Write a continuous monitoring plan and vulnerability management procedures.</strong> Find vulnerabilities, analyse their impact, and mitigate based on risk, effectiveness and cost (ISM-1163, ISM-2172).</li>
+<li id="own-it-c2"><strong>Use testers who are independent of the system they assess.</strong> Internal staff or a third party, but not the team that runs the system.</li>
+<li id="own-it-c3"><strong>Have each system owner keep a plan of action and milestones.</strong> Every finding gets an owner and a due date (ISM-1564).</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Run automated asset discovery at least fortnightly; daily to meet the ISM.</strong> It sets the scan target list (ISM-1807). (E8: patch applications, patch operating systems, ML1)</li>
+<li id="cadence-and-triggers-c2"><strong>Scan daily: online services, and operating systems of internet-facing servers and network devices.</strong> The ISM adds high-risk applications (ISM-2202). (E8: patch applications, patch operating systems, ML1)</li>
+<li id="cadence-and-triggers-c3"><strong>Scan weekly: office suites, web browsers and extensions, email clients, PDF software, security products.</strong> (E8: patch applications, ML1)</li>
+<li id="cadence-and-triggers-c4"><strong>Scan fortnightly: other applications, workstations, and internal servers and network devices.</strong> Operating systems from ML1; other applications from ML2; drivers and firmware at ML3. The ISM sets weekly for all these assets (ISM-2203). (E8: patch applications, patch operating systems)</li>
+<li id="cadence-and-triggers-c5"><strong>Keep the scanner’s vulnerability database current.</strong> ISM-1808; ASD’s assessment guide: ideally updated within 24 hours of each scan.</li>
+<li id="cadence-and-triggers-c6"><strong>Run vulnerability assessments and penetration tests before deployment, before significant changes, and at least every six months.</strong> ISM-2118, ISM-2209 (December 2026).</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Scan from inside and outside the network.</strong> ISM-2201. This shows what an attacker on the internet sees, as well as what is missing internally.</li>
+<li id="do-it-c2"><strong>Scan network devices with credentials (Microsoft Defender for Endpoint).</strong> <strong>System</strong> &gt; <strong>Settings</strong> &gt; <strong>Device discovery</strong> &gt; <strong>Authenticated scans</strong>: SNMP read-only, every four hours by default. Windows authenticated scan deprecated since 18 December 2025.</li>
+<li id="do-it-c3"><strong>Check the scan list against your inventory.</strong> Every known online service and application should be in scope. Treat unknown assets as suspicious until confirmed.</li>
+<li id="do-it-c4"><strong>Rank findings: KEV first, then EPSS, then CVSS in context.</strong> A recent KEV entry is high priority whatever its EPSS score. EPSS is the daily-updated probability of exploitation in the next 30 days. Enrich CVSS Base scores with Threat and Environmental metrics (CVSS-BTE). SSVC sets the pace: Act as soon as possible, Attend sooner than standard timelines, Track within them.</li>
+<li id="do-it-c5"><strong>Check mitigations the scanner can’t see.</strong> A scanner may miss vendor mitigations made as configuration changes; confirm them in the configuration.</li>
+<li id="do-it-c6"><strong>Scope each pen test around a goal, such as compromising critical systems or data.</strong> Include internet-facing services, cloud tenants and identity systems.</li>
+<li id="do-it-c7"><strong>Test Microsoft cloud services only in your own tenant.</strong> Microsoft Security Testing Rules of Engagement: no denial-of-service testing, no testing other tenants. Report Microsoft flaws to MSRC.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Report scan coverage against the inventory for each scan frequency.</strong> Keep scan logs with date, time and scope. Assessors ask for them.</li>
+<li id="prove-it-c2"><strong>Close findings only after a clean rescan.</strong> A change ticket isn’t proof.</li>
+<li id="prove-it-c3"><strong>Get a security assessment report from every test.</strong> Scope, strengths and weaknesses, risks, control effectiveness and recommended fixes (ISM-1563). Retest fixed findings.</li>
+<li id="prove-it-c4"><strong>Track overdue findings against the Essential Eight timeframes.</strong> 48 hours, two weeks or one month, depending on asset class and severity; shorter under the ISM (<a href="framework.html#e8">timeframes</a>). (E8: patch applications, patch operating systems)</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-defender-endpoint.html#prioritise">Microsoft Defender for Endpoint</a> — Exploited weaknesses first, then internet-facing devices</li>
+<li><a href="microsoft-azure.html#prioritise">Azure subscriptions</a> — Defender for Cloud recommendations by risk level</li>
+<li><a href="microsoft-entra-id.html#prioritise">Microsoft Entra ID</a> — Entra recommendations and identity attack paths</li>
+<li><a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a> — Same-day triage of exploited flaws</li>
+<li><a href="prioritise-e8-gap.html">Essential Eight gap analysis</a> — Use scan evidence in maturity assessments</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance" rel="noopener noreferrer">ASD: Information security manual, Guidelines for security assurance (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD: Information security manual, Guidelines for system management (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-documentation" rel="noopener noreferrer">ASD: Information security manual, Guidelines for cyber security documentation (December 2026)</a> · <a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://www.cyber.gov.au/publication/essential-eight-assessment-process-guide" rel="noopener noreferrer">ASD: Essential Eight assessment process guide</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc" rel="noopener noreferrer">CISA: Stakeholder-Specific Vulnerability Categorization (SSVC)</a> · <a href="https://www.first.org/epss/" rel="noopener noreferrer">FIRST: Exploit Prediction Scoring System (EPSS)</a> · <a href="https://www.first.org/epss/using-epss" rel="noopener noreferrer">FIRST: Using EPSS</a> · <a href="https://www.first.org/cvss/v4-0/specification-document" rel="noopener noreferrer">FIRST: CVSS v4.0 Specification Document</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/network-devices" rel="noopener noreferrer">Set up authenticated network scans in Microsoft Defender for Endpoint</a> · <a href="https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement" rel="noopener noreferrer">Microsoft Security Testing Rules of Engagement</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Vulnerability scanning and pen testing.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

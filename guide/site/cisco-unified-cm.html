@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Unified Communications Manager | Data#3 Security Hardening Guides</title>
 <meta name="description" content="On-premises Unified CM clusters, with Unity Connection and IM and Presence. Applies to every cluster, including those your managed service provider runs.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -31,53 +31,80 @@
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Unified Communications Manager</nav><div class="page-head__row"><h1>Unified Communications Manager</h1><a class="print-link" href="print-cisco-unified-cm.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>On-premises Unified CM clusters, with Unity Connection and IM and Presence. Applies to every cluster, including those your managed service provider runs.</p>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Keep a live inventory of every cluster, node and release.</strong> Webex Cloud-Connected UC: Services &gt; Connected UC &gt; UC Management &gt; Inventory (product and version per node); on each node: <code>show version active</code>.</li>
+<li id="discover-c2"><strong>Include Engineering Special and COP files.</strong> <code>show version active</code> lists them.</li>
+<li id="discover-c3"><strong>Track end of software maintenance per release.</strong> See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c4"><strong>Confirm admin pages and SIP ports aren’t reachable from the internet.</strong> External scan of your public ranges. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Subscribe to Unified CM, Unity Connection and IM and Presence advisories.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory.</li>
+<li id="prioritise-c2"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#collaboration">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
 <li id="patch-c1"><strong>Keep Unified CM, Unity Connection and IM and Presence on a supported SU.</strong> Every node on a release Cisco still patches; replace releases past end of software maintenance.</li>
 <li id="patch-c2"><strong>Upgrade every node to the fixed release in the latest hardening advisory.</strong> Include Engineering Special (ES) builds in the check. Fixed releases: <a href="current-threats-cisco.html#collaboration">Current threats</a>.</li>
 <li id="patch-c3"><strong>Back up every node and test a restore.</strong> Scheduled Disaster Recovery System (DRS) backups for Unified CM, Unity Connection and UCCX, or a validated backup tool such as <a href="add-ons-cisco.html#backup-assure">Backup Assure</a> (third-party).</li>
+<li id="patch-c4"><strong>Install to the inactive partition; switch versions in the window.</strong> Publisher first; <code>utils system switch-version</code>; revert on every server in the same order as the upgrade. See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c5"><strong>Pre-approve an emergency change for exploited flaws.</strong> <a href="framework.html#e8">Essential Eight timeframes</a>.</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>SSO with MFA for every admin login (Cisco Duo).</strong> No shared or password-only admin accounts.</li>
-<li id="admin-access-c2"><strong>Named admin accounts with narrow roles.</strong></li>
-<li id="admin-access-c3"><strong>OS administration and CLI for named admins only.</strong> Platform administrator account is break-glass only.</li>
-<li id="admin-access-c4"><strong>Lock accounts after failed logins.</strong> Credential policies for application user passwords, end user passwords (not under LDAP authentication) and PINs: User Management &gt; User Settings &gt; Credential Policy.</li>
-<li id="admin-access-c5"><strong>Admin pages from management networks only.</strong> Block them from user and guest networks.</li>
+<li id="harden-c1"><strong>SSO with MFA for every admin login (Cisco Duo).</strong> No shared or password-only admin accounts.</li>
+<li id="harden-c2"><strong>Named admin accounts with narrow roles.</strong></li>
+<li id="harden-c3"><strong>OS administration and CLI for named admins only.</strong> Platform administrator account is break-glass only.</li>
+<li id="harden-c4"><strong>Lock accounts after failed logins.</strong> Credential policies for application user passwords, end user passwords (not under LDAP authentication) and PINs: User Management &gt; User Settings &gt; Credential Policy.</li>
+<li id="harden-c5"><strong>Admin pages from management networks only.</strong> Block them from user and guest networks.</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Encrypt signalling and media: mixed mode, or SIP OAuth for soft clients.</strong> Mixed mode (<code>utils ctl set-cluster mixed-mode</code>) needs export-controlled functionality allowed in Smart Licensing, and doesn’t encrypt calls alone: apply encrypted security profiles to phones and trunks (TLS, SRTP). SIP OAuth encrypts Jabber and Webex App without mixed mode or CAPF.</li>
-<li id="hardening-c2"><strong>Disable the PC port on IP desk phones where unused.</strong> Phone’s product-specific configuration in Unified CM.</li>
+<li id="harden-c6"><strong>Encrypt signalling and media: mixed mode, or SIP OAuth for soft clients.</strong> Mixed mode (<code>utils ctl set-cluster mixed-mode</code>) needs export-controlled functionality allowed in Smart Licensing, and doesn’t encrypt calls alone: apply encrypted security profiles to phones and trunks (TLS, SRTP). SIP OAuth encrypts Jabber and Webex App without mixed mode or CAPF.</li>
+<li id="harden-c7"><strong>Disable the PC port on IP desk phones where unused.</strong> Phone’s product-specific configuration in Unified CM.</li>
 </ul>
 </div>
-<h2 id="toll-fraud">Toll fraud</h2>
+<h3 id="toll-fraud">Toll fraud</h3>
 <div class="checklist">
 <ul>
-<li id="toll-fraud-c1"><strong>Bar international and premium calls by default.</strong> Block 0011 (international) and 19xx (premium); allow them only for users who need them.</li>
-<li id="toll-fraud-c2"><strong>Calling search spaces per device.</strong> Each phone, line and trunk gets only the partitions it needs.</li>
-<li id="toll-fraud-c3"><strong>Block off-net to off-net transfers and conferences.</strong> System &gt; Service Parameters &gt; Cisco CallManager: <code>Block OffNet to OffNet Transfer</code> = <code>True</code> (default False); <code>Drop Ad Hoc Conference</code> = <code>When No OnNet Parties Remain in the Conference</code>. The transfer block works only once gateways and trunks are marked on-net or off-net.</li>
-<li id="toll-fraud-c4"><strong>Disable auto-registration of new phones.</strong> System &gt; Cisco Unified CM: tick <code>Auto-registration Disabled on this Cisco Unified Communications Manager</code>. Register phones deliberately.</li>
-<li id="toll-fraud-c5"><strong>Rewrite Unity Connection restriction tables for Australian dialling.</strong> Defaults assume North American dialling with access code 9 and block nothing here. Block 0011 and 19xx, set voicemail PIN rules, and restrict the rerouting and out-of-dialog REFER calling search spaces on the Unified CM trunk to Unity Connection.</li>
+<li id="harden-c8"><strong>Bar international and premium calls by default.</strong> Block 0011 (international) and 19xx (premium); allow them only for users who need them.</li>
+<li id="harden-c9"><strong>Calling search spaces per device.</strong> Each phone, line and trunk gets only the partitions it needs.</li>
+<li id="harden-c10"><strong>Block off-net to off-net transfers and conferences.</strong> System &gt; Service Parameters &gt; Cisco CallManager: <code>Block OffNet to OffNet Transfer</code> = <code>True</code> (default False); <code>Drop Ad Hoc Conference</code> = <code>When No OnNet Parties Remain in the Conference</code>. The transfer block works only once gateways and trunks are marked on-net or off-net.</li>
+<li id="harden-c11"><strong>Disable auto-registration of new phones.</strong> System &gt; Cisco Unified CM: tick <code>Auto-registration Disabled on this Cisco Unified Communications Manager</code>. Register phones deliberately.</li>
+<li id="harden-c12"><strong>Rewrite Unity Connection restriction tables for Australian dialling.</strong> Defaults assume North American dialling with access code 9 and block nothing here. Block 0011 and 19xx, set voicemail PIN rules, and restrict the rerouting and out-of-dialog REFER calling search spaces on the Unified CM trunk to Unity Connection.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h3 id="drift">Drift</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>CDRs, audit logs and syslog to your SIEM (Splunk).</strong></li>
-<li id="monitoring-c2"><strong>Alert on international calls outside business hours.</strong> Toll fraud usually runs overnight and at weekends.</li>
-<li id="monitoring-c3"><strong>Alert on admin logins and dial plan changes.</strong> Especially new route patterns and calling search space changes.</li>
-<li id="monitoring-c4"><strong>Investigate unknown or unregistered devices.</strong> Any phone without a matching request.</li>
-<li id="monitoring-c5"><strong>Quarterly: review admins and the dial plan.</strong> Remove stale accounts and permissions.</li>
+<li id="harden-c13"><strong>Export the dial plan and service parameters on a schedule; compare with the baseline.</strong> Bulk Administration &gt; Import/Export &gt; Export. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>CDRs, audit logs and syslog to your SIEM (Splunk).</strong></li>
+<li id="validate-c2"><strong>Alert on international calls outside business hours.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="validate-c3"><strong>Alert on admin logins and dial plan changes.</strong> Especially new route patterns and calling search space changes.</li>
+<li id="validate-c4"><strong>Investigate unknown or unregistered devices.</strong> Any phone without a matching request.</li>
+<li id="validate-c5"><strong>Quarterly: review admins and the dial plan.</strong> Remove stale accounts and permissions.</li>
+<li id="validate-c6"><strong>After each patch window, confirm every node runs the fixed release.</strong> <code>show version active</code> on each node; Connected UC inventory.</li>
+<li id="validate-c7"><strong>Rescan every node after each fix.</strong> See <a href="validate-vmaas.html">Vulnerability management as a service</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a> · <a href="https://www.cisco.com/c/dam/en/us/td/docs/solutions/PA/overview/15x/clbpa15x.pdf" rel="noopener noreferrer">Preferred Architecture for Cisco Collaboration 15 On-Premises Deployments, Design Overview</a></p>
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/15_0/cucm_b_security-guide-release-15.html" rel="noopener noreferrer">Security Guide for Cisco Unified Communications Manager, Release 15 and SUs</a> · <a href="https://www.cisco.com/c/dam/en/us/td/docs/solutions/PA/overview/15x/clbpa15x.pdf" rel="noopener noreferrer">Preferred Architecture for Cisco Collaboration 15 On-Premises Deployments, Design Overview</a> · <a href="https://help.webex.com/en-us/nzt6c0b/Set-Up-Webex-Cloud-Connected-UC-for-On-Premises-Devices" rel="noopener noreferrer">Set up Webex Cloud-Connected UC for on-premises devices</a> · <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/sustaining/cucm_b_readme-15su4a.html" rel="noopener noreferrer">Unified CM 15SU4a ReadMe</a> · <a href="https://www.cisco.com/c/en/us/support/unified-communications/unified-communications-manager-callmanager/products-command-reference-list.html" rel="noopener noreferrer">Unified CM command references (CLI Reference Guide, Release 15)</a> · <a href="https://www.cisco.com/c/en/us/support/docs/unified-communications/bulk-administration-tool/200596-Bulk-Configure-Changes-with-Import-Expor.html" rel="noopener noreferrer">Bulk Configure Changes with Import/Export</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
 </div>
 
   </main>

@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Exchange Online (print) | Data#3 Security Hardening Guides</title>
-<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body>
@@ -18,45 +18,73 @@
 </header>
 <main>
 <p>Exchange Online mailboxes, mail flow and authentication. Microsoft patches the service; you own the settings. Follows the CISA SCuBA baseline for Exchange Online.</p>
-<h2 id="legacy-access">Legacy access</h2>
+<h2 id="discover">Discover</h2>
 <div class="checklist">
 <ul>
-<li id="legacy-access-c1"><strong>Disable SMTP AUTH org-wide; allow it per mailbox.</strong> <code>Set-TransportConfig -SmtpClientAuthenticationDisabled $true</code>; exceptions: <code>Set-CASMailbox &lt;mailbox&gt; -SmtpClientAuthenticationDisabled $false</code> (SCuBA MS.EXO.5.1). Move exceptions to OAuth: Basic auth for SMTP AUTH is due to go off by default in existing tenants at end of Dec 2026.</li>
-<li id="legacy-access-c2"><strong>Move apps off Exchange Web Services before 1 Apr 2027.</strong> Off by default since Oct 2026 (<code>EWSEnabled</code> <code>False</code>) unless the tenant kept it on with an app ID allow list; permanently disabled from 1 Apr 2027. If you re-enable it, allow only named app IDs.</li>
-<li id="legacy-access-c3"><strong>Block legacy authentication for every user (Microsoft Entra Conditional Access, Entra ID P1).</strong> Catches any legacy client left after Microsoft’s Basic auth removal. See <a href="microsoft-entra-id.html">Microsoft Entra ID</a>.</li>
-<li id="legacy-access-c4"><strong>Disable POP and IMAP where not needed.</strong> <code>Set-CASMailbox &lt;mailbox&gt; -PopEnabled $false -ImapEnabled $false</code>; default for newly licensed mailboxes: <code>Set-CASMailboxPlan</code>. Apps that still need them must use OAuth (Basic auth for POP and IMAP is already off).</li>
+<li id="discover-c1"><strong>Inventory every accepted domain and connector.</strong> <code>Get-AcceptedDomain</code>; <code>Get-InboundConnector</code>; <code>Get-OutboundConnector</code>. See <a href="discover-m365-review.html">Exchange, SharePoint and M365 review</a>.</li>
+<li id="discover-c2"><strong>Find what still uses SMTP AUTH, POP and IMAP.</strong> <strong>Reports &gt; Mail flow &gt; SMTP AUTH clients</strong> (Basic or modern auth, TLS version); <code>Get-CASMailbox -ResultSize Unlimited | Where-Object {$_.PopEnabled -or $_.ImapEnabled}</code>.</li>
+<li id="discover-c3"><strong>Include every on-premises Exchange server kept for hybrid or recipient management.</strong> See <a href="microsoft-exchange-server.html">Exchange Server</a>.</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="prioritise">Prioritise</h2>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Keep Exchange admin role groups small.</strong> Organization Management only for admins whose work affects the whole organisation; narrower groups (e.g. Recipient Management) for everyone else. (E8: restrict administrative privileges)</li>
-<li id="admin-access-c2"><strong>Make Exchange admin roles eligible, not permanent (Microsoft Entra Privileged Identity Management, Entra ID P2).</strong> Activate Exchange Administrator with MFA and a justification.</li>
-<li id="admin-access-c3"><strong>Run unattended scripts with certificate-based app-only authentication (Exchange Online PowerShell module).</strong> No service account with a stored password.</li>
+<li id="prioritise-c1"><strong>Review Message center weekly; give every Exchange change an owner and date.</strong> Microsoft 365 admin center <strong>Health &gt; Message center</strong>; weekly digest; tags <strong>Retirement</strong> and <strong>Admin impact</strong>; sync to Planner. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+<li id="prioritise-c2"><strong>Work Exchange Online actions in Microsoft Secure Score.</strong> security.microsoft.com/securescore &gt; <strong>Recommended actions</strong>; each shows its product.</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Block automatic forwarding to external recipients (outbound spam filter policy).</strong> <strong>Automatic forwarding rules</strong> = <strong>Off - Forwarding is disabled</strong>, not <strong>Automatic - System-controlled</strong> (behaviour varies by tenant). <code>Set-HostedOutboundSpamFilterPolicy &lt;policy&gt; -AutoForwardingMode Off</code>. Exceptions: named users in a separate policy. SCuBA MS.EXO.1.1 checks remote domains instead: <strong>Mail flow &gt; Remote domains</strong> &gt; <strong>Default</strong>, clear <strong>Allow automatic forwarding</strong>.</li>
-<li id="hardening-c2"><strong>Enforce SPF, DKIM and DMARC <code>p=reject</code> on every domain.</strong> SPF fails unapproved senders; DKIM signing on; DMARC <code>p=none</code> → <code>p=quarantine</code> → <code>p=reject</code> while watching reports (SCuBA MS.EXO.2 to 4). ASD rates DMARC critical. Parked domains, and <code>*.onmicrosoft.com</code> if you don’t send from it: <code>v=DMARC1; p=reject;</code>.</li>
-<li id="hardening-c3"><strong>Tag mail from external senders.</strong> <code>Set-ExternalInOutlook -Enabled $true</code> (SCuBA MS.EXO.7.1).</li>
-<li id="hardening-c4"><strong>Reject unauthenticated Direct Send that uses your domains.</strong> <code>Set-OrganizationConfig -RejectDirectSend $true</code> (GA since Nov 2026). First give each printer or app using Direct Send a partner inbound connector, ideally matched on its TLS certificate.</li>
-<li id="hardening-c5"><strong>Don’t share calendar details or contacts with all external domains.</strong> Check sharing policies: <code>Get-SharingPolicy | Format-List Name,Domains,Enabled</code> (SCuBA MS.EXO.6.1 and 6.2).</li>
-<li id="hardening-c6"><strong>Apply the Defender for Office 365 policies.</strong> Anti-phishing, Safe Links, Safe Attachments: <a href="microsoft-defender-office.html">Defender for Office 365</a>.</li>
+<li id="patch-c1"><strong>Patch hybrid Exchange servers on the Exchange Server schedule.</strong> See <a href="microsoft-exchange-server.html">Exchange Server</a> and <a href="patch-server-iis-net.html">Server, IIS and .NET patching</a>. (E8: patch applications)</li>
+<li id="patch-c2"><strong>Keep Outlook on a supported Microsoft 365 Apps channel.</strong> See <a href="microsoft-windows-11.html">Windows 11</a> and <a href="patch-endpoints.html">Intune and ConfigMgr endpoint patching</a>. (E8: patch applications)</li>
+<li id="patch-c3"><strong>Move each app off a retiring protocol before Microsoft’s date.</strong> Message center <strong>Retirement</strong> posts; current: SMTP AUTH Basic auth (end Dec 2026) and EWS (1 Apr 2027), in Legacy access below.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="legacy-access">Legacy access</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Confirm mailbox auditing is on and nobody bypasses it.</strong> <code>Get-OrganizationConfig | Format-List AuditDisabled</code> → <code>False</code> (SCuBA MS.EXO.13.1). Check <code>Get-MailboxAuditBypassAssociation</code>: bypassed users’ actions aren’t logged.</li>
-<li id="monitoring-c2"><strong>Keep audit records long enough to investigate (Microsoft Purview Audit).</strong> Audit (Standard): 180 days. Audit (Premium): one year for Exchange, SharePoint, OneDrive and Entra. Longer: export to your SIEM.</li>
-<li id="monitoring-c3"><strong>Alert on new inbox rules and external forwarding.</strong> <code>UpdateInboxRules</code> is audited by default for owners, delegates and admins. Review the Auto forwarded messages report.</li>
-<li id="monitoring-c4"><strong>Review DMARC aggregate reports.</strong> Send them to a dedicated shared mailbox or Microsoft 365 group; look for unknown sources sending as your domains.</li>
+<li id="harden-c1"><strong>Disable SMTP AUTH org-wide; allow it per mailbox.</strong> <code>Set-TransportConfig -SmtpClientAuthenticationDisabled $true</code>; exceptions: <code>Set-CASMailbox &lt;mailbox&gt; -SmtpClientAuthenticationDisabled $false</code> (SCuBA MS.EXO.5.1). Move exceptions to OAuth: Basic auth for SMTP AUTH is due to go off by default in existing tenants at end of Dec 2026.</li>
+<li id="harden-c2"><strong>Move apps off Exchange Web Services before 1 Apr 2027.</strong> Off by default since Oct 2026 (<code>EWSEnabled</code> <code>False</code>) unless the tenant kept it on with an app ID allow list; permanently disabled from 1 Apr 2027. If you re-enable it, allow only named app IDs.</li>
+<li id="harden-c3"><strong>Block legacy authentication for every user (Microsoft Entra Conditional Access, Entra ID P1).</strong> Catches any legacy client left after Microsoft’s Basic auth removal. See <a href="microsoft-entra-id.html">Microsoft Entra ID</a>.</li>
+<li id="harden-c4"><strong>Disable POP and IMAP where not needed.</strong> <code>Set-CASMailbox &lt;mailbox&gt; -PopEnabled $false -ImapEnabled $false</code>; default for newly licensed mailboxes: <code>Set-CASMailboxPlan</code>. Apps that still need them must use OAuth (Basic auth for POP and IMAP is already off).</li>
+</ul>
+</div>
+<h3 id="admin-access">Admin access</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c5"><strong>Keep Exchange admin role groups small.</strong> Organization Management only for admins whose work affects the whole organisation; narrower groups (e.g. Recipient Management) for everyone else. (E8: restrict administrative privileges)</li>
+<li id="harden-c6"><strong>Make Exchange admin roles eligible, not permanent (Microsoft Entra Privileged Identity Management, Entra ID P2).</strong> Activate Exchange Administrator with MFA and a justification.</li>
+<li id="harden-c7"><strong>Run unattended scripts with certificate-based app-only authentication (Exchange Online PowerShell module).</strong> No service account with a stored password.</li>
+</ul>
+</div>
+<h3 id="configuration">Configuration</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c8"><strong>Block automatic forwarding to external recipients (outbound spam filter policy).</strong> <strong>Automatic forwarding rules</strong> = <strong>Off - Forwarding is disabled</strong>, not <strong>Automatic - System-controlled</strong> (behaviour varies by tenant). <code>Set-HostedOutboundSpamFilterPolicy &lt;policy&gt; -AutoForwardingMode Off</code>. Exceptions: named users in a separate policy. SCuBA MS.EXO.1.1 checks remote domains instead: <strong>Mail flow &gt; Remote domains</strong> &gt; <strong>Default</strong>, clear <strong>Allow automatic forwarding</strong>.</li>
+<li id="harden-c9"><strong>Enforce SPF, DKIM and DMARC <code>p=reject</code> on every domain.</strong> SPF fails unapproved senders; DKIM signing on; DMARC <code>p=none</code> → <code>p=quarantine</code> → <code>p=reject</code> while watching reports (SCuBA MS.EXO.2 to 4). ASD rates DMARC critical. Parked domains, and <code>*.onmicrosoft.com</code> if you don’t send from it: <code>v=DMARC1; p=reject;</code>.</li>
+<li id="harden-c10"><strong>Tag mail from external senders.</strong> <code>Set-ExternalInOutlook -Enabled $true</code> (SCuBA MS.EXO.7.1).</li>
+<li id="harden-c11"><strong>Reject unauthenticated Direct Send that uses your domains.</strong> <code>Set-OrganizationConfig -RejectDirectSend $true</code> (GA since Nov 2026). First give each printer or app using Direct Send a partner inbound connector, ideally matched on its TLS certificate.</li>
+<li id="harden-c12"><strong>Don’t share calendar details or contacts with all external domains.</strong> Check sharing policies: <code>Get-SharingPolicy | Format-List Name,Domains,Enabled</code> (SCuBA MS.EXO.6.1 and 6.2).</li>
+<li id="harden-c13"><strong>Apply the Defender for Office 365 policies.</strong> Anti-phishing, Safe Links, Safe Attachments: <a href="microsoft-defender-office.html">Defender for Office 365</a>.</li>
+<li id="harden-c14"><strong>Re-run ScubaGear against the Exchange Online baseline on a set schedule and after changes.</strong> <code>Invoke-SCuBA -ProductNames exo</code>; set and record a target for each failure. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c15"><strong>Check protection policy drift (Configuration analyzer).</strong> <strong>Email &amp; collaboration &gt; Policies &amp; rules &gt; Threat policies &gt; Configuration analyzer</strong>: <strong>Standard recommendations</strong>, <strong>Strict recommendations</strong> and <strong>Configuration drift analysis and history</strong> tabs (drift needs audit logging on).</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Confirm mailbox auditing is on and nobody bypasses it.</strong> <code>Get-OrganizationConfig | Format-List AuditDisabled</code> → <code>False</code> (SCuBA MS.EXO.13.1). Check <code>Get-MailboxAuditBypassAssociation</code>: bypassed users’ actions aren’t logged.</li>
+<li id="validate-c2"><strong>Keep audit records long enough to investigate (Microsoft Purview Audit).</strong> Audit (Standard): 180 days. Audit (Premium): one year for Exchange, SharePoint, OneDrive and Entra. Longer: export to your SIEM.</li>
+<li id="validate-c3"><strong>Alert on new inbox rules and external forwarding.</strong> <code>UpdateInboxRules</code> is audited by default for owners, delegates and admins. Review the Auto forwarded messages report.</li>
+<li id="validate-c4"><strong>Review DMARC aggregate reports.</strong> Send them to a dedicated shared mailbox or Microsoft 365 group; look for unknown sources sending as your domains.</li>
+<li id="validate-c5"><strong>Prove Basic auth for SMTP AUTH stays off.</strong> SMTP AUTH clients report shows no Basic auth; <code>Get-TransportConfig | Format-List SmtpClientAuthenticationDisabled</code> = <code>True</code>. See <a href="validate-vmaas.html">Vulnerability management as a service</a>.</li>
+<li id="validate-c6"><strong>Test restoring a mailbox (Microsoft 365 Backup, pay-as-you-go).</strong> Restores are free. See <a href="validate-backup-dr.html">Backup, restore and DR testing</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/exo.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Exchange Online</a> · <a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission" rel="noopener noreferrer">Enable or disable SMTP AUTH in Exchange Online</a> · <a href="https://techcommunity.microsoft.com/blog/Exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835" rel="noopener noreferrer">Updated Exchange Online SMTP AUTH Basic Authentication Deprecation Timeline</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361" rel="noopener noreferrer">Exchange Online EWS, Your Time is Almost Up</a> · <a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" rel="noopener noreferrer">Deprecation of Basic authentication in Exchange Online</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding" rel="noopener noreferrer">Control external email forwarding and fix 5.7.520 errors</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" rel="noopener noreferrer">Set up DMARC to validate email in Microsoft 365</a> · <a href="https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/email-hardening/how-to-combat-fake-emails" rel="noopener noreferrer">How to combat fake emails (ASD)</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/reject-direct-send-now-generally-available-in-exchange-online/4573787" rel="noopener noreferrer">Reject Direct Send now Generally Available in Exchange Online</a> · <a href="https://learn.microsoft.com/en-us/purview/audit-mailboxes" rel="noopener noreferrer">Manage mailbox auditing</a> · <a href="https://learn.microsoft.com/en-us/purview/audit-solutions-overview" rel="noopener noreferrer">Learn about auditing solutions in Microsoft Purview</a></p>
+<p><strong>Sources:</strong> <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/exo.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Exchange Online</a> · <a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/authenticated-client-smtp-submission" rel="noopener noreferrer">Enable or disable SMTP AUTH in Exchange Online</a> · <a href="https://techcommunity.microsoft.com/blog/Exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835" rel="noopener noreferrer">Updated Exchange Online SMTP AUTH Basic Authentication Deprecation Timeline</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/exchange-online-ews-your-time-is-almost-up/4492361" rel="noopener noreferrer">Exchange Online EWS, Your Time is Almost Up</a> · <a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" rel="noopener noreferrer">Deprecation of Basic authentication in Exchange Online</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding" rel="noopener noreferrer">Control external email forwarding and fix 5.7.520 errors</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" rel="noopener noreferrer">Set up DMARC to validate email in Microsoft 365</a> · <a href="https://www.cyber.gov.au/business-government/protecting-devices-systems/hardening-systems-applications/email-hardening/how-to-combat-fake-emails" rel="noopener noreferrer">How to combat fake emails (ASD)</a> · <a href="https://techcommunity.microsoft.com/blog/exchange/reject-direct-send-now-generally-available-in-exchange-online/4573787" rel="noopener noreferrer">Reject Direct Send now Generally Available in Exchange Online</a> · <a href="https://learn.microsoft.com/en-us/purview/audit-mailboxes" rel="noopener noreferrer">Manage mailbox auditing</a> · <a href="https://learn.microsoft.com/en-us/purview/audit-solutions-overview" rel="noopener noreferrer">Learn about auditing solutions in Microsoft Purview</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-accepteddomain" rel="noopener noreferrer">Get-AcceptedDomain</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-inboundconnector" rel="noopener noreferrer">Get-InboundConnector</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-outboundconnector" rel="noopener noreferrer">Get-OutboundConnector</a> · <a href="https://learn.microsoft.com/en-us/exchange/monitoring/mail-flow-reports/mfr-smtp-auth-clients-report" rel="noopener noreferrer">SMTP AUTH clients report</a> · <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center" rel="noopener noreferrer">Message center in Microsoft 365</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/configuration-analyzer-for-security-policies" rel="noopener noreferrer">Configuration analyzer for protection policies</a> · <a href="https://github.com/cisagov/ScubaGear/blob/main/docs/configuration/parameters.md" rel="noopener noreferrer">ScubaGear parameters</a> · <a href="https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview" rel="noopener noreferrer">Microsoft 365 Backup overview</a></p>
 </div>
 
 </main>

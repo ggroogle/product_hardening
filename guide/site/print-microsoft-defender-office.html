@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Microsoft Defender for Office 365 and Exchange Online Protection (print) | Data#3 Security Hardening Guides</title>
-<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body>
@@ -18,46 +18,65 @@
 </header>
 <main>
 <p>Email and collaboration protection in Microsoft 365. Exchange Online Protection (EOP, now “the built-in security features for all cloud mailboxes”) gives every tenant anti-malware, anti-spam and anti-spoofing; Defender for Office 365 adds Safe Links, Safe Attachments, impersonation protection and, in Plan 2, investigation and response. Mailbox settings: <a href="microsoft-exchange-online.html">Exchange Online checklist</a>.</p>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Inventory accepted domains and mail connectors.</strong> <code>Get-AcceptedDomain</code>; <code>Get-InboundConnector</code>; <code>Get-OutboundConnector</code>. See <a href="discover-m365-review.html">Exchange, SharePoint and M365 review</a>.</li>
+<li id="discover-c2"><strong>Review mail flow for unexpected routes.</strong> Exchange admin center <strong>Reports</strong> &gt; <strong>Mail flow</strong>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Check exposure to each new email campaign the same day.</strong> Threat analytics: <strong>Impacted assets</strong> and <strong>Recommended actions</strong> tabs. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
 <li id="patch-c1"><strong>License every user who benefits from Defender for Office 365.</strong> Includes shared mailboxes that benefit, and every SharePoint, OneDrive and Teams user once Safe Attachments covers those services.</li>
 <li id="patch-c2"><strong>Compare custom policies with Standard and Strict in Configuration analyzer.</strong> Also tracks configuration drift.</li>
 <li id="patch-c3"><strong>Re-run ScubaGear against your tenant when CISA updates the SCuBA baselines.</strong> The Security Suite baseline replaced the SCuBA Defender baseline (ScubaGear v2.0.0); check the Exchange Online baseline too. Record why you accept any gap.</li>
+<li id="patch-c4"><strong>Move users from the Report Message and Report Phishing add-ins to the built-in Report button.</strong> The add-ins are in maintenance mode and will be deprecated. See <a href="patch-automation.html">Patch and config automation</a>.</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Activate unified RBAC for Email &amp; collaboration (Microsoft Defender portal).</strong> Turn on both <strong>Defender for Office 365</strong> and <strong>Exchange Online permissions</strong>. Exchange Online and Security &amp; Compliance PowerShell still use Exchange roles: review <strong>Organization Management</strong> membership. (E8: restrict administrative privileges)</li>
-<li id="admin-access-c2"><strong>Keep malware and high-confidence phishing releases admin-only.</strong> The default; don’t give users quarantine policies that let them release these.</li>
-<li id="admin-access-c3"><strong>No allowed domains, IP allow lists or safe lists in anti-spam policies.</strong> SCuBA: allowed domains shall not be added; IP allow lists and safe lists should not be used. Use time-limited Tenant Allow/Block List entries for genuine false positives.</li>
+<li id="harden-c1"><strong>Activate unified RBAC for Email &amp; collaboration (Microsoft Defender portal).</strong> Turn on both <strong>Defender for Office 365</strong> and <strong>Exchange Online permissions</strong>. Exchange Online and Security &amp; Compliance PowerShell still use Exchange roles: review <strong>Organization Management</strong> membership. (E8: restrict administrative privileges)</li>
+<li id="harden-c2"><strong>Keep malware and high-confidence phishing releases admin-only.</strong> The default; don’t give users quarantine policies that let them release these.</li>
+<li id="harden-c3"><strong>No allowed domains, IP allow lists or safe lists in anti-spam policies.</strong> SCuBA: allowed domains shall not be added; IP allow lists and safe lists should not be used. Use time-limited Tenant Allow/Block List entries for genuine false positives.</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Apply the Standard preset policy to all recipients (EOP; Defender for Office 365 P1 for its Safe Links, Safe Attachments and impersonation settings).</strong> Microsoft’s recommended settings; almost none can be changed. Users outside preset and custom policies get only default policies plus Built-in protection (basic Safe Links and Safe Attachments).</li>
-<li id="hardening-c2"><strong>Apply the Strict preset policy to executives and other high-value targets.</strong> Tag them as priority accounts and leave <strong>Priority account protection</strong> on (Defender for Office 365 P2).</li>
-<li id="hardening-c3"><strong>Add executives and key partner domains to impersonation protection (Defender for Office 365 P1).</strong> Preset policies: up to 350 users and 50 custom domains; accepted domains are covered automatically.</li>
-<li id="hardening-c4"><strong>Turn on Safe Attachments for SharePoint, OneDrive and Teams (Defender for Office 365 P1).</strong> <strong>Turn on Defender for Office 365 for SharePoint, OneDrive, and Microsoft Teams</strong>, then <code>Set-SPOTenant -DisallowInfectedFileDownload $true</code>.</li>
-<li id="hardening-c5"><strong>SPF, DKIM and DMARC on every domain, ending at <code>p=reject</code>.</strong> <code>p=none</code> → <code>quarantine</code> → <code>reject</code>. Publish <code>v=DMARC1; p=reject</code> for parked domains and for <code>*.onmicrosoft.com</code> if you don’t send from it.</li>
-<li id="hardening-c6"><strong>Keep Honor DMARC record policy on in anti-phishing policies.</strong> Rejects inbound mail that fails the sender’s <code>p=reject</code>. For forwarders, use trusted ARC sealers, not overrides.</li>
-<li id="hardening-c7"><strong>Turn off automatic forwarding to external domains.</strong> Outbound spam policy <strong>Automatic forwarding rules</strong>: <strong>Off - Forwarding is disabled</strong>, not <strong>Automatic - System-controlled</strong>. SCuBA requires it (its steps clear <strong>Allow automatic forwarding</strong> on remote domains).</li>
+<li id="harden-c4"><strong>Apply the Standard preset policy to all recipients (EOP; Defender for Office 365 P1 for its Safe Links, Safe Attachments and impersonation settings).</strong> Microsoft’s recommended settings; almost none can be changed. Users outside preset and custom policies get only default policies plus Built-in protection (basic Safe Links and Safe Attachments).</li>
+<li id="harden-c5"><strong>Apply the Strict preset policy to executives and other high-value targets.</strong> Tag them as priority accounts and leave <strong>Priority account protection</strong> on (Defender for Office 365 P2).</li>
+<li id="harden-c6"><strong>Add executives and key partner domains to impersonation protection (Defender for Office 365 P1).</strong> Preset policies: up to 350 users and 50 custom domains; accepted domains are covered automatically.</li>
+<li id="harden-c7"><strong>Turn on Safe Attachments for SharePoint, OneDrive and Teams (Defender for Office 365 P1).</strong> <strong>Turn on Defender for Office 365 for SharePoint, OneDrive, and Microsoft Teams</strong>, then <code>Set-SPOTenant -DisallowInfectedFileDownload $true</code>.</li>
+<li id="harden-c8"><strong>SPF, DKIM and DMARC on every domain, ending at <code>p=reject</code>.</strong> <code>p=none</code> → <code>quarantine</code> → <code>reject</code>. Publish <code>v=DMARC1; p=reject</code> for parked domains and for <code>*.onmicrosoft.com</code> if you don’t send from it.</li>
+<li id="harden-c9"><strong>Keep Honor DMARC record policy on in anti-phishing policies.</strong> Rejects inbound mail that fails the sender’s <code>p=reject</code>. For forwarders, use trusted ARC sealers, not overrides.</li>
+<li id="harden-c10"><strong>Turn off automatic forwarding to external domains.</strong> Outbound spam policy <strong>Automatic forwarding rules</strong>: <strong>Off - Forwarding is disabled</strong>, not <strong>Automatic - System-controlled</strong>. SCuBA requires it (its steps clear <strong>Allow automatic forwarding</strong> on remote domains).</li>
+<li id="harden-c11"><strong>Review configuration drift (EOP).</strong> <strong>Configuration analyzer</strong> &gt; <strong>Configuration drift analysis and history</strong> (90 days; needs unified auditing). See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c12"><strong>Review allow entries and never-expiring blocks in the Tenant Allow/Block List.</strong> Spoofed sender and IP address blocks never expire; domain, file and URL blocks default to 30 days.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h2 id="validate">Validate</h2>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Send user-reported messages to Microsoft and a SecOps reporting mailbox.</strong> <strong>Monitor reported messages in Outlook</strong> with the built-in <strong>Report</strong> button. Make the mailbox a SecOps mailbox in the advanced delivery policy; exclude it from DLP.</li>
-<li id="monitoring-c2"><strong>Turn on the SCuBA Security Suite email alerts.</strong> Including <strong>Suspicious email sending patterns detected</strong>, <strong>Suspicious Email Forwarding Activity</strong>, <strong>Suspicious Connector Activity</strong> and <strong>A potentially malicious URL click was detected</strong>. Send to a monitored mailbox or your SIEM.</li>
-<li id="monitoring-c3"><strong>Alert on malware in SharePoint, OneDrive and Teams files.</strong> Alert policy on the <strong>Detected malware in file</strong> activity.</li>
-<li id="monitoring-c4"><strong>Review DMARC aggregate reports in a dedicated mailbox.</strong> Look for failing legitimate senders and spoofing of your domains before tightening policy.</li>
-<li id="monitoring-c5"><strong>Run attack simulation training (Defender for Office 365 P2).</strong> Track report rate as well as click rate.</li>
+<li id="validate-c1"><strong>Send user-reported messages to Microsoft and a SecOps reporting mailbox.</strong> <strong>Monitor reported messages in Outlook</strong> with the built-in <strong>Report</strong> button. Make the mailbox a SecOps mailbox in the advanced delivery policy; exclude it from DLP.</li>
+<li id="validate-c2"><strong>Turn on the SCuBA Security Suite email alerts.</strong> Including <strong>Suspicious email sending patterns detected</strong>, <strong>Suspicious Email Forwarding Activity</strong>, <strong>Suspicious Connector Activity</strong> and <strong>A potentially malicious URL click was detected</strong>. Send to a monitored mailbox or your SIEM.</li>
+<li id="validate-c3"><strong>Alert on malware in SharePoint, OneDrive and Teams files.</strong> Alert policy on the <strong>Detected malware in file</strong> activity.</li>
+<li id="validate-c4"><strong>Review DMARC aggregate reports in a dedicated mailbox.</strong> Look for failing legitimate senders and spoofing of your domains before tightening policy.</li>
+<li id="validate-c5"><strong>Run attack simulation training (Defender for Office 365 P2).</strong> Track report rate as well as click rate.</li>
+<li id="validate-c6"><strong>Confirm each policy fix closes its Configuration analyzer gap.</strong> Rerun after the change. See <a href="validate-vmaas.html">Vulnerability management as a service</a>.</li>
+<li id="validate-c7"><strong>Test the reporting path end to end.</strong> Report a test message with the Report button; confirm it reaches the SecOps mailbox and the Defender portal. See <a href="validate-mdr.html">MDR and managed SOC</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/defender-office-365/preset-security-policies" rel="noopener noreferrer">Preset security policies</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/mdo-about" rel="noopener noreferrer">Why do I need Microsoft Defender for Office 365?</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-for-spo-odfb-teams-configure" rel="noopener noreferrer">Turn on Safe Attachments for SharePoint, OneDrive, and Microsoft Teams</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" rel="noopener noreferrer">Set up DMARC to validate email in Microsoft 365</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener noreferrer">Configure user reported message settings</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/priority-accounts-turn-on-priority-account-protection" rel="noopener noreferrer">Configure and review priority account protection</a> · <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/securitysuite.md" rel="noopener noreferrer">CISA M365 Secure Configuration Security Suite Baseline</a> · <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/exo.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Exchange Online</a></p>
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/defender-office-365/preset-security-policies" rel="noopener noreferrer">Preset security policies</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/mdo-about" rel="noopener noreferrer">Why do I need Microsoft Defender for Office 365?</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-for-spo-odfb-teams-configure" rel="noopener noreferrer">Turn on Safe Attachments for SharePoint, OneDrive, and Microsoft Teams</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure" rel="noopener noreferrer">Set up DMARC to validate email in Microsoft 365</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/submissions-user-reported-messages-custom-mailbox" rel="noopener noreferrer">Configure user reported message settings</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/priority-accounts-turn-on-priority-account-protection" rel="noopener noreferrer">Configure and review priority account protection</a> · <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/securitysuite.md" rel="noopener noreferrer">CISA M365 Secure Configuration Security Suite Baseline</a> · <a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/exo.md" rel="noopener noreferrer">CISA M365 Secure Configuration Baseline for Exchange Online</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/exchange/get-accepteddomain" rel="noopener noreferrer">Get-AcceptedDomain</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/exchange/get-inboundconnector" rel="noopener noreferrer">Get-InboundConnector</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/exchange/get-outboundconnector" rel="noopener noreferrer">Get-OutboundConnector</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/reports-email-security" rel="noopener noreferrer">Email security reports</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/threat-analytics" rel="noopener noreferrer">Threat analytics in Microsoft Defender XDR</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/configuration-analyzer-for-security-policies" rel="noopener noreferrer">Configuration analyzer for security policies</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/submissions-users-report-message-add-in-configure" rel="noopener noreferrer">Report Message and Report Phishing add-ins</a> · <a href="https://learn.microsoft.com/en-us/defender-office-365/tenant-allow-block-list-about" rel="noopener noreferrer">Tenant Allow/Block List</a></p>
 </div>
 
 </main>

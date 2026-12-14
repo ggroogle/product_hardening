@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Current threats: Palo Alto Networks | Data#3 Security Hardening Guides</title>
 <meta name="description" content="The Palo Alto Networks vulnerabilities being exploited now, the critical and high advisories to act on, the releases that fix them, and end-of-life dates for PAN-OS, hardware, GlobalProtect, Cortex XDR agents and Prisma SD-WAN.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--reference">
@@ -89,11 +89,6 @@
 <h3 id="panos-fixed-releases">PAN-OS fixed releases</h3>
 <p>The newest fixed releases are those for CVE-2026-0342 and CVE-2026-0343 (9 December 2026). Each release in the first column is at or above the fixed release for its train in every critical and high PAN-OS advisory published in 2026, including all the exploited flaws above. Four medium-rated 2026 advisories (CVE-2026-0266, CVE-2026-0279, CVE-2026-0281 and CVE-2026-0282) have no 10.2 fix; for those, Palo Alto says to upgrade to 11.1 or later. The hotfixes in the second column fix CVE-2026-0342 and CVE-2026-0343, but check each other advisory that applies to you before you choose one. Hotfixes marked “due 16 Dec” weren’t released at 12 December 2026; that’s Palo Alto’s estimated date.</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-33">
-<col class="w-33">
-<col class="w-33">
-</colgroup>
 <thead>
 <tr class="header">
 <th>PAN-OS train</th>
@@ -133,13 +128,6 @@
 <h3 id="every-palo-alto-networks-entry-in-the-kev-catalogue">Every Palo Alto Networks entry in the KEV catalogue</h3>
 <p>The KEV catalogue lists 17 Palo Alto Networks vulnerabilities. CISA marks six as known to be used in ransomware campaigns: CVE-2026-0257, CVE-2024-9474, CVE-2024-0012, CVE-2024-3400, CVE-2020-2021 and CVE-2019-1579. The “fixed in” column shows one fixed release for each affected train, not every fixed release. Each advisory lists further hotfixes.</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -281,13 +269,6 @@
 <h3 id="other-critical-and-high-pan-os-advisories-not-in-kev">Other critical and high PAN-OS advisories (not in KEV)</h3>
 <p>The table lists every critical-rated 2026 PAN-OS advisory and selected high-rated ones. Palo Alto published 17 other high-rated PAN-OS advisories in 2026, besides CVE-2026-0343. Palo Alto isn’t aware of malicious exploitation of any of these. Each one is fixed in the maintenance releases in the <a href="#panos-fixed-releases">fixed releases table</a>.</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-<col class="w-20">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -371,11 +352,6 @@
 <h3 id="globalprotect-app">GlobalProtect app</h3>
 <p>No GlobalProtect app vulnerability is in the KEV catalogue. The app had high-rated advisories in May, August, September, October and November 2026, mostly local privilege escalation. For CVE-2026-0251 (May 2026), Palo Alto rates exploit maturity as proof of concept. The newest fixed versions below cover every 2026 app advisory for Windows, macOS and Linux:</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-33">
-<col class="w-33">
-<col class="w-33">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Platform</th>
@@ -407,15 +383,6 @@
 <h3 id="cortex-xsiam-marketplace-content-packs">Cortex XSIAM Marketplace content packs</h3>
 <p>These flaws are in content packs and integrations from the Marketplace that Cortex XSIAM shares with Cortex XSOAR. None is in the KEV catalogue, and Palo Alto isn’t aware of exploitation. Fix them by updating the pack from the Marketplace.</p>
 <div class="table-wrap"><table style="width:100%;">
-<colgroup>
-<col class="w-14">
-<col class="w-14">
-<col class="w-14">
-<col class="w-14">
-<col class="w-14">
-<col class="w-14">
-<col class="w-14">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vulnerability</th>
@@ -523,12 +490,6 @@
 </table></div>
 <p><strong>Firewall, Panorama and WildFire hardware.</strong></p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Hardware</th>
@@ -627,11 +588,6 @@
 <p>The critical and high advisories above still list fixes for 10.2, 11.1 and 11.2, so these models can be patched, but they can’t move to newer trains or features. Four medium-rated 2026 advisories have no 10.2 fix, so the PA-220 and PA-220R stay exposed to them. Plan to replace the PA-220, PA-3200 and PA-5200 before their 2028 end-of-life dates.</p>
 <p><strong>GlobalProtect app.</strong></p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-33">
-<col class="w-33">
-<col class="w-33">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Version</th>
@@ -787,12 +743,6 @@
 <p>Release 6.5 is the last supported release for ION 1000, ION 2000 and ION 3000. For ION 7000, 6.1 and 6.3 are the last supported releases, and Palo Alto doesn’t recommend 6.4 or 6.5.</p>
 <p><strong>ION hardware.</strong></p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-<col class="w-25">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Hardware</th>

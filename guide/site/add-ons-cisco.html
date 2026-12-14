@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cisco security add-ons | Data#3 Security Hardening Guides</title>
 <meta name="description" content="What each Cisco security product adds to the hardening checklists, where it applies, and how to secure the tools themselves.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--reference">
@@ -32,11 +32,6 @@
 <nav class="jump" aria-label="On this page"><ul><li><a href="#duo">Cisco Duo</a></li><li><a href="#ise">Cisco ISE</a></li><li><a href="#splunk">Splunk</a></li><li><a href="#live-protect">Cisco Live Protect</a></li><li><a href="#backup-assure">Backup Assure (third-party)</a></li><li><a href="#secure-network-analytics">Cisco Secure Network Analytics</a></li><li><a href="#secure-workload">Cisco Secure Workload</a></li><li><a href="#hypershield">Cisco Hypershield</a></li><li><a href="#secure-access">Cisco Secure Access</a></li><li><a href="#email-threat-defense">Cisco Secure Email Threat Defense</a></li><li><a href="#xdr">Cisco XDR</a></li><li><a href="#pro-pack">Webex Pro Pack for Control Hub</a></li><li><a href="#extended-security-pack">Webex Extended Security Pack</a></li><li><a href="#secure-the-tools">Secure the security tools</a></li></ul></nav>
 <p>The checklists in this guide are written control-first: “require MFA for every admin login”, then the product that delivers it in brackets. This page explains those products in one place. Most of them protect more than one architecture: a single Duo, ISE or Splunk deployment covers your network, data centre, security appliances and collaboration services together.</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-33">
-<col class="w-33">
-<col class="w-33">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Add-on</th>
@@ -129,11 +124,6 @@
 <p>Live Protect applies a temporary <strong>shield</strong> that blocks exploitation of a specific vulnerability on a running device, without a reboot. Shields run in Monitor or Enforce mode. You retire a shield once the device runs a fixed release. A shield is a stop-gap that buys time to patch; it doesn’t replace patching. Shield hits are logged, so treat them as attack signals.</p>
 <p>Documented support, as at December 2026:</p>
 <div class="table-wrap"><table>
-<colgroup>
-<col class="w-33">
-<col class="w-33">
-<col class="w-33">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Platform</th>

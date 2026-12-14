@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Intune and ConfigMgr endpoint patching (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Framework step 3: Patch</p>
+  <h1>Intune and ConfigMgr endpoint patching</h1>
+</header>
+<main>
+<p>Rings, deadlines and reporting that keep Windows, Microsoft 365 Apps, browsers and third-party apps on every endpoint inside Essential Eight timeframes.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Name owners for Windows, Microsoft 365 Apps, browsers and third-party apps.</strong> One accountable owner per update stream; ASD: define responsibilities for everyone involved in patching.</li>
+<li id="own-it-c2"><strong>Give each update stream one authority (ConfigMgr co-management).</strong> Move the <code>Windows Update policies</code> and <code>Office Click-to-Run apps</code> workloads to Intune, and set ConfigMgr client setting Software Updates to <code>No</code>, before using Windows Autopatch.</li>
+<li id="own-it-c3"><strong>Keep a live software inventory of every endpoint.</strong> Defender Vulnerability Management software inventory (Defender for Endpoint P2); tags <code>EOS software</code>, <code>EOS versions</code> and <code>Upcoming EOS versions</code> for Windows products. (E8: patch applications)</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Windows: patch within one month; scan fortnightly.</strong> ML3: 48 hours if critical or exploited, and the same for drivers and firmware. (E8: patch operating systems)</li>
+<li id="cadence-and-triggers-c2"><strong>Office, browsers and extensions, email clients, PDF software, security products: patch within two weeks; scan weekly.</strong> ML3: 48 hours if critical or exploited. (E8: patch applications)</li>
+<li id="cadence-and-triggers-c3"><strong>Other applications: patch within one month; scan fortnightly.</strong> ML2 and ML3. (E8: patch applications)</li>
+<li id="cadence-and-triggers-c4"><strong>Set out-of-band security updates to automatic approval (Windows Autopatch quality update policy).</strong> Only monthly security updates default to automatic; out-of-band and preview releases default to manual. Exploited flaws: <a href="current-threats-microsoft.html#end-user-computing">Current threats</a>.</li>
+<li id="cadence-and-triggers-c5"><strong>Plan the annual feature update.</strong> Released in the second half of each year; Enterprise and Education versions get 36 months. Supported versions: <a href="microsoft-windows-11.html#patch">Windows 11</a>. (E8: patch operating systems)</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Deploy in rings mapped to Entra groups (Windows Autopatch groups; Business Premium, A3+, E3+ or F3).</strong> Covers Windows quality, feature, driver and firmware updates, Microsoft 365 Apps, Edge and Teams.</li>
+<li id="do-it-c2"><strong>Keep quality update deferrals under three days; deadline 0 or 1 day; grace period 1 or 2 days.</strong> Intune update ring: <code>Use deadline settings</code>, <code>Auto reboot before deadline</code> = <code>Yes</code>. Compliance date = release + deferral + deadline. (E8: patch operating systems)</li>
+<li id="do-it-c3"><strong>Roll out feature updates in phases (Autopatch multi-phase release policies).</strong> Feature update deadline 0–30 days; keep an uninstall period (2–60 days) for rollback.</li>
+<li id="do-it-c4"><strong>Patch third-party apps on the same clock.</strong> Intune Enterprise App Catalog apps with auto-update on a Required assignment (Enterprise App Management: add-on, Intune Suite, or Microsoft 365 E5 as it rolls out), or ConfigMgr <code>Third-Party Software Update Catalogs</code> published to the SUP. Auto-update has no rings or rollback. (E8: patch applications)</li>
+<li id="do-it-c5"><strong>Remove unsupported office suites, browsers, email clients, PDF software and security products.</strong> Required from ML1; ML3 adds every other unsupported application. (E8: patch applications)</li>
+<li id="do-it-c6"><strong>Roll back a bad release, then resume.</strong> Intune update ring <code>Uninstall</code> for the latest quality or feature update; <code>Pause</code> up to 35 days. Autopatch: pause a release; devices take up to eight hours to see it.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Work the Not up to Date list weekly (Windows Autopatch quality and feature update reports).</strong> Remediate device alerts. Autopatch aims for at least 95% of Up to Date devices on the latest quality update.</li>
+<li id="prove-it-c2"><strong>Block access from devices below the current build (Intune compliance policy).</strong> <code>Valid operating system builds</code> or <code>Minimum OS version</code>; noncompliant devices lose access through Conditional Access.</li>
+<li id="prove-it-c3"><strong>Scan for missing patches with a vulnerability scanner (Defender Vulnerability Management, Defender for Endpoint P2).</strong> Weekly for office, browser, email, PDF and security software; fortnightly for the rest. Raise remediation requests with a due date through the Intune connection. (E8: patch applications; patch operating systems)</li>
+<li id="prove-it-c4"><strong>Measure release-to-install time per stream against the Essential Eight timeframes.</strong> Report misses with an owner and a date.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-windows-11.html#patch">Windows 11</a> — Supported versions, Secure Boot certificates, Office channels</li>
+<li><a href="microsoft-intune.html#patch">Microsoft Intune</a> — ASD Blueprint rings, expedite, hotpatch, baselines</li>
+<li><a href="microsoft-defender-endpoint.html#patch">Microsoft Defender for Endpoint</a> — Sensor coverage and vulnerability data</li>
+<li><a href="microsoft-virtual-desktops.html#patch">Azure Virtual Desktop and Windows 365</a> — Session host images and patching</li>
+<li><a href="patch-automation.html">Patch and config automation</a> — Exceptions, dashboards and time-to-patch reporting</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cyber.gov.au/publication/patching-applications-and-operating-systems" rel="noopener noreferrer">ASD: Patching applications and operating systems</a> · <a href="https://learn.microsoft.com/en-us/intune/configmgr/comanage/workloads" rel="noopener noreferrer">Co-management workloads</a> · <a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/overview/windows-autopatch-overview" rel="noopener noreferrer">What is Windows Autopatch?</a> · <a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview" rel="noopener noreferrer">Windows quality updates and .NET Framework updates (Autopatch)</a> · <a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/ref-update-ring-settings" rel="noopener noreferrer">Update rings policy settings</a> · <a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-update-rings" rel="noopener noreferrer">Manage Windows update ring policies</a> · <a href="https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle" rel="noopener noreferrer">Update release cycle for Windows clients</a> · <a href="https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-windows-settings" rel="noopener noreferrer">Windows compliance settings in Microsoft Intune</a> · <a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/enterprise-app-management" rel="noopener noreferrer">Enterprise App Management</a> · <a href="https://learn.microsoft.com/en-us/intune/whats-new/" rel="noopener noreferrer">What’s new in Microsoft Intune</a> · <a href="https://learn.microsoft.com/en-us/intune/configmgr/sum/deploy-use/third-party-software-updates" rel="noopener noreferrer">Third-party software updates in Configuration Manager</a> · <a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-remediation" rel="noopener noreferrer">Remediate vulnerabilities with Defender Vulnerability Management</a> · <a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-end-of-support-software" rel="noopener noreferrer">End-of-support software in Defender Vulnerability Management</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Intune and ConfigMgr endpoint patching.</p>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

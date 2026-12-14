@@ -11,6 +11,21 @@ On-premises Exchange Server, including servers kept only for hybrid or recipient
 **Replace Exchange 2016 and 2019.** Support ended 14 Oct 2025; the ESU programme's final updates shipped Oct 2026 and no more will follow. Exchange Server Subscription Edition (SE) is the only supported version.
 :::
 
+## Discover
+
+::: checklist
+- **Inventory every Exchange server with its exact build, including management-only servers.** `Get-ExchangeServer | ?{$_.AdminDisplayVersion -Match "^Version 15"} | .\HealthChecker.ps1`, then `.\HealthChecker.ps1 -BuildHtmlServersReport`; or `Get-Command Exsetup.exe | ForEach-Object {$_.FileVersionInfo}` per server; `Get-ExchangeServer | Format-List Name,Edition,AdminDisplayVersion` doesn't show SUs. See [End-of-life hardware and software review](discover-end-of-life.html).
+- **Find every Exchange endpoint reachable from the internet.** Firewall, NAT and reverse proxy rules for Outlook on the web, EAC, EWS, Autodiscover, MAPI and ActiveSync; Defender for Endpoint **internet facing** tag. See [Attack surface and asset discovery](discover-attack-surface.html).
+:::
+
+## Prioritise
+
+::: checklist
+- **Triage every Exchange SU, mitigation and KEV entry the same day.** Exchange Team Blog, Security Update Guide notifications, ASD alerts; latest: [Current threats](current-threats-microsoft.html#exchange-server). See [Rapid Exposure Assessment](prioritise-rapid-exposure.html).
+- **Mark Exchange servers as critical assets (Microsoft Security Exposure Management).** Predefined **Exchange** classification (Medium by default): raise it.
+- **Export what each server's build is exposed to.** `HealthChecker.ps1 -VulnerabilityReport` (JSON).
+:::
+
 ## Patch
 
 ::: checklist
@@ -19,9 +34,13 @@ On-premises Exchange Server, including servers kept only for hybrid or recipient
 - **Keep the Emergency Mitigation (EM) service on.** `MitigationsEnabled` `True` (`Set-OrganizationConfig -MitigationsEnabled $true`). Allow outbound HTTPS to `officeclient.microsoft.com`, exclude it from TLS inspection, test with `Test-MitigationServiceConnectivity.ps1`. Checks hourly for interim mitigations (e.g. URL Rewrite rules); doesn't replace SUs.
 - **Run Health Checker after every update.** `HealthChecker.ps1`; `-BuildHtmlServersReport` for all servers. Covers build, TLS, AMSI, certificates, known vulnerabilities and Extended Protection prerequisites.
 - **Retire the last Exchange server once every mailbox is in Exchange Online.** Manage recipients with the Exchange Management Tools (2019 CU12+). Clean up the hybrid configuration, then shut it down. Don't uninstall: that removes directory information the tools need.
+- **Patch DAG members one at a time in maintenance mode.** `StartDagServerMaintenance.ps1`, `Set-ServerComponentState <server> -Component ServerWideOffline -State Inactive -Requester Maintenance`; afterwards `StopDagServerMaintenance.ps1`. See [Patch and config automation](patch-automation.html).
+- **Pre-approve an emergency change for out-of-band SUs and mitigations.** Internet-facing: 48 hours when critical or exploited (E8 ML2). See [Server, IIS and .NET patching](patch-server-iis-net.html). (E8: patch applications)
 :::
 
-## Admin access
+## Harden
+
+### Admin access
 
 ::: checklist
 - **Allow EAC and remote PowerShell only from admin workstations (Client Access Rules).** Deny `ExchangeAdminCenter` and `RemotePowerShell` except from the admin network; add host firewall rules. Create a top-priority rule keeping your own remote PowerShell access first; the first rule can take up to 24 hours to apply.
@@ -32,7 +51,7 @@ On-premises Exchange Server, including servers kept only for hybrid or recipient
 - **Restrict the hybrid app to your Exchange servers' IP addresses (Conditional Access for workload identities, Workload Identities Premium).** Rerunning the Hybrid Configuration Wizard's OAuth option re-uploads the certificate to the shared principal: repeat the clean-up.
 :::
 
-## Hardening
+### Configuration
 
 ::: checklist
 - **Keep Extended Protection on for every server.** Enabled at setup from 2019 CU14. Needs identical TLS settings on every server, no SSL offloading (SSL bridging with the same certificate works) and NTLMv2 only (`LmCompatibilityLevel` 5 recommended). Check and fix: `ExchangeExtendedProtectionManagement.ps1`.
@@ -42,9 +61,10 @@ On-premises Exchange Server, including servers kept only for hybrid or recipient
 - **Leave serialization payload signing and P2 FROM header detection on.** Signing: default since the Nov 2023 SU; needs the same Auth Certificate on every server. P2 FROM detection (spoofed senders): default since the Nov 2024 SU.
 - **Allow inbound to Hybrid Agent-published servers only from the Hybrid Agent.** No mailboxes on them; no Extended Protection on their front-end EWS virtual directory.
 - **Harden Windows on every Exchange server.** Windows security baselines, ASR rule "Block Webshell creation for Servers", App Control for Business or AppLocker, Microsoft's Exchange antivirus exclusions. See [Windows Server](microsoft-windows-server.html). (E8: application control)
+- **Re-check Extended Protection and TLS on every server after any change.** `ExchangeExtendedProtectionManagement.ps1 -ShowExtendedProtection`; then Health Checker. See [Microsoft, Cisco and Palo Alto hardening baselines](harden-baselines.html).
 :::
 
-## Monitoring
+## Validate
 
 ::: checklist
 - **Check applied and blocked emergency mitigations.** `Get-Mitigations.ps1` or `Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked`. Alert on event 1008, source "MSExchange Mitigation Service" (errors, e.g. can't reach Microsoft).
@@ -52,8 +72,10 @@ On-premises Exchange Server, including servers kept only for hybrid or recipient
 - **Run EDR on every Exchange server (Microsoft Defender for Endpoint).** See [Defender for Endpoint](microsoft-defender-endpoint.html).
 - **Review admin changes; send Exchange logs to your SIEM (Microsoft Sentinel).** `Search-AdminAuditLog` for role assignment, Client Access Rule and mitigation setting changes. See [Microsoft Sentinel](microsoft-sentinel.html).
 - **Monitor sign-ins by the dedicated hybrid app.** Microsoft Entra sign-in logs > **Service principal sign-ins**; investigate unexpected IP addresses.
+- **Prove every server runs the latest SU after the window.** Run Health Checker against all servers, then `.\HealthChecker.ps1 -BuildHtmlServersReport`: each build matches the newest entry on the Exchange Server build numbers page. See [Vulnerability management as a service](validate-vmaas.html).
 :::
 
 ::: sources
 **Sources:** [Microsoft Exchange Server Security Best Practices (NSA, CISA, ASD's ACSC, Cyber Centre)](https://www.cyber.gov.au/sites/default/files/2025-10/Microsoft_Exchange_Server_Security_Best_Practices.pdf) · [Exchange Server build numbers and release dates](https://learn.microsoft.com/en-us/exchange/new-features/build-numbers-and-release-dates) · [Reminder: Exchange 2016 and 2019 ESU Program Ends in October 2026](https://techcommunity.microsoft.com/blog/exchange/reminder-exchange-2016-and-2019-esu-program-ends-in-october-2026/4539033) · [Exchange Emergency Mitigation Service (Exchange EM Service)](https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-emergency-mitigation-service) · [Exchange Server support for Windows Extended Protection](https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-extended-protection) · [Exchange Server Download Domains feature](https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-download-domains) · [AMSI integration with Exchange Server](https://learn.microsoft.com/en-us/exchange/antispam-and-antimalware/amsi-integration-with-exchange) · [Client Access Rules in Exchange 2019](https://learn.microsoft.com/en-us/exchange/clients/client-access-rules/client-access-rules) · [Deploy dedicated Exchange hybrid app](https://learn.microsoft.com/en-us/exchange/hybrid-deployment/deploy-dedicated-hybrid-app) · [Exchange Server Security Changes for Hybrid Deployments](https://techcommunity.microsoft.com/blog/exchange/exchange-server-security-changes-for-hybrid-deployments/4396833) · [Manage recipients in Exchange Hybrid environments using Management tools](https://learn.microsoft.com/en-us/exchange/manage-hybrid-exchange-recipients-with-management-tools) · [HealthChecker](https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/) · [Control remote PowerShell access to Exchange servers](https://learn.microsoft.com/en-us/powershell/exchange/control-remote-powershell-access-to-exchange-servers)
+· [Investigate devices: internet-facing devices](https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines) · [Exchange Team Blog](https://techcommunity.microsoft.com/category/exchange/blog/exchange) · [Technical security notifications (MSRC)](https://www.microsoft.com/en-us/msrc/technical-security-notifications) · [Sign up for alerts (ASD)](https://www.cyber.gov.au/sign-up-for-alerts) · [Predefined classifications (Microsoft Security Exposure Management)](https://learn.microsoft.com/en-us/security-exposure-management/predefined-classification-rules-and-levels) · [Manage database availability groups: performing maintenance on DAG members](https://learn.microsoft.com/en-us/exchange/high-availability/manage-ha/manage-dags) · [Essential Eight maturity model (ASD)](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model) · [ExchangeExtendedProtectionManagement](https://microsoft.github.io/CSS-Exchange/Security/ExchangeExtendedProtectionManagement/)
 :::

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Copilot data access review | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Find and fix overshared SharePoint and OneDrive content before Microsoft 365 Copilot surfaces it. Copilot shows each user only what they can already open.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=prioritise">2 Prioritise</a> <span aria-hidden="true">›</span> Copilot data access review</nav><div class="page-head__row"><h1>Copilot data access review</h1><a class="print-link" href="print-prioritise-copilot-access.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>Find and fix overshared SharePoint and OneDrive content before Microsoft 365 Copilot surfaces it. Copilot shows each user only what they can already open.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Give the review to a SharePoint Advanced Management Administrator.</strong> The role can see site metadata across the tenant and remove permissions at scale. Make it eligible, not permanent.</li>
+<li id="own-it-c2"><strong>Have site owners fix their own sites through site access reviews.</strong> Admins can’t see file-level detail for compliance reasons; site owners can.</li>
+<li id="own-it-c3"><strong>Check what your licences unlock.</strong> One assigned Microsoft Copilot licence turns on SharePoint Advanced Management’s Copilot features. Restricted site creation needs the Plan 1 add-on. Copilot DLP for sensitivity labels needs E5.</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Review before the first Copilot licences are assigned, and again before each new group of users.</strong> Restricted Content Discovery lists phased Copilot rollouts as a use case.</li>
+<li id="cadence-and-triggers-c2"><strong>Run the site permissions snapshot report quarterly (SharePoint Advanced Management).</strong> This is your baseline of who can reach what.</li>
+<li id="cadence-and-triggers-c3"><strong>Run the sharing links and “Everyone except external users” (EEEU) activity reports monthly.</strong> They cover the last 28 days. Without SharePoint Advanced Management, turn on data collection first. It pauses if no report is run for 3 months.</li>
+<li id="cadence-and-triggers-c4"><strong>Check the weekly data risk assessment (Microsoft Purview DSPM).</strong> <strong>DSPM</strong> &gt; <strong>Discover</strong> &gt; <strong>Data risk assessments</strong>. Runs weekly on the top 100 SharePoint sites by usage; first results after 4 days. Replaces DSPM for AI (classic).</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Find the sites with the broadest access.</strong> SharePoint admin center &gt; <strong>Reports</strong> &gt; <strong>Data access governance</strong> &gt; <strong>Site permissions across your organization</strong>: EEEU, guests, thousands of users. If reports fail, clear <strong>Display concealed user, group, and site names in all reports</strong> in the Microsoft 365 admin center.</li>
+<li id="do-it-c2"><strong>List every item shared with “Everyone except external users” or “Everyone”.</strong> <strong>Sites and files shared via special SharePoint groups</strong> report. Clean up by script instead of waiting on site owners.</li>
+<li id="do-it-c3"><strong>Send site access reviews for overshared sites.</strong> Up to 100 sites at once from the report, or more with PowerShell; up to 1,000 a month from the site permissions report. Track them under <strong>My review requests</strong>.</li>
+<li id="do-it-c4"><strong>Hide high-risk sites from Copilot while they’re reviewed (Restricted Content Discovery).</strong> <code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code>. It’s temporary and doesn’t change permissions. Not available for OneDrive. Sites over 500,000 items can take more than a week.</li>
+<li id="do-it-c5"><strong>Limit sites that must stay with one team (restricted access control).</strong> <code>Set-SPOTenant -EnableRestrictedAccessControl $true</code>, then <code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictedAccessControl $true</code> with up to 10 groups. Search and Copilot honour it.</li>
+<li id="do-it-c6"><strong>Don’t start using Restricted SharePoint Search.</strong> It is retiring; new enablement has been blocked since 31 July 2026. If it’s on, move to Restricted Content Discovery and turn it off.</li>
+<li id="do-it-c7"><strong>Stop Copilot processing labelled content (Microsoft Purview DLP, E5).</strong> Custom policy, location <strong>Microsoft Copilot, Copilot Chat, and Copilot Cowork</strong>, condition <strong>Content contains</strong> &gt; <strong>Sensitivity labels</strong>. Run it in simulation first. Changes take up to four hours.</li>
+<li id="do-it-c8"><strong>Label sensitive content (Microsoft Purview).</strong> Copilot honours the usage rights of label encryption. The assessment’s <strong>Protect</strong> tab creates auto-labelling policies for unlabelled sensitive files.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Get every site access review completed.</strong> Status and owner comments are under <strong>My review requests</strong>. Chase reviews still pending.</li>
+<li id="prove-it-c2"><strong>Show broad access falling each quarter.</strong> Compare EEEU, guest and large-group counts between snapshot reports.</li>
+<li id="prove-it-c3"><strong>Give every Restricted Content Discovery site an end date.</strong> <code>Start-SPORestrictedContentDiscoverabilityReport</code> lists them. RCD and restricted access control changes appear in the Purview audit log.</li>
+<li id="prove-it-c4"><strong>Move Copilot DLP policies from simulation to enforcement.</strong> Check matches in Activity explorer first.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-sharepoint-online.html#harden">SharePoint Online and OneDrive</a> — Sharing defaults and admin roles to fix first</li>
+<li><a href="microsoft-sharepoint-online.html#validate">SharePoint Online and OneDrive</a> — Data access governance reports and inactive sites</li>
+<li><a href="microsoft-purview.html#harden">Microsoft Purview</a> — Turn on file labels, start DLP in simulation</li>
+<li><a href="microsoft-teams.html#harden">Microsoft Teams</a> — Guest and external access settings</li>
+<li><a href="discover-m365-review.html">Exchange, SharePoint and M365 review</a> — Tenant-wide oversharing, forwarding and legacy sign-ins</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy" rel="noopener noreferrer">Data, Privacy, and Security for Microsoft Copilot</a> · <a href="https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance" rel="noopener noreferrer">Secure &amp; Governed Data Foundation for Microsoft Copilot - Foundational Deployment Guidance</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites" rel="noopener noreferrer">Prerequisites for SharePoint Advanced Management</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports" rel="noopener noreferrer">Data access governance reports for SharePoint sites</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/data-access-governance-detailed-eeeu-everyone-permissions-report" rel="noopener noreferrer">Sites and files shared via special SharePoint groups report</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/site-access-review" rel="noopener noreferrer">Initiate site access reviews for Data access governance reports</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery" rel="noopener noreferrer">Restrict discovery of SharePoint sites and content</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/restricted-access-control" rel="noopener noreferrer">Restrict SharePoint site access with Microsoft 365 groups and Microsoft Entra security groups</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/restricted-sharepoint-search" rel="noopener noreferrer">Restricted SharePoint Search</a> · <a href="https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about" rel="noopener noreferrer">Learn about Microsoft Purview Data Security Posture Management (DSPM)</a> · <a href="https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing" rel="noopener noreferrer">Prevent oversharing with data risk assessments from Microsoft Purview Data Security Posture Management</a> · <a href="https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener noreferrer">Microsoft Purview DLP for Microsoft 365 Copilot and Cowork</a> · <a href="https://learn.microsoft.com/en-us/copilot/plan/copilot-license-options" rel="noopener noreferrer">What you need to use Microsoft Copilot</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Copilot data access review.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

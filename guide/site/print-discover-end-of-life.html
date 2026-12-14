@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>End-of-life hardware and software review (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Framework step 1: Discover</p>
+  <h1>End-of-life hardware and software review</h1>
+</header>
+<main>
+<p>Check every product version against vendor support dates, replace what is unsupported, and contain what can’t go yet, with a dated plan for each.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Hold support end dates in the software register.</strong> Versions and patch histories of applications, drivers, operating systems and firmware (ISM-1493, ISM-1643); add the vendor support end date for each version.</li>
+<li id="own-it-c2"><strong>Make each system owner accountable for replacing what they run.</strong> Each system has a designated system owner (ISM-1071). The CISO reports the aggregate risk of legacy IT to the business (ASD).</li>
+<li id="own-it-c3"><strong>Plan replacement at procurement, not at end of life.</strong> ASD: replacement costs more when it wasn’t planned early in the procurement lifecycle.</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Review the whole estate against vendor support dates on a regular cycle.</strong> ASD asks for a “realistic and regular cadence”: set and record a target.</li>
+<li id="cadence-and-triggers-c2"><strong>Run a review on every vendor end-of-life notice, and schedule replacement before the date.</strong> Cisco usually announces end of sale six months ahead; Microsoft publishes end-of-support lists by year; Palo Alto keeps an End-of-Life Summary. ASD: replace edge devices before end of life.</li>
+<li id="cadence-and-triggers-c3"><strong>Remove unsupported online services, office suites, browsers and extensions, email clients, PDF software and security products.</strong> Required from Maturity Level One (ISM-1905, ISM-1704); every other unsupported application at Maturity Level Three (ISM-0304). (E8: patch applications)</li>
+<li id="cadence-and-triggers-c4"><strong>Replace unsupported operating systems.</strong> Required from Maturity Level One (ISM-1501). (E8: patch operating systems)</li>
+<li id="cadence-and-triggers-c5"><strong>Replace unsupported network devices and networked IT equipment.</strong> Internet-facing network devices (ISM-1753), internal network devices (ISM-1981) and other networked IT equipment (ISM-1982).</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Find end-of-support software on endpoints and servers (Microsoft Defender Vulnerability Management software inventory).</strong> <code>Endpoints &gt; Vulnerability management &gt; Inventories &gt; Software</code> (or under <code>Exposure management</code>); filter on the end-of-support tag. Refreshed every three to four hours.</li>
+<li id="do-it-c2"><strong>Check operating system versions where no agent reports them.</strong> <code>winver</code> on Windows; <code>cat /etc/os-release</code> on Linux; compare with the vendor’s supported list (ASD assessment process guide).</li>
+<li id="do-it-c3"><strong>Find end-of-life Cisco hardware, software and modules (Catalyst Center EoX scan).</strong> <code>Provision &gt; Inventory</code>, <code>EoX Status</code> column; accept Consent to Connect first. Access points aren’t scanned.</li>
+<li id="do-it-c4"><strong>Export Microsoft lifecycle dates in bulk (Microsoft Lifecycle).</strong> Search by product, or <code>Export Product Lifecycle Information</code>.</li>
+<li id="do-it-c5"><strong>Match your versions against this site’s end-of-life tables.</strong> <a href="current-threats-cisco.html#networking">Cisco</a> · Microsoft: <a href="current-threats-microsoft.html#cybersecurity">Cybersecurity</a>, <a href="current-threats-microsoft.html#hybrid-cloud">Hybrid cloud</a>, <a href="current-threats-microsoft.html#collaboration">Collaboration</a>, <a href="current-threats-microsoft.html#end-user-computing">End-user computing</a> · <a href="current-threats-paloalto.html#cybersecurity-eol">Palo Alto Networks</a>.</li>
+<li id="do-it-c6"><strong>Retire end-of-life edge devices first.</strong> ASD: don’t use them; if you have been running them, check them for indicators of compromise.</li>
+<li id="do-it-c7"><strong>Replace, in phases where dependencies run deep.</strong> ASD: replacement is the only long-term fix; a phased approach spreads cost and limits risk.</li>
+<li id="do-it-c8"><strong>Contain what can’t go yet (ISM-1809).</strong> Segment it; take it off the internet; harden it; MFA at a jump server in front of it; central logging; power it on only when needed (ASD legacy IT guidance).</li>
+<li id="do-it-c9"><strong>Use Extended Security Updates only as a dated bridge (Azure Arc).</strong> Windows Server ESUs enrol through Azure Arc-enabled servers; the Azure portal shows ESU coverage and gaps. Dates: <a href="current-threats-microsoft.html#hybrid-cloud">Current threats</a>.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Show no unsupported operating system or core application without a dated exception.</strong> Each exception names an owner, the compensating controls (ISM-1809) and the replacement date.</li>
+<li id="prove-it-c2"><strong>Demonstrate it the way an assessor checks.</strong> A vulnerability scanner identifies end-of-life versions; a demonstration of installed versions is compared with the vendor’s supported list (ASD assessment process guide).</li>
+<li id="prove-it-c3"><strong>Report the legacy count and upcoming end-of-life dates at every review.</strong> Trend by system owner; ASD wants aggregate legacy risk visible to management.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-windows-server.html#discover">Windows Server</a> — Server OS inventory and end-of-support tags</li>
+<li><a href="microsoft-windows-11.html#discover">Windows 11</a> — Windows version inventory and end-of-support tags</li>
+<li><a href="microsoft-sql-server.html#discover">SQL Server</a> — Instance inventory with version and update level</li>
+<li><a href="microsoft-exchange-server.html#discover">Exchange Server (on-premises)</a> — Exact build of every Exchange server</li>
+<li><a href="cisco-catalyst-standalone.html#discover">Standalone Catalyst switches</a> — Switch release inventory and EoX support dates</li>
+<li><a href="cisco-catalyst-center.html#discover">Catalyst Center</a> — EoX end-of-life tracking per device</li>
+<li><a href="paloalto-ngfw.html#discover">Next-generation firewalls</a> — Model and PAN-OS version inventory</li>
+<li><a href="paloalto-cortex-xdr.html#discover">Cortex XDR and Cortex XSIAM</a> — Agent versions grouped by release</li>
+<li><a href="harden-legacy-server.html">Isolate or retire Server 2012</a> — Compensating controls for what stays</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-assessment-process-guide" rel="noopener noreferrer">ASD: Essential Eight assessment process guide</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ISM: Guidelines for system management (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-roles" rel="noopener noreferrer">ISM: Guidelines for cyber security roles (December 2026)</a> · <a href="https://www.cyber.gov.au/publication/managing-the-risks-of-legacy-it-practitioner-guidance" rel="noopener noreferrer">ASD: Managing the risks of legacy IT: practitioner guidance</a> · <a href="https://www.cyber.gov.au/publication/mitigation-strategies-for-edge-devices-practitioner-guidance" rel="noopener noreferrer">ASD: Mitigation strategies for edge devices</a> · <a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-software-inventory" rel="noopener noreferrer">Defender Vulnerability Management: software inventory</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/" rel="noopener noreferrer">Microsoft Lifecycle Policy</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates" rel="noopener noreferrer">Prepare to deliver ESUs through Azure Arc</a> · <a href="https://www.cisco.com/c/en/us/products/eos-eol-policy.html" rel="noopener noreferrer">Cisco End-of-Life Policy</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/b_cisco_dna_center_ug_2_3_7_chapter_011.html" rel="noopener noreferrer">Catalyst Center: manage your inventory</a> · <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary" rel="noopener noreferrer">Palo Alto Networks End-of-Life Summary</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: End-of-life hardware and software review.</p>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

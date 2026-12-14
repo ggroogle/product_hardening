@@ -7,6 +7,22 @@ order: 3
 
 Cloud Config: Dashboard holds the config. Device config: the switch keeps its CLI config, so also apply the [standalone checklist](cisco-catalyst-standalone.html).
 
+## Discover
+
+::: checklist
+- **Keep a live inventory of every switch, model and firmware (Meraki Dashboard).** Organization > Configure > Inventory (Download); API `GET /organizations/{organizationId}/devices` (`model`, `firmware`).
+- **Track end of support per switch.** Inventory: add the End of Support date column (gear icon; co-termination and subscription licensing). See [End-of-life hardware and software review](discover-end-of-life.html).
+- **Confirm switch local management on device config switches isn't reachable from the internet.** External scan of your public ranges. See [Attack surface and asset discovery](discover-attack-surface.html).
+:::
+
+## Prioritise
+
+::: checklist
+- **Subscribe to IOS XE and Meraki advisories.** Cisco My Notifications, the advisory RSS feed, or the [openVuln API](https://developer.cisco.com/docs/psirt/) against your inventory.
+- **Check device config releases in the Cisco Software Checker.** IOS XE release from the inventory.
+- **Match exploited flaws and CISA KEV entries against the inventory the same day.** Record owner and decision; fixed releases: [Current threats](current-threats-cisco.html#networking). See [Rapid Exposure Assessment](prioritise-rapid-exposure.html).
+:::
+
 ## Patch
 
 ::: checklist
@@ -16,9 +32,14 @@ Cloud Config: Dashboard holds the config. Device config: the switch keeps its CL
 - **Turn on Security Advisories.** Early access: Organization > Early Access.
 - **Cloud Config Smart Switches: deploy shields (Cisco Live Protect).** Security > Security Advisories > Live Protect Shields. C9350, C9550 on IOS XE 26.2.1+. Beta, included in Essentials; not available in device config mode. Check with Cisco for current device support.
 - **Patch the Meraki tunnel information disclosure.** Catalyst 9200, 9300, MS390, CW9800H1 connected to Dashboard; no workaround. Check with `show meraki connect brief`. Fixed releases: [Current threats](current-threats-cisco.html#networking).
+- **Stage Cloud Config upgrades in groups.** Organization > Monitor > Firmware upgrades > Schedule Upgrades, staged upgrades for a single switch network; edit groups under Switch > Staged Upgrades. Not for template-bound networks; device config switches go in their own group. See [Network firmware and appliance updates](patch-network-firmware.html).
+- **Cloud Config: roll back a bad staged upgrade.** Rollback/Cancel with a scheduled time returns started groups to the pre-upgrade firmware.
+- **Pre-approve an emergency change for exploited flaws.** Internet-facing network devices: 48 hours. [Essential Eight timeframes](framework.html#e8).
 :::
 
-## Dashboard access
+## Harden
+
+### Dashboard access
 
 ::: checklist
 - **SAML SSO with MFA (Cisco Duo).**
@@ -28,7 +49,7 @@ Cloud Config: Dashboard holds the config. Device config: the switch keeps its CL
 - **One vaulted local emergency admin.** For SAML failure only.
 :::
 
-## Hardening
+### Configuration
 
 ::: checklist
 - **Use Cloud Config where the feature set fits.** Required for Live Protect. Conversion wipes the local CLI config; reverting needs Meraki Support.
@@ -38,15 +59,25 @@ Cloud Config: Dashboard holds the config. Device config: the switch keeps its CL
 - **Shut unused ports; isolate guest and IoT ports.**
 :::
 
-## Monitoring
+### Drift
+
+::: checklist
+- **Compare configuration changes with the baseline on a schedule.** API `GET /organizations/{organizationId}/configurationChanges` (`oldValue`, `newValue`); Organization > Change log. See [Microsoft, Cisco and Palo Alto hardening baselines](harden-baselines.html).
+- **Device config switches: diff the running config.** `show archive config differences`; see the [standalone checklist](cisco-catalyst-standalone.html).
+:::
+
+## Validate
 
 ::: checklist
 - **Review the Dashboard change log.**
 - **Event log and syslog to a central platform (Splunk).**
 - **Alert on config changes and switches going offline.**
 - **Quarterly: review API keys, integrations, admins and their scope.**
+- **After each patch window, confirm every switch reports the fixed release.** API `GET /organizations/{organizationId}/devices` (`firmware`); Organization > Monitor > Firmware upgrades.
+- **Alert on any switch not on its network's scheduled firmware.** Compare `firmware` per network with the approved version. See [Exposure validation](validate-exposure-tenable.html).
 :::
 
 ::: sources
 **Sources:** [Organization Settings](https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Menu/Organization_Settings) · [Live Protect Configuration Guide](https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide) · [cisco-sa-iosxe_infodis-6J847uEB](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe_infodis-6J847uEB) · [IOS XE upgrades, device config mode](https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE/Operate_and_Maintain/Schedule_and_Monitor_IOS_XE_Firmware_Upgrades_for_Device_Config_Mode_Switches) · [Cloud Monitoring end of service](https://documentation.meraki.com/Cloud_Monitoring_for_Catalyst/End-of-Service_for_cloud_monitoring_and_onboarding_application)
+· [Using the Organization Inventory](https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Inventory_and_Devices/Using_the_Organization_Inventory) · [Meraki API: Get Organization Devices](https://developer.cisco.com/meraki/api-v1/get-organization-devices/) · [Meraki Switching Firmware Upgrades (staged upgrades)](https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Meraki_Switching_Firmware_Upgrades) · [Meraki API: Get Organization Configuration Changes](https://developer.cisco.com/meraki/api-v1/get-organization-configuration-changes/) · [Cisco Security Vulnerability Policy](https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html) · [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [ASD: Essential Eight Maturity Model](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model)
 :::

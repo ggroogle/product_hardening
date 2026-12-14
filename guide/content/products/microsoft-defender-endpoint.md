@@ -7,6 +7,21 @@ order: 24
 
 Defender for Endpoint and Microsoft Defender Antivirus on Windows clients and servers. Most controls need Defender Antivirus in active mode. Windows 11 settings: [Windows 11 checklist](microsoft-windows-11.html).
 
+## Discover
+
+::: checklist
+- **Identify internet-facing devices (Defender for Endpoint P2).** **Tags** column `internet facing` (Windows only; tag drops after 48 hours without new events). See [Attack surface and asset discovery](discover-attack-surface.html).
+- **Discover network devices with authenticated scans (Defender for Endpoint P1 or P2).** **System** > **Settings** > **Device discovery** > **Authenticated scans** (read-only SNMP).
+:::
+
+## Prioritise
+
+::: checklist
+- **Rank exploited weaknesses first (Defender for Endpoint P2).** **Vulnerability management** > **Weaknesses**, **Threats** filter *Exploit is verified* and *Exploit is available*; match against CISA KEV the same day. See [Rapid Exposure Assessment](prioritise-rapid-exposure.html).
+- **Prioritise internet-facing and critical devices (Defender for Endpoint P2).** Device inventory: `internet facing` tag and **Criticality level**; fix those devices' recommendations first. See [Vulnerability scanning and pen testing](prioritise-vuln-scanning.html).
+- **Send each recommendation to its owner as a remediation request (Defender for Endpoint P2, Intune).** **Request remediation**; turn on **Microsoft Intune connection** in **Settings** > **Endpoints** > **General** > **Advanced features**.
+:::
+
 ## Patch
 
 ::: checklist
@@ -16,9 +31,13 @@ Defender for Endpoint and Microsoft Defender Antivirus on Windows clients and se
 - **Keep Defender Antivirus platform, engine and security intelligence current.** `Get-MpComputerStatus`: check `AMProductVersion` and `AMEngineVersion`. Tamper protection, EDR in block mode and network protection have minimum platform versions.
 - **Replace out-of-support operating systems.** Windows Server 2016 extended support ends 12 January 2027. (E8: patch operating systems)
 - **Find missing patches with vulnerability management (Defender for Endpoint P2).** Security recommendations rank missing updates by exposure. (E8: patch applications; patch operating systems)
+- **Stage Defender platform and engine updates in rings.** *Select the channel for Microsoft Defender monthly platform updates* and *…engine updates*: **Preview** for a pilot, **Staged** for about 10%, **Broad** for the rest. Move to the new SDP channels before May 2027, when Microsoft starts using only them. See [Patch and config automation](patch-automation.html).
+- **Get every device onto the fixed Defender platform within two weeks; 48 hours at ML3 when critical or exploited.** (E8: patch applications)
 :::
 
-## Admin access
+## Harden
+
+### Admin access
 
 ::: checklist
 - **Scope endpoint permissions with device groups and unified RBAC (Defender for Endpoint P1 or P2).** (E8: restrict administrative privileges)
@@ -28,7 +47,7 @@ Defender for Endpoint and Microsoft Defender Antivirus on Windows clients and se
 - **Set `DisableLocalAdminMerge` to `true` on Intune-managed devices.** Local admin settings, such as their own exclusions, stop merging with managed policy. Tamper protection through Intune requires it.
 :::
 
-## Hardening
+### Configuration
 
 ::: checklist
 - **Turn on tamper protection tenant-wide (Defender for Endpoint).** **Settings** > **Endpoints** > **Advanced features**. Protects real-time, behaviour monitoring and cloud protection, and can protect exclusions. Configuration protection (preview; Intune shows **Configuration protection (Device)**) extends it to the whole Defender Antivirus configuration: use one or the other, not both, and check its status before changing production policy.
@@ -38,9 +57,10 @@ Defender for Endpoint and Microsoft Defender Antivirus on Windows clients and se
 - **Block Win32 API calls from Office macros (Defender for Endpoint P1).** This ASR rule meets the Maturity Level Two macro requirement. (E8: restrict Microsoft Office macros)
 - **Network protection in block mode (Defender for Endpoint P1).** Custom indicators and web content filtering only work outside Edge in block mode. Windows Server: also set `AllowNetworkProtectionOnWinServer`. Turn on **Convert warn verdict to block**.
 - **EDR in block mode where another antivirus is primary (Defender for Endpoint P2).** Defender Antivirus then runs in passive mode, where ASR rules, network protection and indicators don't work; EDR in block mode remediates what the other product missed.
+- **Assess devices continuously against your security baseline (Defender Vulnerability Management add-on or Standalone, or Defender for Servers P2).** **Vulnerability management** > **Baselines assessment**: profile per OS from CIS or STIG benchmarks. See [Microsoft, Cisco and Palo Alto hardening baselines](harden-baselines.html).
 :::
 
-## Monitoring
+## Validate
 
 ::: checklist
 - **Keep device discovery in Standard mode (the default) and onboard what it finds.** Attack disruption needs it to contain devices. (E8: automated asset discovery at least fortnightly)
@@ -48,8 +68,11 @@ Defender for Endpoint and Microsoft Defender Antivirus on Windows clients and se
 - **Alert on tampering attempts.** `DeviceEvents` action type `TamperingAttempt`. Act on the **Turn on Tamper Protection** security recommendation.
 - **Watch network protection blocks.** Action type `ExploitGuardNetworkProtectionBlocked`. Disable QUIC and Encrypted Client Hello in non-Microsoft browsers so domain blocking works.
 - **Check sensor health and onboarding status weekly.** Inactive or misconfigured sensors drop out of detection without warning.
+- **Confirm remediation landed.** **Vulnerability management** > **Remediation**: **Completed by** *System confirmation*; exposure score recalculates daily (allow 24 hours). See [Vulnerability management as a service](validate-vmaas.html).
+- **Run the detection test after each onboarding change or new device image.** Expect an alert within about 10 minutes. See [MDR and managed SOC](validate-mdr.html).
 :::
 
 ::: sources
 **Sources:** [Tamper protection overview](https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-overview) · [ASR rules reference](https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference) · [Endpoint detection and response in block mode](https://learn.microsoft.com/en-us/defender-endpoint/edr-in-block-mode) · [Use network protection to help prevent connections to malicious or suspicious sites](https://learn.microsoft.com/en-us/defender-endpoint/network-protection) · [Microsoft Defender for Endpoint device discovery overview](https://learn.microsoft.com/en-us/defender-endpoint/device-discovery) · [Configure Advanced Features in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/advanced-features) · [Onboard servers to Microsoft Defender](https://learn.microsoft.com/en-us/defender-endpoint/onboard-server) · [Configuration protection in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/secure-controlled-configuration) · [ASD Essential Eight maturity model](https://www.cyber.gov.au/publication/essential-eight-maturity-model)
+· [Device inventory](https://learn.microsoft.com/en-us/defender-endpoint/machines-view-overview) · [Investigate internet-facing devices](https://learn.microsoft.com/en-us/defender-endpoint/internet-facing-devices) · [Set up authenticated network scans](https://learn.microsoft.com/en-us/defender-endpoint/network-devices) · [ASD: Essential Eight maturity model](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model) · [Vulnerabilities in my organisation (Weaknesses)](https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-weaknesses) · [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [Security recommendations](https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-security-recommendation) · [Remediate vulnerabilities](https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-remediation) · [Compare Defender Vulnerability Management plans](https://learn.microsoft.com/en-us/defender-vulnerability-management/defender-vulnerability-management-capabilities) · [Manage the gradual rollout of Defender updates](https://learn.microsoft.com/en-us/defender-endpoint/manage-gradual-rollout) · [Create a custom gradual rollout process for Defender updates](https://learn.microsoft.com/en-us/defender-endpoint/configure-updates) · [Security baselines assessment](https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-security-baselines) · [Exposure score](https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-exposure-score) · [Run a detection test](https://learn.microsoft.com/en-us/defender-endpoint/run-detection-test)
 :::

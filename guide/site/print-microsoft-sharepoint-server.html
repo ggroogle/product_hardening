@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>SharePoint Server (on-premises) (print) | Data#3 Security Hardening Guides</title>
-<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body>
@@ -21,42 +21,63 @@
 <div class="warning">
 <p><strong>Replace SharePoint Server 2016 and 2019.</strong> Support ended 14 Jul 2026; no more security updates. Move to SharePoint Server Subscription Edition or SharePoint in Microsoft 365.</p>
 </div>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Inventory every farm, server and installed patch level.</strong> <code>Get-SPServer</code>; <code>Get-SPProduct -Local</code> on each server; Central Administration <strong>Upgrade and Migration</strong>. See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c2"><strong>Find web applications published outside your network.</strong> <code>Get-SPAlternateURL -Zone Internet</code> and <code>-Zone Extranet</code>; match against firewall and reverse proxy rules. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Triage each PU and KEV entry the same day.</strong> SharePoint updates page (Subscription Edition update history), Security Update Guide notifications, ASD alerts; latest: <a href="current-threats-microsoft.html#sharepoint-server">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+<li id="prioritise-c2"><strong>Mark SharePoint servers as critical assets (Microsoft Security Exposure Management).</strong> Predefined <strong>SharePoint Server</strong> classification (Medium by default): raise internet-facing farms.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
 <li id="patch-c1"><strong>Run SharePoint Server Subscription Edition on every farm server.</strong> Modern Lifecycle Policy; a Public Update (PU) every month.</li>
 <li id="patch-c2"><strong>Install each monthly PU, then run the Configuration Wizard.</strong> Each Subscription Edition PU is supported for one year from release: a farm that stops patching falls out of support. Internet-facing: critical or exploited fixes within 48 hours; see <a href="current-threats-microsoft.html#collaboration">Current threats</a>. (E8: patch applications)</li>
 <li id="patch-c3"><strong>Upgrade to Version 25H1 or later.</strong> Adds AMSI request body scanning and automatic machine key rotation.</li>
+<li id="patch-c4"><strong>Patch highly available farms with zero downtime patching.</strong> Microsoft’s ZDP steps, one server at a time out of the load balancer; needs a highly available farm (MinRole optional). See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c5"><strong>Back up the farm before each PU.</strong> <code>Backup-SPFarm -Directory &lt;folder&gt; -BackupMethod Full</code>.</li>
+<li id="patch-c6"><strong>Pre-approve an emergency change for exploited SharePoint flaws.</strong> Install the PU, run the Configuration Wizard, rotate machine keys, <code>iisreset</code>: internet-facing within 48 hours (E8 ML2). See <a href="patch-server-iis-net.html">Server, IIS and .NET patching</a>. (E8: patch applications)</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Run each SharePoint service under its own least-privileged account.</strong> Don’t use the farm account (runs Central Administration and the timer service) for other services.</li>
-<li id="admin-access-c2"><strong>Don’t give SharePoint service accounts sysadmin on SQL Server.</strong> No sysadmin role and no local Administrator on the SQL Server host.</li>
-<li id="admin-access-c3"><strong>Keep the Farm Administrators group small.</strong> Only people who administer the farm; review membership regularly. (E8: restrict administrative privileges)</li>
+<li id="harden-c1"><strong>Run each SharePoint service under its own least-privileged account.</strong> Don’t use the farm account (runs Central Administration and the timer service) for other services.</li>
+<li id="harden-c2"><strong>Don’t give SharePoint service accounts sysadmin on SQL Server.</strong> No sysadmin role and no local Administrator on the SQL Server host.</li>
+<li id="harden-c3"><strong>Keep the Farm Administrators group small.</strong> Only people who administer the farm; review membership regularly. (E8: restrict administrative privileges)</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Keep AMSI on; set request body scanning to Full Mode.</strong> AMSI can’t be turned off from the Sep 2025 PU. Version 25H1+: Central Administration &gt; <strong>Security &gt; AMSI Configuration</strong> &gt; <strong>Full Mode</strong> for each web application (Microsoft’s advice during active exploitation). Provider: Microsoft Defender Antivirus or another AMSI-capable product.</li>
-<li id="hardening-c2"><strong>Keep SharePoint Server off the internet unless AMSI is on and the farm is patched.</strong> Microsoft: consider disconnecting servers that can’t run AMSI until patched. If they must stay reachable: VPN, authenticating proxy or authentication gateway.</li>
-<li id="hardening-c3"><strong>Rotate ASP.NET machine keys after patching an exploited flaw or any suspected compromise.</strong> <code>Set-SPMachineKey -WebApplication &lt;url&gt;</code> then <code>Update-SPMachineKey -WebApplication &lt;url&gt;</code>, or the <strong>Machine Key Rotation Job</strong> in Central Administration; then <code>iisreset</code> on every SharePoint server.</li>
-<li id="hardening-c4"><strong>Let the Machine Key Rotation Job run on schedule.</strong> Rotates keys every Sunday by default on Version 25H1+, and on 2016 and 2019 with the Sep 2025 PU.</li>
-<li id="hardening-c5"><strong>Run EDR on every SharePoint server (Microsoft Defender for Endpoint).</strong> See <a href="microsoft-defender-endpoint.html">Defender for Endpoint</a>.</li>
+<li id="harden-c4"><strong>Keep AMSI on; set request body scanning to Full Mode.</strong> AMSI can’t be turned off from the Sep 2025 PU. Version 25H1+: Central Administration &gt; <strong>Security &gt; AMSI Configuration</strong> &gt; <strong>Full Mode</strong> for each web application (Microsoft’s advice during active exploitation). Provider: Microsoft Defender Antivirus or another AMSI-capable product.</li>
+<li id="harden-c5"><strong>Keep SharePoint Server off the internet unless AMSI is on and the farm is patched.</strong> Microsoft: consider disconnecting servers that can’t run AMSI until patched. If they must stay reachable: VPN, authenticating proxy or authentication gateway.</li>
+<li id="harden-c6"><strong>Rotate ASP.NET machine keys after patching an exploited flaw or any suspected compromise.</strong> <code>Set-SPMachineKey -WebApplication &lt;url&gt;</code> then <code>Update-SPMachineKey -WebApplication &lt;url&gt;</code>, or the <strong>Machine Key Rotation Job</strong> in Central Administration; then <code>iisreset</code> on every SharePoint server.</li>
+<li id="harden-c7"><strong>Let the Machine Key Rotation Job run on schedule.</strong> Rotates keys every Sunday by default on Version 25H1+, and on 2016 and 2019 with the Sep 2025 PU.</li>
+<li id="harden-c8"><strong>Run EDR on every SharePoint server (Microsoft Defender for Endpoint).</strong> See <a href="microsoft-defender-endpoint.html">Defender for Endpoint</a>.</li>
+<li id="harden-c9"><strong>Re-check AMSI mode and machine key rotation after every PU.</strong> Central Administration <strong>Security &gt; AMSI Configuration</strong> = <strong>Full Mode</strong>; <strong>Machine Key Rotation Job</strong> ran on schedule. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h2 id="validate">Validate</h2>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Test AMSI after every update.</strong> Send a request with Microsoft’s <code>amsiscantest</code> string; Microsoft Defender should block it as <code>Exploit:Script/SharePointEicar.A</code>.</li>
-<li id="monitoring-c2"><strong>Send Defender alerts from SharePoint servers to your SIEM (Microsoft Sentinel).</strong> Treat AMSI blocks and Defender for Endpoint alerts as possible early exploitation. See <a href="microsoft-sentinel.html">Microsoft Sentinel</a>.</li>
-<li id="monitoring-c3"><strong>Check every farm server runs a supported build.</strong> A server that missed a PU is exposed and outside Microsoft support.</li>
+<li id="validate-c1"><strong>Test AMSI after every update.</strong> Send a request with Microsoft’s <code>amsiscantest</code> string; Microsoft Defender should block it as <code>Exploit:Script/SharePointEicar.A</code>.</li>
+<li id="validate-c2"><strong>Send Defender alerts from SharePoint servers to your SIEM (Microsoft Sentinel).</strong> Treat AMSI blocks and Defender for Endpoint alerts as possible early exploitation. See <a href="microsoft-sentinel.html">Microsoft Sentinel</a>.</li>
+<li id="validate-c3"><strong>Check every farm server runs a supported build.</strong> A server that missed a PU is exposed and outside Microsoft support.</li>
+<li id="validate-c4"><strong>Prove every server is on the same, current build.</strong> <code>Get-SPProduct -Local</code> on each server; Central Administration <strong>Upgrade and Migration</strong> &gt; <strong>Check product and patch installation status</strong>. See <a href="validate-vmaas.html">Vulnerability management as a service</a>.</li>
+<li id="validate-c5"><strong>Test-restore the farm backup to an isolated test farm on a schedule.</strong> <code>Restore-SPFarm -Directory &lt;folder&gt;</code> on a test farm at the same build; a backup restores only to the same version. See <a href="validate-backup-dr.html">Backup, restore and DR testing</a>. (E8: regular backups)</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026" rel="noopener noreferrer">Ending Support in 2026</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-subscription-edition" rel="noopener noreferrer">SharePoint Server Subscription Edition - Microsoft Lifecycle</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/product-servicing-policy/updated-product-servicing-policy-for-sharepoint-server-se" rel="noopener noreferrer">Updated Product Servicing Policy for SharePoint Server Subscription Edition</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/configure-amsi-integration" rel="noopener noreferrer">Configure AMSI integration with SharePoint Server</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/improved-asp-net-view-state-security-key-management" rel="noopener noreferrer">Improved ASP.NET view state security and key management</a> · <a href="https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770" rel="noopener noreferrer">Customer guidance for SharePoint vulnerability CVE-2025-53770 (MSRC)</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/plan-for-least-privileged-administration" rel="noopener noreferrer">Plan for least-privileged administration in SharePoint Server</a></p>
+<p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2026" rel="noopener noreferrer">Ending Support in 2026</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-subscription-edition" rel="noopener noreferrer">SharePoint Server Subscription Edition - Microsoft Lifecycle</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/product-servicing-policy/updated-product-servicing-policy-for-sharepoint-server-se" rel="noopener noreferrer">Updated Product Servicing Policy for SharePoint Server Subscription Edition</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/configure-amsi-integration" rel="noopener noreferrer">Configure AMSI integration with SharePoint Server</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/improved-asp-net-view-state-security-key-management" rel="noopener noreferrer">Improved ASP.NET view state security and key management</a> · <a href="https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770" rel="noopener noreferrer">Customer guidance for SharePoint vulnerability CVE-2025-53770 (MSRC)</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/plan-for-least-privileged-administration" rel="noopener noreferrer">Plan for least-privileged administration in SharePoint Server</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/sharepoint-server/get-spproduct" rel="noopener noreferrer">Get-SPProduct</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/upgrade-and-update/install-a-software-update" rel="noopener noreferrer">Install a software update (SharePoint Server)</a> · <a href="https://learn.microsoft.com/en-us/powershell/module/sharepoint-server/get-spalternateurl" rel="noopener noreferrer">Get-SPAlternateURL</a> · <a href="https://learn.microsoft.com/en-us/officeupdates/sharepoint-updates" rel="noopener noreferrer">SharePoint updates</a> · <a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">Technical security notifications (MSRC)</a> · <a href="https://www.cyber.gov.au/sign-up-for-alerts" rel="noopener noreferrer">Sign up for alerts (ASD)</a> · <a href="https://learn.microsoft.com/en-us/security-exposure-management/predefined-classification-rules-and-levels" rel="noopener noreferrer">Predefined classifications (Microsoft Security Exposure Management)</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/upgrade-and-update/sharepoint-server-2016-zero-downtime-patching-steps" rel="noopener noreferrer">SharePoint Server zero downtime patching steps</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/administration/back-up-a-farm" rel="noopener noreferrer">Back up farms in SharePoint Server</a> · <a href="https://learn.microsoft.com/en-us/sharepoint/administration/restore-a-farm" rel="noopener noreferrer">Restore farms in SharePoint Server</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">Essential Eight maturity model (ASD)</a></p>
 </div>
 
 </main>

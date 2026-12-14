@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Microsoft, Cisco and Palo Alto hardening baselines | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Pick one hardening baseline per platform, apply it at build, measure drift continuously, and give every exception an owner and an expiry date.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=harden">4 Harden</a> <span aria-hidden="true">›</span> Microsoft, Cisco and Palo Alto hardening baselines</nav><div class="page-head__row"><h1>Microsoft, Cisco and Palo Alto hardening baselines</h1><a class="print-link" href="print-harden-baselines.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>Pick one hardening baseline per platform, apply it at build, measure drift continuously, and give every exception an owner and an expiry date.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Name a baseline owner per platform.</strong> Windows, Microsoft 365 and Entra, Azure, Cisco, Palo Alto. Approved configurations are developed, implemented and maintained (ISM-1914, ISM-1916).</li>
+<li id="own-it-c2"><strong>Keep one register of baselines and exceptions.</strong> E8: document and approve every exception, minimise its scope, add compensating controls and review it regularly.</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Apply the baseline at build, before production.</strong> Change, disable or remove default accounts and credentials during initial setup (ISM-0383, ISM-1260).</li>
+<li id="cadence-and-triggers-c2"><strong>Measure drift continuously, not by annual audit.</strong> Defender Vulnerability Management baselines assess in real time; Catalyst Center flags startup and running config mismatches within 2 minutes of an out-of-band change; Strata Cloud Manager reports daily.</li>
+<li id="cadence-and-triggers-c3"><strong>Move to each new baseline version after testing.</strong> Intune: when a new version ships, profiles on older versions become read-only.</li>
+<li id="cadence-and-triggers-c4"><strong>Review the baseline at least annually; gateways at least every six months.</strong> SOEs reviewed and updated at least annually (ISM-1588); application control rulesets validated at least annually (ISM-1582); gateway configuration tested at least every six months and after changes (ISM-1037).</li>
+<li id="cadence-and-triggers-c5"><strong>Re-approve exceptions before they expire.</strong> Defender Vulnerability Management exceptions can’t be extended: create a new one with a fresh justification.</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Apply Microsoft security baselines to Windows 11 and Windows Server (Intune, Security Compliance Toolkit, OSConfig).</strong> Intune: Windows 10 and later (latest 26H2), Defender for Endpoint, Microsoft 365 Apps, Edge and Windows 365 baselines. Windows Server 2025: OSConfig baseline with drift control.</li>
+<li id="do-it-c2"><strong>Check Microsoft 365 and Entra ID against CISA SCuBA baselines (ScubaGear).</strong> No cost. Covers Entra ID, Exchange Online, SharePoint and OneDrive, Power BI, Power Platform, Teams and the security suite.</li>
+<li id="do-it-c3"><strong>Design Microsoft 365 to ASD’s Blueprint for Secure Cloud.</strong> Configuration guides for Entra ID, Intune, Defender, Purview, Exchange Online, SharePoint and Teams, developed against the ISM.</li>
+<li id="do-it-c4"><strong>Assess Azure against the Australian Government ISM PROTECTED standard (Defender for Cloud regulatory compliance).</strong> Alongside the default Microsoft cloud security benchmark.</li>
+<li id="do-it-c5"><strong>Cross-check against CIS Benchmarks.</strong> Windows Server 2003 to 2025, Microsoft 365, Azure, Intune, Cisco IOS XE, ASA, Firepower Threat Defense and PAN-OS. Windows 11: Intune CIS audit baseline (preview, Intune Advanced Analytics).</li>
+<li id="do-it-c6"><strong>Harden Cisco platforms to Cisco’s hardening guides.</strong> IOS XE Software Hardening Guide, NX-OS Hardening Guide, Secure Firewall Threat Defense and Management Center Hardening Guides (10.0).</li>
+<li id="do-it-c7"><strong>Score Palo Alto Networks configurations against best practices (Strata Cloud Manager Best Practice Assessment).</strong> Inline checks and Best Practice Scores; daily Best Practices dashboard mapped to CIS Critical Security Controls. Covers NGFW, Prisma Access and Prisma SD-WAN. Needs a licence with Strata Cloud Manager access (e.g. AIOps for NGFW Premium, Strata Cloud Manager Essentials or Pro, Prisma Access).</li>
+<li id="do-it-c8"><strong>Where guidance conflicts, apply the most restrictive.</strong> ASD and vendor hardening guidance, most restrictive taking precedence (ISM-1409, ISM-1246).</li>
+<li id="do-it-c9"><strong>Resolve overlaps between baselines before you assign them (Intune).</strong> The Windows and Defender for Endpoint baselines can set the same setting differently; check per-setting status for conflicts.</li>
+<li id="do-it-c10"><strong>Record every deviation as an exception.</strong> Owner, justification, compensating control and expiry. Defender Vulnerability Management baseline and recommendation exceptions carry a justification and duration.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Report compliance per baseline, per platform.</strong> Intune baseline status; Defender Vulnerability Management baselines assessment (CIS or STIG; Defender Vulnerability Management add-on or Standalone); Defender for Cloud regulatory compliance; ScubaGear report; Strata Cloud Manager Best Practices; Catalyst Center compliance.</li>
+<li id="prove-it-c2"><strong>Keep the evidence from each review.</strong> Defender for Cloud audit reports; Strata Cloud Manager Best Practices reports (PDF, schedulable); ScubaGear reports.</li>
+<li id="prove-it-c3"><strong>Show zero expired or ownerless exceptions.</strong> Every exception in the register names its owner, compensating control and expiry date.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<h3 id="cisco">Cisco</h3>
+<ul>
+<li><a href="cisco-catalyst-standalone.html#harden">Standalone Catalyst switches</a> — IOS XE management plane and access ports</li>
+<li><a href="cisco-catalyst-center.html#harden">Catalyst Center</a> — Controller admin access and stored device credentials</li>
+<li><a href="cisco-catalyst-meraki.html#harden">Catalyst in Meraki Dashboard</a> — Dashboard SSO, scoped admins, access port protections</li>
+<li><a href="cisco-meraki.html#harden">Meraki organisations</a> — Dashboard SSO, API keys, 802.1X, configuration templates</li>
+<li><a href="cisco-nexus-standalone.html#harden">Standalone Nexus switches</a> — NX-OS management VRF, TACACS+ and services</li>
+<li><a href="cisco-nexus-dashboard.html#harden">Nexus Dashboard and ACI</a> — Fabric sign-in, security domains and roles</li>
+<li><a href="cisco-ucs.html#harden">UCS servers, UCS Manager and Intersight</a> — CIMC defaults, management network, unused services</li>
+<li><a href="cisco-firewall.html#harden">Firewalls (Secure Firewall, ASA and Management Center)</a> — Management interfaces, admin auth and rulebase</li>
+<li><a href="cisco-remote-access-vpn.html#harden">Remote access VPN</a> — MFA, certificates and default connection profiles</li>
+<li><a href="cisco-email-gateway.html#harden">Email gateway</a> — Management separation, admin SSO, relay limits, SPF/DKIM/DMARC</li>
+<li><a href="cisco-web-appliance.html#harden">Web appliance</a> — Management interface, admin auth, proxy authentication, decryption</li>
+<li><a href="cisco-unified-cm.html#harden">Unified Communications Manager</a> — Admin SSO, named accounts, encryption, toll-fraud controls</li>
+<li><a href="cisco-webex-calling.html#harden">Webex Calling</a> — SSO, SCIM, narrow admin roles, toll-fraud controls</li>
+<li><a href="cisco-dedicated-instance.html#harden">Webex Calling Dedicated Instance</a> — Admin SSO, narrow roles, toll-fraud controls</li>
+<li><a href="cisco-contact-center.html#harden">Webex Contact Center</a> — Agent SSO, limited admins, flow and recording controls</li>
+<li><a href="cisco-video-devices.html#harden">Cisco video devices (RoomOS)</a> — Device passphrases, local accounts, web interface</li>
+<li><a href="cisco-calling-edge.html#harden">Calling edge: Expressway, CUBE and Local Gateway</a> — Named admins, management networks, firewall ports</li>
+</ul>
+<h3 id="microsoft">Microsoft</h3>
+<ul>
+<li><a href="microsoft-windows-server.html#harden">Windows Server</a> — Security baseline, LAPS, SMB and admin access</li>
+<li><a href="microsoft-hyper-v.html#harden">Hyper-V</a> — Host isolation, Server Core, security baseline, guest VBS</li>
+<li><a href="microsoft-sql-server.html#harden">SQL Server</a> — Authentication, <code>sa</code> login and service accounts</li>
+<li><a href="microsoft-azure.html#harden">Azure subscriptions</a> — Admin MFA, PIM and subscription owners</li>
+<li><a href="microsoft-active-directory.html#harden">On-premises Active Directory Domain Services</a> — Tiering and privileged groups</li>
+<li><a href="microsoft-ad-cs.html#harden">Active Directory Certificate Services</a> — CA as Tier 0 and template risks</li>
+<li><a href="microsoft-ad-fs.html#harden">Active Directory Federation Services</a> — Tier 0 servers and service account</li>
+<li><a href="microsoft-entra-connect.html#harden">Microsoft Entra Connect and Cloud Sync</a> — Tier 0 sync server, no privileged sync</li>
+<li><a href="microsoft-entra-id.html#harden">Microsoft Entra ID</a> — Admin MFA, roles, PIM and emergency access</li>
+<li><a href="microsoft-defender-xdr.html#harden">Microsoft Defender XDR portal and RBAC</a> — Unified RBAC and scoped analyst roles</li>
+<li><a href="microsoft-defender-endpoint.html#harden">Microsoft Defender for Endpoint</a> — Tamper protection, ASR rules, device groups and RBAC</li>
+<li><a href="microsoft-defender-office.html#harden">Microsoft Defender for Office 365 and Exchange Online Protection</a> — Preset policies and quarantine permissions</li>
+<li><a href="microsoft-defender-identity.html#harden">Microsoft Defender for Identity</a> — Sensor accounts and settings access</li>
+<li><a href="microsoft-sentinel.html#harden">Microsoft Sentinel</a> — Workspace roles, retention and table access</li>
+<li><a href="microsoft-purview.html#harden">Microsoft Purview</a> — Audit roles and log retention</li>
+<li><a href="microsoft-exchange-server.html#harden">Exchange Server (on-premises)</a> — Admin access, RBAC and authentication</li>
+<li><a href="microsoft-exchange-online.html#harden">Exchange Online</a> — Legacy protocols and authentication</li>
+<li><a href="microsoft-sharepoint-server.html#harden">SharePoint Server (on-premises)</a> — Service accounts, farm admins and AMSI</li>
+<li><a href="microsoft-sharepoint-online.html#harden">SharePoint Online and OneDrive</a> — Admin roles and external sharing</li>
+<li><a href="microsoft-teams.html#harden">Microsoft Teams</a> — Admin roles and app permissions</li>
+<li><a href="microsoft-windows-11.html#harden">Windows 11</a> — Local admin removal, Credential Guard, baselines, application control</li>
+<li><a href="microsoft-intune.html#harden">Microsoft Intune</a> — Scoped roles, multi-admin approval, compliance, security baselines</li>
+<li><a href="microsoft-virtual-desktops.html#harden">Azure Virtual Desktop and Windows 365</a> — Connection MFA and session host exposure</li>
+</ul>
+<h3 id="palo-alto-networks">Palo Alto Networks</h3>
+<ul>
+<li><a href="paloalto-prisma-access.html#harden">Prisma Access</a> — Admin SSO, roles and scope management</li>
+<li><a href="paloalto-prisma-sdwan.html#harden">Prisma SD-WAN</a> — Admin SSO and ION device access</li>
+<li><a href="paloalto-ngfw.html#harden">Next-generation firewalls (PAN-OS on PA-Series and VM-Series)</a> — Management interface, App-ID rules, Zone Protection</li>
+<li><a href="paloalto-panorama.html#harden">Panorama and Strata Cloud Manager</a> — Management network, admin roles, access domains</li>
+<li><a href="paloalto-globalprotect.html#harden">GlobalProtect</a> — Connection MFA and device certificates</li>
+<li><a href="paloalto-cortex-xdr.html#harden">Cortex XDR and Cortex XSIAM</a> — Console SSO and least-privilege roles</li>
+<li><a href="paloalto-cortex-cloud.html#harden">Cortex Cloud (formerly Prisma Cloud)</a> — SSO, roles and console IP restrictions</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://www.cyber.gov.au/ism/latest/guidelines-for-system-hardening" rel="noopener noreferrer">ISM: Guidelines for system hardening</a> · <a href="https://www.cyber.gov.au/ism/latest/guidelines-for-gateways" rel="noopener noreferrer">ISM: Guidelines for gateways</a> · <a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview" rel="noopener noreferrer">Learn about Intune security baselines for Windows devices</a> · <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10" rel="noopener noreferrer">Microsoft Security Compliance Toolkit</a> · <a href="https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview" rel="noopener noreferrer">OSConfig overview for Windows Server</a> · <a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-security-baselines" rel="noopener noreferrer">Defender Vulnerability Management: security baselines assessment</a> · <a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-exception" rel="noopener noreferrer">Defender Vulnerability Management: exceptions</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-regulatory-compliance-standards" rel="noopener noreferrer">Regulatory compliance in Defender for Cloud</a> · <a href="https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba-project" rel="noopener noreferrer">CISA Secure Cloud Business Applications (SCuBA)</a> · <a href="https://blueprint.asd.gov.au/" rel="noopener noreferrer">ASD’s Blueprint for Secure Cloud</a> · <a href="https://www.cisecurity.org/cis-benchmarks" rel="noopener noreferrer">CIS Benchmarks</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening" rel="noopener noreferrer">IOS XE Software Hardening Guide</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/securing_nx_os.html" rel="noopener noreferrer">Cisco NX-OS Software Hardening Guide</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/threat_defense/cisco-secure-firewall-threat-defense-hardening-guide-v10.html" rel="noopener noreferrer">Cisco Secure Firewall Threat Defense Hardening Guide, Version 10.0</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/management_center/cisco-secure-firewall-management-center-hardening-guide-v10.html" rel="noopener noreferrer">Secure Firewall Management Center Hardening Guide 10.0</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-2-x/user-guide/cisco-catalyst-center-user-guide-3-2-x/m-compliance-audit-for-network-devices.html" rel="noopener noreferrer">Catalyst Center: compliance audit for network devices</a> · <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/overview/built-in-best-practices" rel="noopener noreferrer">How best practices are built in to Strata Cloud Manager</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Microsoft, Cisco and Palo Alto hardening baselines.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

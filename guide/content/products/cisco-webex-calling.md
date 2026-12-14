@@ -7,7 +7,33 @@ order: 35
 
 Webex Calling organisations managed in Control Hub. Cisco patches the service; you own identity, admin roles and calling permissions.
 
-## Sign-in
+## Discover
+
+::: checklist
+- **Keep a live inventory of devices, models and firmware channel.** Control Hub > Devices: add Software Lifecycle and Software upgrade channel columns; Export device information to CSV.
+- **List every Local Gateway and trunk.** Services > Calling > Call Routing > Trunk (certificate-based trunks: Services > PSTN & Routing > Gateway configurations > Trunk).
+- **Confirm Local Gateways accept SIP only from Webex and your carrier.** External scan ([calling edge checklist](cisco-calling-edge.html)). See [Attack surface and asset discovery](discover-attack-surface.html).
+:::
+
+## Prioritise
+
+::: checklist
+- **Subscribe to advisories for Webex App, phones and Local Gateway IOS XE.** Cisco My Notifications, the advisory RSS feed, or the [openVuln API](https://developer.cisco.com/docs/psirt/) against your inventory.
+- **Match exploited flaws and CISA KEV entries against the inventory the same day.** Record owner and decision; fixed releases: [Current threats](current-threats-cisco.html#collaboration). See [Rapid Exposure Assessment](prioritise-rapid-exposure.html).
+:::
+
+## Patch
+
+::: checklist
+- **Control Webex App desktop updates; never fall past end of life.** Organization Settings: Recurring software updates for Webex app (Latest: defer up to 4 weeks). Cisco sets a new minimum version every four months. See [Patch and config automation](patch-automation.html).
+- **VDI: keep Webex App current yourself.** It doesn't warn or lock out unsupported versions in VDI mode.
+- **Phones: Stable channel for production; Preview on a few pilot phones.** Stable delay holds a previous Stable release while you investigate an issue. Device details > Software > Software Upgrade Channel; bulk: select up to 1,000 devices > Edit.
+- **Patch Local Gateway IOS XE on the Essential Eight clock.** Internet-facing: 48 hours. [Essential Eight timeframes](framework.html#e8). See [Network firmware and appliance updates](patch-network-firmware.html).
+:::
+
+## Harden
+
+### Sign-in
 
 ::: checklist
 - **SSO with MFA for every user (Cisco Duo).** Enforce MFA at your identity provider; for any users not on SSO, enforce mandatory MFA in Control Hub (Management > Organization Settings).
@@ -17,7 +43,7 @@ Webex Calling organisations managed in Control Hub. Cisco patches the service; y
 - **Rotate the IdP signing certificate before expiry and after any IdP advisory.** If Control Hub SSO uses trust anchors, confirm the new IdP SAML certificate is uploaded. See [Current threats](current-threats-cisco.html#collaboration).
 :::
 
-## Admin access
+### Admin access
 
 ::: checklist
 - **Two or three full administrators.** Every full admin can change calling permissions for the whole organisation.
@@ -27,7 +53,7 @@ Webex Calling organisations managed in Control Hub. Cisco patches the service; y
 - **API integrations with the fewest scopes.** Remove integrations you no longer use.
 :::
 
-## Toll fraud
+### Toll fraud
 
 ::: checklist
 - **Keep international and premium calls blocked; allow per user or location only where needed.** Both blocked by default in outgoing call permissions; check nobody opened them at organisation or location level. Per call type: Allow, Block, Authorization Code or Auto-transfer.
@@ -36,7 +62,13 @@ Webex Calling organisations managed in Control Hub. Cisco patches the service; y
 - **Voicemail PIN rules.** Length 6–30 digits, no repeats or sequences, PIN history and expiry. Lockout after 3 failed attempts is automatic.
 :::
 
-## Monitoring
+### Drift
+
+::: checklist
+- **Compare outgoing call permissions with the recorded baseline on a schedule.** Organisation and location outgoing call permissions; Control Hub admin audit log. See [Microsoft, Cisco and Palo Alto hardening baselines](harden-baselines.html).
+:::
+
+## Validate
 
 ::: checklist
 - **Admin and sign-in audit logs to your SIEM (Splunk).** The Webex Add-on for Splunk imports admin audit, sign-in audit and call history.
@@ -44,8 +76,11 @@ Webex Calling organisations managed in Control Hub. Cisco patches the service; y
 - **Review call records for new countries and premium numbers.**
 - **Alert on new admins and calling permission changes.** Attackers widen permissions before they make calls.
 - **Quarterly: review users, devices and permissions.**
+- **After each release, confirm devices updated.** Devices list: Software Lifecycle column; device details > Software shows the running version.
+- **Rescan Local Gateways after each fix.** See [Exposure validation](validate-exposure-tenable.html).
 :::
 
 ::: sources
 **Sources:** [Configure call permissions in Control Hub](https://help.webex.com/en-us/article/q94e8c) · [Outgoing call permissions for Webex Calling locations](https://help.webex.com/en-us/article/nt2lz3d) · [Set up your organization in Control Hub](https://help.webex.com/en-us/article/7uuvuz)
+· [Devices page in Control Hub](https://help.webex.com/z3elky/Devices-page-in-Control-Hub) · [MPP software upgrade channels](https://help.webex.com/en-us/article/db4xxl/MPP-Software-upgrade-channels) · [Configure trunks, route groups and dial plans for Webex Calling](https://help.webex.com/n0xb944/Configure-trunks,-route-groups,-and-dial-plans-for-Webex-Calling) · [Webex App desktop update controls](https://help.webex.com/en-us/article/wlgw73/Product-Update-Controls-for-Webex) · [Webex App support policy](https://help.webex.com/ne3khsm/Webex-App-support-policy) · [Cisco Security Vulnerability Policy](https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html) · [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [ASD: Essential Eight Maturity Model](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model)
 :::

@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Standalone Nexus switches (print) | Data#3 Security Hardening Guides</title>
-<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body>
@@ -18,6 +18,23 @@
 </header>
 <main>
 <p>NX-OS Nexus switches managed one by one, not as part of an ACI fabric. Applies with or without Nexus Dashboard.</p>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Keep a live inventory of every switch, model and NX-OS release.</strong> <code>show version</code>, <code>show module</code> and <code>show inventory</code> collected by your NCM tool; or Nexus Dashboard: Manage &gt; Inventory.</li>
+<li id="discover-c2"><strong>Record features that widen exposure.</strong> <code>show feature</code>: NX-API, Bash, NGOAM, MPLS OAM.</li>
+<li id="discover-c3"><strong>Track end of support per model.</strong> See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c4"><strong>Confirm mgmt0, SSH or NX-API isn’t reachable from the internet.</strong> External scan of your public ranges. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Subscribe to NX-OS advisories.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory. Scheduled NX-OS advisory bundles: fourth Wednesday of February and August.</li>
+<li id="prioritise-c2"><strong>Nexus Dashboard-managed: review advisories matched to your switches.</strong> Analyze &gt; Advisories; per switch: Manage &gt; Inventory &gt; Advisories tab.</li>
+<li id="prioritise-c3"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#hybrid-cloud">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -26,40 +43,53 @@
 <li id="patch-c3"><strong>Apply shields until patched, where the model supports it (Cisco Live Protect).</strong> Built into NX-OS 10.6(1)F+; from 10.6(2)F it needs an Essentials licence or higher. 10.6(2)F list: N9300 and N9200 fixed switches with 24 GB+ RAM, N9300 Smart Switches, N9400; each shield lists its own models. Deploy from the CLI or API (<code>nxsecure</code>) or Nexus Dashboard; no reboot; each shield retires once the fix is installed. Check with Cisco for current device support.</li>
 <li id="patch-c4"><strong>Replace models past end of support.</strong> No new fixes; shields are no substitute.</li>
 <li id="patch-c5"><strong>Back up configs off the switch and test a restore.</strong> Secured server, not only switch flash.</li>
+<li id="patch-c6"><strong>Upgrade vPC pairs one switch at a time, primary first.</strong> <code>show install all impact nxos bootflash:&lt;image&gt;</code>, then <code>install all nxos bootflash:&lt;image&gt;</code>; <code>show module</code> must show the switch active before the peer.</li>
+<li id="patch-c7"><strong>Nexus Dashboard-managed: stage and upgrade in groups.</strong> Manage &gt; Fabric Software: Images, Update groups (Auto-generate groups: Even odd), Prepare &gt; Stage and validate, Install update. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+<li id="patch-c8"><strong>Pre-approve an emergency change for exploited flaws.</strong> Internet-facing network devices: 48 hours; other network devices: 1 month (48 hours at ML3). <a href="framework.html#e8">Essential Eight timeframes</a>.</li>
 </ul>
 </div>
-<h2 id="management-access">Management access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="management-access">Management access</h3>
 <div class="checklist">
 <ul>
-<li id="management-access-c1"><strong>Management on mgmt0 in the management VRF.</strong> Separate from production traffic.</li>
-<li id="management-access-c2"><strong>TACACS+ with MFA (Cisco ISE, Cisco Duo).</strong> ISE 3.3 Patch 1+ supports Duo MFA natively for TACACS+ (push or phone only); earlier releases use the Duo Authentication Proxy over RADIUS.</li>
-<li id="management-access-c3"><strong>Least-privilege roles; remove shared logins.</strong> Every change traces to a named person.</li>
-<li id="management-access-c4"><strong>SSH and SNMP from the management subnet only.</strong></li>
-<li id="management-access-c5"><strong>One vaulted break-glass local account.</strong> Only when TACACS+ is unreachable; change its password after each use.</li>
+<li id="harden-c1"><strong>Management on mgmt0 in the management VRF.</strong> Separate from production traffic.</li>
+<li id="harden-c2"><strong>TACACS+ with MFA (Cisco ISE, Cisco Duo).</strong> ISE 3.3 Patch 1+ supports Duo MFA natively for TACACS+ (push or phone only); earlier releases use the Duo Authentication Proxy over RADIUS.</li>
+<li id="harden-c3"><strong>Least-privilege roles; remove shared logins.</strong> Every change traces to a named person.</li>
+<li id="harden-c4"><strong>SSH and SNMP from the management subnet only.</strong></li>
+<li id="harden-c5"><strong>One vaulted break-glass local account.</strong> Only when TACACS+ is unreachable; change its password after each use.</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Keep the default strict CoPP profile; investigate unexpected drops.</strong> A tested custom copy is fine. <code>show policy-map interface control-plane</code>.</li>
-<li id="hardening-c2"><strong>Disable NX-API, Bash, Guest Shell and Telnet where unused.</strong> <code>no feature nxapi</code>, <code>no feature bash-shell</code> (off by default), <code>guestshell destroy</code>, <code>no feature telnet</code>. Guest Shell has been abused in real NX-OS intrusions: CISA <a href="https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0148" rel="noopener noreferrer">countermeasure CM0148</a>.</li>
-<li id="hardening-c3"><strong>If you need NX-API, bind it to the management VRF with TLS 1.2.</strong> <code>nxapi use-vrf management</code>; TLSv1.2 is the default. Keep it off production interfaces.</li>
-<li id="hardening-c4"><strong>SNMPv3 only; disable unused features.</strong> Remove SNMPv1 and v2c communities.</li>
-<li id="hardening-c5"><strong>Authenticate routing peers and NTP sources.</strong> Stops injected routes and clock shifts.</li>
+<li id="harden-c6"><strong>Keep the default strict CoPP profile; investigate unexpected drops.</strong> A tested custom copy is fine. <code>show policy-map interface control-plane</code>.</li>
+<li id="harden-c7"><strong>Disable NX-API, Bash, Guest Shell and Telnet where unused.</strong> <code>no feature nxapi</code>, <code>no feature bash-shell</code> (off by default), <code>guestshell destroy</code>, <code>no feature telnet</code>. Guest Shell has been abused in real NX-OS intrusions: CISA <a href="https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0148" rel="noopener noreferrer">countermeasure CM0148</a>.</li>
+<li id="harden-c8"><strong>If you need NX-API, bind it to the management VRF with TLS 1.2.</strong> <code>nxapi use-vrf management</code>; TLSv1.2 is the default. Keep it off production interfaces.</li>
+<li id="harden-c9"><strong>SNMPv3 only; disable unused features.</strong> Remove SNMPv1 and v2c communities.</li>
+<li id="harden-c10"><strong>Authenticate routing peers and NTP sources.</strong> Stops injected routes and clock shifts.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h3 id="drift">Drift</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>NTP, and syslog to your SIEM (Splunk).</strong></li>
-<li id="monitoring-c2"><strong>Log every command via TACACS+ accounting (Cisco ISE).</strong></li>
-<li id="monitoring-c3"><strong>Alert on admin logins and config changes.</strong> Odd hours, unexpected sources, any break-glass login.</li>
-<li id="monitoring-c4"><strong>Treat shield hits as attack signals (Cisco Live Protect).</strong> <code>show nxsecure policy status</code> (Hits column), <code>show nxsecure log &lt;policy-id&gt;</code>; investigate the source.</li>
-<li id="monitoring-c5"><strong>Quarterly: review accounts and roles.</strong></li>
+<li id="harden-c11"><strong>Checkpoint the approved config and diff it on a schedule.</strong> <code>checkpoint &lt;name&gt;</code>; <code>show diff rollback-patch checkpoint &lt;name&gt; running-config</code>; revert with <code>rollback running-config checkpoint &lt;name&gt;</code>. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c12"><strong>Nexus Dashboard-managed: fix every Out-of-Sync switch.</strong> Configuration Compliance: checks every 24 hours by default; Resync on demand.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>NTP, and syslog to your SIEM (Splunk).</strong></li>
+<li id="validate-c2"><strong>Log every command via TACACS+ accounting (Cisco ISE).</strong></li>
+<li id="validate-c3"><strong>Alert on admin logins and config changes.</strong> Odd hours, unexpected sources, any break-glass login.</li>
+<li id="validate-c4"><strong>Treat shield hits as attack signals (Cisco Live Protect).</strong> <code>show nxsecure policy status</code> (Hits column), <code>show nxsecure log &lt;policy-id&gt;</code>; investigate the source.</li>
+<li id="validate-c5"><strong>Quarterly: review accounts and roles.</strong></li>
+<li id="validate-c6"><strong>After each patch window, confirm every switch runs the fixed release.</strong> <code>show version</code> on each switch; Nexus Dashboard: Manage &gt; Fabric Software &gt; Devices, Current version column.</li>
+<li id="validate-c7"><strong>Alert on switches off the approved release.</strong> Compare the inventory with your approved release per model. See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/resources/securing_nx_os.html" rel="noopener noreferrer">Cisco NX-OS Software Hardening Guide</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x.html" rel="noopener noreferrer">Cisco Nexus 9000 Series NX-OS Security Configuration Guide, Release 10.6(x)</a> · <a href="https://www.cisco.com/c/en/us/support/switches/nexus-9000-series-switches/products-release-notes-list.html" rel="noopener noreferrer">Cisco Nexus 9000 Series release notes, including NX-OS Live Protect shield release notes</a></p>
+<p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/resources/securing_nx_os.html" rel="noopener noreferrer">Cisco NX-OS Software Hardening Guide</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x.html" rel="noopener noreferrer">Cisco Nexus 9000 Series NX-OS Security Configuration Guide, Release 10.6(x)</a> · <a href="https://www.cisco.com/c/en/us/support/switches/nexus-9000-series-switches/products-release-notes-list.html" rel="noopener noreferrer">Cisco Nexus 9000 Series release notes, including NX-OS Live Protect shield release notes</a> · <a href="https://www.cisco.com/c/en/us/support/docs/switches/nexus-9000-series-switches/221034-install-upgrade-on-nexus-switches-in-vpc.html" rel="noopener noreferrer">Install Upgrade on Nexus Switches in vPC</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/106x/config-guides/sys-mgmt/cisco-nexus-9000-series-nx-os-system-management-configuration-guide-release-106x/m-configuring-rollback-10x.html" rel="noopener noreferrer">NX-OS 10.6(x) System Management: Rollback</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-your-fabric-software.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Fabric Software</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/identifying-advisories.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Advisories</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuration-compliance.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Configuration Compliance</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-hardening.html" rel="noopener noreferrer">Cisco ACI Hardening</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
 </div>
 
 </main>

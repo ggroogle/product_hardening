@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Rapid Exposure Assessment | Data#3 Security Hardening Guides</title>
+<meta name="description" content="Check, on the day a flaw is reported as exploited, whether it affects anything you expose to the internet, then decide who fixes it and by when.">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body class="page page--topic">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/data3-logo.png?v=ce21851345" alt="Data#3" width="94" height="38">
+      <span class="brand__title">Data#3 Security Hardening Guides</span>
+    </a>
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="header-q">Search the guides</label>
+      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+    </form>
+    <span class="edition">December 2026 edition</span>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="main" class="content">
+    <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?pillar=prioritise">2 Prioritise</a> <span aria-hidden="true">›</span> Rapid Exposure Assessment</nav><div class="page-head__row"><h1>Rapid Exposure Assessment</h1><a class="print-link" href="print-prioritise-rapid-exposure.html" target="_blank" rel="noopener">Print</a></div></div>
+
+<p>Check, on the day a flaw is reported as exploited, whether it affects anything you expose to the internet, then decide who fixes it and by when.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Name an owner and a deputy for the exploited-vulnerability watch.</strong> One person checks the CISA KEV catalogue, vendor advisories and ASD alerts every business day.</li>
+<li id="own-it-c2"><strong>Give every internet-facing asset an owner who can approve an urgent change.</strong> The change plan defines urgent changes and who approves them (ISM-0912).</li>
+<li id="own-it-c3"><strong>Keep a register of internet-facing products with exact versions.</strong> Edge devices, VPNs, management interfaces and online services; versions and patch histories (ISM-1493, ISM-1643).</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Subscribe to the CISA KEV catalogue.</strong> Email updates, or pull the CSV or JSON feed into your ticketing tool.</li>
+<li id="cadence-and-triggers-c2"><strong>Subscribe to vendor advisories and ASD alerts by RSS or email.</strong> Cisco Security Advisories, Microsoft Security Update Guide, Palo Alto Networks Security Advisories, cyber.gov.au alerts.</li>
+<li id="cadence-and-triggers-c3"><strong>Triage each new KEV entry or vendor critical advisory the day it is published.</strong> ISM clocks start when you become aware, or could reasonably have become aware (ISM-2178, ISM-2179); the Essential Eight 48-hour clock starts at patch release. (E8: patch applications, patch operating systems)</li>
+<li id="cadence-and-triggers-c4"><strong>Scan online services and internet-facing servers and network devices daily.</strong> The ISM adds high-risk applications (ISM-2202). (E8: patch applications, patch operating systems, ML1)</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Match each advisory to the register: product, version, exposure.</strong> Mark each asset affected, not affected or unknown, and check unknowns by hand. Exploited flaws by vendor: <a href="current-threats-cisco.html">Cisco</a>, <a href="current-threats-microsoft.html">Microsoft</a>, <a href="current-threats-paloalto.html">Palo Alto Networks</a>.</li>
+<li id="do-it-c2"><strong>Fix exploited flaws first.</strong> Treat a recent KEV entry as high priority whatever its EPSS score. KEV also flags known ransomware use.</li>
+<li id="do-it-c3"><strong>Rank everything else by exploitation, exposure and business impact.</strong> ISM-2173; never on severity scores alone (ISM-2174). SSVC decision points: Exploitation, Technical impact, Automatable, Mission prevalence, Public well-being impact. Don’t multiply EPSS by CVSS.</li>
+<li id="do-it-c4"><strong>Check exploited edge devices for compromise before you patch.</strong> A patch doesn’t remove an attacker who is already in. Look for indicators of compromise before and after; the ISM expects it whenever exploitation against you is detected or suspected (ISM-2184).</li>
+<li id="do-it-c5"><strong>Patch internet-facing systems within 48 hours when the flaw is critical or a working exploit exists.</strong> Otherwise within two weeks. (E8: patch applications, patch operating systems) The ISM sets shorter timeframes: <a href="framework.html#e8">Essential Eight timeframes</a>.</li>
+<li id="do-it-c6"><strong>If you can’t patch in time, restrict exposure and add temporary controls.</strong> Vendor mitigations count toward the Essential Eight timeframe. Record the risk and the date you’ll fix it.</li>
+<li id="do-it-c7"><strong>Take management interfaces off the internet.</strong> Routers, switches, firewalls, VPN concentrators, proxies, load balancers, iLO and iDRAC: internal network only, or behind an access-control point separate from the interface itself.</li>
+<li id="do-it-c8"><strong>Require phishing-resistant MFA on remote access and edge devices.</strong> Phishing-resistant MFA for users of online services from ML2. (E8: multi-factor authentication)</li>
+<li id="do-it-c9"><strong>Replace internet-facing network devices the vendor no longer supports.</strong> ISM-1753. End-of-life dates are on the threats pages.</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Record a decision for every KEV entry and critical advisory.</strong> Date seen, affected assets, decision, owner, date closed.</li>
+<li id="prove-it-c2"><strong>Measure the time from patch release to fix against 48 hours.</strong> Report each miss with its compensating control and expiry date.</li>
+<li id="prove-it-c3"><strong>Close only after a clean rescan.</strong> The next daily scan shows the fixed version.</li>
+<li id="prove-it-c4"><strong>Confirm from the internet that no management interface responds.</strong> External scan; ASD CHIPs reports if you are enrolled.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="cisco-firewall.html#prioritise">Firewalls (Secure Firewall, ASA and Management Center)</a> — Match exploited firewall flaws to your releases</li>
+<li><a href="cisco-remote-access-vpn.html#prioritise">Remote access VPN</a> — Match exploited VPN flaws to headend releases</li>
+<li><a href="paloalto-ngfw.html#harden">Next-generation firewalls (PAN-OS on PA-Series and VM-Series)</a> — Keep the management interface off the internet</li>
+<li><a href="paloalto-globalprotect.html#prioritise">GlobalProtect</a> — Match exploited GlobalProtect flaws to your releases</li>
+<li><a href="microsoft-exchange-server.html#prioritise">Exchange Server (on-premises)</a> — Same-day triage of Exchange updates and KEV entries</li>
+<li><a href="microsoft-entra-id.html#harden">Microsoft Entra ID</a> — Phishing-resistant MFA for all users</li>
+<li><a href="prioritise-vuln-scanning.html">Vulnerability scanning and pen testing</a> — Scan coverage and risk-based ranking</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA: Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc" rel="noopener noreferrer">CISA: Stakeholder-Specific Vulnerability Categorization (SSVC)</a> · <a href="https://www.first.org/epss/using-epss" rel="noopener noreferrer">FIRST: Using EPSS</a> · <a href="https://www.cyber.gov.au/publication/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight maturity model</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD: Information security manual, Guidelines for system management (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance" rel="noopener noreferrer">ASD: Information security manual, Guidelines for security assurance (December 2026)</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-cyber-security-documentation" rel="noopener noreferrer">ASD: Information security manual, Guidelines for cyber security documentation (December 2026)</a> · <a href="https://www.cyber.gov.au/publication/mitigation-strategies-for-edge-devices-practitioner-guidance" rel="noopener noreferrer">ASD: Mitigation strategies for edge devices: practitioner guidance</a> · <a href="https://www.cyber.gov.au/alert/vulnerabilities-are-moving-quickly-so-patch-protect-prevent" rel="noopener noreferrer">ASD: Vulnerabilities are moving quickly, so patch, protect, prevent</a> · <a href="https://www.cisa.gov/news-events/directives/binding-operational-directive-23-02" rel="noopener noreferrer">CISA: BOD 23-02, Mitigating the Risk from Internet-Exposed Management Interfaces</a> · <a href="https://sec.cloudapps.cisco.com/security/center/publicationListing.x" rel="noopener noreferrer">Cisco Security Advisories</a> · <a href="https://msrc.microsoft.com/update-guide" rel="noopener noreferrer">Microsoft Security Update Guide</a> · <a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Rapid Exposure Assessment.</p>
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p><strong>Data#3 Security Hardening Guides</strong> · December 2026 edition · Published by Data#3.</p>
+    <p>These guides summarise published vendor hardening guidance, Australian Signals Directorate guidance and security advisories. They are general information, not advice for your specific environment. Always check the linked sources and current advisories before making changes, and test changes before applying them in production. Product names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>

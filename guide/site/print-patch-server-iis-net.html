@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Server, IIS and .NET patching (print) | Data#3 Security Hardening Guides</title>
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Data#3 Security Hardening Guides · December 2026 edition · Framework step 3: Patch</p>
+  <h1>Server, IIS and .NET patching</h1>
+</header>
+<main>
+<p>A monthly cycle and an emergency path for Windows Server, IIS-hosted apps and .NET, on premises and in Azure, inside Essential Eight timeframes.</p>
+<h2 id="own-it">Own it</h2>
+<div class="checklist">
+<ul>
+<li id="own-it-c1"><strong>Name one owner for server patching and one for each IIS-hosted app.</strong> Server owner runs rings, windows and the emergency path; app owners sign off tests. ASD: define responsibilities for everyone involved in patching.</li>
+<li id="own-it-c2"><strong>Keep an inventory of every server, its build, its .NET runtimes and whether it faces the internet.</strong> Azure Update Manager covers Azure VMs and non-Azure servers through Azure Arc. ASD: an inventory of applications and operating systems. (E8: patch operating systems)</li>
+<li id="own-it-c3"><strong>Pre-approve an emergency change for critical or exploited flaws, valid during change freezes.</strong> ASD: keep patching through freezes, especially within 48 hours for internet-facing infrastructure. No patch yet: apply the vendor mitigation or block access, then patch.</li>
+</ul>
+</div>
+<h2 id="cadence-and-triggers">Cadence and triggers</h2>
+<div class="checklist">
+<ul>
+<li id="cadence-and-triggers-c1"><strong>Run the monthly cycle from Patch Tuesday.</strong> Second Tuesday, typically 10:00 AM US Pacific time (early Wednesday in eastern Australia). .NET updates ship on Patch Tuesday too, though not every month.</li>
+<li id="cadence-and-triggers-c2"><strong>Internet-facing servers: patch within 48 hours if critical or exploited, otherwise two weeks.</strong> Scan for missing patches daily. Exploited flaws: <a href="current-threats-microsoft.html#hybrid-cloud">Current threats</a>. (E8: patch operating systems)</li>
+<li id="cadence-and-triggers-c3"><strong>Other servers: patch within one month; scan fortnightly.</strong> ML3: 48 hours if critical or exploited. (E8: patch operating systems)</li>
+<li id="cadence-and-triggers-c4"><strong>Trigger the emergency path on out-of-band releases.</strong> Always cumulative; deploy off-cycle. Critical ones reach WSUS automatically; non-critical ones are only in the Microsoft Update Catalog. Subscribe to Security Update Guide email notifications (Profile &gt; Email notifications).</li>
+<li id="cadence-and-triggers-c5"><strong>Move apps off unsupported .NET.</strong> .NET 8 and 9 ended 10 Nov 2026. .NET 10 (LTS) and 11 (STS) run to 14 Nov 2028. .NET Framework 4.6.2 ends 12 Jan 2027; 3.5 SP1 9 Jan 2029. (E8: patch applications)</li>
+</ul>
+</div>
+<h2 id="do-it">Do it</h2>
+<div class="checklist">
+<ul>
+<li id="do-it-c1"><strong>Stage rings: test, pilot, then production; internet-facing servers first.</strong> One Azure Update Manager maintenance configuration per ring; dynamic scope by tag. ASD: test in staging, or keep a rollback mechanism.</li>
+<li id="do-it-c2"><strong>Schedule each ring from Patch Tuesday (Azure Update Manager).</strong> Repeat on the second Tuesday with a day offset (up to +6). Window up to 3 h 55 min. Azure VMs: patch orchestration <code>Customer Managed Schedules</code>. At scale: built-in policy <code>Schedule recurring updates using Azure Update Manager</code>.</li>
+<li id="do-it-c3"><strong>Snapshot, drain and cancel on failure with pre and post events.</strong> Pre-events run at least 30 minutes before the window; a failed pre-event doesn’t stop the run unless it calls cancellation.</li>
+<li id="do-it-c4"><strong>Plan restarts around the Hotpatch baseline calendar (Windows Server 2025 through Azure Arc, at no extra cost; Azure Edition VMs).</strong> Quarterly baselines and unplanned zero-day baselines restart; hotpatch months don’t. .NET, non-security, driver and firmware updates still restart. No automatic rollback.</li>
+<li id="do-it-c5"><strong>Keep WSUS only where you must, and plan the exit.</strong> No longer actively developed; removed from Windows Server 2028 (preview); supported on earlier releases for their lifecycle. Azure Update Manager can apply WSUS-published updates.</li>
+<li id="do-it-c6"><strong>Get .NET updates onto servers.</strong> Microsoft Update services .NET via WSUS and the Update Catalog; Automatic Updates only with <code>AllowAUOnServerOS</code> = <code>1</code> under <code>HKLM\SOFTWARE\Microsoft\.NET</code>. In WSUS, approve both Security and Critical. .NET Framework comes in the Windows update. (E8: patch applications)</li>
+<li id="do-it-c7"><strong>Update the .NET Hosting Bundle on every IIS server running ASP.NET Core.</strong> It installs the .NET runtime and ASP.NET Core Module. Then restart IIS: <code>net stop was /y</code>, <code>net start w3svc</code>. (E8: patch applications)</li>
+<li id="do-it-c8"><strong>Rebuild and redeploy self-contained .NET apps for each runtime fix.</strong> They don’t roll forward to patched runtimes; framework-dependent apps use the latest installed patch. (E8: patch applications)</li>
+</ul>
+</div>
+<h2 id="prove-it">Prove it</h2>
+<div class="checklist">
+<ul>
+<li id="prove-it-c1"><strong>Assess every server every 24 hours (Azure Update Manager periodic assessment).</strong> Add a vulnerability scanner: daily for internet-facing servers, fortnightly for others. (E8: patch operating systems)</li>
+<li id="prove-it-c2"><strong>Report compliance and pending restarts per ring (Azure Update Manager workbook).</strong> Overall status, <code>Updates data overview</code> (incl. reboot needed), <code>History of installation runs</code>; alerts on failures. ASD: patches pending a restart aren’t applied.</li>
+<li id="prove-it-c3"><strong>Check runtime versions on IIS servers.</strong> <code>dotnet --list-runtimes</code>; ASP.NET Core Module version on <code>%PROGRAMFILES%\IIS\Asp.Net Core Module\V2\aspnetcorev2.dll</code>.</li>
+<li id="prove-it-c4"><strong>Measure release-to-install time for every critical or exploited fix.</strong> Internet-facing: 48 hours. Report misses with an owner and a date. Beyond Essential Eight: set and record a target.</li>
+</ul>
+</div>
+<h2 id="product-checklists">Product checklists</h2>
+<ul>
+<li><a href="microsoft-windows-server.html#patch">Windows Server</a> — Support dates, Update Manager rings, Hotpatch, rollback</li>
+<li><a href="microsoft-azure.html#patch">Azure subscriptions</a> — Azure VM patch schedules and guardrails</li>
+<li><a href="microsoft-hyper-v.html#patch">Hyper-V</a> — Host patching, integration services, Cluster-Aware Updating</li>
+<li><a href="microsoft-sql-server.html#patch">SQL Server</a> — CUs and security updates</li>
+<li><a href="microsoft-exchange-server.html#patch">Exchange Server (on-premises)</a> — CUs, SUs and Emergency Mitigation service</li>
+<li><a href="microsoft-sharepoint-server.html#patch">SharePoint Server (on-premises)</a> — SharePoint security updates</li>
+<li><a href="patch-automation.html">Patch and config automation</a> — Exceptions, dashboards and time-to-patch reporting</li>
+</ul>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cyber.gov.au/publication/patching-applications-and-operating-systems" rel="noopener noreferrer">ASD: Patching applications and operating systems</a> · <a href="https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle" rel="noopener noreferrer">Update release cycle for Windows clients</a> · <a href="https://learn.microsoft.com/en-us/azure/update-manager/overview" rel="noopener noreferrer">Azure Update Manager overview</a> · <a href="https://learn.microsoft.com/en-us/azure/update-manager/scheduled-patching" rel="noopener noreferrer">Schedule recurring updates in Azure Update Manager</a> · <a href="https://learn.microsoft.com/en-us/azure/update-manager/dynamic-scope-overview" rel="noopener noreferrer">Dynamic scoping</a> · <a href="https://learn.microsoft.com/en-us/azure/update-manager/pre-post-scripts-overview" rel="noopener noreferrer">Pre and post events in Azure Update Manager</a> · <a href="https://learn.microsoft.com/en-us/azure/update-manager/workbooks" rel="noopener noreferrer">Azure Update Manager workbooks</a> · <a href="https://www.microsoft.com/en-us/msrc/technical-security-notifications" rel="noopener noreferrer">MSRC technical security notifications</a> · <a href="https://learn.microsoft.com/en-us/windows-server/get-started/hotpatch" rel="noopener noreferrer">Hotpatch for Windows Server</a> · <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server" rel="noopener noreferrer">Features removed or no longer developed in Windows Server</a> · <a href="https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core" rel="noopener noreferrer">.NET support policy</a> · <a href="https://learn.microsoft.com/en-us/lifecycle/products/microsoft-net-framework" rel="noopener noreferrer">Microsoft .NET Framework lifecycle</a> · <a href="https://learn.microsoft.com/en-us/dotnet/core/install/windows" rel="noopener noreferrer">Install .NET on Windows</a> · <a href="https://learn.microsoft.com/en-us/dotnet/core/install/how-to-detect-installed-versions" rel="noopener noreferrer">Check installed .NET versions</a> · <a href="https://learn.microsoft.com/en-us/dotnet/core/deploying/" rel="noopener noreferrer">.NET application publishing overview</a> · <a href="https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/hosting-bundle" rel="noopener noreferrer">ASP.NET Core Hosting Bundle</a></p>
+</div>
+
+<p class="service-line">Data#3 can help: Server, IIS and .NET patching.</p>
+
+</main>
+<footer class="print-foot">
+  <p>Data#3 Security Hardening Guides · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

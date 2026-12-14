@@ -1,4 +1,4 @@
-/* Home page finder: practice tiles + vendor chips + search over window.SEARCH_INDEX. */
+/* Home page finder: framework pillars + practice tiles + vendor chips + search over window.SEARCH_INDEX. */
 (function () {
   "use strict";
   var root = document.getElementById("finder");
@@ -9,19 +9,24 @@
   root.querySelectorAll(".tile").forEach(function (t) {
     PRACTICES[t.dataset.practice] = t.querySelector(".tile__name").textContent;
   });
+  var PILLARS = {}, PILLAR_NUM = {};
+  root.querySelectorAll(".pillar").forEach(function (t) {
+    PILLARS[t.dataset.pillar] = t.querySelector(".pillar__name").textContent;
+    PILLAR_NUM[t.dataset.pillar] = t.querySelector(".pillar__num").textContent;
+  });
   var VENDORS = { cisco: "Cisco", microsoft: "Microsoft", paloalto: "Palo Alto Networks" };
   var input = document.getElementById("q");
   var results = document.getElementById("finder-results");
   var status = document.getElementById("finder-status");
   // all: the visitor chose "All vendors" (or "Show all"); until they search or click something, nothing is listed
-  var state = { practice: "", vendor: "", q: "", all: false };
+  var state = { practice: "", vendor: "", pillar: "", q: "", all: false };
   var CONTROL_LIMIT = 40, MAX_QUERY = 200, MAX_TERMS = 12;
 
   // Pre-compute lower-case search text
   INDEX.forEach(function (e) {
     e._t = (e.ti || "").toLowerCase();
     e._s = (e.s || "").toLowerCase();
-    e._g = ((e.g || "") + " " + (VENDORS[e.v] || "") + " " + (PRACTICES[e.p] || "")).toLowerCase();
+    e._g = ((e.g || "") + " " + (VENDORS[e.v] || "") + " " + (PRACTICES[e.p] || "") + " " + (PILLARS[e.pl] || "")).toLowerCase();
   });
 
   function esc(s) {
@@ -53,12 +58,24 @@
     }
     return out;
   }
-  function matchesFilters(e) {
-    if (state.vendor && e.v && e.v !== state.vendor) return false;
-    if (state.vendor && !e.v && e.t !== "term") return false;
-    if (state.practice && e.p !== state.practice) return false;
-    return true;
+  // Topics carry lists (vs vendors, pr practices); an empty list means "applies to all"
+  function vendorOk(e) {
+    if (!state.vendor) return true;
+    if (e.vs) return !e.vs.length || e.vs.indexOf(state.vendor) >= 0;
+    return e.v ? e.v === state.vendor : e.t === "term";
   }
+  function practiceOk(e) {
+    if (!state.practice) return true;
+    if (e.pr) return !e.pr.length || e.pr.indexOf(state.practice) >= 0;
+    return e.p === state.practice;
+  }
+  function pillarOk(e) {
+    if (!state.pillar) return true;
+    if (e.t === "guide") return !!(e.pc && e.pc[state.pillar]);
+    return e.pl === state.pillar;
+  }
+  function matchesFilters(e) { return vendorOk(e) && practiceOk(e) && pillarOk(e); }
+  function pillarLabel(k) { return PILLAR_NUM[k] + " " + PILLARS[k]; }
   function score(e, ts, phrase, partial) {
     var s = 0, hits = 0;
     for (var i = 0; i < ts.length; i++) {
@@ -80,12 +97,23 @@
     return v ? '<span class="badge badge--' + esc(v) + '">' + esc(VENDORS[v]) + "</span>" : "";
   }
   function guideCard(g, ts) {
-    return '<a class="guide-card" href="' + esc(g.u) + '">' + badge(g.v) +
+    if (g.t === "topic") return topicCard(g, ts);
+    // In a pillar view, product cards jump straight to that pillar's group on the product page
+    var p = state.pillar && g.pc && g.pc[state.pillar] ? state.pillar : "";
+    return '<a class="guide-card" href="' + esc(g.u + (p ? "#" + p : "")) + '">' + badge(g.v) +
       '<span class="guide-card__title">' + highlight(g.ti, ts) + "</span>" +
-      '<span class="guide-card__meta">' + g.n + " controls" + (g.g ? " · " + esc(g.g) : "") + "</span></a>";
+      '<span class="guide-card__meta">' + (p ? g.pc[p] + " " + esc(PILLARS[p].toLowerCase()) + " controls" : g.n + " controls") +
+      (g.g ? " · " + esc(g.g) : "") + "</span></a>";
+  }
+  function topicCard(t, ts) {
+    return '<a class="guide-card guide-card--topic" href="' + esc(t.u) + '">' +
+      '<span class="guide-card__pillar">' + esc(pillarLabel(t.pl)) + "</span>" +
+      '<span class="guide-card__title">' + highlight(t.ti, ts) + "</span>" +
+      '<span class="guide-card__meta">' + t.n + " controls" + (t.vs.length ? " · " + t.vs.map(function (v) { return esc(VENDORS[v]); }).join(", ") : "") +
+      "</span></a>";
   }
   function resultItem(e, ts) {
-    var kind = { control: "Control", ref: "Reference", term: "Glossary", guide: "Guide", page: "Page" }[e.t];
+    var kind = { control: "Control", ref: "Reference", term: "Glossary", guide: "Guide", page: "Page", topic: "Capability" }[e.t];
     return '<li class="result"><a href="' + esc(e.u) + '">' +
       '<span class="result__title">' + highlight(e.ti, ts) + "</span>" +
       (e.s ? '<span class="result__snippet">' + highlight(e.s, ts) + "</span>" : "") +
@@ -94,20 +122,29 @@
   }
 
   function renderBrowse() {
-    if (!state.practice && !state.vendor && !state.all) {
+    if (!state.practice && !state.vendor && !state.all && !state.pillar) {
       status.textContent = "";
       results.innerHTML = "";
       return;
     }
+    var topics = INDEX.filter(function (e) { return e.t === "topic" && matchesFilters(e); });
     var guides = INDEX.filter(function (e) { return e.t === "guide" && matchesFilters(e); });
     var html = "";
+    // Framework capabilities first, grouped by pillar
+    Object.keys(PILLARS).forEach(function (k) {
+      var ts = topics.filter(function (t) { return t.pl === k; });
+      if (!ts.length) return;
+      html += '<section class="result-group"><h2 class="result-group__title">' + esc(pillarLabel(k)) + ": capabilities</h2>" +
+        '<div class="guide-grid">' + ts.map(function (t) { return topicCard(t, []); }).join("") + "</div></section>";
+    });
     Object.keys(PRACTICES).forEach(function (p) {
       var gs = guides.filter(function (g) { return g.p === p; });
       if (!gs.length) return;
-      html += '<section class="result-group"><h2 class="result-group__title">' + esc(PRACTICES[p]) + '</h2><div class="guide-grid">' +
+      html += '<section class="result-group"><h2 class="result-group__title">' + esc(PRACTICES[p]) +
+        (state.pillar ? " products: " + esc(PILLARS[state.pillar].toLowerCase()) + " controls" : "") + '</h2><div class="guide-grid">' +
         gs.map(function (g) { return guideCard(g, []); }).join("") + "</div></section>";
     });
-    // Threats, licensing, sources and glossary pages (no practice, so hidden when a practice is selected)
+    // Threats, licensing, sources and glossary pages (no practice or pillar, so hidden when either is selected)
     var refs = INDEX.filter(function (e) { return e.t === "page" && matchesFilters(e); });
     if (refs.length && guides.length) {
       html += '<section class="result-group"><h2 class="result-group__title">Reference</h2><div class="guide-grid">' +
@@ -116,11 +153,13 @@
             '<span class="guide-card__title">' + esc(r.ti) + "</span></a>";
         }).join("") + "</div></section>";
     }
-    var label = [state.practice ? PRACTICES[state.practice] : "", state.vendor ? VENDORS[state.vendor] : ""].filter(Boolean).join(" · ");
-    if (!guides.length) {
-      html = '<p class="empty">No guides yet for ' + esc(label) + '. <button type="button" class="linklike" data-reset>Show all guides</button></p>';
+    var label = [state.pillar ? pillarLabel(state.pillar) : "", state.practice ? PRACTICES[state.practice] : "",
+      state.vendor ? VENDORS[state.vendor] : ""].filter(Boolean).join(" · ");
+    if (!guides.length && !topics.length) {
+      html = '<p class="empty">Nothing yet for ' + esc(label) + '. <button type="button" class="linklike" data-reset>Show all guides</button></p>';
     }
-    status.textContent = guides.length + " guide" + (guides.length === 1 ? "" : "s") + (label ? " for " + label : "");
+    status.textContent = (topics.length ? topics.length + " capabilit" + (topics.length === 1 ? "y" : "ies") + " · " : "") +
+      guides.length + " product" + (guides.length === 1 ? "" : "s") + (label ? " for " + label : "");
     results.innerHTML = html;
   }
 
@@ -143,7 +182,7 @@
       });
       partial.sort(function (a, b) { return b[0] - a[0]; });
     }
-    var guides = scored.filter(function (x) { return x[1].t === "guide"; }).map(function (x) { return x[1]; });
+    var guides = scored.filter(function (x) { return x[1].t === "guide" || x[1].t === "topic"; }).map(function (x) { return x[1]; });
     var controls = scored.filter(function (x) { return x[1].t === "control"; }).map(function (x) { return x[1]; });
     var refs = scored.filter(function (x) { return x[1].t === "ref" || x[1].t === "term" || x[1].t === "page"; }).map(function (x) { return x[1]; });
     var html = "";
@@ -167,7 +206,7 @@
     }
     if (!html) {
       html = '<p class="empty">Nothing matches “' + esc(state.q) + '”' +
-        (state.practice || state.vendor ? ' with these filters. <button type="button" class="linklike" data-reset>Search everything</button>' : ". Try a product name, setting or CVE number.") + "</p>";
+        (state.practice || state.vendor || state.pillar ? ' with these filters. <button type="button" class="linklike" data-reset>Search everything</button>' : ". Try a product name, setting or CVE number.") + "</p>";
     }
     var n = guides.length + controls.length + refs.length;
     status.textContent = n + " result" + (n === 1 ? "" : "s") + " for “" + state.q + "”";
@@ -175,10 +214,14 @@
   }
 
   function updateCounts() {
-    // Tile meta reflects the vendor filter; vendor counts reflect the practice filter
+    root.querySelectorAll(".pillar").forEach(function (t) {
+      t.setAttribute("aria-pressed", String(state.pillar === t.dataset.pillar));
+    });
+    // Tile meta reflects the vendor and pillar filters; vendor counts reflect the practice and pillar filters
+    function inPillar(e) { return !state.pillar || !!(e.pc && e.pc[state.pillar]); }
     root.querySelectorAll(".tile").forEach(function (t) {
       var p = t.dataset.practice;
-      var n = INDEX.filter(function (e) { return e.t === "guide" && e.p === p && (!state.vendor || e.v === state.vendor); }).length;
+      var n = INDEX.filter(function (e) { return e.t === "guide" && e.p === p && (!state.vendor || e.v === state.vendor) && inPillar(e); }).length;
       var all = INDEX.filter(function (e) { return e.t === "guide" && e.p === p; }).length;
       var meta = t.querySelector(".tile__meta");
       if (!all) { meta.textContent = "Guides coming soon"; return; }
@@ -191,13 +234,14 @@
       c.setAttribute("aria-pressed", String(v ? state.vendor === v : state.all && !state.vendor));
       var span = c.querySelector(".chip__count");
       if (span) {
-        span.textContent = INDEX.filter(function (e) { return e.t === "guide" && e.v === v && (!state.practice || e.p === state.practice); }).length;
+        span.textContent = INDEX.filter(function (e) { return e.t === "guide" && e.v === v && (!state.practice || e.p === state.practice) && inPillar(e); }).length;
       }
     });
   }
 
   function syncUrl() {
     var params = new URLSearchParams();
+    if (state.pillar) params.set("pillar", state.pillar);
     if (state.practice) params.set("practice", state.practice);
     if (state.vendor) params.set("vendor", state.vendor);
     else if (state.all) params.set("vendor", "all");
@@ -213,9 +257,13 @@
   }
 
   root.addEventListener("click", function (ev) {
+    var pillar = ev.target.closest(".pillar");
     var tile = ev.target.closest(".tile");
     var chip = ev.target.closest(".chip");
-    if (tile && !tile.disabled) {
+    if (pillar) {
+      state.pillar = state.pillar === pillar.dataset.pillar ? "" : pillar.dataset.pillar;
+      render();
+    } else if (tile && !tile.disabled) {
       state.practice = state.practice === tile.dataset.practice ? "" : tile.dataset.practice;
       render();
     } else if (chip) {
@@ -223,7 +271,7 @@
       state.all = !state.vendor;
       render();
     } else if (ev.target.closest("[data-reset]")) {
-      state.practice = ""; state.vendor = ""; state.all = true;
+      state.practice = ""; state.vendor = ""; state.pillar = ""; state.all = true;
       render();
     } else if (ev.target.closest("[data-more]")) {
       CONTROL_LIMIT = 100000;
@@ -242,6 +290,7 @@
 
   // Restore state from the URL (also used by the header search box on other pages)
   var params = new URLSearchParams(location.search);
+  state.pillar = PILLARS[params.get("pillar")] ? params.get("pillar") : "";
   state.practice = PRACTICES[params.get("practice")] ? params.get("practice") : "";
   state.vendor = VENDORS[params.get("vendor")] ? params.get("vendor") : "";
   state.all = params.get("vendor") === "all";

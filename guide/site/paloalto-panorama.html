@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Panorama and Strata Cloud Manager | Data#3 Security Hardening Guides</title>
 <meta name="description" content="Panorama (M-Series or virtual), its Log Collectors, and Strata Cloud Manager (cloud management for NGFWs and Prisma Access). Both push policy to every firewall: treat them as Tier 0. Panorama runs PAN-OS, so the firewall patching, management access and authentication controls apply too.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -31,6 +31,22 @@
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=paloalto">Palo Alto Networks</a> <span aria-hidden="true">›</span> Panorama and Strata Cloud Manager</nav><div class="page-head__row"><h1>Panorama and Strata Cloud Manager</h1><a class="print-link" href="print-paloalto-panorama.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>Panorama (M-Series or virtual), its Log Collectors, and Strata Cloud Manager (cloud management for NGFWs and Prisma Access). Both push policy to every firewall: treat them as Tier 0. Panorama runs PAN-OS, so the <a href="paloalto-ngfw.html">firewall</a> patching, management access and authentication controls apply too.</p>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Inventory Panorama, Log Collectors and every managed firewall.</strong> <code>Panorama &gt; Managed Devices &gt; Summary</code> (Device State, Software Version, Apps and Threat, HA Status, Last Master Key Push); Log Collectors: <code>show system info</code> on each one’s CLI. Reconcile against Customer Support Portal <code>Products &gt; Assets &gt; All Assets</code>; firewalls missing from Panorama are blind spots. (<a href="discover-end-of-life.html">End-of-life hardware and software review</a>)</li>
+<li id="discover-c2"><strong>Send Panorama and firewall telemetry to Strata Cloud Manager (AIOps for NGFW Free or Premium).</strong> NGFW List shows Panorama and its firewalls with software version, serial number and licence expiry.</li>
+<li id="discover-c3"><strong>Check whether Palo Alto’s scans found Panorama’s management interface on the internet.</strong> Customer Support Portal <code>Products &gt; Assets &gt; All Assets &gt; Remediation Required</code>: devices tagged PAN-SA-2024-0015, with last-seen time.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Subscribe to advisories for Panorama, PAN-OS and Strata Cloud Manager.</strong> <a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">RSS feed</a> into your ticketing tool, or email via Customer Support Portal preferences.</li>
+<li id="prioritise-c2"><strong>Match each new advisory and CISA KEV entry against Panorama and the managed estate the same day.</strong> Record a decision and owner. Panorama is Tier 0: an exploitable Panorama flaw goes first. (<a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>; <a href="current-threats-paloalto.html#cybersecurity">Current threats</a>)</li>
+<li id="prioritise-c3"><strong>Rank the whole estate in one view (Strata Cloud Manager Essentials or Pro, or AIOps for NGFW Premium).</strong> <code>Insights &gt; PAN-OS CVEs</code> covers every firewall and Panorama onboarded to the tenant; Generate Upgrade Recommendations for the impacted set.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -38,39 +54,52 @@
 <li id="patch-c2"><strong>Replace M-500; plan for M-200 and M-600.</strong> M-500 EoL 28 Feb 2025. M-200 and M-600 stop at PAN-OS 11.2, supported on them until hardware EoL 15 Feb 2029. Replacements: M-300, M-700.</li>
 <li id="patch-c3"><strong>Daily config export off Panorama.</strong> <code>Panorama &gt; Scheduled Config Export</code>: Panorama’s running config plus every managed firewall’s. SCP, not FTP. Configure on both HA peers; scheduled exports don’t sync. (E8: regular backups)</li>
 <li id="patch-c4"><strong>Record and rotate master keys across the estate.</strong> Panorama can deploy new master keys to managed firewalls. Commit pending changes first; disable Config Sync on firewall HA pairs before deploying.</li>
+<li id="patch-c5"><strong>Upgrade Panorama first, then Log Collectors, then firewalls.</strong> Panorama HA: upgrade the passive peer, suspend the primary to fail over (<code>Panorama &gt; High Availability</code> &gt; Operational Commands &gt; Suspend local Panorama), then upgrade it. Firewalls in stages by device group (<a href="paloalto-ngfw.html">firewall checklist</a>). (<a href="patch-automation.html">Patch and config automation</a>)</li>
+<li id="patch-c6"><strong>Stagger content updates by device group.</strong> <code>Panorama &gt; Device Deployment &gt; Dynamic Updates &gt; Schedules</code>: Download and Install to selected firewalls. Security-first: a 6 to 12 hour installation threshold, staggered by device group or location.</li>
+<li id="patch-c7"><strong>Revert a bad content update from Panorama.</strong> <code>Panorama &gt; Device Deployment &gt; Dynamic Updates</code>: revert to the previous version on selected firewalls, filtered by device group, with HA peers grouped.</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Management network only, never the internet.</strong> <code>Panorama &gt; Setup &gt; Interfaces &gt; Management</code>: Permitted IP Addresses = bastion host. Keep managed firewalls on the management network.</li>
-<li id="admin-access-c2"><strong>Central admin auth with MFA (SAML or RADIUS).</strong> Authentication Settings in <code>Panorama &gt; Setup &gt; Management</code>. One vaulted local superuser for break-glass. (E8: multi-factor authentication)</li>
-<li id="admin-access-c3"><strong>Least privilege with Admin Role profiles and access domains.</strong> <code>Panorama &gt; Admin Roles</code> and <code>Panorama &gt; Access Domain</code>: each team gets only its device groups, templates and firewalls. Device Group and Template admins over Superuser. (E8: restrict administrative privileges)</li>
-<li id="admin-access-c4"><strong>Federate Strata Cloud Manager sign-in to your IdP.</strong> SAML federation in <code>Common Services &gt; Identity &amp; Access &gt; Identity Federations</code>; IdP MFA and joiner-leaver apply. (E8: multi-factor authentication)</li>
-<li id="admin-access-c5"><strong>Least-privilege Strata Cloud Manager roles for users and service accounts.</strong> Superuser and Multitenant Superuser for a few named admins; predefined or custom roles for everyone else.</li>
+<li id="harden-c1"><strong>Management network only, never the internet.</strong> <code>Panorama &gt; Setup &gt; Interfaces &gt; Management</code>: Permitted IP Addresses = bastion host. Keep managed firewalls on the management network.</li>
+<li id="harden-c2"><strong>Central admin auth with MFA (SAML or RADIUS).</strong> Authentication Settings in <code>Panorama &gt; Setup &gt; Management</code>. One vaulted local superuser for break-glass. (E8: multi-factor authentication)</li>
+<li id="harden-c3"><strong>Least privilege with Admin Role profiles and access domains.</strong> <code>Panorama &gt; Admin Roles</code> and <code>Panorama &gt; Access Domain</code>: each team gets only its device groups, templates and firewalls. Device Group and Template admins over Superuser. (E8: restrict administrative privileges)</li>
+<li id="harden-c4"><strong>Federate Strata Cloud Manager sign-in to your IdP.</strong> SAML federation in <code>Common Services &gt; Identity &amp; Access &gt; Identity Federations</code>; IdP MFA and joiner-leaver apply. (E8: multi-factor authentication)</li>
+<li id="harden-c5"><strong>Least-privilege Strata Cloud Manager roles for users and service accounts.</strong> Superuser and Multitenant Superuser for a few named admins; predefined or custom roles for everyone else.</li>
 </ul>
 </div>
-<h2 id="hardening">Hardening</h2>
+<h3 id="configuration">Configuration</h3>
 <div class="checklist">
 <ul>
-<li id="hardening-c1"><strong>Push hardened management settings from use-case templates.</strong> e.g. an admin and role-based access template: same authentication, logging and management settings on every firewall.</li>
-<li id="hardening-c2"><strong>Override local config when onboarding firewalls.</strong> Push with Merge with Device Candidate Config, Include Device and Network Templates, Force Template Values.</li>
-<li id="hardening-c3"><strong>Custom certificates between Panorama, Log Collectors and firewalls.</strong> <code>Panorama &gt; Setup &gt; Management &gt; Secure Communications Settings</code>: Customize Secure Server Communication with your SSL/TLS service profile and certificate profile. Then Allow Custom Certificate Only once every device uses them.</li>
-<li id="hardening-c4"><strong>Install a device certificate on every managed firewall.</strong> Needed for Palo Alto cloud services; Panorama can install it on all managed firewalls missing one.</li>
+<li id="harden-c6"><strong>Push hardened management settings from use-case templates.</strong> e.g. an admin and role-based access template: same authentication, logging and management settings on every firewall.</li>
+<li id="harden-c7"><strong>Override local config when onboarding firewalls.</strong> Push with Merge with Device Candidate Config, Include Device and Network Templates, Force Template Values.</li>
+<li id="harden-c8"><strong>Custom certificates between Panorama, Log Collectors and firewalls.</strong> <code>Panorama &gt; Setup &gt; Management &gt; Secure Communications Settings</code>: Customize Secure Server Communication with your SSL/TLS service profile and certificate profile. Then Allow Custom Certificate Only once every device uses them.</li>
+<li id="harden-c9"><strong>Install a device certificate on every managed firewall.</strong> Needed for Palo Alto cloud services; Panorama can install it on all managed firewalls missing one.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h3 id="drift-checks">Drift checks</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Panorama and Log Collector logs to your SIEM.</strong> Panorama’s own logs from <code>Panorama &gt; Log Settings</code>; firewall logs from each Collector Group’s Collector Log Forwarding. (E8: restrict administrative privileges)</li>
-<li id="monitoring-c2"><strong>Audit admin activity across Panorama, firewalls and Log Collectors.</strong> Tracking of Administrator Activity: every page visited and command run, to syslog.</li>
-<li id="monitoring-c3"><strong>Alert on commits and pushes with no matching change.</strong> One push changes many firewalls.</li>
-<li id="monitoring-c4"><strong>Review Strata Cloud Manager audit logs and best practice scores.</strong> Audit Logs in System Settings; best practice scores and failed checks.</li>
-<li id="monitoring-c5"><strong>Quarterly: review Panorama roles, access domains and Strata Cloud Manager users.</strong> Remove leavers, role changers and unused service accounts.</li>
+<li id="harden-c10"><strong>Check every firewall matches Panorama.</strong> <code>Panorama &gt; Managed Devices &gt; Summary</code>: Shared Policy and Template synchronised, Last Commit State succeeded. Investigate local changes and failed pushes. (<a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>)</li>
+<li id="harden-c11"><strong>Track the Essential Eight framework in Compliance Center (Strata Cloud Manager Pro).</strong> <code>Insights &gt; Posture &gt; Compliance Center</code>; CloudConnector plugin 3.0.0+ on Panorama sends config on each commit.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Panorama and Log Collector logs to your SIEM.</strong> Panorama’s own logs from <code>Panorama &gt; Log Settings</code>; firewall logs from each Collector Group’s Collector Log Forwarding. (E8: restrict administrative privileges)</li>
+<li id="validate-c2"><strong>Audit admin activity across Panorama, firewalls and Log Collectors.</strong> Tracking of Administrator Activity: every page visited and command run, to syslog.</li>
+<li id="validate-c3"><strong>Alert on commits and pushes with no matching change.</strong> One push changes many firewalls.</li>
+<li id="validate-c4"><strong>Review Strata Cloud Manager audit logs and best practice scores.</strong> Audit Logs in System Settings; best practice scores and failed checks.</li>
+<li id="validate-c5"><strong>Quarterly: review Panorama roles, access domains and Strata Cloud Manager users.</strong> Remove leavers, role changers and unused service accounts.</li>
+<li id="validate-c6"><strong>After each patch window, prove every device runs the fix.</strong> <code>Panorama &gt; Managed Devices &gt; Summary</code>: Software Version and Apps and Threat on every firewall and HA peer. Panorama and Log Collectors too (<code>show system info</code>). (<a href="validate-vmaas.html">Vulnerability management as a service</a>)</li>
+<li id="validate-c7"><strong>Confirm no device is still listed as exposed.</strong> <code>Insights &gt; PAN-OS CVEs</code>: no impacted devices for the advisory; Customer Support Portal Remediation Required list empty.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://docs.paloaltonetworks.com/panorama/administration" rel="noopener noreferrer">Panorama Administrator’s Guide</a> (last revised April 2026) · <a href="https://docs.paloaltonetworks.com/best-practices/10-1/best-practices-for-managing-firewalls-with-panorama" rel="noopener noreferrer">Best Practices for Managing Firewalls with Panorama</a> · <a href="https://docs.paloaltonetworks.com/best-practices/10-1/administrative-access-best-practices" rel="noopener noreferrer">Administrative Access Best Practices</a> · <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started" rel="noopener noreferrer">Strata Cloud Manager Getting Started</a> · <a href="https://docs.paloaltonetworks.com/common-services/identity-and-access-access-management" rel="noopener noreferrer">Common Services: Identity &amp; Access</a> · <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates" rel="noopener noreferrer">Hardware End-of-Life Dates</a> · <a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a></p>
+<p><strong>Sources:</strong> <a href="https://docs.paloaltonetworks.com/panorama/administration" rel="noopener noreferrer">Panorama Administrator’s Guide</a> (last revised April 2026) · <a href="https://docs.paloaltonetworks.com/best-practices/10-1/best-practices-for-managing-firewalls-with-panorama" rel="noopener noreferrer">Best Practices for Managing Firewalls with Panorama</a> · <a href="https://docs.paloaltonetworks.com/best-practices/10-1/administrative-access-best-practices" rel="noopener noreferrer">Administrative Access Best Practices</a> · <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started" rel="noopener noreferrer">Strata Cloud Manager Getting Started</a> · <a href="https://docs.paloaltonetworks.com/common-services/identity-and-access-access-management" rel="noopener noreferrer">Common Services: Identity &amp; Access</a> · <a href="https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates" rel="noopener noreferrer">Hardware End-of-Life Dates</a> · <a href="https://security.paloaltonetworks.com/" rel="noopener noreferrer">Palo Alto Networks Security Advisories</a> · <a href="https://security.paloaltonetworks.com/rss.xml" rel="noopener noreferrer">Security advisories RSS feed</a> · <a href="https://security.paloaltonetworks.com/CVE-2024-0012" rel="noopener noreferrer">Palo Alto advisory CVE-2024-0012 (Remediation Required list)</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-managed-devices-summary/managed-firewall-information" rel="noopener noreferrer">Managed Firewall Information</a> · <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/ngfw-devices" rel="noopener noreferrer">Insights: NGFW List</a> · <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/pan-os-cve" rel="noopener noreferrer">Insights: PAN-OS CVEs</a> · <a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-panorama/install-content-and-software-updates-for-panorama/install-updates-for-panorama-with-ha-configuration" rel="noopener noreferrer">Install Updates for Panorama in an HA Configuration</a> · <a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-pan-os/upgrade-the-firewall-pan-os-from-panorama/upgrade-firewalls-when-panorama-is-internet-connected" rel="noopener noreferrer">Upgrade Firewalls When Panorama Is Internet-Connected</a> · <a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/upgrade-panorama/deploy-updates-to-firewalls-log-collectors-and-wildfire-appliances-using-panorama/deploy-an-update-to-log-collectors-when-panorama-is-internet-connected" rel="noopener noreferrer">Deploy an Update to Log Collectors</a> · <a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-device-deployment/schedule-dynamic-content-updates" rel="noopener noreferrer">Schedule Dynamic Content Updates (Panorama)</a> · <a href="https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/software-and-content-updates/best-practices-for-app-and-threat-content-updates/best-practices-security-first" rel="noopener noreferrer">Best Practices for Content Updates: Security-First</a> · <a href="https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-device-deployment/panorama-dynamic-updates-revert-content" rel="noopener noreferrer">Revert Content (Panorama)</a> · <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/navigation/insights-scm/compliance-center" rel="noopener noreferrer">Insights: Compliance Center</a></p>
 </div>
 
   </main>

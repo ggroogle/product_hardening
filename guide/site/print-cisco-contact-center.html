@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Webex Contact Center (print) | Data#3 Security Hardening Guides</title>
-<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body>
@@ -18,48 +18,80 @@
 </header>
 <main>
 <p>Webex Contact Center tenants. Protect call flows and customer data (payment and personal details) as well as sign-in: flows can be abused to place outbound calls.</p>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="discover">Discover</h2>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>SSO with MFA for agents and supervisors (Cisco Duo).</strong> Agents see customer data; treat their accounts as sensitive.</li>
-<li id="admin-access-c2"><strong>Sync users with SCIM.</strong> Disabling a user in your directory removes access the same day.</li>
-<li id="admin-access-c3"><strong>Two or three full administrators.</strong> Every full admin can change flows, numbers and recordings.</li>
-<li id="admin-access-c4"><strong>Limit supervisors to the teams they manage.</strong> No access to other teams’ agents or recordings.</li>
-<li id="admin-access-c5"><strong>Idle timeouts on Agent Desktop.</strong></li>
+<li id="discover-c1"><strong>Inventory flows and the entry points that run them.</strong> Contact Center &gt; Customer Experience &gt; Flows; record which version label (Live, Test, Dev) each entry point uses.</li>
+<li id="discover-c2"><strong>Export every live flow and keep it with the inventory.</strong> Flows page: Export a flow.</li>
+<li id="discover-c3"><strong>List agent desktop platforms and browser versions.</strong> Your endpoint management tool. See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
 </ul>
 </div>
-<h2 id="call-flows">Call flows</h2>
+<h2 id="prioritise">Prioritise</h2>
 <div class="checklist">
 <ul>
-<li id="call-flows-c1"><strong>Transfer only to approved numbers in each flow.</strong> Open transfer targets let callers reach any number at your cost.</li>
-<li id="call-flows-c2"><strong>Restrict outdial to approved numbers and countries.</strong> Use dial plans.</li>
-<li id="call-flows-c3"><strong>Validate caller input before any transfer or lookup.</strong> Never pass raw caller digits to transfers, CRM lookups or APIs.</li>
-<li id="call-flows-c4"><strong>Only named admins publish flows.</strong> Review changes before they go live.</li>
-<li id="call-flows-c5"><strong>Remove test entry points and unused numbers.</strong></li>
+<li id="prioritise-c1"><strong>Subscribe to Webex Contact Center and Webex App advisories.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory.</li>
+<li id="prioritise-c2"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#collaboration">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
 </ul>
 </div>
-<h2 id="customer-data">Customer data</h2>
+<h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
-<li id="customer-data-c1"><strong>Pause recording while customers give card details.</strong> Pause and auto-resume in Tenant settings &gt; Security (off by default).</li>
-<li id="customer-data-c2"><strong>Mask card and account numbers on Agent Desktop; restrict chat and email attachments.</strong> Masking is on screen only: it doesn’t remove the data from logs or encrypt it in the backend. Attachments: Webex Engage › Settings › Agent console › Conversation pane › Global settings › Attachments (<strong>Enable attachment</strong>, per-channel size, count and formats); live chat widget: <strong>Allow Attachments</strong> in the Webex Connect chat asset.</li>
-<li id="customer-data-c3"><strong>Restrict who can play and download recordings.</strong></li>
-<li id="customer-data-c4"><strong>Retention periods for recordings and transcripts.</strong></li>
-<li id="customer-data-c5"><strong>Least-privilege CRM and API integrations.</strong> Remove integrations you no longer use.</li>
+<li id="patch-c1"><strong>Agent Desktop: latest stable Chrome, Edge or Firefox only.</strong> Manage browser updates centrally. See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c2"><strong>Webex App for agents: recurring updates.</strong> Organization Settings: Recurring software updates for Webex app.</li>
+<li id="patch-c3"><strong>Pre-approve an emergency change for exploited browser flaws.</strong> Web browsers: 2 weeks (48 hours at ML3). <a href="framework.html#e8">Essential Eight timeframes</a>.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Admin and sign-in audit logs to your SIEM (Splunk).</strong></li>
-<li id="monitoring-c2"><strong>Alert on flow, entry point and number changes.</strong> They can redirect callers or open outdial.</li>
-<li id="monitoring-c3"><strong>Alert on outdial spikes to new countries.</strong> A common sign of toll fraud.</li>
-<li id="monitoring-c4"><strong>Alert on bulk recording downloads.</strong></li>
-<li id="monitoring-c5"><strong>Quarterly: review users, roles and flows.</strong></li>
+<li id="harden-c1"><strong>SSO with MFA for agents and supervisors (Cisco Duo).</strong> Agents see customer data; treat their accounts as sensitive.</li>
+<li id="harden-c2"><strong>Sync users with SCIM.</strong> Disabling a user in your directory removes access the same day.</li>
+<li id="harden-c3"><strong>Two or three full administrators.</strong> Every full admin can change flows, numbers and recordings.</li>
+<li id="harden-c4"><strong>Limit supervisors to the teams they manage.</strong> No access to other teams’ agents or recordings.</li>
+<li id="harden-c5"><strong>Idle timeouts on Agent Desktop.</strong></li>
+</ul>
+</div>
+<h3 id="call-flows">Call flows</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c6"><strong>Transfer only to approved numbers in each flow.</strong> Open transfer targets let callers reach any number at your cost.</li>
+<li id="harden-c7"><strong>Restrict outdial to approved numbers and countries.</strong> Use dial plans.</li>
+<li id="harden-c8"><strong>Validate caller input before any transfer or lookup.</strong> Never pass raw caller digits to transfers, CRM lookups or APIs.</li>
+<li id="harden-c9"><strong>Only named admins publish flows.</strong> Review changes before they go live.</li>
+<li id="harden-c10"><strong>Remove test entry points and unused numbers.</strong></li>
+</ul>
+</div>
+<h3 id="customer-data">Customer data</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c11"><strong>Pause recording while customers give card details.</strong> Pause and auto-resume in Tenant settings &gt; Security (off by default).</li>
+<li id="harden-c12"><strong>Mask card and account numbers on Agent Desktop; restrict chat and email attachments.</strong> Masking is on screen only: it doesn’t remove the data from logs or encrypt it in the backend. Attachments: Webex Engage › Settings › Agent console › Conversation pane › Global settings › Attachments (<strong>Enable attachment</strong>, per-channel size, count and formats); live chat widget: <strong>Allow Attachments</strong> in the Webex Connect chat asset.</li>
+<li id="harden-c13"><strong>Restrict who can play and download recordings.</strong></li>
+<li id="harden-c14"><strong>Retention periods for recordings and transcripts.</strong></li>
+<li id="harden-c15"><strong>Least-privilege CRM and API integrations.</strong> Remove integrations you no longer use.</li>
+</ul>
+</div>
+<h3 id="drift">Drift</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c16"><strong>Promote flows through version labels; compare Live with the approved version.</strong> Dev and Test labels on test entry points; Live only after review; Export a flow to compare. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Admin and sign-in audit logs to your SIEM (Splunk).</strong></li>
+<li id="validate-c2"><strong>Alert on flow, entry point and number changes.</strong> They can redirect callers or open outdial.</li>
+<li id="validate-c3"><strong>Alert on outdial spikes to new countries.</strong> A common sign of toll fraud.</li>
+<li id="validate-c4"><strong>Alert on bulk recording downloads.</strong></li>
+<li id="validate-c5"><strong>Quarterly: review users, roles and flows.</strong></li>
+<li id="validate-c6"><strong>After each browser release, confirm agents run it.</strong> Your endpoint management tool’s version report. See <a href="validate-vmaas.html">Vulnerability management as a service</a>.</li>
+<li id="validate-c7"><strong>After every flow change, confirm each production entry point still runs the Live label.</strong> Contact Center &gt; Customer Experience &gt; Flows.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://help.webex.com/en-us/article/3srgv1" rel="noopener noreferrer">Set up security for Webex Contact Center</a> · <a href="https://help.webex.com/en-us/article/n5595zd" rel="noopener noreferrer">Webex Contact Center Set up and Administrator’s Guide</a> · <a href="https://help.webex.com/en-us/article/nma0a2v/Webex-Engage-Administration-guide" rel="noopener noreferrer">Webex Engage Administration guide</a></p>
+<p><strong>Sources:</strong> <a href="https://help.webex.com/en-us/article/3srgv1" rel="noopener noreferrer">Set up security for Webex Contact Center</a> · <a href="https://help.webex.com/en-us/article/n5595zd" rel="noopener noreferrer">Webex Contact Center Set up and Administrator’s Guide</a> · <a href="https://help.webex.com/en-us/article/nma0a2v/Webex-Engage-Administration-guide" rel="noopener noreferrer">Webex Engage Administration guide</a> · <a href="https://help.webex.com/en-us/article/nhovcy4/Webex-Contact-Center-Flow-Designer" rel="noopener noreferrer">Webex Contact Center Flow Designer</a> · <a href="https://help.webex.com/en-us/article/a1gx3h/What&#39;s-New-in-Webex-Contact-Center" rel="noopener noreferrer">What’s new for administrators in Webex Contact Center</a> · <a href="https://help.webex.com/en-us/article/besrkt/System-requirements-for-Webex-Contact-Center" rel="noopener noreferrer">System requirements for Webex Contact Center Desktop</a> · <a href="https://help.webex.com/en-us/article/wlgw73/Product-Update-Controls-for-Webex" rel="noopener noreferrer">Webex App desktop update controls</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
 </div>
 
 </main>

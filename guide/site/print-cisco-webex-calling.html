@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Webex Calling (print) | Data#3 Security Hardening Guides</title>
-<link rel="stylesheet" href="assets/print.css?v=b2b646f5e3">
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body>
@@ -18,47 +18,80 @@
 </header>
 <main>
 <p>Webex Calling organisations managed in Control Hub. Cisco patches the service; you own identity, admin roles and calling permissions.</p>
-<h2 id="sign-in">Sign-in</h2>
+<h2 id="discover">Discover</h2>
 <div class="checklist">
 <ul>
-<li id="sign-in-c1"><strong>SSO with MFA for every user (Cisco Duo).</strong> Enforce MFA at your identity provider; for any users not on SSO, enforce mandatory MFA in Control Hub (Management &gt; Organization Settings).</li>
-<li id="sign-in-c2"><strong>Sync users with SCIM.</strong> Disabling a user in your directory removes Webex access the same day.</li>
-<li id="sign-in-c3"><strong>Verify and claim every company domain.</strong> Stops staff creating Webex accounts outside your organisation.</li>
-<li id="sign-in-c4"><strong>Idle timeouts for Control Hub and web clients.</strong></li>
-<li id="sign-in-c5"><strong>Rotate the IdP signing certificate before expiry and after any IdP advisory.</strong> If Control Hub SSO uses trust anchors, confirm the new IdP SAML certificate is uploaded. See <a href="current-threats-cisco.html#collaboration">Current threats</a>.</li>
+<li id="discover-c1"><strong>Keep a live inventory of devices, models and firmware channel.</strong> Control Hub &gt; Devices: add Software Lifecycle and Software upgrade channel columns; Export device information to CSV.</li>
+<li id="discover-c2"><strong>List every Local Gateway and trunk.</strong> Services &gt; Calling &gt; Call Routing &gt; Trunk (certificate-based trunks: Services &gt; PSTN &amp; Routing &gt; Gateway configurations &gt; Trunk).</li>
+<li id="discover-c3"><strong>Confirm Local Gateways accept SIP only from Webex and your carrier.</strong> External scan (<a href="cisco-calling-edge.html">calling edge checklist</a>). See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h2 id="prioritise">Prioritise</h2>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Two or three full administrators.</strong> Every full admin can change calling permissions for the whole organisation.</li>
-<li id="admin-access-c2"><strong>Narrow roles, e.g. User and device administrator.</strong></li>
-<li id="admin-access-c3"><strong>Location administrator roles for site staff.</strong> Limited to their own locations.</li>
-<li id="admin-access-c4"><strong>Remove admin roles on every move and leaver.</strong></li>
-<li id="admin-access-c5"><strong>API integrations with the fewest scopes.</strong> Remove integrations you no longer use.</li>
+<li id="prioritise-c1"><strong>Subscribe to advisories for Webex App, phones and Local Gateway IOS XE.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory.</li>
+<li id="prioritise-c2"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#collaboration">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
 </ul>
 </div>
-<h2 id="toll-fraud">Toll fraud</h2>
+<h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
-<li id="toll-fraud-c1"><strong>Keep international and premium calls blocked; allow per user or location only where needed.</strong> Both blocked by default in outgoing call permissions; check nobody opened them at organisation or location level. Per call type: Allow, Block, Authorization Code or Auto-transfer.</li>
-<li id="toll-fraud-c2"><strong>Authorisation codes for one-off international calls.</strong> Up to 1,000 per location.</li>
-<li id="toll-fraud-c3"><strong>Block transfer and forwarding to international and premium numbers.</strong> Turn off “Allow transfer/forwards” for those call types.</li>
-<li id="toll-fraud-c4"><strong>Voicemail PIN rules.</strong> Length 6–30 digits, no repeats or sequences, PIN history and expiry. Lockout after 3 failed attempts is automatic.</li>
+<li id="patch-c1"><strong>Control Webex App desktop updates; never fall past end of life.</strong> Organization Settings: Recurring software updates for Webex app (Latest: defer up to 4 weeks). Cisco sets a new minimum version every four months. See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c2"><strong>VDI: keep Webex App current yourself.</strong> It doesn’t warn or lock out unsupported versions in VDI mode.</li>
+<li id="patch-c3"><strong>Phones: Stable channel for production; Preview on a few pilot phones.</strong> Stable delay holds a previous Stable release while you investigate an issue. Device details &gt; Software &gt; Software Upgrade Channel; bulk: select up to 1,000 devices &gt; Edit.</li>
+<li id="patch-c4"><strong>Patch Local Gateway IOS XE on the Essential Eight clock.</strong> Internet-facing: 48 hours. <a href="framework.html#e8">Essential Eight timeframes</a>. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="sign-in">Sign-in</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>Admin and sign-in audit logs to your SIEM (Splunk).</strong> The Webex Add-on for Splunk imports admin audit, sign-in audit and call history.</li>
-<li id="monitoring-c2"><strong>Alert on international call spikes and after-hours calls.</strong> Toll fraud usually runs overnight and at weekends.</li>
-<li id="monitoring-c3"><strong>Review call records for new countries and premium numbers.</strong></li>
-<li id="monitoring-c4"><strong>Alert on new admins and calling permission changes.</strong> Attackers widen permissions before they make calls.</li>
-<li id="monitoring-c5"><strong>Quarterly: review users, devices and permissions.</strong></li>
+<li id="harden-c1"><strong>SSO with MFA for every user (Cisco Duo).</strong> Enforce MFA at your identity provider; for any users not on SSO, enforce mandatory MFA in Control Hub (Management &gt; Organization Settings).</li>
+<li id="harden-c2"><strong>Sync users with SCIM.</strong> Disabling a user in your directory removes Webex access the same day.</li>
+<li id="harden-c3"><strong>Verify and claim every company domain.</strong> Stops staff creating Webex accounts outside your organisation.</li>
+<li id="harden-c4"><strong>Idle timeouts for Control Hub and web clients.</strong></li>
+<li id="harden-c5"><strong>Rotate the IdP signing certificate before expiry and after any IdP advisory.</strong> If Control Hub SSO uses trust anchors, confirm the new IdP SAML certificate is uploaded. See <a href="current-threats-cisco.html#collaboration">Current threats</a>.</li>
+</ul>
+</div>
+<h3 id="admin-access">Admin access</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c6"><strong>Two or three full administrators.</strong> Every full admin can change calling permissions for the whole organisation.</li>
+<li id="harden-c7"><strong>Narrow roles, e.g. User and device administrator.</strong></li>
+<li id="harden-c8"><strong>Location administrator roles for site staff.</strong> Limited to their own locations.</li>
+<li id="harden-c9"><strong>Remove admin roles on every move and leaver.</strong></li>
+<li id="harden-c10"><strong>API integrations with the fewest scopes.</strong> Remove integrations you no longer use.</li>
+</ul>
+</div>
+<h3 id="toll-fraud">Toll fraud</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c11"><strong>Keep international and premium calls blocked; allow per user or location only where needed.</strong> Both blocked by default in outgoing call permissions; check nobody opened them at organisation or location level. Per call type: Allow, Block, Authorization Code or Auto-transfer.</li>
+<li id="harden-c12"><strong>Authorisation codes for one-off international calls.</strong> Up to 1,000 per location.</li>
+<li id="harden-c13"><strong>Block transfer and forwarding to international and premium numbers.</strong> Turn off “Allow transfer/forwards” for those call types.</li>
+<li id="harden-c14"><strong>Voicemail PIN rules.</strong> Length 6–30 digits, no repeats or sequences, PIN history and expiry. Lockout after 3 failed attempts is automatic.</li>
+</ul>
+</div>
+<h3 id="drift">Drift</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c15"><strong>Compare outgoing call permissions with the recorded baseline on a schedule.</strong> Organisation and location outgoing call permissions; Control Hub admin audit log. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Admin and sign-in audit logs to your SIEM (Splunk).</strong> The Webex Add-on for Splunk imports admin audit, sign-in audit and call history.</li>
+<li id="validate-c2"><strong>Alert on international call spikes and after-hours calls.</strong> Toll fraud usually runs overnight and at weekends.</li>
+<li id="validate-c3"><strong>Review call records for new countries and premium numbers.</strong></li>
+<li id="validate-c4"><strong>Alert on new admins and calling permission changes.</strong> Attackers widen permissions before they make calls.</li>
+<li id="validate-c5"><strong>Quarterly: review users, devices and permissions.</strong></li>
+<li id="validate-c6"><strong>After each release, confirm devices updated.</strong> Devices list: Software Lifecycle column; device details &gt; Software shows the running version.</li>
+<li id="validate-c7"><strong>Rescan Local Gateways after each fix.</strong> See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://help.webex.com/en-us/article/q94e8c" rel="noopener noreferrer">Configure call permissions in Control Hub</a> · <a href="https://help.webex.com/en-us/article/nt2lz3d" rel="noopener noreferrer">Outgoing call permissions for Webex Calling locations</a> · <a href="https://help.webex.com/en-us/article/7uuvuz" rel="noopener noreferrer">Set up your organization in Control Hub</a></p>
+<p><strong>Sources:</strong> <a href="https://help.webex.com/en-us/article/q94e8c" rel="noopener noreferrer">Configure call permissions in Control Hub</a> · <a href="https://help.webex.com/en-us/article/nt2lz3d" rel="noopener noreferrer">Outgoing call permissions for Webex Calling locations</a> · <a href="https://help.webex.com/en-us/article/7uuvuz" rel="noopener noreferrer">Set up your organization in Control Hub</a> · <a href="https://help.webex.com/z3elky/Devices-page-in-Control-Hub" rel="noopener noreferrer">Devices page in Control Hub</a> · <a href="https://help.webex.com/en-us/article/db4xxl/MPP-Software-upgrade-channels" rel="noopener noreferrer">MPP software upgrade channels</a> · <a href="https://help.webex.com/n0xb944/Configure-trunks,-route-groups,-and-dial-plans-for-Webex-Calling" rel="noopener noreferrer">Configure trunks, route groups and dial plans for Webex Calling</a> · <a href="https://help.webex.com/en-us/article/wlgw73/Product-Update-Controls-for-Webex" rel="noopener noreferrer">Webex App desktop update controls</a> · <a href="https://help.webex.com/ne3khsm/Webex-App-support-policy" rel="noopener noreferrer">Webex App support policy</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
 </div>
 
 </main>

@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>UCS servers, UCS Manager and Intersight | Data#3 Security Hardening Guides</title>
 <meta name="description" content="UCS servers and CIMC, UCS Manager and fabric interconnects, and Intersight: standalone C-Series, UCS Manager domains and Intersight Managed Mode. Skip items for tools you don’t run.">
-<link rel="stylesheet" href="assets/style.css?v=899b83260a">
+<link rel="stylesheet" href="assets/style.css?v=be30de2ac2">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -31,6 +31,23 @@
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> UCS servers, UCS Manager and Intersight</nav><div class="page-head__row"><h1>UCS servers, UCS Manager and Intersight</h1><a class="print-link" href="print-cisco-ucs.html" target="_blank" rel="noopener">Print</a></div></div>
 
 <p>UCS servers and CIMC, UCS Manager and fabric interconnects, and Intersight: standalone C-Series, UCS Manager domains and Intersight Managed Mode. Skip items for tools you don’t run.</p>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Keep a live inventory of every server and fabric interconnect (Intersight).</strong> Claim every standalone server and UCS Manager domain; Operate &gt; Servers.</li>
+<li id="discover-c2"><strong>Rediscover servers after hardware changes.</strong> Server &gt; Actions &gt; System &gt; Rediscover rebuilds the inventory.</li>
+<li id="discover-c3"><strong>Track end of support per server and fabric interconnect.</strong> Intersight EOL advisories. See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c4"><strong>Confirm CIMC, IPMI (UDP 623) or UCS Manager isn’t reachable from the internet.</strong> External scan of your public ranges. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Triage Intersight advisories.</strong> Bullhorn icon: security advisories (PSIRT), field notices and EOL; Acknowledge once triaged.</li>
+<li id="prioritise-c2"><strong>Subscribe to CIMC, UCS Manager and fabric interconnect advisories.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory.</li>
+<li id="prioritise-c3"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#hybrid-cloud">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
@@ -39,41 +56,54 @@
 <li id="patch-c3"><strong>Replace servers and fabric interconnects past end of support.</strong> No new firmware fixes.</li>
 <li id="patch-c4"><strong>UEFI Secure Boot on every server.</strong></li>
 <li id="patch-c5"><strong>Back up UCS Manager and Intersight policies off the system.</strong> Enough to rebuild a domain or server profile.</li>
+<li id="patch-c6"><strong>Upgrade servers in bulk from Intersight.</strong> Operate &gt; Servers &gt; select &gt; Upgrade Firmware (similar servers only); reboot only in the window. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+<li id="patch-c7"><strong>UCS Manager: upgrade the subordinate fabric interconnect first.</strong> Evacuate it; Firmware Auto Install &gt; Install Infrastructure Firmware; turn evacuation off and check all paths are up before acknowledging the primary reboot in Pending Activities.</li>
+<li id="patch-c8"><strong>Intersight Managed Mode: upgrade fabric interconnects from Intersight.</strong> Infrastructure Service &gt; fabric interconnect &gt; Upgrade Firmware.</li>
+<li id="patch-c9"><strong>Pre-approve an emergency change for exploited flaws.</strong> <a href="framework.html#e8">Essential Eight timeframes</a>.</li>
 </ul>
 </div>
-<h2 id="management-access">Management access</h2>
+<h2 id="harden">Harden</h2>
+<h3 id="management-access">Management access</h3>
 <div class="checklist">
 <ul>
-<li id="management-access-c1"><strong>Change every CIMC default password at first setup.</strong> Before CIMC is reachable from a shared network.</li>
-<li id="management-access-c2"><strong>CIMC and UCS Manager on an isolated management network.</strong> Never reachable from user or internet networks.</li>
-<li id="management-access-c3"><strong>Disable IPMI over LAN and Serial over LAN where unused.</strong> If IPMI over LAN stays, disable cipher suite 0.</li>
-<li id="management-access-c4"><strong>Disable vKVM, tunneled vKVM and virtual media where unused.</strong> Each gives console-level control.</li>
-<li id="management-access-c5"><strong>Disable HTTP, SNMPv1/v2c and other unused services.</strong></li>
-<li id="management-access-c6"><strong>Replace self-signed CIMC and UCS Manager certificates with CA-signed ones.</strong></li>
+<li id="harden-c1"><strong>Change every CIMC default password at first setup.</strong> Before CIMC is reachable from a shared network.</li>
+<li id="harden-c2"><strong>CIMC and UCS Manager on an isolated management network.</strong> Never reachable from user or internet networks.</li>
+<li id="harden-c3"><strong>Disable IPMI over LAN and Serial over LAN where unused.</strong> If IPMI over LAN stays, disable cipher suite 0.</li>
+<li id="harden-c4"><strong>Disable vKVM, tunneled vKVM and virtual media where unused.</strong> Each gives console-level control.</li>
+<li id="harden-c5"><strong>Disable HTTP, SNMPv1/v2c and other unused services.</strong></li>
+<li id="harden-c6"><strong>Replace self-signed CIMC and UCS Manager certificates with CA-signed ones.</strong></li>
 </ul>
 </div>
-<h2 id="admin-access">Admin access</h2>
+<h3 id="admin-access">Admin access</h3>
 <div class="checklist">
 <ul>
-<li id="admin-access-c1"><strong>Intersight: SAML SSO with MFA (Cisco Duo).</strong> Duo can also be added through the Duo Authentication Proxy.</li>
-<li id="admin-access-c2"><strong>UCS Manager and CIMC: LDAP, RADIUS or TACACS+.</strong> UCS Manager supports Duo MFA through the Duo Authentication Proxy.</li>
-<li id="admin-access-c3"><strong>A narrow Intersight role per team.</strong> Intersight RBAC scoped to the servers they run.</li>
-<li id="admin-access-c4"><strong>Lock Intersight-claimed standalone servers to Intersight-only config.</strong> Device Connector: <code>Configuration from Intersight only</code>; needs Access Mode <code>Allow Control</code>. Not for UCS Manager-managed servers; not needed in Intersight Managed Mode. Ends existing sessions and makes local admins effectively read-only.</li>
-<li id="admin-access-c5"><strong>One vaulted break-glass local admin.</strong> With <code>Configuration from Intersight only</code> on, it is for recovery and viewing, not configuration.</li>
+<li id="harden-c7"><strong>Intersight: SAML SSO with MFA (Cisco Duo).</strong> Duo can also be added through the Duo Authentication Proxy.</li>
+<li id="harden-c8"><strong>UCS Manager and CIMC: LDAP, RADIUS or TACACS+.</strong> UCS Manager supports Duo MFA through the Duo Authentication Proxy.</li>
+<li id="harden-c9"><strong>A narrow Intersight role per team.</strong> Intersight RBAC scoped to the servers they run.</li>
+<li id="harden-c10"><strong>Lock Intersight-claimed standalone servers to Intersight-only config.</strong> Device Connector: <code>Configuration from Intersight only</code>; needs Access Mode <code>Allow Control</code>. Not for UCS Manager-managed servers; not needed in Intersight Managed Mode. Ends existing sessions and makes local admins effectively read-only.</li>
+<li id="harden-c11"><strong>One vaulted break-glass local admin.</strong> With <code>Configuration from Intersight only</code> on, it is for recovery and viewing, not configuration.</li>
 </ul>
 </div>
-<h2 id="monitoring">Monitoring</h2>
+<h3 id="drift">Drift</h3>
 <div class="checklist">
 <ul>
-<li id="monitoring-c1"><strong>CIMC, UCS Manager and Intersight logs to your SIEM (Splunk).</strong> CIMC secure remote syslog. The Intersight syslog policy forwards only the SEL; collect the rest separately.</li>
-<li id="monitoring-c2"><strong>Alert on admin logins and policy changes.</strong> Intersight audit logs plus CIMC and UCS Manager logs.</li>
-<li id="monitoring-c3"><strong>Track advisories and drift in Intersight.</strong> Fix servers that drift from their policies.</li>
-<li id="monitoring-c4"><strong>Alert on every KVM and virtual media session.</strong> From forwarded CIMC logs.</li>
-<li id="monitoring-c5"><strong>Quarterly: review accounts and roles.</strong> Remove leavers and unneeded local accounts.</li>
+<li id="harden-c12"><strong>Apply settings through server profiles and policies, not locally.</strong> Infrastructure Service &gt; Policies &gt; Create Policy; Configure &gt; Profiles. Local changes are blocked once a policy applies. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c13"><strong>Investigate any profile not in Deployed state.</strong> Configure &gt; Profiles &gt; UCS Server Profiles; deploy from the ellipsis menu.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>CIMC, UCS Manager and Intersight logs to your SIEM (Splunk).</strong> CIMC secure remote syslog. The Intersight syslog policy forwards only the SEL; collect the rest separately.</li>
+<li id="validate-c2"><strong>Alert on admin logins and policy changes.</strong> Intersight audit logs plus CIMC and UCS Manager logs.</li>
+<li id="validate-c3"><strong>Track advisories and drift in Intersight.</strong> Fix servers that drift from their policies.</li>
+<li id="validate-c4"><strong>Alert on every KVM and virtual media session.</strong> From forwarded CIMC logs.</li>
+<li id="validate-c5"><strong>Quarterly: review accounts and roles.</strong> Remove leavers and unneeded local accounts.</li>
+<li id="validate-c6"><strong>After each patch window, confirm every server and fabric interconnect reports the fixed firmware.</strong> Intersight inventory; recheck the advisory. See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-security-hardening-guide-standalone-wp.html" rel="noopener noreferrer">Cisco Compute Security Hardening Guide for Standalone Systems</a> (V2.0) · <a href="https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/intersight/compute-intersight-hardening-guide-wp.html" rel="noopener noreferrer">Cisco Compute Intersight Hardening Guide</a> (V2.2) · <a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-ucs-manager-hardening-guide.html" rel="noopener noreferrer">Cisco Compute UCS Manager Hardening Guide</a> (V2.1) · <a href="https://sec.cloudapps.cisco.com/security/center/resources/ipmi_vulnerabilities.html" rel="noopener noreferrer">IPMI Security Vulnerabilities</a></p>
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-security-hardening-guide-standalone-wp.html" rel="noopener noreferrer">Cisco Compute Security Hardening Guide for Standalone Systems</a> (V2.0) · <a href="https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/intersight/compute-intersight-hardening-guide-wp.html" rel="noopener noreferrer">Cisco Compute Intersight Hardening Guide</a> (V2.2) · <a href="https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-ucs-manager-hardening-guide.html" rel="noopener noreferrer">Cisco Compute UCS Manager Hardening Guide</a> (V2.1) · <a href="https://sec.cloudapps.cisco.com/security/center/resources/ipmi_vulnerabilities.html" rel="noopener noreferrer">IPMI Security Vulnerabilities</a> · <a href="https://www.cisco.com/c/en/us/customer-success/intersight/getting-started/acknowledge-advisories.html" rel="noopener noreferrer">Acknowledge advisories in Intersight</a> · <a href="https://www.cisco.com/c/en/us/support/docs/servers-unified-computing/unified-computing-system/223062-video-how-to-upgrade-ucs-manager.html" rel="noopener noreferrer">Upgrade UCS Manager</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
 </div>
 
   </main>
