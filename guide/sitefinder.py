@@ -17,10 +17,8 @@ import re
 
 # Data#3 practice framework, as shown on the home page
 PRACTICE_ROWS = [
-    ("Digital Innovation", "innovation", [
+    ("Practices", "foundation", [
         ("security", "Security"),
-    ]),
-    ("Digital Foundation", "foundation", [
         ("euc", "End User Computing"),
         ("collaboration", "Collaboration"),
         ("networking", "Networking"),
