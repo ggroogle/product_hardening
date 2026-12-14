@@ -50,13 +50,13 @@
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
-<li id="patch-c1"><strong>Register devices to Control Hub for automatic updates.</strong></li>
-<li id="patch-c2"><strong>Upgrade on-premises-registered devices every quarter.</strong> They don’t update themselves.</li>
-<li id="patch-c3"><strong>Replace devices past end of software support.</strong></li>
-<li id="patch-c4"><strong>Remove unknown macros, extensions and integrations.</strong></li>
-<li id="patch-c5"><strong>Factory reset before reuse or disposal.</strong> <code>xCommand SystemUnit FactoryReset</code> without <code>Keep</code>, so certificates, uploaded files and settings are all removed.</li>
-<li id="patch-c6"><strong>Pilot each release before the estate.</strong> Devices &gt; Software &gt; Management: Advanced Software Upgrade; put pilot devices on the Trial channel, then pin the tested release to the Stable channel.</li>
-<li id="patch-c7"><strong>On-premises devices: turn on cloud upgrades.</strong> Webex Edge for Devices: <code>Webex CloudUpgrades Mode: On</code>. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+<li id="patch-c1"><strong>Patch from a central platform: deploy Webex Control Hub software channels.</strong> Cloud-registered devices upgrade automatically (Stable by default) and check for new software every 15 minutes; Devices &gt; Software shows channels, device counts and the release schedule. On-premises registered devices: Webex Edge for Devices with cloud upgrades (<code>Webex CloudUpgrades Mode: On</code>; off by default). See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c2"><strong>Patch exploited flaws in hours, not weeks.</strong> Cloud-registered devices take Cisco’s critical patches, which can arrive without notice; with Advanced Software Upgrade, select the fixed release and install immediately (devices online and idle); on-premises devices without cloud upgrades need a pre-approved emergency change. ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets (<a href="framework.html#e8">ISM-2183 to ISM-2186</a>).</li>
+<li id="patch-c3"><strong>Upgrade on-premises devices without cloud upgrades on a set schedule.</strong> They don’t update themselves; set and record a target. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+<li id="patch-c4"><strong>Replace devices past end of software support.</strong></li>
+<li id="patch-c5"><strong>Remove unknown macros, extensions and integrations.</strong></li>
+<li id="patch-c6"><strong>Factory reset before reuse or disposal.</strong> <code>xCommand SystemUnit FactoryReset</code> without <code>Keep</code>, so certificates, uploaded files and settings are all removed.</li>
+<li id="patch-c7"><strong>Pilot each release before the estate.</strong> Devices &gt; Software &gt; Management: Advanced Software Upgrade; put pilot devices on the Trial channel, then pin the tested release to the Stable channel.</li>
 <li id="patch-c8"><strong>Alert before a pinned release expires.</strong> Alerts center &gt; Manage &gt; All rules &gt; Create rule (Software version expiry). Releases expire six months after release; the channel then reverts to automatic upgrades.</li>
 </ul>
 </div>
@@ -80,10 +80,13 @@
 <li id="harden-c9"><strong>Own network segment (Cisco ISE profiling).</strong> Apart from user and server networks.</li>
 </ul>
 </div>
-<h3 id="drift">Drift</h3>
+<h3 id="drift-and-posture">Drift and posture</h3>
 <div class="checklist">
 <ul>
-<li id="harden-c10"><strong>Apply settings through Control Hub configuration templates; re-apply after changes.</strong> Devices: configuration templates. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c10"><strong>Watch for drift from a central platform: set Control Hub configuration defaults.</strong> Devices &gt; Settings &gt; Configuration Defaults, and per location; new devices inherit them; device settings override location and organisation, and Control Hub marks values that differ from defaults. Cloud-registered or Edge for Devices with Control Hub-managed configurations. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c11"><strong>Apply settings through Control Hub configuration templates; re-apply after changes.</strong> Devices: configuration templates. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c12"><strong>Re-baseline after each RoomOS release.</strong> Settings left on Default follow the device default, which can change in a software update; check the release notes and update the defaults.</li>
+<li id="harden-c13"><strong>Give every baseline exception an owner and an expiry date.</strong> Record the reason and compensating control; fix or re-approve at expiry. Includes every device-level override.</li>
 </ul>
 </div>
 <h2 id="validate">Validate</h2>
@@ -95,10 +98,11 @@
 <li id="validate-c4"><strong>Weekly: check device health in Control Hub.</strong> Out-of-date devices and reported problems.</li>
 <li id="validate-c5"><strong>Quarterly: review device inventory and owners.</strong> Every device has a known location and owner.</li>
 <li id="validate-c6"><strong>After each release, confirm every device moved to it.</strong> Devices list: Software Lifecycle and Software upgrade channel columns; Devices &gt; Software tab. See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
+<li id="validate-c7"><strong>Re-validate the security posture on a schedule (Control Hub).</strong> Review devices with values that differ from defaults and re-apply templates; set and record a target; track the trend.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-2602/api-reference-guide-roomos-2602.pdf" rel="noopener noreferrer">Cisco Board, Desk, and Room Series API Reference Guide (RoomOS 26.2)</a> · <a href="https://help.webex.com/en-us/article/n959q76" rel="noopener noreferrer">Add certificates on Board, Desk, and Room Series devices</a> · <a href="https://help.webex.com/z3elky/Devices-page-in-Control-Hub" rel="noopener noreferrer">Devices page in Control Hub</a> · <a href="https://help.webex.com/en-us/article/idba5c/RoomOS-software-upgrades" rel="noopener noreferrer">RoomOS software upgrades</a> · <a href="https://help.webex.com/en-us/cy2l2z/Webex-Edge-for-Devices" rel="noopener noreferrer">Webex Edge for Devices</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a></p>
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/dam/en/us/td/docs/telepresence/endpoint/roomos-2602/api-reference-guide-roomos-2602.pdf" rel="noopener noreferrer">Cisco Board, Desk, and Room Series API Reference Guide (RoomOS 26.2)</a> · <a href="https://help.webex.com/en-us/article/n959q76" rel="noopener noreferrer">Add certificates on Board, Desk, and Room Series devices</a> · <a href="https://help.webex.com/z3elky/Devices-page-in-Control-Hub" rel="noopener noreferrer">Devices page in Control Hub</a> · <a href="https://help.webex.com/en-us/article/idba5c/RoomOS-software-upgrades" rel="noopener noreferrer">RoomOS software upgrades</a> · <a href="https://help.webex.com/en-us/cy2l2z/Webex-Edge-for-Devices" rel="noopener noreferrer">Webex Edge for Devices</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a> · <a href="https://help.webex.com/en-us/article/n5pqqcm" rel="noopener noreferrer">Device configurations for Board, Desk, and Room Series devices</a></p>
 </div>
 
   </main>

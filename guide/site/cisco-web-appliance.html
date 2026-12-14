@@ -49,14 +49,15 @@
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
-<li id="patch-c1"><strong>Upgrade AsyncOS to a supported, fixed release.</strong> <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</li>
-<li id="patch-c2"><strong>Keep URL, reputation and malware engines updating.</strong> Check that automatic updates succeed.</li>
-<li id="patch-c3"><strong>Replace x90 S-Series; plan x95 and x96 refreshes.</strong> S190, S390 and S690 support ended 30 June 2024. x95 support ends 31 March 2029. x96 support ends 30 June 2031; replaced by S198, S398 and S698.</li>
-<li id="patch-c4"><strong>Subscribe the web appliance team to Cisco PSIRT alerts for Secure Web Appliance.</strong></li>
-<li id="patch-c5"><strong>Back up the config off the appliance after every change.</strong> <code>System Administration &gt; Configuration File</code>.</li>
-<li id="patch-c6"><strong>Download ahead, install in the window.</strong> System Administration &gt; System Upgrade &gt; Upgrade Options: Download only; tick Save the current configuration to the configuration directory before upgrading. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
-<li id="patch-c7"><strong>Turn on AsyncOS upgrade notifications.</strong> System Administration &gt; Upgrade and Update Settings &gt; Edit Update Settings: Upgrade Notifications.</li>
-<li id="patch-c8"><strong>Pre-approve an emergency change for exploited flaws.</strong> <a href="framework.html#e8">Essential Eight timeframes</a>.</li>
+<li id="patch-c1"><strong>Patch from a central platform: deploy Secure Email and Web Manager centralised upgrades.</strong> Management Appliance &gt; Centralized Services &gt; Centralized Upgrade Manager (enable), tick Centralized Upgrades for each web appliance, then Web &gt; Utilities &gt; Centralized Upgrade: download, install, or both, on many web appliances at once, with a config backup. Needs the correct feature key on the manager. See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c2"><strong>Patch exploited flaws in hours, not weeks.</strong> Download the fixed release to every appliance ahead (Download Wizard, or Download only on the appliance), then install it in the change; each appliance restarts after install; the advisory’s workaround until then; a pre-approved emergency change. <a href="framework.html#e8">Essential Eight timeframes</a>. ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets (<a href="framework.html#e8">ISM-2183 to ISM-2186</a>).</li>
+<li id="patch-c3"><strong>Upgrade AsyncOS to a supported, fixed release.</strong> <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</li>
+<li id="patch-c4"><strong>Keep URL, reputation and malware engines updating.</strong> Check that automatic updates succeed.</li>
+<li id="patch-c5"><strong>Replace x90 S-Series; plan x95 and x96 refreshes.</strong> S190, S390 and S690 support ended 30 June 2024. x95 support ends 31 March 2029. x96 support ends 30 June 2031; replaced by S198, S398 and S698.</li>
+<li id="patch-c6"><strong>Subscribe the web appliance team to Cisco PSIRT alerts for Secure Web Appliance.</strong></li>
+<li id="patch-c7"><strong>Back up the config off the appliance after every change.</strong> <code>System Administration &gt; Configuration File</code>.</li>
+<li id="patch-c8"><strong>Download ahead, install in the window.</strong> System Administration &gt; System Upgrade &gt; Upgrade Options: Download only; tick Save the current configuration to the configuration directory before upgrading. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+<li id="patch-c9"><strong>Turn on AsyncOS upgrade notifications.</strong> System Administration &gt; Upgrade and Update Settings &gt; Edit Update Settings: Upgrade Notifications.</li>
 </ul>
 </div>
 <h2 id="harden">Harden</h2>
@@ -80,10 +81,13 @@
 <li id="harden-c10"><strong>Invalid server certificates: at least Decrypt, never Monitor; drop revoked.</strong> Decrypt shows users a block page and logs the error.</li>
 </ul>
 </div>
-<h3 id="drift">Drift</h3>
+<h3 id="drift-and-posture">Drift and posture</h3>
 <div class="checklist">
 <ul>
-<li id="harden-c11"><strong>Compare the saved config with the approved baseline on a schedule.</strong> <code>saveconfig</code> output or System Administration &gt; Configuration Summary, diffed against the baseline; managed appliances: push the Primary Configuration from Secure Email and Web Manager. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c11"><strong>Watch for drift from a central platform: deploy Secure Email and Web Manager Centralized Configuration Manager.</strong> Management Appliance &gt; Centralized Services &gt; Web &gt; Centralized Configuration Manager; keep policy in Configuration Masters (Web &gt; Utilities &gt; Configuration Masters) and republish to overwrite local policy changes; Web &gt; Utilities &gt; Publish History records each publish, result and user. Network, DNS, WCCP, certificates and proxy mode stay per appliance. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c12"><strong>Compare the saved config with the approved baseline on a schedule.</strong> <code>saveconfig</code> output or System Administration &gt; Configuration Summary, diffed against the baseline; managed appliances: publish the Configuration Master from Secure Email and Web Manager. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c13"><strong>Re-baseline after each AsyncOS upgrade.</strong> Check the release notes for new or changed defaults; update the Configuration Master and the baseline.</li>
+<li id="harden-c14"><strong>Give every baseline exception an owner and an expiry date.</strong> Record the reason and compensating control; fix or re-approve at expiry. Includes every bypass and decryption pass-through entry.</li>
 </ul>
 </div>
 <h2 id="validate">Validate</h2>
@@ -96,10 +100,11 @@
 <li id="validate-c5"><strong>Quarterly: review policies and bypass lists.</strong></li>
 <li id="validate-c6"><strong>After each patch window, confirm every appliance reports the fixed release.</strong> <code>version</code>.</li>
 <li id="validate-c7"><strong>Rescan the appliances after each fix.</strong> See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
+<li id="validate-c8"><strong>Re-validate the security posture on a schedule (Secure Email and Web Manager).</strong> Republish the Configuration Masters, check Web Appliance Status and Publish History for mismatches, and diff per-appliance settings against the baseline; set and record a target; track the trend.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-web-appliance/220375-use-secure-web-appliance-best-practices.html" rel="noopener noreferrer">Cisco Secure Web Appliance Best Practices</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0.html" rel="noopener noreferrer">User Guide for AsyncOS 16.0 for Cisco Secure Web Appliance</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0/m-system-settings.html" rel="noopener noreferrer">AsyncOS 16.0 for Secure Web Appliance: System Settings</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0/m_cli_commands.html" rel="noopener noreferrer">AsyncOS 16.0 for Secure Web Appliance: CLI Commands</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
+<p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-web-appliance/220375-use-secure-web-appliance-best-practices.html" rel="noopener noreferrer">Cisco Secure Web Appliance Best Practices</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0.html" rel="noopener noreferrer">User Guide for AsyncOS 16.0 for Cisco Secure Web Appliance</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0/m-system-settings.html" rel="noopener noreferrer">AsyncOS 16.0 for Secure Web Appliance: System Settings</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/wsa/wsa-16-0/user-guide/swa-userguide-16-0/m_cli_commands.html" rel="noopener noreferrer">AsyncOS 16.0 for Secure Web Appliance: CLI Commands</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/security_management/sma/sma16-5/user_guide/b_sma_admin_guide_16_5/b_SMA_Admin_Guide_12_0_chapter_010111.html" rel="noopener noreferrer">User Guide for AsyncOS 16.5 for Secure Email and Web Manager: Managing Web Security Appliances</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a></p>
 </div>
 
   </main>

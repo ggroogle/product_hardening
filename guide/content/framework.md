@@ -7,7 +7,7 @@ description: Five steps you run continuously, not once: Discover, Prioritise, Pa
 
 1. **Discover: know what is exposed.** A live inventory of every asset, version and internet-facing service.
 2. **Prioritise: rank by risk.** Match each new advisory and exploited vulnerability against that inventory, the same day.
-3. **Patch: close known gaps.** Fix at scale, inside the Essential Eight timeframes, through a pre-approved process.
+3. **Patch: close known gaps.** From a central patching platform, through a pre-approved process: flaws exploited against you in hours (ISM: mitigate within 1 hour, remediate within 24 hours), everything else inside the ISM and Essential Eight timeframes.
 4. **Harden: lock it down.** Apply a baseline, remove what you don't need, and watch for drift.
 5. **Validate: test it, then watch it.** Prove the fix landed, test restores and controls, and monitor around the clock.
 
@@ -19,8 +19,8 @@ What Validate finds feeds straight back into Discover and Prioritise. The goal i
 |----|----------|--------|----------|
 | Discover | Automated discovery at least daily, from inside and outside the network (ISM); at least fortnightly for the Essential Eight | New asset, cloud subscription, SaaS app or internet-facing service | Inventory coverage: every asset has an owner, version and exposure status |
 | Prioritise | On every new CISA KEV entry or vendor critical advisory; vulnerability scans at the Essential Eight frequencies below (daily or weekly under the ISM) | Advisory or scan finding | Each advisory triaged against the inventory, with a decision and owner recorded |
-| Patch | Monthly cycle, plus an emergency path | Fix released; exploited or critical flaw | Share of the estate on the fixed release within the timeframe; time to remediate exploited flaws |
-| Harden | Baseline at build; drift measured continuously | New system, baseline change, failed check | Configuration compliance against the baseline; exceptions with owners and expiry dates |
+| Patch | Monthly cycle from a central platform, plus an emergency path measured in hours | Fix released; exploited or critical flaw | Share of the estate on the fixed release within the timeframe; for exploited flaws, hours to mitigate (from awareness) and to remediate (from fix availability) |
+| Harden | Baseline at build; drift watched continuously from a central drift and posture platform per platform family | New system, baseline change, failed check | Baseline compliance % per platform and the posture score trend; exceptions with owners and expiry dates |
 | Validate | Monitoring 24/7; restore and DR tests on a schedule; vulnerability assessment and penetration test before deployment, before significant changes and at least every six months (ISM) | Alert, test schedule, change | Rescans confirm fixes; restore test results; incidents detected and contained |
 
 ## Essential Eight timeframes {#e8}

@@ -28,16 +28,14 @@ Holds credentials for every managed device. Treat it as a tier 0 system.
 ## Patch
 
 ::: checklist
-- **Keep the appliance on a supported release.**
-- **Use Security Advisories to find exposed devices.** Matches Cisco advisories against your inventory.
-- **Enforce golden images (SWIM).** One golden image per platform.
+- **Patch from a central platform: keep Catalyst Center on a supported release from System > Software Management, then patch its inventory with SWIM.** Software Management shows the installed and available releases and downloads them from Cisco's connected catalog; back up the database first; an upgrade can take more than 6 hours. Then Provision > Software Image Management: one standard (golden) image per device family, outdated images flagged. See [Patch and config automation](patch-automation.html).
+- **Patch exploited flaws in hours, not weeks.** Keep the fixed image distributed to devices ahead of the change and schedule activation (SWIM); ISSU or xFSU where supported; 3.3.1+: Live Protect shields as the interim mitigation; a pre-approved emergency change. Internet-facing network devices: 48 hours. [Essential Eight timeframes](framework.html#e8). Catalyst Center's own upgrade won't fit the hour: apply the advisory's workaround first. Check with Cisco for current device support. ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets ([ISM-2183 to ISM-2186](framework.html#e8)).
 - **3.3.1+: deploy shields (Cisco Live Protect).** Smart Switches and Catalyst 9800 on IOS XE 26.2.1+. 3.3.1 is controlled availability. Check with Cisco for current device support.
 - **Upgrade legacy devices.** They force weak management ciphers to stay enabled.
 - **Encrypted backups, stored off the appliance.** Set a backup passphrase; send to a secured remote server, or a validated backup tool such as [Backup Assure](add-ons-cisco.html#backup-assure) (third-party).
 - **Enable disaster recovery.**
 - **Stage image updates: distribute first, activate in waves.** Provision > Software Image Management > Update Devices: distribution checks, activation checks, Device Activation Order, activation scheduled Later. See [Network firmware and appliance updates](patch-network-firmware.html).
 - **Mark a new standard image only after a pilot group passes post-checks.** Image Update workflow: upgrade readiness prechecks and postchecks.
-- **Pre-approve an emergency change for exploited flaws.** Internet-facing network devices: 48 hours. [Essential Eight timeframes](framework.html#e8).
 :::
 
 ## Harden
@@ -62,10 +60,14 @@ Holds credentials for every managed device. Treat it as a tier 0 system.
 - **Disable SFTP compatibility mode where possible.** It keeps weaker algorithms enabled.
 :::
 
-### Drift
+### Drift and posture
 
 ::: checklist
+- **Watch for drift from a central platform: deploy Catalyst Center compliance (Switching Essentials; advanced compliance needs Switching Advantage).** Every managed device checked each day (at least weekly), out-of-band changes within 2 minutes; Critical Security (PSIRT), Software Image and EoX (needs the CX Cloud Consent to Connect agreement) alongside the configuration checks; turn checks on and set severity in Policy > Compliance Settings. See [Microsoft, Cisco and Palo Alto hardening baselines](harden-baselines.html).
 - **Keep compliance running and fix every failure.** Startup versus Running Configuration, Network Profile, Network Settings and Rule-based compliance; on demand: Actions > Compliance > Run Compliance. See [Microsoft, Cisco and Palo Alto hardening baselines](harden-baselines.html).
+- **Check managed devices against Cisco's hardening guides (Cisco IQ, Standard or Signature support tier).** Assessments > Overview: Security Hardening and Configuration findings by severity; rules update when Cisco updates its OS hardening guides; Signature adds generated fix configuration. Signature: IOS and IOS XE findings include Catalyst Center-specific guidance.
+- **Re-baseline after each Catalyst Center upgrade.** Re-check Compliance Settings, templates and network profiles against the baseline; post-upgrade compliance data takes about a day.
+- **Give every baseline exception an owner and an expiry date.** Record the reason and compensating control; fix or re-approve at expiry. Acknowledge only recorded violations (device Compliance > Summary).
 :::
 
 ## Validate
@@ -74,12 +76,12 @@ Holds credentials for every managed device. Treat it as a tier 0 system.
 - **Audit logs and syslog to a central platform (Splunk).**
 - **Alert on admin changes and template pushes.** One push can change many devices.
 - **Review Security Advisories weekly.**
-- **Report compliance and image check failures.**
+- **Re-validate the security posture on a schedule (Catalyst Center, Cisco IQ).** Report compliance and image check failures from Policy > Compliance Overview, plus Cisco IQ Security Hardening findings; compliance runs daily, set and record a review target; track the trend.
 - **Quarterly: review roles, users and API access.**
 - **After each patch window, confirm no device shows Outdated.** Provision > Software Image Management; Software Image compliance. See [Exposure validation](validate-exposure-tenable.html).
 :::
 
 ::: sources
 **Sources:** [Catalyst Center Security Best Practices Guide](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/hardening_guide/b_cisco_catalyst_center_security_best_practices_guide.html) · [Catalyst Center Administrator Guide 3.3.x](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/admin-guide/cisco-catalyst-center-admin-guide-3-3-x.html)
-· [Catalyst Center User Guide 3.3.x](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x.html) · [Cisco Security Vulnerability Policy](https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html) · [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [ASD: Essential Eight Maturity Model](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model)
+· [Catalyst Center User Guide 3.3.x](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x.html) · [Cisco Security Vulnerability Policy](https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html) · [CISA Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [ASD: Essential Eight Maturity Model](https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model) · [Catalyst Center Upgrade Guide](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/dna-center/upgrade/b_cisco_catalyst_center_upgrade_guide.html) · [Catalyst Center User Guide 3.3.x: Manage Software Images](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_0100.html) · [ASD ISM (December 2026): Guidelines for System Management](https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management) · [Catalyst Center User Guide 3.3.x: Compliance Audit for Network Devices](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/m-compliance-audit-for-network-devices.html) · [Cisco Switching Licensing Feature Matrix](https://www.cisco.com/c/m/en_us/products/software/switching-licensing-feature-matrix.html) · [Cisco IQ What's New](https://www.cisco.com/c/en/us/support/docs/cx/cisco-iq/onboarding-guide/cx225783-cisco-iq-what-s-new.html) · [Cisco IQ: how Cisco Support tiers unlock Cisco IQ capabilities](https://www.cisco.com/c/en/us/customer-success/video/demo/cisco-iq-fundamentals-how-cisco-support-tiers-unlock-cisco-iq-capabilities.html)
 :::

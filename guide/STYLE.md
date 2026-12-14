@@ -187,6 +187,12 @@ Every product page uses exactly these `##` groups, in this order. The build stop
 4. `## Harden`: configuration and admin access. Use `###` sub-headings when there's more than one set (e.g. `### Admin access`, `### Configuration`, `### Toll fraud`). End with drift detection.
 5. `## Validate`: monitoring, plus proof the fix landed (every device on the fixed release; drift alerts).
 
+Fixed items every product page must keep (December 2026):
+- `## Patch`, item 1: **Patch from a central platform: deploy <vendor-recommended platform> (<licence>).** Customers need a platform to patch from, not just a patching task.
+- `## Patch`, item 2: **Patch exploited flaws in hours, not weeks.** The product's rapid path (pre-staged images, expedite or hotpatch, interim mitigations, pre-approved emergency change), ending with the standard ISM sentence: "ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets ([ISM-2183 to ISM-2186](framework.html#e8))."
+- `## Harden` ends with `### Drift and posture`; its first item is **Watch for drift from a central platform: deploy <tool>.**
+- `## Validate` has one **Re-validate the security posture on a schedule (<tool>).** item.
+
 These are ongoing processes, not one-off tasks: write the control as something the customer runs ("Match each new advisory to the inventory the same day"), not something they check once. Use timeframes only from the Essential Eight or another cited source; otherwise write "set and record a target". Link the matching capability page for the generic process.
 
 ## Capability pages (`content/topics/<pillar>-<id>.md`)

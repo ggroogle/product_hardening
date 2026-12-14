@@ -36,9 +36,9 @@
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
-<li id="patch-c1"><strong>Agent Desktop: latest stable Chrome, Edge or Firefox only.</strong> Manage browser updates centrally. See <a href="patch-automation.html">Patch and config automation</a>.</li>
-<li id="patch-c2"><strong>Webex App for agents: recurring updates.</strong> Organization Settings: Recurring software updates for Webex app.</li>
-<li id="patch-c3"><strong>Pre-approve an emergency change for exploited browser flaws.</strong> Web browsers: 2 weeks (48 hours at ML3). <a href="framework.html#e8">Essential Eight timeframes</a>.</li>
+<li id="patch-c1"><strong>Patch from a central platform: deploy Webex Control Hub update controls for Webex App, and your endpoint management tool for agent browsers.</strong> Control Hub: Organization Settings, Automatic updates (Controlled by Cisco) or Custom scheduled updates with deferrals (Latest: defer up to 4 weeks). Browsers: updated centrally by your endpoint management tool. See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c2"><strong>Patch exploited flaws in hours, not weeks.</strong> Cisco applies critical Webex App patches to all users immediately, whatever your deferrals; push browser fixes through your endpoint management tool and force a browser restart; a pre-approved emergency change. Web browsers: 2 weeks (48 hours at ML3). <a href="framework.html#e8">Essential Eight timeframes</a>. ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets (<a href="framework.html#e8">ISM-2183 to ISM-2186</a>).</li>
+<li id="patch-c3"><strong>Agent Desktop: latest stable Chrome, Edge or Firefox only.</strong></li>
 </ul>
 </div>
 <h2 id="harden">Harden</h2>
@@ -72,10 +72,13 @@
 <li id="harden-c15"><strong>Least-privilege CRM and API integrations.</strong> Remove integrations you no longer use.</li>
 </ul>
 </div>
-<h3 id="drift">Drift</h3>
+<h3 id="drift-and-posture">Drift and posture</h3>
 <div class="checklist">
 <ul>
-<li id="harden-c16"><strong>Promote flows through version labels; compare Live with the approved version.</strong> Dev and Test labels on test entry points; Live only after review; Export a flow to compare. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c16"><strong>Watch for drift from a central platform: use Control Hub admin activities.</strong> Management &gt; Security &gt; Audit, Admin activities: each admin change, with a Contact Center audit trail for Contact Center events; kept one year; CSV export or the admin audit event APIs for your SIEM. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c17"><strong>Promote flows through version labels; compare Live with the approved version.</strong> Dev and Test labels on test entry points; Live only after review; Export a flow to compare. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c18"><strong>Re-baseline after each release that adds security settings.</strong> Check What’s New in Webex Contact Center; update the baseline.</li>
+<li id="harden-c19"><strong>Give every baseline exception an owner and an expiry date.</strong> Record the reason and compensating control; fix or re-approve at expiry. Includes every outdial or transfer target outside the approved list.</li>
 </ul>
 </div>
 <h2 id="validate">Validate</h2>
@@ -88,10 +91,11 @@
 <li id="validate-c5"><strong>Quarterly: review users, roles and flows.</strong></li>
 <li id="validate-c6"><strong>After each browser release, confirm agents run it.</strong> Your endpoint management tool’s version report. See <a href="validate-vmaas.html">Vulnerability management as a service</a>.</li>
 <li id="validate-c7"><strong>After every flow change, confirm each production entry point still runs the Live label.</strong> Contact Center &gt; Customer Experience &gt; Flows.</li>
+<li id="validate-c8"><strong>Re-validate the security posture on a schedule (Control Hub).</strong> Export each Live flow and compare it with the approved version, and review admin activities; set and record a target; track the trend.</li>
 </ul>
 </div>
 <div class="sources">
-<p><strong>Sources:</strong> <a href="https://help.webex.com/en-us/article/3srgv1" rel="noopener noreferrer">Set up security for Webex Contact Center</a> · <a href="https://help.webex.com/en-us/article/n5595zd" rel="noopener noreferrer">Webex Contact Center Set up and Administrator’s Guide</a> · <a href="https://help.webex.com/en-us/article/nma0a2v/Webex-Engage-Administration-guide" rel="noopener noreferrer">Webex Engage Administration guide</a> · <a href="https://help.webex.com/en-us/article/nhovcy4/Webex-Contact-Center-Flow-Designer" rel="noopener noreferrer">Webex Contact Center Flow Designer</a> · <a href="https://help.webex.com/en-us/article/a1gx3h/What&#39;s-New-in-Webex-Contact-Center" rel="noopener noreferrer">What’s new for administrators in Webex Contact Center</a> · <a href="https://help.webex.com/en-us/article/besrkt/System-requirements-for-Webex-Contact-Center" rel="noopener noreferrer">System requirements for Webex Contact Center Desktop</a> · <a href="https://help.webex.com/en-us/article/wlgw73/Product-Update-Controls-for-Webex" rel="noopener noreferrer">Webex App desktop update controls</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a></p>
+<p><strong>Sources:</strong> <a href="https://help.webex.com/en-us/article/3srgv1" rel="noopener noreferrer">Set up security for Webex Contact Center</a> · <a href="https://help.webex.com/en-us/article/n5595zd" rel="noopener noreferrer">Webex Contact Center Set up and Administrator’s Guide</a> · <a href="https://help.webex.com/en-us/article/nma0a2v/Webex-Engage-Administration-guide" rel="noopener noreferrer">Webex Engage Administration guide</a> · <a href="https://help.webex.com/en-us/article/nhovcy4/Webex-Contact-Center-Flow-Designer" rel="noopener noreferrer">Webex Contact Center Flow Designer</a> · <a href="https://help.webex.com/en-us/article/a1gx3h/What&#39;s-New-in-Webex-Contact-Center" rel="noopener noreferrer">What’s new for administrators in Webex Contact Center</a> · <a href="https://help.webex.com/en-us/article/besrkt/System-requirements-for-Webex-Contact-Center" rel="noopener noreferrer">System requirements for Webex Contact Center Desktop</a> · <a href="https://help.webex.com/en-us/article/wlgw73/Product-Update-Controls-for-Webex" rel="noopener noreferrer">Webex App desktop update controls</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a> · <a href="https://help.webex.com/en-us/article/hi3lqs" rel="noopener noreferrer">Review activity logs in Control Hub for Webex Contact Center</a></p>
 </div>
 
 </main>
