@@ -1,5 +1,5 @@
 ---
-title: Security Hardening Guides
+title: Data#3
 short: Home
 order: 1
 eyebrow: December 2026 edition

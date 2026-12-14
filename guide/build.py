@@ -29,7 +29,7 @@ PANDOC_MIN = (3, 1, 6)  # earlier versions have CVE-2023-35936 / CVE-2023-38745 
 TEMPLATE = (ROOT / "template.html").read_text(encoding="utf-8")
 PRINT_TEMPLATE = (ROOT / "template-print.html").read_text(encoding="utf-8")
 
-SITE_NAME = "Data#3 Security Hardening Guides"
+SITE_NAME = "Security Hardening Checklists"
 EDITION = "December 2026 edition"
 PRODUCTS = CONTENT / "products"
 TOPICS = CONTENT / "topics"   # capability pages, one per framework topic

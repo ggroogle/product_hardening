@@ -18,9 +18,7 @@ import re
 # Data#3 practice framework, as shown on the home page
 PRACTICE_ROWS = [
     ("Digital Innovation", "innovation", [
-        ("data-ai", "Data & AI"),
         ("security", "Security"),
-        ("apps", "Applications & Automation"),
     ]),
     ("Digital Foundation", "foundation", [
         ("euc", "End User Computing"),
@@ -217,7 +215,7 @@ def finder_html(entries):
     return f'''
 <div class="finder" id="finder" data-total-controls="{total_controls}">
   <div class="finder__hero">
-    <h1 class="finder__title">Security Hardening Guides</h1>
+    <h1 class="finder__title">Security Hardening Checklists</h1>
     <p class="finder__lede">A framework you run continuously to find, prioritise, patch, harden and validate your Cisco, Microsoft and Palo Alto Networks environments.</p>
     {pillar_strip}
     <div class="practices" role="group" aria-label="Filter by practice">{"".join(rows)}</div>

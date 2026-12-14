@@ -24,7 +24,7 @@ The build also warns if pandoc is older than 3.1.6. Older versions have publishe
 ## Update
 1. Edit the Markdown in `content/`:
    - `current-threats-cisco.md`, `current-threats-microsoft.md`: dated CVEs and fixed releases. **Review every quarter** and update the date in each `eyebrow:` line.
-   - `products/<vendor>-<product>.md`: one checklist per product, one page each (e.g. `products/cisco-catalyst-standalone.md`). Front matter sets `title`, `vendor` (cisco, microsoft, paloalto), `practice` (networking, hybrid-cloud, security, collaboration, euc, data-ai, apps) and `order`.
+   - `products/<vendor>-<product>.md`: one checklist per product, one page each (e.g. `products/cisco-catalyst-standalone.md`). Front matter sets `title`, `vendor` (cisco, microsoft, paloalto), `practice` (networking, hybrid-cloud, security, collaboration, euc) and `order`.
    - `add-ons-*.md`, `current-threats-*.md`, `glossary.md`: reference pages, listed in `REFERENCE_PAGES` in `build.py`.
    - `sources.md`: the General section only. The rest of the page is generated from every `::: sources` block.
    - **To add a product:** add a file in `content/products/`. No other change is needed; it appears on the home page under its practice and vendor.
