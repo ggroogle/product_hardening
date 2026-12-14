@@ -136,3 +136,7 @@ I compared every other removed (-) line with its replacement. Each fact is kept,
 - Items 1 and 2 still run to 400–650 characters on several pages. They could be shortened.
 - EoX compliance in Catalyst Center depends on CX Cloud Consent to Connect. Cisco doesn't yet say whether EoX data continues through Cisco IQ, so check this at the next review.
 - "Cisco sets a new minimum version every four months" (Webex Calling) wasn't in the changed text. The update-controls article now mentions four months only for the Slow cadence, so re-check it in the next content pass.
+
+## Follow-up (15 Dec 2026)
+
+The user confirmed that Cisco IQ takes over from CX Cloud in every way. The three EoX compliance lines (cisco-catalyst-standalone, cisco-catalyst-center, cisco-calling-edge) now read "EoX (needs Cisco IQ, the successor to CX Cloud, with Consent to Connect)". The open question above is closed.
