@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Calling edge: Expressway, CUBE and Local Gateway | Security Hardening Checklists</title>
 <meta name="description" content="Expressway (including Mobile and Remote Access), Cisco Unified Border Element (CUBE) and Webex Calling Local Gateway routers: where calling meets the internet and the PSTN. Internet-facing, so check them first.">
-<link rel="stylesheet" href="assets/style.css?v=579cbf0ec8">
+<link rel="stylesheet" href="assets/style.css?v=ed7aa56722">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -19,8 +19,8 @@
       <span class="brand__title">Security Hardening Checklists</span>
     </a>
     <form class="header-search" role="search" action="index.html" method="get">
-      <label class="visually-hidden" for="header-q">Search the guides</label>
-      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+      <label class="visually-hidden" for="header-q">Search products</label>
+      <input id="header-q" name="q" type="search" placeholder="Search products" autocomplete="off">
     </form>
     <span class="edition">December 2026 edition</span>
   </div>
@@ -29,7 +29,7 @@
 <div class="layout">
   <main id="main" class="content">
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration">Collaboration</a> <span aria-hidden="true">›</span> <a href="index.html?practice=collaboration&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Calling edge: Expressway, CUBE and Local Gateway</nav><div class="page-head__row"><h1>Calling edge: Expressway, CUBE and Local Gateway</h1><a class="print-link" href="print-cisco-calling-edge.html" target="_blank" rel="noopener">Print</a></div></div>
-
+<nav class="stages" aria-label="Stages"><a class="stage" href="#discover"><span class="stage__num">1</span><span class="stage__name">Discover</span><span class="stage__tag">Know what is exposed</span><span class="stage__count">3 controls</span></a><a class="stage" href="#prioritise"><span class="stage__num">2</span><span class="stage__name">Prioritise</span><span class="stage__tag">Rank by risk</span><span class="stage__count">2 controls</span></a><a class="stage" href="#patch"><span class="stage__num">3</span><span class="stage__name">Patch</span><span class="stage__tag">Close known gaps</span><span class="stage__count">8 controls</span></a><a class="stage" href="#harden"><span class="stage__num">4</span><span class="stage__name">Harden</span><span class="stage__tag">Lock it down</span><span class="stage__count">16 controls</span></a><a class="stage" href="#validate"><span class="stage__num">5</span><span class="stage__name">Validate</span><span class="stage__tag">Test it, then watch it</span><span class="stage__count">8 controls</span></a></nav><p class="stages__more"><a href="framework.html">How the five stages work</a></p>
 <p>Expressway (including Mobile and Remote Access), Cisco Unified Border Element (CUBE) and Webex Calling Local Gateway routers: where calling meets the internet and the PSTN. Internet-facing, so check them first.</p>
 <h2 id="discover">Discover</h2>
 <div class="checklist">
@@ -112,6 +112,8 @@
 <div class="sources">
 <p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/unified-communications/unified-border-element/220380-cisco-guide-to-harden-cisco-unified-bord.html" rel="noopener noreferrer">Cisco Guide to Harden Cisco Unified Border Element (CUBE) Enterprise Devices</a> · <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155.html" rel="noopener noreferrer">Cisco Expressway Administrator Guide (X15.5)</a> · <a href="https://help.webex.com/en-us/article/jr1i3r" rel="noopener noreferrer">Configure Local Gateway on IOS XE for Webex Calling</a> · <a href="https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X15-5/exwy_b_cisco-expressway-administrator-guide-x155/exwy_m_maintenance.html" rel="noopener noreferrer">Expressway Administrator Guide X15.5: Maintenance</a> · <a href="https://www.cisco.com/c/en/us/support/docs/unified-communications/expressway/226432-upgrade-checklist-for-expressway.html" rel="noopener noreferrer">Upgrade checklist for Expressway</a> · <a href="https://help.webex.com/n0xb944/Configure-trunks,-route-groups,-and-dial-plans-for-Webex-Calling" rel="noopener noreferrer">Configure trunks, route groups and dial plans for Webex Calling</a> · <a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-16/config-mgmt-xe-16-book/cm-config-diff.html" rel="noopener noreferrer">IOS XE Configuration Replace and Configuration Rollback: config diff</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_0100.html" rel="noopener noreferrer">Catalyst Center User Guide 3.3.x: Manage Software Images</a> · <a href="https://help.webex.com/en-us/article/xftgfc" rel="noopener noreferrer">Managed gateways</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/m-compliance-audit-for-network-devices.html" rel="noopener noreferrer">Catalyst Center User Guide 3.3.x: Compliance Audit for Network Devices</a> · <a href="https://www.cisco.com/c/m/en_us/products/software/wan-routing-licensing-feature-matrix.html" rel="noopener noreferrer">Cisco WAN Essentials and Advantage Feature Set</a> · <a href="https://help.webex.com/en-us/article/2zx7fg/Validate-Cisco-Local-Gateway-configuration-through-Control-Hub" rel="noopener noreferrer">Validate Cisco Local Gateway configuration through Control Hub</a></p>
 </div>
+
+<script src="assets/product.js?v=0e21c22c41"></script>
 
   </main>
 </div>

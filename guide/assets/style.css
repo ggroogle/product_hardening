@@ -279,28 +279,7 @@ mark { background: var(--mark); color: inherit; padding: 0 .05em; border-radius:
 .print-link:hover { border-color: var(--brand); color: var(--brand); }
 @media print { .print-link { display: none; } }
 
-/* ===== Framework pillars (home finder) ===== */
-.pillars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; margin: 0 0 .4rem; }
-.pillar { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .55rem; align-items: baseline;
-  padding: .7rem .85rem; border: 0; border-radius: 12px; background: #00aeff; color: #000025; font: inherit; text-align: left; cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease; }
-.pillar:hover { transform: translateY(-2px); }
-.pillar:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.pillar__num { grid-row: span 2; font-size: 1.7rem; font-weight: 800; line-height: 1; }
-.pillar__name { font-weight: 800; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .03em; }
-.pillar__tag { font-size: .82rem; }
-.pillar[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--navy), 0 0 0 6px #fff; }
-.pillars:has(.pillar[aria-pressed="true"]) .pillar[aria-pressed="false"] { opacity: .6; }
-.pillars__more { margin: 0 0 1.1rem; font-size: .85rem; }
-.pillars__more a { color: #9fdcff; }
-.guide-card__pillar { align-self: flex-start; padding: .1rem .5rem; border-radius: 999px; background: #00aeff; color: #000025; font-size: .72rem; font-weight: 800; letter-spacing: .02em; }
 .service-line { margin: 1.25rem 0 0; padding: .6rem .9rem; border-left: 4px solid #00aeff; background: var(--bg-soft); font-weight: 600; }
-@media (max-width: 900px) {
-  .pillars { grid-template-columns: 1fr; gap: .4rem; }
-  .pillar { grid-template-columns: 2rem auto 1fr; grid-template-rows: auto; padding: .5rem .8rem; }
-  .pillar__num { grid-row: auto; font-size: 1.3rem; }
-  .pillar__tag { text-align: right; }
-}
 @media print { .service-line { border-left-color: #000; background: none; } }
 
 /* Product pages: pillar groups get a numbered badge; ### sub-groups are quieter */
@@ -310,3 +289,30 @@ mark { background: var(--mark); color: inherit; padding: 0 .05em; border-radius:
 .page--product h2#validate::before { content: "5"; }
 .page--product h2[id]::before { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 8px; background: #00aeff; color: #000025; font-size: .95rem; }
 .page--product h3 { margin: 1rem 0 .4rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+
+/* Search result cards: the best-matching control */
+.guide-card__match { font-size: .85rem; color: var(--ink); border-left: 3px solid #00aeff; padding-left: .5rem; }
+
+/* Product pages: the five stages across the top, pinned while scrolling */
+.stages { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem;
+  margin: 0; padding: .6rem 0; background: var(--bg); }
+.stage { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; align-items: baseline; padding: .55rem .75rem;
+  border-radius: 10px; background: #00aeff; color: #000025; text-decoration: none; border: 2px solid transparent; }
+.stage:hover { color: #000025; transform: translateY(-1px); }
+.stage:focus-visible { outline: 3px solid var(--brand-deep); outline-offset: 2px; }
+.stage[aria-current="true"] { background: #000025; color: #fff; border-color: #00aeff; }
+.stage__num { grid-row: span 3; font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.stage__name { font-weight: 800; text-transform: uppercase; letter-spacing: .03em; font-size: .95rem; }
+.stage__tag { font-size: .78rem; }
+.stage__count { font-size: .75rem; font-weight: 700; opacity: .8; }
+.stages__more { margin: .1rem 0 .6rem; font-size: .85rem; }
+.page--product h2[id], .page--product .checklist li { scroll-margin-top: 9rem; }
+@media (max-width: 900px) {
+  .stages { gap: .3rem; padding: .4rem 0; }
+  .stage { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: .35rem .2rem; border-radius: 8px; }
+  .stage__num { grid-row: auto; font-size: 1.1rem; }
+  .stage__name { font-size: .62rem; letter-spacing: 0; }
+  .stage__tag, .stage__count { display: none; }
+  .page--product h2[id], .page--product .checklist li { scroll-margin-top: 5.5rem; }
+}
+@media print { .stages, .stages__more { display: none; } }

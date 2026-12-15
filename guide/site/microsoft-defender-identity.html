@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Microsoft Defender for Identity | Security Hardening Checklists</title>
 <meta name="description" content="Sensors on identity servers detect attacks on on-premises Active Directory (Kerberoasting, DCSync, golden tickets) and let automatic attack disruption disable compromised accounts. A domain controller without a sensor is a blind spot. AD hardening: Active Directory checklist.">
-<link rel="stylesheet" href="assets/style.css?v=579cbf0ec8">
+<link rel="stylesheet" href="assets/style.css?v=ed7aa56722">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -19,8 +19,8 @@
       <span class="brand__title">Security Hardening Checklists</span>
     </a>
     <form class="header-search" role="search" action="index.html" method="get">
-      <label class="visually-hidden" for="header-q">Search the guides</label>
-      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+      <label class="visually-hidden" for="header-q">Search products</label>
+      <input id="header-q" name="q" type="search" placeholder="Search products" autocomplete="off">
     </form>
     <span class="edition">December 2026 edition</span>
   </div>
@@ -29,7 +29,7 @@
 <div class="layout">
   <main id="main" class="content">
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Defender for Identity</nav><div class="page-head__row"><h1>Microsoft Defender for Identity</h1><a class="print-link" href="print-microsoft-defender-identity.html" target="_blank" rel="noopener">Print</a></div></div>
-
+<nav class="stages" aria-label="Stages"><a class="stage" href="#discover"><span class="stage__num">1</span><span class="stage__name">Discover</span><span class="stage__tag">Know what is exposed</span><span class="stage__count">3 controls</span></a><a class="stage" href="#prioritise"><span class="stage__num">2</span><span class="stage__name">Prioritise</span><span class="stage__tag">Rank by risk</span><span class="stage__count">2 controls</span></a><a class="stage" href="#patch"><span class="stage__num">3</span><span class="stage__name">Patch</span><span class="stage__tag">Close known gaps</span><span class="stage__count">7 controls</span></a><a class="stage" href="#harden"><span class="stage__num">4</span><span class="stage__name">Harden</span><span class="stage__tag">Lock it down</span><span class="stage__count">12 controls</span></a><a class="stage" href="#validate"><span class="stage__num">5</span><span class="stage__name">Validate</span><span class="stage__tag">Test it, then watch it</span><span class="stage__count">7 controls</span></a></nav><p class="stages__more"><a href="framework.html">How the five stages work</a></p>
 <p>Sensors on identity servers detect attacks on on-premises Active Directory (Kerberoasting, DCSync, golden tickets) and let automatic attack disruption disable compromised accounts. A domain controller without a sensor is a blind spot. AD hardening: <a href="microsoft-active-directory.html">Active Directory checklist</a>.</p>
 <h2 id="discover">Discover</h2>
 <div class="checklist">
@@ -101,6 +101,8 @@
 <div class="sources">
 <p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/deploy-sensor-v3" rel="noopener noreferrer">Deploy the Microsoft Defender for Identity sensor v3.x</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/prerequisites-sensor-version-2" rel="noopener noreferrer">Microsoft Defender for Identity sensor v2.x prerequisites</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/deploy/manage-action-accounts" rel="noopener noreferrer">Manage action accounts in Microsoft Defender for Identity</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/health-alerts" rel="noopener noreferrer">Identity security health issues in Microsoft Defender</a> · <a href="https://www.cyber.gov.au/publication/detecting-and-mitigating-active-directory-compromises" rel="noopener noreferrer">ASD Detecting and mitigating Active Directory compromises</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/sensor-settings" rel="noopener noreferrer">Manage and update Defender for Identity sensors</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/identity-infrastructure" rel="noopener noreferrer">Identity infrastructure security assessments</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/identity-inventory" rel="noopener noreferrer">Identity inventory</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/security-assessment" rel="noopener noreferrer">Identity security posture assessments</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/notifications" rel="noopener noreferrer">Defender for Identity notifications</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/entity-tags" rel="noopener noreferrer">Defender for Identity entity tags</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD: ISM Guidelines for system management (December 2026)</a> · <a href="https://learn.microsoft.com/en-us/azure/update-manager/overview" rel="noopener noreferrer">Azure Update Manager overview</a> · <a href="https://learn.microsoft.com/en-us/azure/update-manager/update-manager-faq" rel="noopener noreferrer">Azure Update Manager FAQ</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/windows-server-management-overview" rel="noopener noreferrer">Windows Server Management enabled by Azure Arc</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview" rel="noopener noreferrer">Azure Arc security overview (Tier 0 assets)</a> · <a href="https://learn.microsoft.com/en-us/intune/configmgr/sum/understand/software-updates-introduction" rel="noopener noreferrer">Introduction to software updates (Configuration Manager)</a> · <a href="https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption" rel="noopener noreferrer">Configure automatic attack disruption</a> · <a href="https://learn.microsoft.com/en-us/defender-for-identity/alerts-overview" rel="noopener noreferrer">Defender for Identity security alerts</a></p>
 </div>
+
+<script src="assets/product.js?v=0e21c22c41"></script>
 
   </main>
 </div>

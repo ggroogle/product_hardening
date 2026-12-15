@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Standalone Catalyst switches | Security Hardening Checklists</title>
 <meta name="description" content="CLI-managed Catalyst switches. Also applies to device-configured switches in Meraki Dashboard.">
-<link rel="stylesheet" href="assets/style.css?v=579cbf0ec8">
+<link rel="stylesheet" href="assets/style.css?v=ed7aa56722">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -19,8 +19,8 @@
       <span class="brand__title">Security Hardening Checklists</span>
     </a>
     <form class="header-search" role="search" action="index.html" method="get">
-      <label class="visually-hidden" for="header-q">Search the guides</label>
-      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+      <label class="visually-hidden" for="header-q">Search products</label>
+      <input id="header-q" name="q" type="search" placeholder="Search products" autocomplete="off">
     </form>
     <span class="edition">December 2026 edition</span>
   </div>
@@ -29,7 +29,7 @@
 <div class="layout">
   <main id="main" class="content">
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=networking">Networking</a> <span aria-hidden="true">›</span> <a href="index.html?practice=networking&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Standalone Catalyst switches</nav><div class="page-head__row"><h1>Standalone Catalyst switches</h1><a class="print-link" href="print-cisco-catalyst-standalone.html" target="_blank" rel="noopener">Print</a></div></div>
-
+<nav class="stages" aria-label="Stages"><a class="stage" href="#discover"><span class="stage__num">1</span><span class="stage__name">Discover</span><span class="stage__tag">Know what is exposed</span><span class="stage__count">4 controls</span></a><a class="stage" href="#prioritise"><span class="stage__num">2</span><span class="stage__name">Prioritise</span><span class="stage__tag">Rank by risk</span><span class="stage__count">3 controls</span></a><a class="stage" href="#patch"><span class="stage__num">3</span><span class="stage__name">Patch</span><span class="stage__tag">Close known gaps</span><span class="stage__count">10 controls</span></a><a class="stage" href="#harden"><span class="stage__num">4</span><span class="stage__name">Harden</span><span class="stage__tag">Lock it down</span><span class="stage__count">16 controls</span></a><a class="stage" href="#validate"><span class="stage__num">5</span><span class="stage__name">Validate</span><span class="stage__tag">Test it, then watch it</span><span class="stage__count">8 controls</span></a></nav><p class="stages__more"><a href="framework.html">How the five stages work</a></p>
 <p>CLI-managed Catalyst switches. Also applies to device-configured switches in Meraki Dashboard.</p>
 <div class="warning">
 <p><strong>Replace Catalyst 3650 and 3850.</strong> Cisco won’t release a hardened 16.12 for them. Support ended 31 Oct 2026 (3650) and 31 Oct 2025 (3850 copper: 24T/P/U, 48T/P/F/U, 24XU, 12X48U); 3850 fibre (12S, 24S, 12XS, 16XS, 24XS, 32XS, 48XS) ends 30 Apr 2027.</p>
@@ -114,6 +114,8 @@
 <div class="sources">
 <p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening" rel="noopener noreferrer">IOS XE Software Hardening Guide</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-iosxe-V8NMuMZJ" rel="noopener noreferrer">IOS XE Security Hardening Release, Aug 2026</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/ios_xe_integrity_assurance.html" rel="noopener noreferrer">IOS XE Integrity Assurance</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x.html" rel="noopener noreferrer">Catalyst Center User Guide 3.3.x</a> · <a href="https://cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/216231-upgrade-guide-for-cisco-catalyst-9000-sw.html" rel="noopener noreferrer">Upgrade Guide for Catalyst 9000 Switches</a> · <a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/config-mgmt/configuration/xe-16/config-mgmt-xe-16-book/cm-config-diff.html" rel="noopener noreferrer">IOS XE Configuration Replace and Configuration Rollback: config diff</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_0100.html" rel="noopener noreferrer">Catalyst Center User Guide 3.3.x: Manage Software Images</a> · <a href="https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE/Operate_and_Maintain/Schedule_and_Monitor_IOS_XE_Firmware_Upgrades_for_Device_Config_Mode_Switches" rel="noopener noreferrer">IOS XE upgrades, device config mode</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/m-compliance-audit-for-network-devices.html" rel="noopener noreferrer">Catalyst Center User Guide 3.3.x: Compliance Audit for Network Devices</a> · <a href="https://www.cisco.com/c/m/en_us/products/software/switching-licensing-feature-matrix.html" rel="noopener noreferrer">Cisco Switching Licensing Feature Matrix</a> · <a href="https://www.cisco.com/c/en/us/support/docs/cx/cisco-iq/onboarding-guide/cx225783-cisco-iq-what-s-new.html" rel="noopener noreferrer">Cisco IQ What’s New</a> · <a href="https://www.cisco.com/c/en/us/customer-success/video/demo/cisco-iq-fundamentals-how-cisco-support-tiers-unlock-cisco-iq-capabilities.html" rel="noopener noreferrer">Cisco IQ: how Cisco Support tiers unlock Cisco IQ capabilities</a></p>
 </div>
+
+<script src="assets/product.js?v=0e21c22c41"></script>
 
   </main>
 </div>

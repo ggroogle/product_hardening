@@ -246,16 +246,10 @@ def main():
         css.write("".join(f".w-{w} {{ width: {w}%; }}\n" for w in widths))
 
     # ---- Search index and home page finder
+    # Product-centric: the index holds products and their controls only
     entries = []
     for p in products:
         entries += sitefinder.index_product(p)
-    for t in topics:
-        entries += sitefinder.index_topic(t)
-    for r in refs:
-        if r["kind"]:
-            entries += sitefinder.index_page(r)
-    entries += [dict(t="page", ti=r["label"], s=r["description"], u=r["file"], p="", v=r["vendor"], g="Reference")
-                for r in refs if r["slug"] != "index"]
     sitefinder.write_index(entries, OUT / "assets" / "search-index.js")
     for r in refs:
         r["body"] = r["body"].replace("<!-- FINDER -->", sitefinder.finder_html(entries))
@@ -263,7 +257,7 @@ def main():
     # ---- Write pages
     for p in pages:
         home = p.get("layout") == "home"
-        onpage = ""
+        onpage, body = "", p["body"]
         if p["kind"] == "product":
             practice_label = sitefinder.PRACTICE_LABEL[p["practice"]]
             head = crumbs(("Home", "index.html"), (practice_label, f"index.html?practice={p['practice']}"),
@@ -272,10 +266,12 @@ def main():
             pagehead = (f'<div class="page-head">{head}<div class="page-head__row"><h1>{html.escape(p["title"])}</h1>'
                         f'<a class="print-link" href="print-{p["file"]}" target="_blank" rel="noopener">Print</a></div></div>')
             description = p["summary"]
+            onpage = stage_strip(p)
+            body += '\n<script src="assets/product.js"></script>\n'
             write_print_page(p, f'{practice_label} › {sitefinder.VENDOR_LABEL[p["vendor"]]}')
         elif p["kind"] == "topic":
             num, name = sitefinder.PILLAR_NUMBER[p["pillar"]], sitefinder.PILLAR_LABEL[p["pillar"]]
-            head = crumbs(("Home", "index.html"), (f"{num} {name}", f"index.html?pillar={p['pillar']}"), (p["title"], None))
+            head = crumbs(("Home", "index.html"), ("How the framework works", "framework.html"), (p["title"], None))
             pagehead = (f'<div class="page-head">{head}<div class="page-head__row"><h1>{html.escape(p["title"])}</h1>'
                         f'<a class="print-link" href="print-{p["file"]}" target="_blank" rel="noopener">Print</a></div></div>')
             description = p["summary"]
@@ -296,7 +292,7 @@ def main():
             "description": html.escape(description),
             "edition": html.escape(EDITION),
             "onpage": onpage,
-            "body": p["body"],
+            "body": body,
         }
         # Single pass, so text inside a page can never be read as a placeholder
         out = re.sub(r"\{\{(\w+)\}\}", lambda m: fills[m.group(1)], TEMPLATE)
@@ -304,7 +300,7 @@ def main():
 
     check_links(pages, extra_files=[f"print-{p['file']}" for p in products + topics])
     controls = sum(1 for e in entries if e["t"] == "control")
-    print(f"Built {len(pages)} pages ({len(products)} products, {len(topics)} capabilities, {controls} controls) into {OUT}")
+    print(f"Built {len(pages)} pages ({len(products)} products with {controls} controls, {len(topics)} capabilities) into {OUT}")
 
 
 _versions = {}
@@ -332,6 +328,18 @@ def copy_server_configs():
     for name in WEBROOT_CONFIGS:
         if (DEPLOY / name).exists():
             shutil.copy(DEPLOY / name, OUT / name)
+
+
+def stage_strip(p):
+    """The five framework stages across the top of a product page, each jumping to its checklist."""
+    counts = sitefinder.pillar_counts(p)
+    tiles = "".join(
+        f'<a class="stage" href="#{key}"><span class="stage__num">{num}</span><span class="stage__name">{html.escape(name)}</span>'
+        f'<span class="stage__tag">{html.escape(tag)}</span>'
+        f'<span class="stage__count">{counts.get(key, 0)} control{"s" if counts.get(key, 0) != 1 else ""}</span></a>'
+        for key, num, name, tag in sitefinder.PILLARS)
+    return (f'<nav class="stages" aria-label="Stages">{tiles}</nav>'
+            '<p class="stages__more"><a href="framework.html">How the five stages work</a></p>')
 
 
 def write_print_page(p, meta):

@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nexus Dashboard and ACI | Security Hardening Checklists</title>
 <meta name="description" content="The Nexus Dashboard cluster, plus the ACI fabrics and APIC controllers it manages. Treat Nexus Dashboard and APIC as tier 0 systems.">
-<link rel="stylesheet" href="assets/style.css?v=579cbf0ec8">
+<link rel="stylesheet" href="assets/style.css?v=ed7aa56722">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -19,8 +19,8 @@
       <span class="brand__title">Security Hardening Checklists</span>
     </a>
     <form class="header-search" role="search" action="index.html" method="get">
-      <label class="visually-hidden" for="header-q">Search the guides</label>
-      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+      <label class="visually-hidden" for="header-q">Search products</label>
+      <input id="header-q" name="q" type="search" placeholder="Search products" autocomplete="off">
     </form>
     <span class="edition">December 2026 edition</span>
   </div>
@@ -29,7 +29,7 @@
 <div class="layout">
   <main id="main" class="content">
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud">Hybrid Cloud</a> <span aria-hidden="true">›</span> <a href="index.html?practice=hybrid-cloud&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Nexus Dashboard and ACI</nav><div class="page-head__row"><h1>Nexus Dashboard and ACI</h1><a class="print-link" href="print-cisco-nexus-dashboard.html" target="_blank" rel="noopener">Print</a></div></div>
-
+<nav class="stages" aria-label="Stages"><a class="stage" href="#discover"><span class="stage__num">1</span><span class="stage__name">Discover</span><span class="stage__tag">Know what is exposed</span><span class="stage__count">3 controls</span></a><a class="stage" href="#prioritise"><span class="stage__num">2</span><span class="stage__name">Prioritise</span><span class="stage__tag">Rank by risk</span><span class="stage__count">4 controls</span></a><a class="stage" href="#patch"><span class="stage__num">3</span><span class="stage__name">Patch</span><span class="stage__tag">Close known gaps</span><span class="stage__count">9 controls</span></a><a class="stage" href="#harden"><span class="stage__num">4</span><span class="stage__name">Harden</span><span class="stage__tag">Lock it down</span><span class="stage__count">15 controls</span></a><a class="stage" href="#validate"><span class="stage__num">5</span><span class="stage__name">Validate</span><span class="stage__tag">Test it, then watch it</span><span class="stage__count">7 controls</span></a></nav><p class="stages__more"><a href="framework.html">How the five stages work</a></p>
 <p>The Nexus Dashboard cluster, plus the ACI fabrics and APIC controllers it manages. Treat Nexus Dashboard and APIC as tier 0 systems.</p>
 <h2 id="discover">Discover</h2>
 <div class="checklist">
@@ -108,6 +108,8 @@
 <div class="sources">
 <p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuring-users-and-security.html" rel="noopener noreferrer">Configuring Users, Roles, and Security, Release 4.3.1</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-certificates.html" rel="noopener noreferrer">Managing Certificates in your Nexus Dashboard, Release 4.3.1</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/whitepapers/cisco-aci-hardening.html" rel="noopener noreferrer">Cisco ACI Hardening</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/identifying-advisories.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Advisories</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/managing-your-fabric-software.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Fabric Software</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/configuration-compliance.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Configuration Compliance</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/aci/apic/6x/basic-configuration/cisco-apic-basic-configuration-guide-60x/management-60x.html" rel="noopener noreferrer">Cisco APIC Basic Configuration Guide, Release 6.0(x): Management</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/deployment/43x/cisco-nexus-dashboard-deployment-guide-43x/m-upgrading-411-nd-cluster-to-this-release.html" rel="noopener noreferrer">Nexus Dashboard 4.3.x: Upgrading a Nexus Dashboard 4.x Cluster</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a> · <a href="https://cisco.com/c/en/us/products/collateral/software/guide-c07-743994.html" rel="noopener noreferrer">Cisco Data Center Networking Software Subscriptions</a> · <a href="https://www.cisco.com/c/en/us/products/collateral/data-center-analytics/nexus-dashboard/datasheet-c78-744371.html" rel="noopener noreferrer">Cisco Nexus Dashboard Data Sheet</a></p>
 </div>
+
+<script src="assets/product.js?v=0e21c22c41"></script>
 
   </main>
 </div>

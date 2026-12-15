@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Microsoft Sentinel | Security Hardening Checklists</title>
 <meta name="description" content="Microsoft’s SIEM. It holds sensitive operational data and runs your detections: harden workspace access as carefully as its log sources.">
-<link rel="stylesheet" href="assets/style.css?v=579cbf0ec8">
+<link rel="stylesheet" href="assets/style.css?v=ed7aa56722">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -19,8 +19,8 @@
       <span class="brand__title">Security Hardening Checklists</span>
     </a>
     <form class="header-search" role="search" action="index.html" method="get">
-      <label class="visually-hidden" for="header-q">Search the guides</label>
-      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+      <label class="visually-hidden" for="header-q">Search products</label>
+      <input id="header-q" name="q" type="search" placeholder="Search products" autocomplete="off">
     </form>
     <span class="edition">December 2026 edition</span>
   </div>
@@ -29,7 +29,7 @@
 <div class="layout">
   <main id="main" class="content">
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=microsoft">Microsoft</a> <span aria-hidden="true">›</span> Microsoft Sentinel</nav><div class="page-head__row"><h1>Microsoft Sentinel</h1><a class="print-link" href="print-microsoft-sentinel.html" target="_blank" rel="noopener">Print</a></div></div>
-
+<nav class="stages" aria-label="Stages"><a class="stage" href="#discover"><span class="stage__num">1</span><span class="stage__name">Discover</span><span class="stage__tag">Know what is exposed</span><span class="stage__count">2 controls</span></a><a class="stage" href="#prioritise"><span class="stage__num">2</span><span class="stage__name">Prioritise</span><span class="stage__tag">Rank by risk</span><span class="stage__count">1 control</span></a><a class="stage" href="#patch"><span class="stage__num">3</span><span class="stage__name">Patch</span><span class="stage__tag">Close known gaps</span><span class="stage__count">7 controls</span></a><a class="stage" href="#harden"><span class="stage__num">4</span><span class="stage__name">Harden</span><span class="stage__tag">Lock it down</span><span class="stage__count">15 controls</span></a><a class="stage" href="#validate"><span class="stage__num">5</span><span class="stage__name">Validate</span><span class="stage__tag">Test it, then watch it</span><span class="stage__count">6 controls</span></a></nav><p class="stages__more"><a href="framework.html">How the five stages work</a></p>
 <p>Microsoft’s SIEM. It holds sensitive operational data and runs your detections: harden workspace access as carefully as its log sources.</p>
 <div class="warning">
 <p><strong>Sentinel in the Azure portal ends 31 March 2027; after that it’s Defender portal only.</strong> Azure portal pages already redirect. No extra cost and logs stay in your Log Analytics workspace, but alert correlation, automation rules and some APIs change: test the move now.</p>
@@ -104,6 +104,8 @@
 <div class="sources">
 <p><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal" rel="noopener noreferrer">Microsoft Sentinel in the Microsoft Defender portal</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender" rel="noopener noreferrer">Transition your Microsoft Sentinel environment to the Defender portal</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/roles" rel="noopener noreferrer">Roles and permissions in the Microsoft Sentinel platform</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/manage-table-tiers-retention" rel="noopener noreferrer">Manage tables, tiers, and retention in Sentinel</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/health-audit" rel="noopener noreferrer">Auditing and health monitoring in Microsoft Sentinel</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/billing" rel="noopener noreferrer">Plan costs and understand pricing and billing</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/windows-security-event-id-reference" rel="noopener noreferrer">Windows security event sets that can be sent to Microsoft Sentinel</a> · <a href="https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection" rel="noopener noreferrer">ASD Best practices for event logging and threat detection</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/monitor-data-connector-health" rel="noopener noreferrer">Monitor data connector health</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/heartbeat" rel="noopener noreferrer">Heartbeat table reference</a> · <a href="https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-manage" rel="noopener noreferrer">Install and manage the Azure Monitor Agent</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/mitre-coverage" rel="noopener noreferrer">MITRE ATT&amp;CK coverage in Microsoft Sentinel</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/ama-migrate" rel="noopener noreferrer">Migrate to the Azure Monitor Agent</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/ci-cd" rel="noopener noreferrer">Manage custom content with repository connections</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/monitor-analytics-rule-integrity" rel="noopener noreferrer">Monitor analytics rule health</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD: ISM Guidelines for system management (December 2026)</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-deploy" rel="noopener noreferrer">Discover and deploy content from Content hub</a> · <a href="https://learn.microsoft.com/en-us/azure/update-manager/overview" rel="noopener noreferrer">Azure Update Manager overview</a> · <a href="https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts" rel="noopener noreferrer">Take response actions on a device</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/soc-optimization/soc-optimization-access" rel="noopener noreferrer">SOC optimization</a> · <a href="https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules" rel="noopener noreferrer">Automation rules: expiration date</a></p>
 </div>
+
+<script src="assets/product.js?v=0e21c22c41"></script>
 
   </main>
 </div>

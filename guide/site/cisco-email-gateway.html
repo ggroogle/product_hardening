@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Email gateway | Security Hardening Checklists</title>
 <meta name="description" content="Secure Email Gateway (formerly ESA) and Secure Email and Web Manager (formerly SMA), hardware or virtual. Microsoft 365 mail: add or replace with Secure Email Threat Defense.">
-<link rel="stylesheet" href="assets/style.css?v=579cbf0ec8">
+<link rel="stylesheet" href="assets/style.css?v=ed7aa56722">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -19,8 +19,8 @@
       <span class="brand__title">Security Hardening Checklists</span>
     </a>
     <form class="header-search" role="search" action="index.html" method="get">
-      <label class="visually-hidden" for="header-q">Search the guides</label>
-      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+      <label class="visually-hidden" for="header-q">Search products</label>
+      <input id="header-q" name="q" type="search" placeholder="Search products" autocomplete="off">
     </form>
     <span class="edition">December 2026 edition</span>
   </div>
@@ -29,7 +29,7 @@
 <div class="layout">
   <main id="main" class="content">
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Email gateway</nav><div class="page-head__row"><h1>Email gateway</h1><a class="print-link" href="print-cisco-email-gateway.html" target="_blank" rel="noopener">Print</a></div></div>
-
+<nav class="stages" aria-label="Stages"><a class="stage" href="#discover"><span class="stage__num">1</span><span class="stage__name">Discover</span><span class="stage__tag">Know what is exposed</span><span class="stage__count">3 controls</span></a><a class="stage" href="#prioritise"><span class="stage__num">2</span><span class="stage__name">Prioritise</span><span class="stage__tag">Rank by risk</span><span class="stage__count">2 controls</span></a><a class="stage" href="#patch"><span class="stage__num">3</span><span class="stage__name">Patch</span><span class="stage__tag">Close known gaps</span><span class="stage__count">10 controls</span></a><a class="stage" href="#harden"><span class="stage__num">4</span><span class="stage__name">Harden</span><span class="stage__tag">Lock it down</span><span class="stage__count">14 controls</span></a><a class="stage" href="#validate"><span class="stage__num">5</span><span class="stage__name">Validate</span><span class="stage__tag">Test it, then watch it</span><span class="stage__count">8 controls</span></a></nav><p class="stages__more"><a href="framework.html">How the five stages work</a></p>
 <p>Secure Email Gateway (formerly ESA) and Secure Email and Web Manager (formerly SMA), hardware or virtual. Microsoft 365 mail: add or replace with <a href="add-ons-cisco.html#email-threat-defense">Secure Email Threat Defense</a>.</p>
 <div class="warning">
 <p><strong>Actively exploited.</strong> Three gateway flaws exploited Sep–Dec 2026, all on CISA KEV: two give unauthenticated root and need an AsyncOS upgrade, the third needs an Anti-Spam engine update; apply both. Dec 2025: a flaw exploited through internet-exposed spam quarantine also hit Secure Email and Web Manager. Fixed releases: <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</p>
@@ -110,6 +110,8 @@
 <div class="sources">
 <p><strong>Sources:</strong> <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-inj-2bLVGmhX" rel="noopener noreferrer">Cisco advisory cisco-sa-esa-inj-2bLVGmhX</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-afw-zqYJkjxp" rel="noopener noreferrer">Cisco advisory cisco-sa-esa-afw-zqYJkjxp</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW" rel="noopener noreferrer">Cisco advisory cisco-sa-esa-code-inj-8zUTerfW</a> · <a href="https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-hardening-esa-dfCrfXkm.html" rel="noopener noreferrer">Secure Email Gateway and Secure Email and Web Manager Security Hardening Release (cisco-sa-hardening-esa-dfCrfXkm)</a> · Hardening recommendations in <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sma-attack-N9bf4" rel="noopener noreferrer">Cisco advisory cisco-sa-sma-attack-N9bf4</a> · <a href="https://cisco.com/c/en/us/support/docs/security/cloud-email-security/210890-Configuration-Best-Practices-for-CES-ESA.html" rel="noopener noreferrer">Configure Cloud Gateway Gold Configuration (TechNote 210890)</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/esa/esa16-0-2/cli_reference_guide/b_CLI_Reference_Guide_16-0-2/b_CLI_Reference_Guide_chapter_01.html" rel="noopener noreferrer">CLI Reference Guide for AsyncOS 16.0.2 for Secure Email Gateway</a> · <a href="https://www.cisco.com/c/en/us/support/docs/security/email-security-appliance/118266-technote-esa-00.html" rel="noopener noreferrer">ESA FAQ: How do you upgrade an ESA that is in a cluster?</a> · <a href="https://cisco.com/c/en/us/support/docs/security/email-security-appliance/118547-technote-esa-00.html" rel="noopener noreferrer">Validate and Troubleshoot an AsyncOS Upgrade on ESA</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://docs.ces.cisco.com/docs/ces-upgrades" rel="noopener noreferrer">Cloud Email Security: AsyncOS upgrades</a> · <a href="https://docs.ces.cisco.com/docs/notification-types" rel="noopener noreferrer">Cloud Email Security: notification types</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/security_management/sma/sma16-5/user_guide/b_sma_admin_guide_16_5/b_NGSMA_Admin_Guide_chapter_00.html" rel="noopener noreferrer">User Guide for AsyncOS 16.5 for Secure Email and Web Manager: Introduction</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/esa/esa16-5_MD/user_guide/b_ESA_Admin_Guide_16-5_MD/b_ESA_Admin_Guide_12_1_chapter_0101000.html" rel="noopener noreferrer">User Guide for AsyncOS 16.5 for Secure Email Gateway: Centralized Management Using Clusters</a></p>
 </div>
+
+<script src="assets/product.js?v=0e21c22c41"></script>
 
   </main>
 </div>

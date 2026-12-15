@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Remote access VPN | Security Hardening Checklists</title>
 <meta name="description" content="ASA and FTD remote access VPN headends with Cisco Secure Client (formerly AnyConnect). Where you can, replace the VPN with zero trust access (Cisco Secure Access).">
-<link rel="stylesheet" href="assets/style.css?v=579cbf0ec8">
+<link rel="stylesheet" href="assets/style.css?v=ed7aa56722">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
 <body class="page page--product">
@@ -19,8 +19,8 @@
       <span class="brand__title">Security Hardening Checklists</span>
     </a>
     <form class="header-search" role="search" action="index.html" method="get">
-      <label class="visually-hidden" for="header-q">Search the guides</label>
-      <input id="header-q" name="q" type="search" placeholder="Search the guides" autocomplete="off">
+      <label class="visually-hidden" for="header-q">Search products</label>
+      <input id="header-q" name="q" type="search" placeholder="Search products" autocomplete="off">
     </form>
     <span class="edition">December 2026 edition</span>
   </div>
@@ -29,7 +29,7 @@
 <div class="layout">
   <main id="main" class="content">
     <div class="page-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security">Security</a> <span aria-hidden="true">›</span> <a href="index.html?practice=security&amp;vendor=cisco">Cisco</a> <span aria-hidden="true">›</span> Remote access VPN</nav><div class="page-head__row"><h1>Remote access VPN</h1><a class="print-link" href="print-cisco-remote-access-vpn.html" target="_blank" rel="noopener">Print</a></div></div>
-
+<nav class="stages" aria-label="Stages"><a class="stage" href="#discover"><span class="stage__num">1</span><span class="stage__name">Discover</span><span class="stage__tag">Know what is exposed</span><span class="stage__count">4 controls</span></a><a class="stage" href="#prioritise"><span class="stage__num">2</span><span class="stage__name">Prioritise</span><span class="stage__tag">Rank by risk</span><span class="stage__count">2 controls</span></a><a class="stage" href="#patch"><span class="stage__num">3</span><span class="stage__name">Patch</span><span class="stage__tag">Close known gaps</span><span class="stage__count">8 controls</span></a><a class="stage" href="#harden"><span class="stage__num">4</span><span class="stage__name">Harden</span><span class="stage__tag">Lock it down</span><span class="stage__count">14 controls</span></a><a class="stage" href="#validate"><span class="stage__num">5</span><span class="stage__name">Validate</span><span class="stage__tag">Test it, then watch it</span><span class="stage__count">9 controls</span></a></nav><p class="stages__more"><a href="framework.html">How the five stages work</a></p>
 <p>ASA and FTD remote access VPN headends with Cisco Secure Client (formerly AnyConnect). Where you can, replace the VPN with zero trust access (<a href="add-ons-cisco.html#secure-access">Cisco Secure Access</a>).</p>
 <div class="warning">
 <p><strong>Actively attacked.</strong> Large password spray campaigns against VPN login pages; in 2026, exploited VPN denial-of-service flaws, one triggered through secondary authentication on the default connection profiles. Fixed releases and interim mitigations: <a href="current-threats-cisco.html#cybersecurity">Current threats</a>.</p>
@@ -110,6 +110,8 @@
 <div class="sources">
 <p><strong>Sources:</strong> <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-firewall-threat-defense/221806-password-spray-attacks-impacting-custome.html" rel="noopener noreferrer">Mitigate Password Spray Attacks on Remote VPN Secure Firewall</a> · <a href="https://www.cisco.com/c/en/us/support/docs/security/secure-client/221880-implement-hardening-measures-for-secure.html" rel="noopener noreferrer">Implement Hardening Measures for Secure Client AnyConnect VPN</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/hardening/threat_defense/cisco-secure-firewall-threat-defense-hardening-guide-v10.html" rel="noopener noreferrer">Cisco Secure Firewall Threat Defense Hardening Guide, Version 10.0</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/upgrade/management-center/100/upgrade-management-center-10-0/upgrade-threat-defense.html" rel="noopener noreferrer">Threat Defense Upgrade Guide for Management Center 10.0: Upgrade Threat Defense</a> · <a href="https://docs.manage.security.cisco.com/t_verify-remote-access-vpn-configuration-of-asa.html" rel="noopener noreferrer">Verify ASA Remote Access VPN Configuration</a> · <a href="https://docs.manage.security.cisco.com/cdfmc/t_view_deployment_history.html" rel="noopener noreferrer">View Deployment History</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cisco.com/c/en/us/support/docs/security/umbrella/224874-how-to-keep-the-cisco-secure-client-up.html" rel="noopener noreferrer">How to keep Cisco Secure Client up to date</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/scc-platform/security-cloud-control-plat-svc/platform_svcs.html" rel="noopener noreferrer">Security Cloud Control platform services: Secure Client Cloud Management</a> · <a href="https://docs.manage.security.cisco.com/t_bulk-asa-and-asdm-upgrade.html" rel="noopener noreferrer">Upgrade ASA and ASDM on multiple devices in Security Cloud Control</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a> · <a href="https://docs.manage.security.cisco.com/c-out-of-band-changes-on-devices.html" rel="noopener noreferrer">Security Cloud Control: Out-of-Band Changes on Devices</a> · <a href="https://docs.manage.security.cisco.com/c-automatically-accept-out-of-band-changes-from-your-device.html" rel="noopener noreferrer">Security Cloud Control: Automatically Accept Out-of-Band Changes</a></p>
 </div>
+
+<script src="assets/product.js?v=0e21c22c41"></script>
 
   </main>
 </div>

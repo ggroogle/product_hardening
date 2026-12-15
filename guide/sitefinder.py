@@ -1,15 +1,16 @@
 """Practice / vendor finder and search index for the hardening guides site.
 
+The site is product-centric: the home page finds products, and search returns products only.
+
 build.py calls:
   number_controls(body_html)        -> body with an id on every checklist item
-  index_product(page)               -> search entries for one product page (controls tagged by pillar)
-  index_topic(page)                 -> search entries for one capability (topic) page
-  index_page(page)                  -> search entries for a reference or glossary page
+  pillar_counts(page)               -> {pillar: number of controls} for a product page (stage strip)
+  index_product(page)               -> search entries for one product: the product plus each control
   finder_html(entries)              -> the home page finder (with a no-JS fallback list)
   write_index(entries, path)        -> assets/search-index.js
 
-Search entry fields: t type (guide, topic, control, ref, term, page), ti title, s snippet, u url, g context,
-p practice, v vendor (products); pr practices, vs vendors (topics; empty = all); pl pillar; pc pillar counts.
+Search entry fields: t type (guide = product, control), ti title, s snippet, u url, g context,
+p practice, v vendor, pl pillar (controls), n control count (products).
 """
 import html
 import json
@@ -91,50 +92,17 @@ def _controls(p, base, pillar_of):
     return out
 
 
+def pillar_counts(p):
+    """Number of controls in each pillar group of a product page."""
+    return {sid: len(re.findall(r'<li id="[\w-]+-c\d+">', chunk)) for sid, _, chunk in _sections(p["body"]) if sid in PILLAR_LABEL}
+
+
 def index_product(p):
-    """One 'guide' entry for the product (with per-pillar control counts), plus one entry per control."""
+    """One 'guide' entry for the product, plus one entry per control (so products are found by what they contain)."""
     base = dict(p=p["practice"], v=p["vendor"])
     controls = _controls(p, base, lambda sid: sid if sid in PILLAR_LABEL else "")
-    pc = {k: sum(1 for c in controls if c["pl"] == k) for k in PILLAR_LABEL}
-    guide = dict(base, t="guide", ti=p["title"], s=clip(p["summary"]), u=p["file"], g="", n=len(controls),
-                 pc={k: n for k, n in pc.items() if n})
+    guide = dict(base, t="guide", ti=p["title"], s=clip(p["summary"]), u=p["file"], g="", n=len(controls))
     return [guide] + controls
-
-
-def index_topic(p):
-    """One 'topic' entry for a capability page, plus its controls (all in the topic's pillar)."""
-    base = dict(pr=p["practices"], vs=p["vendors"], p="", v="")
-    controls = _controls(p, base, lambda sid: p["pillar"])
-    topic = dict(base, t="topic", ti=p["title"], s=clip(p["summary"]), u=p["file"], pl=p["pillar"],
-                 g=f'{PILLAR_NUMBER[p["pillar"]]} {PILLAR_LABEL[p["pillar"]]}', n=len(controls))
-    return [topic] + controls
-
-
-def index_page(p):
-    """Search entries for a page. p has slug, file, title, short, practice, vendor, body, kind."""
-    entries = []
-    base = dict(p=p["practice"], v=p["vendor"])
-    if p["kind"] == "glossary":
-        for row in re.findall(r"<tr>(.*?)</tr>", p["body"], flags=re.S):
-            cells = re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S)
-            if len(cells) >= 2:
-                entries.append(dict(t="term", p="", v="", ti=strip_tags(cells[0]), s=clip(strip_tags(cells[1])),
-                                    u=p["file"], g="Glossary"))
-    elif p["kind"] == "reference":
-        # Headings, table rows and list items, each linked to the nearest heading
-        entries.append(dict(base, t="ref", ti=p["title"], s=clip(p.get("description", "")), u=p["file"], g="Reference"))
-        anchor, anchor_title = "", p["title"]
-        for m in re.finditer(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>|<tr>(.*?)</tr>|<li>(.*?)</li>', p["body"], flags=re.S):
-            if m.group(2):
-                anchor, anchor_title = m.group(2), strip_tags(m.group(3))
-                entries.append(dict(base, t="ref", ti=anchor_title, s="", u=f'{p["file"]}#{anchor}', g=p["title"]))
-            else:
-                text = strip_tags(m.group(4) or m.group(5) or "")
-                if len(text) < 12 or text.upper() == text:
-                    continue
-                entries.append(dict(base, t="ref", ti=clip(text, 110), s=clip(text, 300) if len(text) > 110 else "",
-                                    u=f'{p["file"]}#{anchor}' if anchor else p["file"], g=f'{p["title"]} › {anchor_title}'))
-    return entries
 
 
 def write_index(entries, path):
@@ -150,22 +118,12 @@ def finder_html(entries):
     def count(practice=None, vendor=None):
         return sum(1 for g in guides if (practice is None or g["p"] == practice) and (vendor is None or g["v"] == vendor))
 
-    topics = [e for e in entries if e["t"] == "topic"]
-    pillar_tiles = []
-    for key, num, name, tagline in PILLARS:
-        n = sum(1 for t in topics if t["pl"] == key)
-        pillar_tiles.append(f'<button type="button" class="pillar" data-pillar="{key}" aria-pressed="false">'
-                            f'<span class="pillar__num">{num}</span><span class="pillar__name">{esc(name)}</span>'
-                            f'<span class="pillar__tag">{esc(tagline)}</span></button>')
-    pillar_strip = (f'<div class="pillars" role="group" aria-label="Filter by framework step">{"".join(pillar_tiles)}</div>'
-                    '<p class="pillars__more"><a href="framework.html">How the framework works</a></p>')
-
     rows = []
     for row_label, row_key, items in PRACTICE_ROWS:
         tiles = []
         for key, label in items:
             n = count(key)
-            state = f'{n} guide{"s" if n != 1 else ""}' if n else "Guides coming soon"
+            state = f'{n} product{"s" if n != 1 else ""}' if n else "Coming soon"
             disabled = "" if n else " disabled"
             tiles.append(f'<button type="button" class="tile tile--{row_key}" data-practice="{key}" aria-pressed="false"{disabled}>'
                          f'<span class="tile__name">{esc(label)}</span><span class="tile__meta" data-meta="{key}">{state}</span></button>')
@@ -176,19 +134,8 @@ def finder_html(entries):
     for key, label in VENDORS:
         chips.append(f'<button type="button" class="chip" data-vendor="{key}" aria-pressed="false">{esc(label)}'
                      f' <span class="chip__count" data-vcount="{key}">{count(vendor=key)}</span></button>')
-
-
-    # Static (no-JS) list: capabilities by pillar, then guides by practice
+    # Static (no-JS) list: products by practice
     static = []
-    for key, num, name, _ in PILLARS:
-        ts = [t for t in topics if t["pl"] == key]
-        if not ts:
-            continue
-        static.append(f'<section class="result-group"><h2 class="result-group__title">{num} {esc(name)}</h2><div class="guide-grid">')
-        for t in ts:
-            static.append(f'<a class="guide-card guide-card--topic" href="{t["u"]}"><span class="guide-card__title">{esc(t["ti"])}</span>'
-                          f'<span class="guide-card__meta">{t["n"]} controls</span></a>')
-        static.append("</div></section>")
     for _, _, items in PRACTICE_ROWS:
         for key, label in items:
             gs = [g for g in guides if g["p"] == key]
@@ -200,14 +147,6 @@ def finder_html(entries):
                               f'<span class="guide-card__title">{esc(g["ti"])}</span>'
                               f'<span class="guide-card__meta">{g["n"]} controls</span></a>')
             static.append("</div></section>")
-    refs = [e for e in entries if e["t"] == "page"]
-    if refs:
-        static.append('<section class="result-group"><h2 class="result-group__title">Reference</h2><div class="guide-grid">')
-        for r in refs:
-            badge = f'<span class="badge badge--{r["v"]}">{esc(VENDOR_LABEL[r["v"]])}</span>' if r["v"] else ""
-            static.append(f'<a class="guide-card guide-card--ref" href="{r["u"]}">{badge}'
-                          f'<span class="guide-card__title">{esc(r["ti"])}</span></a>')
-        static.append("</div></section>")
 
     total_controls = sum(1 for e in entries if e["t"] == "control")
     return f'''
@@ -215,14 +154,13 @@ def finder_html(entries):
   <div class="finder__hero">
     <h1 class="finder__title">Security Hardening Checklists</h1>
     <p class="finder__lede">A framework you run continuously to find, prioritise, patch, harden and validate your Cisco, Microsoft and Palo Alto Networks environments.</p>
-    {pillar_strip}
     <div class="practices" role="group" aria-label="Filter by practice">{"".join(rows)}</div>
   </div>
   <div class="finder__controls">
     <div class="vendors" role="group" aria-label="Filter by vendor">{"".join(chips)}</div>
     <form class="search" role="search" action="index.html" method="get">
-      <label class="visually-hidden" for="q">Search the guides</label>
-      <input id="q" name="q" type="search" autocomplete="off" placeholder="Search {total_controls:,} controls, guides and advisories, e.g. GlobalProtect, LAPS, CVE-2024-3400">
+      <label class="visually-hidden" for="q">Search the products</label>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="Search {len(guides)} products and {total_controls:,} controls, e.g. GlobalProtect, LAPS, SNMP">
     </form>
   </div>
   <p class="finder__status" id="finder-status" aria-live="polite"></p>

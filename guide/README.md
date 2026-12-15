@@ -55,11 +55,11 @@ Product headings need a fixed anchor, e.g. `## Catalyst Center {#catalyst-center
 
 ## Home page finder and search
 
-The home page (`content/index.md`, `layout: home`) shows the Data#3 practice framework, vendor filters and a search box. The build generates it from `<!-- FINDER -->` using `sitefinder.py`:
+The site is product-centric. The home page (`content/index.md`, `layout: home`) shows the practice tiles, vendor filters and a search box, and every result is a product. The build generates it from `<!-- FINDER -->` using `sitefinder.py`:
 
-- **Pillar strip** (1 Discover … 5 Validate) comes from `PILLARS` in `sitefinder.py`. Clicking a pillar (`?pillar=patch`) shows its capability pages and every product that has controls in that group, linked straight to `product.html#patch`. It combines with the practice, vendor and search filters.
-- **Practice tiles** come from `PRACTICE_ROWS` in `sitefinder.py`; each product's practice comes from its front matter. Practices with no products show as "Guides coming soon".
+- **Practice tiles** come from `PRACTICE_ROWS` in `sitefinder.py`. Each product's practice comes from its front matter.
 - **Vendor** comes from each product's front matter.
-- **Search** runs in the browser over `site/assets/search-index.js`, which the build writes. It covers every checklist control, guide section, current-threats and licensing entry, and glossary term. Each control gets an id (`<group>-c<n>`) so results link straight to it on its product page.
+- **Search** runs in the browser over `site/assets/search-index.js`, which the build writes. The index holds each product and its checklist controls. A product matches on its own name or on any of its controls, and results are product cards only, each showing how many controls matched and the best match. Capability, framework, threats and glossary pages are not in search; product checklists link to them. A CVE search points to the current-threats pages.
+- **Product pages** start with a stage strip (1 Discover … 5 Validate, from `PILLARS` in `sitefinder.py`) showing each stage's control count. It stays pinned while scrolling and jumps to that stage's checklist; `assets/product.js` marks the stage in view.
 - Filters and searches are kept in the URL (`index.html?practice=security&vendor=microsoft&q=mfa`), so they can be bookmarked or shared. The header search box on every other page goes to the same URL.
-- Without JavaScript, the home page still lists every guide by practice.
+- Without JavaScript, the home page still lists every product by practice.
