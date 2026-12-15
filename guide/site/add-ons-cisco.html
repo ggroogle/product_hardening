@@ -58,7 +58,7 @@
 <tr class="even">
 <td><a href="#live-protect">Cisco Live Protect</a></td>
 <td>Temporary shields against new vulnerabilities, without a reboot, until you can patch</td>
-<td>Supported Catalyst and Nexus switches</td>
+<td>Catalyst Smart Switches, Catalyst 9800 controllers, Cloud Config Secure Routers and supported Nexus switches</td>
 </tr>
 <tr class="odd">
 <td><a href="#backup-assure">Backup Assure (third-party)</a></td>
@@ -121,7 +121,7 @@
 <p>Splunk (a Cisco company) collects logs from switches, Catalyst Center, Meraki, Nexus Dashboard, Intersight, firewalls, VPN headends, email and web appliances, Unified CM and Webex. Each checklist ends with the alerts worth building: new admins, configuration changes, unexpected reloads, failed-login bursts and unusual overseas calling.</p>
 <p>Add-ons on Splunkbase from Cisco and Splunk cover most of these sources, including the <a href="https://splunkbase.splunk.com/app/7538" rel="noopener noreferrer">Cisco Enterprise Networking Add-on for Splunk</a> and the <a href="https://splunkbase.splunk.com/app/8365" rel="noopener noreferrer">Webex Add-on for Splunk</a>.</p>
 <h2 id="live-protect">Cisco Live Protect</h2>
-<p>Live Protect applies a temporary <strong>shield</strong> that blocks exploitation of a specific vulnerability on a running device, without a reboot. Shields run in Monitor or Enforce mode. You retire a shield once the device runs a fixed release. A shield is a stop-gap that buys time to patch; it doesn’t replace patching. Shield hits are logged, so treat them as attack signals.</p>
+<p>Live Protect applies a temporary <strong>shield</strong> that blocks exploitation of a specific vulnerability on a running device, without a reboot. Shields run in Monitor or Enforce mode. You retire a shield once the device runs a fixed release (Nexus Dashboard removes it for you). A shield is a stop-gap that buys time to patch; it doesn’t replace patching. On supported devices, shield first, then patch in the planned window. Shield hits are logged, so treat them as attack signals.</p>
 <p>Documented support, as at December 2026:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -134,26 +134,31 @@
 <tbody>
 <tr class="odd">
 <td>Catalyst C9350, C9550 and C9610 Smart Switches</td>
-<td>IOS XE 26.2.1 or later, Network Essentials</td>
-<td>Switch CLI; Catalyst Center 3.3.1 or later; Meraki Dashboard (cloud configuration, early access)</td>
+<td>IOS XE 26.2.1 or later; no separate licence (included from the Essentials tier)</td>
+<td>Catalyst Center 3.3.1 or later (controlled availability); Meraki Dashboard: C9350 and C9550 in cloud configuration only (beta, early access, included in Essentials); switch CLI (shield from software.cisco.com, loaded like an SMU) presented by Cisco but not yet documented</td>
 </tr>
 <tr class="even">
 <td>Catalyst 9800 wireless controllers</td>
 <td>IOS XE 26.2.1 or later</td>
-<td>Listed in the 9800 26.2 release notes</td>
+<td>Catalyst Center 3.3.1 or later</td>
 </tr>
 <tr class="odd">
+<td>Cisco 8000 Series Secure Routers: C8200, C8300, C8400, C8500 with 16 GB memory</td>
+<td>IOS XE 26.2.2 or later, cloud configuration, Essentials in the Cisco Secure Router subscription</td>
+<td>Meraki Dashboard (beta, early access)</td>
+</tr>
+<tr class="even">
 <td>Nexus N9300 and N9200 (≥24 GB RAM), N9300 Smart Switches, N9400</td>
-<td>NX-OS 10.6(1)F or later, Essentials licence or higher</td>
-<td>Switch CLI or API (<code>nxsecure</code>); Nexus Dashboard (NX-OS fabrics in managed mode)</td>
+<td>NX-OS 10.6(1)F or later (Monitor only; Enforce from 10.6(2)F), Essentials licence or higher from 10.6(2)F</td>
+<td>Switch CLI or API (<code>nxsecure</code>); Nexus Dashboard 4.3.1 (NX-OS fabrics in managed mode)</td>
 </tr>
 </tbody>
 </table></div>
-<p>Other Catalyst 9000 models (9200, 9300, 9400, 9500, 9600) and older switches are not supported.</p>
+<p>Not supported: other Catalyst 9000 models (9200, 9300, 9400, 9500, 9600), older switches, Nexus 9500 and 9800. No documented support for routers managed outside Meraki cloud configuration (including CUBE and Local Gateway), Secure Firewall, ASA, or UCS. Cisco also documents Live Protect for Cisco 8000 Series Routers (IOS XR) and shields for Catalyst SD-WAN Manager itself; neither is covered by these checklists.</p>
 <div class="note">
 <p><strong>Live Protect is advancing quickly.</strong> Check with Cisco for the latest supported devices and releases, including support for ACI-mode fabrics.</p>
 </div>
-<p><strong>Learn more:</strong> <a href="https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/nx-os-software/solution-overview-nx-os-live-protect.html" rel="noopener noreferrer">Live Protect for NX-OS</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide" rel="noopener noreferrer">Live Protect in Meraki Dashboard</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/release-notes/cisco-catalyst-center-release-notes-3-3-x.html" rel="noopener noreferrer">Catalyst Center 3.3.x release notes</a></p>
+<p><strong>Learn more:</strong> <a href="https://www.cisco.com/site/us/en/about/trust-center/live-protect.html" rel="noopener noreferrer">Cisco Trust Center: Live Protect</a> · <a href="https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/nx-os-software/solution-overview-nx-os-live-protect.html" rel="noopener noreferrer">Live Protect for NX-OS</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-secure-nx-os-with-live-protect.html" rel="noopener noreferrer">NX-OS 10.6(x): Secure NX-OS with Live Protect</a> · <a href="https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/device-security-advisories.html" rel="noopener noreferrer">Nexus Dashboard 4.3.1: Device security advisories</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide" rel="noopener noreferrer">Live Protect in Meraki Dashboard</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_01011.html" rel="noopener noreferrer">Catalyst Center 3.3.x: Security advisories</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/release-notes/cisco-catalyst-center-release-notes-3-3-x.html" rel="noopener noreferrer">Catalyst Center 3.3.x release notes</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/release-notes/c9350-series-smart-switches-release-notes-262x.html" rel="noopener noreferrer">C9350 Smart Switches IOS XE 26.2.x release notes</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/release-notes/c9610-series-smart-switches-release-notes-262x.html" rel="noopener noreferrer">C9610 Smart Switches IOS XE 26.2.x release notes</a> · <a href="https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/26-2/release-notes/rn-26-2-x-9800.html" rel="noopener noreferrer">Catalyst 9800 IOS XE 26.2.x release notes</a> · <a href="https://www.ciscolive.com/c/dam/r/ciscolive/global-event/docs/2026/pdf/BRKENS-2615.pdf" rel="noopener noreferrer">Cisco Live 2026 BRKENS-2615: Live Protect on IOS-XE</a> · <a href="https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/ios-xr-software/live-protect-ds.html" rel="noopener noreferrer">Live Protect in IOS XR data sheet</a> · <a href="https://www.cisco.com/c/en/us/td/docs/routers/sdwan/live-protect-rn/cisco-sd-wan-live-protect-shield-release-notes.html" rel="noopener noreferrer">SD-WAN Live Protect Shield Release Notes</a></p>
 <h2 id="backup-assure">Backup Assure (third-party)</h2>
 <div class="note">
 <p><strong>Backup Assure is not a Cisco product.</strong> It is made by Backup Assure Pty Ltd, an Australian company, and is sold through partners, including Data#3. It is included here because it backs up several Cisco platforms covered by this guide.</p>

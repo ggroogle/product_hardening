@@ -189,7 +189,8 @@ Every product page uses exactly these `##` groups, in this order. The build stop
 
 Fixed items every product page must keep (December 2026):
 - `## Patch`, item 1: **Patch from a central platform: deploy <vendor-recommended platform> (<licence>).** Customers need a platform to patch from, not just a patching task.
-- `## Patch`, item 2: **Patch exploited flaws in hours, not weeks.** The product's rapid path (pre-staged images, expedite or hotpatch, interim mitigations, pre-approved emergency change), ending with the standard ISM sentence: "ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets ([ISM-2183 to ISM-2186](framework.html#e8))."
+- `## Patch`, item 2, Cisco products whose devices Cisco Live Protect supports: **Shield first, then patch (Cisco Live Protect).** The shield buys the time to patch in the planned window; retire it once the fixed release is in. Always ends "Check with Cisco for current device support." The hours item then moves to item 3.
+- `## Patch`, item 2 (item 3 after a Live Protect item): **Patch exploited flaws in hours, not weeks.** The product's rapid path (pre-staged images, expedite or hotpatch, interim mitigations, pre-approved emergency change), ending with the standard ISM sentence: "ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets ([ISM-2183 to ISM-2186](framework.html#e8))."
 - `## Harden` ends with `### Drift and posture`; its first item is **Watch for drift from a central platform: deploy <tool>.**
 - `## Validate` has one **Re-validate the security posture on a schedule (<tool>).** item.
 

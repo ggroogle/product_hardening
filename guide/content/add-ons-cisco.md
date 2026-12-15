@@ -12,7 +12,7 @@ The checklists in this guide are written control-first: "require MFA for every a
 | [Cisco Duo](#duo) | Multi-factor authentication for admins and users | All four architectures |
 | [Cisco ISE](#ise) | Central device admin login with command logging (TACACS+), network access control (802.1X), posture | All four architectures |
 | [Splunk](#splunk) | Central logging, correlation and alerting | All four architectures |
-| [Cisco Live Protect](#live-protect) | Temporary shields against new vulnerabilities, without a reboot, until you can patch | Supported Catalyst and Nexus switches |
+| [Cisco Live Protect](#live-protect) | Temporary shields against new vulnerabilities, without a reboot, until you can patch | Catalyst Smart Switches, Catalyst 9800 controllers, Cloud Config Secure Routers and supported Nexus switches |
 | [Backup Assure (third-party)](#backup-assure) | Validated backups of Cisco management platforms | Network, data centre, security, collaboration |
 | [Cisco Secure Network Analytics](#secure-network-analytics) | Detects scanning, data theft and unusual traffic from flow records | Network |
 | [Cisco Secure Workload](#secure-workload) | Workload microsegmentation | Data centre |
@@ -49,23 +49,24 @@ Add-ons on Splunkbase from Cisco and Splunk cover most of these sources, includi
 
 ## Cisco Live Protect {#live-protect}
 
-Live Protect applies a temporary **shield** that blocks exploitation of a specific vulnerability on a running device, without a reboot. Shields run in Monitor or Enforce mode. You retire a shield once the device runs a fixed release. A shield is a stop-gap that buys time to patch; it doesn't replace patching. Shield hits are logged, so treat them as attack signals.
+Live Protect applies a temporary **shield** that blocks exploitation of a specific vulnerability on a running device, without a reboot. Shields run in Monitor or Enforce mode. You retire a shield once the device runs a fixed release (Nexus Dashboard removes it for you). A shield is a stop-gap that buys time to patch; it doesn't replace patching. On supported devices, shield first, then patch in the planned window. Shield hits are logged, so treat them as attack signals.
 
 Documented support, as at December 2026:
 
 | Platform | Requirements | Deploy from |
 |---|---|---|
-| Catalyst C9350, C9550 and C9610 Smart Switches | IOS XE 26.2.1 or later, Network Essentials | Switch CLI; Catalyst Center 3.3.1 or later; Meraki Dashboard (cloud configuration, early access) |
-| Catalyst 9800 wireless controllers | IOS XE 26.2.1 or later | Listed in the 9800 26.2 release notes |
-| Nexus N9300 and N9200 (≥24 GB RAM), N9300 Smart Switches, N9400 | NX-OS 10.6(1)F or later, Essentials licence or higher | Switch CLI or API (`nxsecure`); Nexus Dashboard (NX-OS fabrics in managed mode) |
+| Catalyst C9350, C9550 and C9610 Smart Switches | IOS XE 26.2.1 or later; no separate licence (included from the Essentials tier) | Catalyst Center 3.3.1 or later (controlled availability); Meraki Dashboard: C9350 and C9550 in cloud configuration only (beta, early access, included in Essentials); switch CLI (shield from software.cisco.com, loaded like an SMU) presented by Cisco but not yet documented |
+| Catalyst 9800 wireless controllers | IOS XE 26.2.1 or later | Catalyst Center 3.3.1 or later |
+| Cisco 8000 Series Secure Routers: C8200, C8300, C8400, C8500 with 16 GB memory | IOS XE 26.2.2 or later, cloud configuration, Essentials in the Cisco Secure Router subscription | Meraki Dashboard (beta, early access) |
+| Nexus N9300 and N9200 (≥24 GB RAM), N9300 Smart Switches, N9400 | NX-OS 10.6(1)F or later (Monitor only; Enforce from 10.6(2)F), Essentials licence or higher from 10.6(2)F | Switch CLI or API (`nxsecure`); Nexus Dashboard 4.3.1 (NX-OS fabrics in managed mode) |
 
-Other Catalyst 9000 models (9200, 9300, 9400, 9500, 9600) and older switches are not supported.
+Not supported: other Catalyst 9000 models (9200, 9300, 9400, 9500, 9600), older switches, Nexus 9500 and 9800. No documented support for routers managed outside Meraki cloud configuration (including CUBE and Local Gateway), Secure Firewall, ASA, or UCS. Cisco also documents Live Protect for Cisco 8000 Series Routers (IOS XR) and shields for Catalyst SD-WAN Manager itself; neither is covered by these checklists.
 
 ::: note
 **Live Protect is advancing quickly.** Check with Cisco for the latest supported devices and releases, including support for ACI-mode fabrics.
 :::
 
-**Learn more:** [Live Protect for NX-OS](https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/nx-os-software/solution-overview-nx-os-live-protect.html) · [Live Protect in Meraki Dashboard](https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide) · [Catalyst Center 3.3.x release notes](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/release-notes/cisco-catalyst-center-release-notes-3-3-x.html)
+**Learn more:** [Cisco Trust Center: Live Protect](https://www.cisco.com/site/us/en/about/trust-center/live-protect.html) · [Live Protect for NX-OS](https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/nx-os-software/solution-overview-nx-os-live-protect.html) · [NX-OS 10.6(x): Secure NX-OS with Live Protect](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/106x/configuration/security/cisco-nexus-9000-series-nx-os-security-configuration-guide-release-106x/m-secure-nx-os-with-live-protect.html) · [Nexus Dashboard 4.3.1: Device security advisories](https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-431/device-security-advisories.html) · [Live Protect in Meraki Dashboard](https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide) · [Catalyst Center 3.3.x: Security advisories](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/user-guide/cisco-catalyst-center-user-guide-3-3-x/b_cisco_catalyst_center_ug_3_1_x_chapter_01011.html) · [Catalyst Center 3.3.x release notes](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/3-3-x/release-notes/cisco-catalyst-center-release-notes-3-3-x.html) · [C9350 Smart Switches IOS XE 26.2.x release notes](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/release-notes/c9350-series-smart-switches-release-notes-262x.html) · [C9610 Smart Switches IOS XE 26.2.x release notes](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/release-notes/c9610-series-smart-switches-release-notes-262x.html) · [Catalyst 9800 IOS XE 26.2.x release notes](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/26-2/release-notes/rn-26-2-x-9800.html) · [Cisco Live 2026 BRKENS-2615: Live Protect on IOS-XE](https://www.ciscolive.com/c/dam/r/ciscolive/global-event/docs/2026/pdf/BRKENS-2615.pdf) · [Live Protect in IOS XR data sheet](https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/ios-xr-software/live-protect-ds.html) · [SD-WAN Live Protect Shield Release Notes](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/live-protect-rn/cisco-sd-wan-live-protect-shield-release-notes.html)
 
 ## Backup Assure (third-party) {#backup-assure}
 
