@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Meraki switches (print) | Security Hardening Checklists</title>
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Security Hardening Checklists · December 2026 edition · Networking › Cisco</p>
+  <h1>Meraki switches</h1>
+</header>
+<main>
+<p>Meraki MS switches and Catalyst switches in Meraki Dashboard. Cloud Config: Dashboard holds the config. Device config: the switch keeps its CLI config, so also apply the <a href="cisco-catalyst-standalone.html">Catalyst switches checklist</a>. Org-wide controls: <a href="cisco-meraki.html">Dashboard (Meraki &amp; Catalyst)</a>.</p>
+<div class="warning">
+<p><strong>Replace MS220, MS320 and MS420 switches.</strong> Support ended: MS420 31 Oct 2023, MS320 31 Mar 2024, MS220 29 Jul 2024, MS220-8 and MS220-8P 21 Sep 2025. None supports Dynamic ARP Inspection; MS220 and MS320 also lack storm control.</p>
+</div>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Keep a live inventory of every switch, model and firmware (Meraki Dashboard).</strong> Organization &gt; Configure &gt; Inventory (Download); API <code>GET /organizations/{organizationId}/devices</code> (<code>model</code>, <code>firmware</code>).</li>
+<li id="discover-c2"><strong>Track end of support per switch.</strong> Inventory: add the End of Support date column (gear icon; co-termination and subscription licensing). MS dates: Meraki End-of-Life Products and Dates. See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c3"><strong>Confirm switch local management on device config switches isn’t reachable from the internet.</strong> External scan of your public ranges. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Subscribe to IOS XE and Meraki advisories.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory. MS and CS firmware: read each changelog’s fixes.</li>
+<li id="prioritise-c2"><strong>Check device config releases in the Cisco Software Checker.</strong> IOS XE release from the inventory.</li>
+<li id="prioritise-c3"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+<li id="prioritise-c4"><strong>Watch firmware status for every switch network.</strong> Organization &gt; Monitor &gt; Firmware upgrades: Warning (End of Firmware Maintenance within 6 months), Critical (passed; may have security vulnerabilities).</li>
+</ul>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Shield first, then patch (Cisco Live Protect).</strong> Cloud Config C9350 and C9550 Smart Switches on IOS XE 26.2.1+; beta in early access (turn on Security Advisories, below), included in Essentials; not available in device config mode; MS switches (including MS390) aren’t listed; Security &gt; Security Advisories &gt; Live Protect Shields, ••• &gt; Deploy available; Monitor then Enforce mode (Promote to Enforcing); no reboot; it buys time to patch in the planned window, not instead of patching; retire (deactivate) the shield once the fixed release is installed. Check with Cisco for current device support.</li>
+<li id="patch-c2"><strong>Patch from a central platform: deploy Meraki Dashboard firmware upgrades for every switch.</strong> Organization &gt; Monitor &gt; Firmware upgrades: every network’s firmware and status (Good, Warning, Critical), bulk scheduling filtered by device type, version or status, upgrade now or later; MS, CS (MS390, C9300-M) and IOS XE switches. Device config switches: Schedule upgrades with Configuration Source: Device. See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c3"><strong>Patch exploited flaws in hours, not weeks.</strong> Schedule Upgrades: upgrade now, on every affected network at once (MS and Cloud Config); Cloud Config Smart Switches: the Live Protect shield above as the interim mitigation, otherwise the advisory’s workaround; a pre-approved emergency change. Internet-facing network devices: 48 hours. <a href="framework.html#e8">Essential Eight timeframes</a>. Check with Cisco for current device support. ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets (<a href="framework.html#e8">ISM-2183 to ISM-2186</a>).</li>
+<li id="patch-c4"><strong>Upgrade MS to the fixed release in the latest Meraki hardening advisory.</strong> Oct 2026 release: Critical, no workarounds; Catalyst switches in Dashboard take the Aug 2026 IOS XE hardening release. Fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>.</li>
+<li id="patch-c5"><strong>Device config: schedule IOS XE upgrades in Dashboard, or patch on the CLI.</strong> Install mode required. Max 50 switches per run; no ISSU, xFSU or automatic rollback.</li>
+<li id="patch-c6"><strong>Migrate switches off legacy Cloud Monitoring.</strong> It ended 31 Mar 2026. Move to device or cloud configuration.</li>
+<li id="patch-c7"><strong>Turn on Security Advisories.</strong> Early access: Organization &gt; Early Access.</li>
+<li id="patch-c8"><strong>Patch the Meraki tunnel information disclosure.</strong> Catalyst 9200, 9300, MS390, CW9800H1 connected to Dashboard; no workaround. Check with <code>show meraki connect brief</code>. Fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>.</li>
+<li id="patch-c9"><strong>Stage switch upgrades in groups (MS and Cloud Config).</strong> Organization &gt; Monitor &gt; Firmware upgrades &gt; Schedule Upgrades, staged upgrades for a single switch network; edit groups under Switch &gt; Staged Upgrades; access layer first, core last. Not for template-bound networks; Meraki-scheduled bulk upgrades don’t follow staged upgrades by default; device config switches must sit in a group but staged upgrades skip them. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+<li id="patch-c10"><strong>Upgrade every member of a switch stack together.</strong> Stacks upgrade as one device: put every member in the same upgrade group. Bring a new member online alone and update it to the stack’s firmware before stacking.</li>
+<li id="patch-c11"><strong>Set an out-of-hours preferred upgrade time for every switch network.</strong> Upgrades can be scheduled or deferred one month at a time; MS upgrade barriers need an intermediate release first.</li>
+<li id="patch-c12"><strong>Roll back a bad staged upgrade (MS and Cloud Config).</strong> Rollback/Cancel with a scheduled time returns started groups to the pre-upgrade firmware.</li>
+</ul>
+</div>
+<h2 id="harden">Harden</h2>
+<h3 id="dashboard-access">Dashboard access</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c1"><strong>Sign in with SAML SSO and MFA (Cisco Duo).</strong> Two or more full organisation admins on a domain you control; one vaulted local emergency admin, for SAML failure only.</li>
+<li id="harden-c2"><strong>Give admins least privilege: scope them to the networks they run.</strong> Local accounts: enforce 2FA and login IP ranges. These settings don’t apply to SAML admins.</li>
+<li id="harden-c3"><strong>Treat API keys like passwords.</strong> A key carries its admin’s privileges and is permanent until revoked (two per admin): Organization &gt; API &amp; Webhooks &gt; API keys and access; keep keys out of source code; revoke unused keys.</li>
+<li id="harden-c4"><strong>Apply the full org-wide list in the <a href="cisco-meraki.html">Dashboard (Meraki &amp; Catalyst)</a> checklist.</strong></li>
+</ul>
+</div>
+<h3 id="switch-management">Switch management</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c5"><strong>Use Cloud Config where the feature set fits.</strong> Required for Live Protect. Conversion wipes the local CLI config; reverting needs Meraki Support. Check with Cisco for current device support.</li>
+<li id="harden-c6"><strong>Device config switches: apply the <a href="cisco-catalyst-standalone.html">Catalyst switches checklist</a>.</strong></li>
+<li id="harden-c7"><strong>Keep switch management on a dedicated management VLAN.</strong> Default is VLAN 1; no Layer 3 interface on the management VLAN; send RADIUS, SNMP and syslog from an Alternate Management Interface (Network-wide &gt; General) when those servers sit on another VLAN.</li>
+<li id="harden-c8"><strong>Turn off the local status page, or set a strong password.</strong> Network-wide &gt; General &gt; Device configuration; on by default; default login on MS 17+ and CS 17+: <code>admin</code> and the serial number (earlier firmware: the serial number with no password); networks created after 1 Aug 2025 require a password to be set; don’t set an empty one. Disabled with no cloud connection: factory reset only.</li>
+<li id="harden-c9"><strong>Turn on SecurePort for Meraki access points on MS ports.</strong> Network-wide &gt; General &gt; Device configuration: the AP authenticates by 802.1X with a cloud-issued certificate and gets full access only in the same organisation. MS210, MS225, MS250, MS350, MS355, MS410, MS425, MS450 on MS 14.15+; not on LACP ports.</li>
+</ul>
+</div>
+<h3 id="access-ports">Access ports</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c10"><strong>Authenticate access ports with 802.1X and MAB (Cisco ISE).</strong> Switching &gt; Configure &gt; Access policies: Hybrid authentication (802.1X, then MAB after 8 seconds) where not every device does 802.1X; single-host (default) or multi-domain (phone and PC); RADIUS CoA (UDP 1700); apply under Switching &gt; Monitor &gt; Switch ports.</li>
+<li id="harden-c11"><strong>Put unauthenticated, rejected and RADIUS-down clients in restricted VLANs.</strong> Access policy: guest VLAN (no authentication), failed authentication VLAN (RADIUS reject), critical authentication VLAN (all RADIUS servers unreachable; needs RADIUS monitoring).</li>
+<li id="harden-c12"><strong>Apply per-user ACLs from Cisco ISE with group policies.</strong> Network-wide &gt; Configure &gt; Group policies (Custom network firewall &amp; shaping rules); access policy: RADIUS attribute specifying group policy name = Filter-Id. Stateless, IP and CIDR only; not on trunk or multi-host ports; a Filter-Id with no matching group drops the client’s traffic.</li>
+<li id="harden-c13"><strong>Lock ports without 802.1X to known MACs.</strong> Access policy: MAC allow list (up to 20) or Sticky MAC allow list (1–20; learned MACs persist through reboots; further MACs are denied). MS390 and C9300-M: CS 16+.</li>
+<li id="harden-c14"><strong>Shut unused ports.</strong> Switching &gt; Monitor &gt; Switch ports &gt; Edit: disable the port; a disabled port stays off even with a port schedule. Ports left on: an 802.1X access policy (below).</li>
+<li id="harden-c15"><strong>Isolate guest and IoT ports.</strong> Switch ports &gt; Edit &gt; Isolation: blocks traffic between isolated ports on the same switch or stack; MS390 and Catalyst: Layer 2 in the same VLAN only. Don’t isolate uplinks.</li>
+<li id="harden-c16"><strong>Turn on ports only when needed (port schedules).</strong> Switching &gt; Configure &gt; Port schedules (up to 5 per network), applied per port; changes take up to 30 minutes.</li>
+<li id="harden-c17"><strong>Segment users and devices with adaptive policy (Advanced licence; Advantage on subscription).</strong> Organization &gt; Adaptive policy: MS130X/R and MS150 on MS 17+, MS390 on MS 14+, C9300-M on CS 15.21.1+, cloud-native IOS XE 17.15.2+. Default is allow all; keep the infrastructure group (SGT 2); turn off Peer SGT capable on trunks to non-SGT devices.</li>
+</ul>
+</div>
+<h3 id="layer-2-protection">Layer 2 protection</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c18"><strong>Block rogue DHCP servers (DHCP snooping).</strong> Switching &gt; Monitor &gt; DHCP Servers &amp; ARP: change the default policy from Allow to Block, then list your DHCP servers’ MACs. The new UI adds DHCPv6 Guard and RA Guard (not on Catalyst switches).</li>
+<li id="harden-c19"><strong>Turn on Dynamic ARP Inspection on DHCP subnets.</strong> Trust ports to switches and APs first (all ports start untrusted), then enable it network-wide on DHCP Servers &amp; ARP; off by default. Static-IP hosts are blocked unless on the Allow list. Not on MS220, MS320 or MS420.</li>
+<li id="harden-c20"><strong>Set STP guards: BPDU guard on access ports, root guard towards downstream switches, loop guard with UDLD on redundant links.</strong> Switching &gt; Monitor &gt; Switch ports &gt; Edit &gt; STP guard; needs RSTP on (default); root bridge priority 4096 (Switching &gt; Configure &gt; Switch settings).</li>
+<li id="harden-c21"><strong>Turn on storm control.</strong> Switch &gt; Configure &gt; Switch settings &gt; Storm Control (1–99% of port bandwidth; Meraki’s campus guide suggests 1%), then per port. MS390 and Catalyst drop all traffic of that type while over the limit; avoid low multicast limits with routing protocols. Not on MS220 or MS320; Meraki’s campus guide also excludes MS120 but its storm control guide lists the MS100 series, so check with Meraki.</li>
+<li id="harden-c22"><strong>Filter traffic between VLANs with switch ACLs.</strong> Switch &gt; Configure &gt; ACL: stateless, first match wins, default Permit Any Any; allow the management VLAN and Dashboard traffic. MS390 and C9300-M ignore rules with a VLAN field.</li>
+</ul>
+</div>
+<h3 id="drift-and-posture">Drift and posture</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c23"><strong>Watch for drift from a central platform: use the Meraki Dashboard change log and change alerts.</strong> Organization &gt; Monitor &gt; Change log: time, admin, page, old and new value, kept two years (12 months in the EU); Network-wide &gt; Configure &gt; Alerts: “Configuration settings are changed” for any Dashboard change. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c24"><strong>Compare configuration changes with the baseline on a schedule.</strong> API <code>GET /organizations/{organizationId}/configurationChanges</code> (<code>oldValue</code>, <code>newValue</code>); Organization &gt; Change log. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c25"><strong>Device config switches: diff the running config.</strong> <code>show archive config differences</code>; see the <a href="cisco-catalyst-standalone.html">Catalyst switches checklist</a>.</li>
+<li id="harden-c26"><strong>Re-baseline after each major switch firmware release.</strong> Check the firmware changelog for new or changed defaults; update the baseline used for the change-log comparison.</li>
+<li id="harden-c27"><strong>Give every baseline exception an owner and an expiry date.</strong> Record the reason and compensating control; fix or re-approve at expiry. Includes ports or networks left off the standard settings.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Re-validate the security posture on a schedule (Meraki Dashboard).</strong> Re-run the comparison with the baseline (<code>configurationChanges</code> API) and review the change log; set and record a target; track the number of unapproved changes.</li>
+<li id="validate-c2"><strong>Send the event log and syslog to a central platform (Splunk).</strong> MS sends the Event Log role only; switch roles need a non-encrypted syslog server entry.</li>
+<li id="validate-c3"><strong>Alert on config changes and switches going offline.</strong></li>
+<li id="validate-c4"><strong>Alert on new DHCP servers and router advertisements, and review DAI blocks.</strong> Network-wide &gt; Configure &gt; Alerts (not for template-bound switches); Switching &gt; Monitor &gt; DHCP Servers &amp; ARP and the event log; set and record a review target.</li>
+<li id="validate-c5"><strong>Treat shield hits as attack signals (Cisco Live Protect).</strong> Security &gt; Security Advisories &gt; Live Protect Shields: hit counters (up to 15 minutes to appear); CLI: <code>show platform software live-protect shield</code>; investigate the source. Check with Cisco for current device support.</li>
+<li id="validate-c6"><strong>Quarterly: review API keys, integrations, admins and their scope.</strong></li>
+<li id="validate-c7"><strong>After each patch window, confirm every switch reports the fixed release.</strong> API <code>GET /organizations/{organizationId}/devices</code> (<code>firmware</code>); Organization &gt; Monitor &gt; Firmware upgrades.</li>
+<li id="validate-c8"><strong>Alert on any switch not on its network’s scheduled firmware.</strong> Compare <code>firmware</code> per network with the approved version. See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Menu/Organization_Settings" rel="noopener noreferrer">Organization Settings</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide" rel="noopener noreferrer">Live Protect Configuration Guide</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe_infodis-6J847uEB" rel="noopener noreferrer">cisco-sa-iosxe_infodis-6J847uEB</a> · <a href="https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE/Operate_and_Maintain/Schedule_and_Monitor_IOS_XE_Firmware_Upgrades_for_Device_Config_Mode_Switches" rel="noopener noreferrer">IOS XE upgrades, device config mode</a> · <a href="https://documentation.meraki.com/Cloud_Monitoring_for_Catalyst/End-of-Service_for_cloud_monitoring_and_onboarding_application" rel="noopener noreferrer">Cloud Monitoring end of service</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/release-notes/c9350-series-smart-switches-release-notes-262x.html" rel="noopener noreferrer">Release Notes for Cisco C9350 Series Smart Switches, Release Cisco IOS XE 26.2.x</a> · <a href="https://www.cisco.com/site/us/en/about/trust-center/live-protect.html" rel="noopener noreferrer">Cisco Trust Center: Live Protect</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Inventory_and_Devices/Using_the_Organization_Inventory" rel="noopener noreferrer">Using the Organization Inventory</a> · <a href="https://developer.cisco.com/meraki/api-v1/get-organization-devices/" rel="noopener noreferrer">Meraki API: Get Organization Devices</a> · <a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Meraki_Switching_Firmware_Upgrades" rel="noopener noreferrer">Meraki Switching Firmware Upgrades (staged upgrades)</a> · <a href="https://developer.cisco.com/meraki/api-v1/get-organization-configuration-changes/" rel="noopener noreferrer">Meraki API: Get Organization Configuration Changes</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Managing_Firmware_Upgrades" rel="noopener noreferrer">Managing Firmware Upgrades</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Change_Log" rel="noopener noreferrer">Meraki: Organization Change Log</a> · <a href="https://documentation.meraki.com/General_Administration/Cross-Platform_Content/Alerts_and_Notifications" rel="noopener noreferrer">Meraki: Alerts and Notifications</a> · <a href="https://documentation.meraki.com/Platform_Management/Product_Information/End-of-Life_Notices/Meraki_End-of-Life_%28EOL%29_Products_and_Dates" rel="noopener noreferrer">Meraki End-of-Life Products and Dates</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Architecture_and_Best_Practices/Meraki_Campus_LAN%3B_Planning%2C_Design_Guidelines_and_Best_Practices" rel="noopener noreferrer">Meraki Campus LAN: Planning, Design Guidelines and Best Practices</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Configuration_Guides/Access_Control/MS_Switch_Access_Policies_%28802.1X%29" rel="noopener noreferrer">MS Switch Access Policies (802.1X)</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Configuration_Guides/Access_Control/Meraki_MS_Group_Policy_Access_Control_Lists" rel="noopener noreferrer">Meraki MS Group Policy Access Control Lists</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Configuration_Guides/Port_and_VLAN_Configuration/Switch_Ports" rel="noopener noreferrer">Switch Ports</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Configuration_Guides/Port_and_VLAN_Configuration/Restricting_Traffic_with_Isolated_Switch_Ports" rel="noopener noreferrer">Restricting Traffic with Isolated Switch Ports</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Configuration_Guides/Access_Control/Port_Schedules" rel="noopener noreferrer">Port Schedules</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Configuration_Guides/Access_Control/Secure-Port" rel="noopener noreferrer">SecurePort</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Configuration_Guides/Adaptive_Policy/Adaptive_Policy_Overview" rel="noopener noreferrer">Adaptive Policy Overview</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Operate_and_Maintain/Monitoring_and_Reporting/MS_DHCP_Servers" rel="noopener noreferrer">MS DHCP Servers</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Operate_and_Maintain/How-Tos/How_to_Configure_Dynamic_ARP_Inspection" rel="noopener noreferrer">How to Configure Dynamic ARP Inspection</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Configuration_Guides/Port_and_VLAN_Configuration/Configuring_Spanning_Tree_on_Meraki_Switches_%28MS%29" rel="noopener noreferrer">Configuring Spanning Tree on Meraki Switches (MS)</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Operate_and_Maintain/How-Tos/Storm_Control_for_MS" rel="noopener noreferrer">How to Configure Storm Control on MS and Catalyst Switches</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Configuration_Guides/Layer_3_Switching/Configuring_ACLs" rel="noopener noreferrer">Configuring ACLs</a> · <a href="https://documentation.meraki.com/Switching/MS_-_Switches/Operate_and_Maintain/How-Tos/Alternate_Management_Interface_on_MS_Devices" rel="noopener noreferrer">Alternate Management Interface on MS Devices</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Troubleshooting_and_Support/Troubleshooting/Using_the_Cisco_Meraki_Device_Local_Status_Page" rel="noopener noreferrer">Local Status Page: Overview</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Troubleshooting_and_Support/Troubleshooting/Configuring_the_Local_Status_Page" rel="noopener noreferrer">Configuring the Local Status Page</a> · <a href="https://developer.cisco.com/meraki/api-v1/authorization/" rel="noopener noreferrer">Meraki Dashboard API: Authorization</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Monitoring_and_Reporting/Syslog_Server_Overview_and_Configuration" rel="noopener noreferrer">Syslog Server Overview and Configuration</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-meraki-os-drbEX9GH" rel="noopener noreferrer">Cisco Meraki Security Hardening Release, Oct 2026</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Security Hardening Checklists · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

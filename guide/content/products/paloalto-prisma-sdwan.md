@@ -2,7 +2,7 @@
 title: Prisma SD-WAN
 vendor: paloalto
 practice: networking
-order: 6
+order: 9
 ---
 
 Prisma SD-WAN (formerly CloudGenix) in Strata Cloud Manager: branch and data centre ION devices, the controller tenant and the Prisma Access connection. Palo Alto Networks updates the controller, with advance notice; you upgrade the IONs.

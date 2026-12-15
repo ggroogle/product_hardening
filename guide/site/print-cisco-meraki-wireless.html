@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Meraki wireless (print) | Security Hardening Checklists</title>
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Security Hardening Checklists · December 2026 edition · Networking › Cisco</p>
+  <h1>Meraki wireless</h1>
+</header>
+<main>
+<p>Meraki MR and Cisco Wireless CW916x and CW917x access points in Meraki cloud management mode (APs joined to a Catalyst 9800 run IOS XE and aren’t covered); for org-wide controls see <a href="cisco-meraki.html">Dashboard (Meraki &amp; Catalyst)</a>.</p>
+<div class="warning">
+<p><strong>Replace end-of-support APs.</strong> Support ended 21 Jul 2026 for MR33, MR42, MR42E, MR45, MR52, MR53, MR53E, MR74 and MR84; MR30H ends 26 Jul 2027, MR55 1 Aug 2027, MR20 13 Jun 2028.</p>
+</div>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Keep a live inventory of every AP, model, firmware and management mode (Meraki Dashboard).</strong> Organization &gt; Configure &gt; Inventory (Download); API <code>GET /organizations/{organizationId}/devices</code> (<code>productType</code> wireless, <code>model</code>, <code>firmware</code>). CW916x and CW917x can run in Meraki or Catalyst 9800 mode: record which.</li>
+<li id="discover-c2"><strong>Track end of support and firmware caps per AP.</strong> Inventory: End of Support date column. MR20, MR30H, MR33, MR42/42E, MR52, MR53/53E, MR70, MR74 and MR84 stop at MR30.x; MR45 and MR55 stop at MR31.x; MR30.x gets critical security patches only, so set and record a replacement date. See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c3"><strong>Keep a register of every SSID and its security settings.</strong> Wireless &gt; Configure &gt; SSIDs; API <code>GET /networks/{networkId}/wireless/ssids</code> (<code>enabled</code>, <code>authMode</code>, <code>encryptionMode</code>, <code>splashPage</code>, <code>ipAssignmentMode</code>). Flag open, WEP and shared-PSK SSIDs.</li>
+<li id="discover-c4"><strong>Find rogue APs plugged into your LAN (Air Marshal, included in MR Enterprise).</strong> Wireless &gt; Monitor &gt; Air Marshal: Rogue SSIDs are those seen on the wired LAN. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Subscribe to Meraki MR advisories.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory.</li>
+<li id="prioritise-c2"><strong>Watch wireless firmware status.</strong> Organization &gt; Monitor &gt; Firmware upgrades &gt; Overview: Warning (End of Firmware Maintenance within 6 months) and Critical (passed).</li>
+<li id="prioritise-c3"><strong>Match exploited flaws and CISA KEV entries against the inventory the same day.</strong> Record owner and decision; fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+</ul>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Patch from a central platform: deploy Meraki Dashboard firmware upgrades for every wireless network.</strong> Organization &gt; Monitor &gt; Firmware upgrades &gt; Schedule Upgrades: filter by device type, upgrade now or schedule up to a month ahead; wireless upgrades run in batches of 80 within a one-hour slot. See <a href="patch-automation.html">Patch and config automation</a>.</li>
+<li id="patch-c2"><strong>Patch exploited flaws in hours, not weeks.</strong> Schedule Upgrades: Perform the upgrade now, on every affected wireless network at once; the advisory’s workaround until then; a pre-approved emergency change. Other network devices: 1 month (48 hours at ML3). <a href="framework.html#e8">Essential Eight timeframes</a>. Live Protect: MR subscription tiers list it, but Cisco documents shields only for Cloud Config switches and routers so far. Check with Cisco for current device support. ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets (<a href="framework.html#e8">ISM-2183 to ISM-2186</a>).</li>
+<li id="patch-c3"><strong>Upgrade MR to the fixed release in the latest Meraki hardening advisory.</strong> Oct 2026 release: Critical, no workarounds. Fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>.</li>
+<li id="patch-c4"><strong>Upgrade APs with Minimize client downtime (MR 26.8+).</strong> Network-wide &gt; General: upgrade strategy; APs upgrade in automatic groups while clients roam to the others. Works with templates.</li>
+<li id="patch-c5"><strong>Roll each release out in waves by network.</strong> Pilot network first, then the rest, each on its own scheduled time; Recommended or GA releases only, no beta in production. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+<li id="patch-c6"><strong>Keep a rollback path.</strong> Firmware upgrades &gt; Overview &gt; Most recent upgrades &gt; Rollback, within 14 days, to the previous version only.</li>
+</ul>
+</div>
+<h2 id="harden">Harden</h2>
+<h3 id="dashboard-access">Dashboard access</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c1"><strong>Sign in with SAML SSO and MFA (Cisco Duo).</strong> Enforce MFA in your IdP; keep one vaulted local emergency admin. Full list: <a href="cisco-meraki.html">Dashboard (Meraki &amp; Catalyst)</a>; see <a href="harden-identity.html">Identity: MFA and admin access review</a>.</li>
+<li id="harden-c2"><strong>Scope admins to the networks they run.</strong> Read-only or monitor-only for helpdesk; guest ambassador for staff who only manage guest accounts.</li>
+<li id="harden-c3"><strong>Issue API keys from service accounts only, behind login IP ranges.</strong> Vault and rotate; keys never expire.</li>
+</ul>
+</div>
+<h3 id="authentication-and-encryption">Authentication and encryption</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c4"><strong>Use WPA3-Enterprise (802.1X, Cisco ISE) on corporate SSIDs.</strong> Wireless &gt; Configure &gt; Access control: Enterprise with my RADIUS server, WPA3 Only; WPA3 192-bit for EAP-TLS with certificates; ISE turns on RADIUS CoA (UDP 1700); clients must validate the server certificate (push the 802.1X profile from your MDM).</li>
+<li id="harden-c5"><strong>Time-box WPA3 transition mode.</strong> Meraki recommends 802.11w Enabled with it so WPA2 clients can join, so PMF isn’t enforced on every connection; set a date to move to WPA3 Only. 6 GHz carries WPA3 only, even on a transition SSID.</li>
+<li id="harden-c6"><strong>Run RADSec to the RADIUS server (MR 30.X+).</strong> RADIUS over TLS with mutual certificate checks; one organisation CA; Wireless &gt; Configure &gt; Access control: enable RADSec per SSID.</li>
+<li id="harden-c7"><strong>Use Identity PSK where 802.1X isn’t possible.</strong> IoT and headless devices: one key per device group, each mapped to a group policy and VLAN; with RADIUS (Cisco ISE, MR 26.5+) or without (up to 5,000 keys per SSID, MR 30.1+). No WPA3; no 802.11r without RADIUS.</li>
+<li id="harden-c8"><strong>Set 802.11w (protected management frames) to Required where every client supports it.</strong> Wireless &gt; Configure &gt; Access control; off by default; Enabled admits legacy clients; mandatory with WPA3 and on 6 GHz.</li>
+<li id="harden-c9"><strong>Retire WEP and shared PSKs.</strong> MR 30.X disables WEP SSIDs; rotate any remaining PSK on a schedule; use SAE with Hash-to-Element on 6 GHz.</li>
+</ul>
+</div>
+<h3 id="guest-and-segmentation">Guest and segmentation</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c10"><strong>Put guests on their own SSID and VLAN, with client isolation.</strong> NAT mode isolates clients always; bridge mode: turn on Wireless client isolation (off by default; DHCP clients only; IPv6 from MR 29.1).</li>
+<li id="harden-c11"><strong>Deny guest and IoT SSIDs access to the LAN.</strong> Wireless &gt; Configure &gt; Firewall &amp; traffic shaping: Layer 3 deny Local LAN above any allow rule (first match wins; stateless); Layer 7 rules block risky application categories.</li>
+<li id="harden-c12"><strong>Use a sign-on splash page, not click-through, on guest SSIDs.</strong> Meraki authentication, your RADIUS or Cisco ISE sponsored guest; Controller disconnection behaviour: Restricted; Block all access until sign-on is complete; keep the walled garden minimal. OWE encrypts without authenticating; OWE Transition isn’t allowed on 6 GHz or Wi-Fi 7.</li>
+<li id="harden-c13"><strong>Tag each SSID to its own VLAN.</strong> External DHCP server assigned, AP on a trunk port; corporate, guest and IoT apart; identity-based SGTs with Adaptive Policy (MR Advanced or Advantage; ISE 3.1 Patch 2+ syncs policy). See <a href="harden-segmentation.html">Network segmentation and firewall rules</a>.</li>
+<li id="harden-c14"><strong>Apply group policies per user or device.</strong> Network-wide &gt; Configure &gt; Group policies: VLAN, Layer 3/7 rules, bandwidth; assigned by RADIUS attribute or iPSK; use splash bypass only for devices that can’t use a splash page.</li>
+<li id="harden-c15"><strong>Turn on DHCP Guard and RA Guard.</strong> Wireless &gt; Firewall &amp; traffic shaping: block rogue DHCP servers and IPv6 router advertisements.</li>
+<li id="harden-c16"><strong>Disable unused SSIDs.</strong> Wireless &gt; Configure &gt; SSIDs; no more than 3 SSIDs per AP; use AP tags to limit where each SSID broadcasts.</li>
+</ul>
+</div>
+<h3 id="wireless-threats">Wireless threats</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c17"><strong>Give Air Marshal a scanning radio.</strong> APs with a dedicated tri-band scanning radio scan all the time; dual-radio APs: Air Marshal mode or the AirMarshal tag, about 1 per 4 client-serving APs.</li>
+<li id="harden-c18"><strong>Set Air Marshal policies.</strong> Wireless &gt; Monitor &gt; Air Marshal &gt; Configuration: allow list for your own SSIDs, alerting list for your SSID names and look-alikes (wildcards), block list for known-bad SSIDs.</li>
+<li id="harden-c19"><strong>Contain only rogues proven on your LAN, with legal sign-off.</strong> Cisco: “Containment can have legal implications when launched against neighbor networks, and it may harm your own network”. Off by default; can’t contain on 6 GHz, PMF-protected SSIDs or (from the scanning radio) DFS channels; record each containment decision.</li>
+<li id="harden-c20"><strong>Treat spoofs, malicious broadcasts and packet floods as incidents.</strong> Locate the source from the Seen by AP signal; remove the device.</li>
+</ul>
+</div>
+<h3 id="management">Management</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c21"><strong>Disable AP local status pages, or change the credentials.</strong> Network-wide &gt; General &gt; Device configuration; turn off remote (LAN IP) access. Default login: admin and the serial number on current firmware (Meraki pages cite MR 31.7.1+ and MR 32+); older firmware: the serial number with no password. Networks created after 1 Aug 2025 require a password to be set; don’t set an empty one.</li>
+<li id="harden-c22"><strong>Put AP management on its own VLAN.</strong> Wireless &gt; Monitor &gt; Access points &gt; Edit: management VLAN; native VLAN on the trunk = AP management VLAN for zero-touch; Alternate Management Interface (MR 26.x+) sources RADIUS, SNMP, syslog and LDAP from a separate VLAN.</li>
+<li id="harden-c23"><strong>Lock down the AP uplink port.</strong> Trunk only the management and SSID VLANs; PortFast trunk, BPDU guard and root guard.</li>
+<li id="harden-c24"><strong>Mount APs securely, out of reach.</strong> Engage the mounting bracket’s security screw; use the Kensington lock point where APs are within reach.</li>
+</ul>
+</div>
+<h3 id="drift-and-posture">Drift and posture</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c25"><strong>Watch for drift from a central platform: bind wireless networks to configuration templates and use the change log and change alerts.</strong> Organization &gt; Configuration templates; Organization &gt; Monitor &gt; Change log (admin, page, old and new value); Network-wide &gt; Configure &gt; Alerts: “Configuration settings are changed”. Local changes override a template. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c26"><strong>Compare SSID security settings with the baseline on a schedule.</strong> API <code>GET /networks/{networkId}/wireless/ssids</code> and <code>GET /organizations/{organizationId}/configurationChanges</code> (<code>oldValue</code>, <code>newValue</code>). See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c27"><strong>Re-baseline after each major MR release.</strong> Check the firmware changelog for new or changed defaults; update templates and the baseline.</li>
+<li id="harden-c28"><strong>Give every baseline exception an owner and an expiry date.</strong> Includes transition-mode SSIDs, shared PSKs and 802.11w left at Enabled; fix or re-approve at expiry.</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Re-validate the security posture on a schedule (Meraki Dashboard).</strong> Re-export SSID settings by API and compare with the baseline, review Air Marshal and the change log; set and record a target; track open exceptions.</li>
+<li id="validate-c2"><strong>Send the event log and syslog to a central platform (Splunk).</strong> Network-wide &gt; Configure &gt; General: roles Event Log, Air Marshal events, Wireless Flows and Wireless URLs; encrypted (TLS) syslog needs MR 33.1+ (an AP downgraded below it sends no syslog).</li>
+<li id="validate-c3"><strong>Alert on rogue and spoofed SSIDs.</strong> Network-wide &gt; Configure &gt; Alerts: “A rogue access point is detected”; Air Marshal alerting list; webhooks to your SIEM.</li>
+<li id="validate-c4"><strong>Alert on config changes and APs going offline.</strong> “Configuration settings are changed”; “A gateway goes offline”.</li>
+<li id="validate-c5"><strong>Watch connection failures.</strong> Meraki Health: Wireless &gt; Monitor &gt; Overview (Connection health) and Access points &gt; Health; a spike in authentication failures can mean an attack or a RADIUS fault.</li>
+<li id="validate-c6"><strong>Test guest isolation after every change.</strong> From a guest client, confirm no reach to the LAN, AP management or other clients.</li>
+<li id="validate-c7"><strong>Quarterly: review iPSKs, guest accounts, group policies and Air Marshal allow lists.</strong></li>
+<li id="validate-c8"><strong>After each patch window, confirm every AP reports the fixed release.</strong> API <code>GET /organizations/{organizationId}/devices</code> (<code>firmware</code>); <code>GET /organizations/{organizationId}/firmware/upgrades/byDevice</code>. See <a href="validate-exposure-tenable.html">Exposure validation</a>.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Meraki_Wireless_for_Enterprise_Best_Practices/Meraki_Wireless_for_Enterprise_Best_Practices_-_Security" rel="noopener noreferrer">Meraki Wireless for Enterprise Best Practices: Security</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Meraki_Wireless_for_Enterprise_Best_Practices/Meraki_Wireless_for_Enterprise_Best_Practices_-_Architecture" rel="noopener noreferrer">Meraki Wireless for Enterprise Best Practices: Architecture</a> · <a href="https://documentation.meraki.com/Wireless/Design_and_Configure/Configuration_Guides/Encryption_and_Authentication/WPA3_Encryption_and_Configuration_Guide" rel="noopener noreferrer">WPA3 Encryption and Configuration Guide</a> · <a href="https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/802.11w_Management_Frame_Protection_MFP" rel="noopener noreferrer">802.11w Management Frame Protection</a> · <a href="https://documentation.meraki.com/Wireless/Design_and_Configure/Configuration_Guides/Encryption_and_Authentication/MR_RADSec" rel="noopener noreferrer">MR RADSec</a> · <a href="https://documentation.meraki.com/Wireless/Design_and_Configure/Configuration_Guides/Encryption_and_Authentication/IPSK_with_RADIUS_Authentication" rel="noopener noreferrer">IPSK with RADIUS Authentication</a> · <a href="https://documentation.meraki.com/Wireless/Design_and_Configure/Configuration_Guides/Encryption_and_Authentication/IPSK_Authentication_without_RADIUS" rel="noopener noreferrer">IPSK Authentication without RADIUS</a> · <a href="https://documentation.meraki.com/Wireless/Design_and_Configure/Configuration_Guides/Encryption_and_Authentication/Change_of_Authorization_with_RADIUS_(CoA)_on_MR_Access_Points" rel="noopener noreferrer">Change of Authorization with RADIUS (CoA) on MR</a> · <a href="https://documentation.meraki.com/Wireless/Design_and_Configure/Deployment_Guides/MAC-Based_Access_Control_Using_Microsoft_NPS_-_MR_Access_Points/Configuring_RADIUS_Authentication_with_WPA2-Enterprise" rel="noopener noreferrer">Configuring RADIUS Authentication with WPA2-Enterprise</a> · <a href="https://documentation.meraki.com/Wireless/Operate_and_Maintain/How_Tos/Firewall_and_Traffic_Shaping/Wireless_Client_Isolation" rel="noopener noreferrer">Wireless Client Isolation</a> · <a href="https://documentation.meraki.com/Wireless/Operate_and_Maintain/How_Tos/Firewall_and_Traffic_Shaping/MR_Firewall_Rules" rel="noopener noreferrer">MR Firewall Rules</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Configuration_Guides/Splash_Page_Configuration/Splash_Page_Overview" rel="noopener noreferrer">Splash Page Overview</a> · <a href="https://documentation.meraki.com/Wireless/Design_and_Configure/Configuration_Guides/Client_Addressing_and_Bridging/VLAN_Tagging_on_MR_Access_Points" rel="noopener noreferrer">VLAN Tagging on MR Access Points</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Creating_and_Applying_Group_Policies" rel="noopener noreferrer">Creating and Applying Group Policies</a> · <a href="https://documentation.meraki.com/Wireless/Operate_and_Maintain/User_Guides/Monitoring_and_Reporting/Air_Marshal" rel="noopener noreferrer">Air Marshal</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Troubleshooting_and_Support/Troubleshooting/Using_the_Cisco_Meraki_Device_Local_Status_Page" rel="noopener noreferrer">Using the Device Local Status Page</a> · <a href="https://documentation.meraki.com/Wireless/Operate_and_Maintain/User_Guides/Monitoring_and_Reporting/Understanding_and_Configuring_Management_VLANs_on_Cisco_Meraki_Access_Points" rel="noopener noreferrer">Management VLANs on Meraki Access Points</a> · <a href="https://documentation.meraki.com/Wireless/Install_and_Get_Started/Installation_Guides/CW9166_Installation_Guide" rel="noopener noreferrer">CW9166 Installation Guide</a> · <a href="https://documentation.meraki.com/Platform_Management/Product_Information/Compatibility_and_Firmware/Firmware_Upgrades/Managing_Firmware_Upgrades" rel="noopener noreferrer">Managing Firmware Upgrades</a> · <a href="https://documentation.meraki.com/Wireless/Product_Information/Compatibility_and_Firmware/Access_Point_Firmware_Upgrade_Strategy" rel="noopener noreferrer">Access Point Firmware Upgrade Strategy</a> · <a href="https://documentation.meraki.com/Wireless/Product_Information/Compatibility_and_Firmware/Cisco_Meraki_MR_Firmware_Restrictions_Overview_and_FAQ" rel="noopener noreferrer">MR Firmware Restrictions Overview and FAQ</a> · <a href="https://documentation.meraki.com/Platform_Management/Product_Information/End-of-Life_Notices/Meraki_End-of-Life_(EOL)_Products_and_Dates" rel="noopener noreferrer">Meraki End-of-Life Products and Dates</a> · <a href="https://documentation.meraki.com/Wireless/Product_Information/Overviews_and_Datasheets/AP_Capabilities" rel="noopener noreferrer">Wi-Fi Generation and Standards (AP models)</a> · <a href="https://documentation.meraki.com/Wireless/Operate_and_Maintain/FAQs/CW916x_Family_Frequently_Asked_Questions" rel="noopener noreferrer">CW916x Family FAQ</a> · <a href="https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/global-use-ap-dg.html" rel="noopener noreferrer">Cisco Wireless Global Use Access Points Deployment Guide</a> · <a href="https://documentation.meraki.com/Platform_Management/Product_Information/Licensing/Subscription_-_MR_Licensing" rel="noopener noreferrer">Subscription: MR Licensing</a> · <a href="https://documentation.meraki.com/Platform_Management/Product_Information/Licensing/Meraki_MR_License_Guide" rel="noopener noreferrer">Meraki MR License Guide</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/Cisco_Live_Protect_Configuration_Guide" rel="noopener noreferrer">Live Protect Configuration Guide</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Managing_Dashboard_Access/Managing_Dashboard_Administrators_and_Permissions" rel="noopener noreferrer">Dashboard Administrators and Permissions</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Monitoring_and_Reporting/Syslog_Server_Overview_and_Configuration" rel="noopener noreferrer">Syslog Server Overview and Configuration</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/Monitoring_and_Reporting/Network_Alerts_and_Notifications" rel="noopener noreferrer">Network Alerts and Notifications</a> · <a href="https://documentation.meraki.com/General_Administration/Cross-Platform_Content/Meraki_Health_Overview" rel="noopener noreferrer">Meraki Health Overview</a> · <a href="https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Organization_Change_Log" rel="noopener noreferrer">Meraki: Organization Change Log</a> · <a href="https://documentation.meraki.com/General_Administration/Templates_and_Config_Sync/Managing_Multiple_Networks_with_Configuration_Templates" rel="noopener noreferrer">Meraki: Managing Multiple Networks with Configuration Templates</a> · <a href="https://developer.cisco.com/meraki/api-v1/get-organization-devices/" rel="noopener noreferrer">Meraki API: Get Organization Devices</a> · <a href="https://developer.cisco.com/meraki/api-v1/get-network-wireless-ssids/" rel="noopener noreferrer">Meraki API: Get Network Wireless SSIDs</a> · <a href="https://developer.cisco.com/meraki/api-v1/get-organization-configuration-changes/" rel="noopener noreferrer">Meraki API: Get Organization Configuration Changes</a> · <a href="https://developer.cisco.com/meraki/api-v1/get-organization-firmware-upgrades-by-device/" rel="noopener noreferrer">Meraki API: Get Organization Firmware Upgrades By Device</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-meraki-os-drbEX9GH" rel="noopener noreferrer">Cisco Meraki Security Hardening Release, Oct 2026</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Security Hardening Checklists · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

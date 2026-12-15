@@ -2,7 +2,7 @@
 title: Prisma Access
 vendor: paloalto
 practice: networking
-order: 5
+order: 8
 ---
 
 Prisma Access managed from Strata Cloud Manager (Panorama-managed differences noted): tenant admin, mobile users (GlobalProtect, Prisma Agent, explicit proxy), remote networks, service connections, policy, ZTNA Connector and logging.

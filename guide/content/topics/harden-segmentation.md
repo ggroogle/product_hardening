@@ -59,7 +59,9 @@ Zones by criticality, an isolated management network, default deny between and i
 - [Cisco industrial switches](cisco-industrial-switches.html#harden) — IEC 62443 zones and conduits, OT management separation
 - [Standalone Nexus switches](cisco-nexus-standalone.html#harden) — Management VRF and data-centre switch admin access
 - [Nexus Dashboard and ACI](cisco-nexus-dashboard.html#harden) — Out-of-band management, fabric controller access and roles
-- [Meraki organisations](cisco-meraki.html#harden) — Dashboard admin access, 802.1X ports and SSIDs
+- [Meraki wireless](cisco-meraki-wireless.html#harden) — Guest isolation, SSID firewall rules and VLANs
+- [Meraki switches](cisco-meraki-switches.html#harden) — 802.1X ports, switch ACLs and adaptive policy
+- [Meraki MX security and SD-WAN](cisco-meraki-mx.html#harden) — Inbound deny, layer 3/7 rules and AutoVPN
 - [Hyper-V](microsoft-hyper-v.html#harden) — Separate host management, migration and storage networks
 - [Isolate or retire Server 2012](harden-legacy-server.html) — Segments for servers that can't be patched
 

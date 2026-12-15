@@ -58,7 +58,10 @@ Patch switches, routers, firewalls, wireless and data-centre fabrics at scale: r
 - [Catalyst switches](cisco-catalyst-standalone.html#patch) — IOS XE fixes, integrity checks, Live Protect
 - [Cisco industrial switches](cisco-industrial-switches.html#patch) — Production-window upgrades, REP and PRP order, legacy IOS
 - [Catalyst Center](cisco-catalyst-center.html#patch) — Appliance release, SWIM, backups
-- [Catalyst in Meraki Dashboard](cisco-catalyst-meraki.html#patch) — Dashboard-scheduled IOS XE upgrades
+- [Dashboard (Meraki & Catalyst)](cisco-meraki.html#patch) — Org-wide firmware upgrade policy and rings
+- [Meraki wireless](cisco-meraki-wireless.html#patch) — Staged access point upgrades
+- [Meraki switches](cisco-meraki-switches.html#patch) — Live Protect, staged MS and Cloud Config upgrades
+- [Meraki MX security and SD-WAN](cisco-meraki-mx.html#patch) — MX and Secure Router upgrades, Live Protect
 - [Standalone Nexus switches](cisco-nexus-standalone.html#patch) — Recommended NX-OS releases and shields
 - [Nexus Dashboard and ACI](cisco-nexus-dashboard.html#patch) — Dashboard, APIC and fabric releases
 - [Firewalls (Secure Firewall, ASA and Management Center)](cisco-firewall.html#patch) — ASA, FTD and Management Center fixes

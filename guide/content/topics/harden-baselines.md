@@ -60,8 +60,10 @@ Pick one hardening baseline per platform, apply it at build, measure drift conti
 - [Catalyst switches](cisco-catalyst-standalone.html#harden) — IOS XE management plane and access ports
 - [Cisco industrial switches](cisco-industrial-switches.html#harden) — Industrial protocols, OT management access, zones and conduits
 - [Catalyst Center](cisco-catalyst-center.html#harden) — Controller admin access and stored device credentials
-- [Catalyst in Meraki Dashboard](cisco-catalyst-meraki.html#harden) — Dashboard SSO, scoped admins, access port protections
-- [Meraki organisations](cisco-meraki.html#harden) — Dashboard SSO, API keys, 802.1X, configuration templates
+- [Dashboard (Meraki & Catalyst)](cisco-meraki.html#harden) — Dashboard SSO, admin roles, API keys, configuration templates
+- [Meraki wireless](cisco-meraki-wireless.html#harden) — WPA3-Enterprise, guest isolation, Air Marshal
+- [Meraki switches](cisco-meraki-switches.html#harden) — 802.1X ports, DHCP snooping, ARP inspection, STP guards
+- [Meraki MX security and SD-WAN](cisco-meraki-mx.html#harden) — Intrusion prevention, inbound deny, client VPN with MFA
 - [Standalone Nexus switches](cisco-nexus-standalone.html#harden) — NX-OS management VRF, TACACS+ and services
 - [Nexus Dashboard and ACI](cisco-nexus-dashboard.html#harden) — Fabric sign-in, security domains and roles
 - [UCS servers, UCS Manager and Intersight](cisco-ucs.html#harden) — CIMC defaults, management network, unused services
