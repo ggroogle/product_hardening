@@ -2,7 +2,7 @@
 title: Catalyst Center
 vendor: cisco
 practice: networking
-order: 2
+order: 3
 ---
 
 Holds credentials for every managed device. Treat it as a tier 0 system.
@@ -28,8 +28,8 @@ Holds credentials for every managed device. Treat it as a tier 0 system.
 ## Patch
 
 ::: checklist
-- **Patch from a central platform: keep Catalyst Center on a supported release from System > Software Management, then patch its inventory with SWIM.** Software Management shows the installed and available releases and downloads them from Cisco's connected catalog; back up the database first; an upgrade can take more than 6 hours. Then Provision > Software Image Management: one standard (golden) image per device family, outdated images flagged. See [Patch and config automation](patch-automation.html).
 - **Shield first, then patch (Cisco Live Protect).** 3.3.1+ (controlled availability) deploys shields to C9350, C9550 and C9610 Smart Switches and Catalyst 9800 controllers on IOS XE 26.2.1+; Tools > Security Advisories > Live Protect Shields, ••• > Deploy available, up to 100 devices per deployment; not in air-gap mode; Monitor then Enforce mode (Promote to Enforcing); no reboot; it buys time to patch in the planned window, not instead of patching; retire (deactivate) the shield once the fixed release is installed. Check with Cisco for current device support.
+- **Patch from a central platform: keep Catalyst Center on a supported release from System > Software Management, then patch its inventory with SWIM.** Software Management shows the installed and available releases and downloads them from Cisco's connected catalog; back up the database first; an upgrade can take more than 6 hours. Then Provision > Software Image Management: one standard (golden) image per device family, outdated images flagged. See [Patch and config automation](patch-automation.html).
 - **Patch exploited flaws in hours, not weeks.** Keep the fixed image distributed to devices ahead of the change and schedule activation (SWIM); ISSU or xFSU where supported; 3.3.1+: the Live Protect shield above as the interim mitigation; a pre-approved emergency change. Internet-facing network devices: 48 hours. [Essential Eight timeframes](framework.html#e8). Catalyst Center's own upgrade won't fit the hour: apply the advisory's workaround first. Check with Cisco for current device support. ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets ([ISM-2183 to ISM-2186](framework.html#e8)).
 - **Upgrade legacy devices.** They force weak management ciphers to stay enabled.
 - **Encrypted backups, stored off the appliance.** Set a backup passphrase; send to a secured remote server, or a validated backup tool such as [Backup Assure](add-ons-cisco.html#backup-assure) (third-party).

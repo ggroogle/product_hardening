@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<title>Standalone Catalyst switches (print) | Security Hardening Checklists</title>
+<title>Catalyst switches (print) | Security Hardening Checklists</title>
 <link rel="stylesheet" href="assets/print.css?v=8098156f0e">
 <link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
 </head>
@@ -14,7 +14,7 @@
 <div class="print-bar"><button type="button" id="print-now">Print</button></div>
 <header class="print-head">
   <p class="print-head__meta">Security Hardening Checklists · December 2026 edition · Networking › Cisco</p>
-  <h1>Standalone Catalyst switches</h1>
+  <h1>Catalyst switches</h1>
 </header>
 <main>
 <p>CLI-managed Catalyst switches. Also applies to device-configured switches in Meraki Dashboard.</p>
@@ -41,8 +41,8 @@
 <h2 id="patch">Patch</h2>
 <div class="checklist">
 <ul>
-<li id="patch-c1"><strong>Patch from a central platform: deploy Catalyst Center Software Image Management (SWIM).</strong> Provision &gt; Software Image Management: one standard image per device family, outdated images flagged per switch, distribution and activation with upgrade readiness prechecks and postchecks, ISSU and xFSU. Device-config switches in Meraki Dashboard: Organization &gt; Monitor &gt; Firmware upgrades &gt; Schedule upgrades (Configuration Source: Device). See <a href="patch-automation.html">Patch and config automation</a>.</li>
-<li id="patch-c2"><strong>Shield first, then patch (Cisco Live Protect).</strong> C9350, C9550, C9610 Smart Switches on IOS XE 26.2.1+, no separate licence (included from the Essentials tier); other Catalyst 9000 and older switches aren’t supported; deploy from Catalyst Center 3.3.1+ (controlled availability; Tools &gt; Security Advisories &gt; Live Protect Shields); Cisco has presented a CLI install like an SMU (shield downloaded from software.cisco.com) but hasn’t documented it yet; Monitor then Enforce mode; no reboot; it buys time to patch in the planned window, not instead of patching; retire the shield once the fixed release is installed. Check with Cisco for current device support.</li>
+<li id="patch-c1"><strong>Shield first, then patch (Cisco Live Protect).</strong> C9350, C9550, C9610 Smart Switches on IOS XE 26.2.1+, no separate licence (included from the Essentials tier); other Catalyst 9000 and older switches aren’t supported; deploy from Catalyst Center 3.3.1+ (controlled availability; Tools &gt; Security Advisories &gt; Live Protect Shields); Cisco has presented a CLI install like an SMU (shield downloaded from software.cisco.com) but hasn’t documented it yet; Monitor then Enforce mode; no reboot; it buys time to patch in the planned window, not instead of patching; retire the shield once the fixed release is installed. Check with Cisco for current device support.</li>
+<li id="patch-c2"><strong>Patch from a central platform: deploy Catalyst Center Software Image Management (SWIM).</strong> Provision &gt; Software Image Management: one standard image per device family, outdated images flagged per switch, distribution and activation with upgrade readiness prechecks and postchecks, ISSU and xFSU. Device-config switches in Meraki Dashboard: Organization &gt; Monitor &gt; Firmware upgrades &gt; Schedule upgrades (Configuration Source: Device). See <a href="patch-automation.html">Patch and config automation</a>.</li>
 <li id="patch-c3"><strong>Patch exploited flaws in hours, not weeks.</strong> Distribute the fixed image with SWIM ahead of the change and schedule activation; ISSU or xFSU where supported; Smart Switches: the Live Protect shield above as the interim mitigation, otherwise the advisory’s workaround; a pre-approved emergency change. Internet-facing network devices: 48 hours; other network devices: 1 month (48 hours at ML3). <a href="framework.html#e8">Essential Eight timeframes</a>. Check with Cisco for current device support. ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets (<a href="framework.html#e8">ISM-2183 to ISM-2186</a>).</li>
 <li id="patch-c4"><strong>Run the recommended IOS / IOS XE release.</strong> 2960-X runs classic IOS 15.x: use IOS guidance, not IOS XE advisories. Plan its replacement before support ends 31 Oct 2027.</li>
 <li id="patch-c5"><strong>Upgrade IOS XE to the fixed release in the latest hardening advisory.</strong> Aug 2026 release: Critical, no workarounds. Fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>.</li>

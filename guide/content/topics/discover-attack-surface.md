@@ -53,6 +53,7 @@ A live, owned inventory of every asset and internet-facing service (on premises,
 
 - [Microsoft Defender for Endpoint](microsoft-defender-endpoint.html#discover) — Unmanaged devices, internet-facing tag, network device scans
 - [Catalyst Center](cisco-catalyst-center.html#discover) — Scheduled device discovery and inventory export
+- [Cisco industrial switches](cisco-industrial-switches.html#discover) — Passive OT asset inventory with Cyber Vision sensors
 - [Firewalls (Secure Firewall, ASA and Management Center)](cisco-firewall.html#discover) — Firewall inventory and interfaces that accept management
 - [Next-generation firewalls](paloalto-ngfw.html#discover) — Firewall inventory and exposed management interfaces
 - [Cortex Cloud](paloalto-cortex-cloud.html#discover) — Onboarded cloud accounts and asset owners

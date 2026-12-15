@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Cisco industrial switches (print) | Security Hardening Checklists</title>
+<link rel="stylesheet" href="assets/print.css?v=8098156f0e">
+<link rel="icon" href="assets/favicon.svg?v=08e4e898d6" type="image/svg+xml">
+</head>
+<body>
+<div class="print-bar"><button type="button" id="print-now">Print</button></div>
+<header class="print-head">
+  <p class="print-head__meta">Security Hardening Checklists · December 2026 edition · Networking › Cisco</p>
+  <h1>Cisco industrial switches</h1>
+</header>
+<main>
+<p>Industrial Ethernet switches in OT networks: Catalyst IE3100, IE3200, IE3300, IE3400 and IE9300, Cisco IE3500 and ESS embedded switches on IOS XE; legacy IE2000, IE4000, IE4010 and IE5000 on classic IOS. IR industrial routers and IE1000 aren’t covered. Apply the <a href="cisco-catalyst-standalone.html">Catalyst switches checklist</a> to the IT-side distribution and core.</p>
+<div class="warning">
+<p><strong>Replace IE2000, IE4000 and IE5000 before their security fixes end.</strong> End of sale 26 Jul 2024; security fixes end 26 Jul 2027 (their last IOS release, 15.2(8)E, on 31 Jul 2027); support ends 31 Jul 2029. IE4010: end of sale 31 Jul 2026, security fixes end 30 Jul 2029. Industrial Network Director support ended 28 Feb 2026.</p>
+</div>
+<h2 id="discover">Discover</h2>
+<div class="checklist">
+<ul>
+<li id="discover-c1"><strong>Keep a live inventory of every industrial switch, model, release and location (Catalyst Center).</strong> Provision &gt; Inventory: add the Software Image column, then Export. Without Catalyst Center: <code>show version</code> and <code>show inventory</code> collected by your NCM tool. Record the site, cell and line each switch serves.</li>
+<li id="discover-c2"><strong>Inventory what’s connected to each switch, passively (Cisco Cyber Vision, Essentials).</strong> Sensor runs as an IOx app on IE3300 (4 GB models), IE3400, IE3500 and IE9300, and on Catalyst 9300 and 9400 at distribution; deep packet inspection of industrial protocols builds the asset list and flow map. Use active discovery only where the asset owner approves it. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+<li id="discover-c3"><strong>Record each switch’s zone, criticality and the industrial protocols it carries.</strong> PROFINET, EtherNet/IP (CIP), Modbus TCP; ASD and CISA list criticality and active protocols as high-priority inventory fields.</li>
+<li id="discover-c4"><strong>Record support dates per switch, and flag classic IOS models.</strong> Catalyst Center EoX compliance; IE2000, IE4000 and IE5000 lose security fixes in July 2027, IE4010 in July 2029. See <a href="discover-end-of-life.html">End-of-life hardware and software review</a>.</li>
+<li id="discover-c5"><strong>Confirm no industrial switch is reachable from the internet.</strong> External scan of every public IPv4 and IPv6 range you own, not just those in use. CISA: remove OT connections to the public internet. See <a href="discover-attack-surface.html">Attack surface and asset discovery</a>.</li>
+</ul>
+</div>
+<h2 id="prioritise">Prioritise</h2>
+<div class="checklist">
+<ul>
+<li id="prioritise-c1"><strong>Subscribe to IOS XE and classic IOS advisories.</strong> Cisco My Notifications, the advisory RSS feed, or the <a href="https://developer.cisco.com/docs/psirt/" rel="noopener noreferrer">openVuln API</a> against your inventory.</li>
+<li id="prioritise-c2"><strong>Check every advisory against your IE releases.</strong> Cisco Software Checker (IOS, IOS XE); Catalyst Center: Tools &gt; Security Advisories &gt; Scan Network, Daily or Weekly. Classic IOS models take IOS advisories, not IOS XE ones.</li>
+<li id="prioritise-c3"><strong>Match OT asset vulnerabilities and CISA KEV entries against the inventory the same day (Cisco Cyber Vision).</strong> Vulnerability knowledge base updated weekly and matched to discovered assets; record owner and decision; fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>. See <a href="prioritise-rapid-exposure.html">Rapid Exposure Assessment</a>.</li>
+<li id="prioritise-c4"><strong>Rank fixes by zone criticality and exposure, not severity score alone.</strong> Weigh exploitation, working exploits, business criticality, exposure and existing controls (ISM-2173, ISM-2174).</li>
+</ul>
+</div>
+<h2 id="patch">Patch</h2>
+<div class="checklist">
+<ul>
+<li id="patch-c1"><strong>Patch from a central platform: deploy Catalyst Center Software Image Management (SWIM).</strong> Provision &gt; Software Image Management: one golden image per IE family, switches off it flagged, distribution and activation in separate windows. Covers IE3x00, IE3500, IE9300, ESS and classic IOS IE2000, IE4000, IE4010 and IE5000. SWIM upgrades from internal flash: boot from internal flash, not the SD card; on 17.9.x or earlier, remove images from the SD card. See <a href="patch-automation.html">Patch and config automation</a>. (E8: patch operating systems)</li>
+<li id="patch-c2"><strong>Patch exploited flaws in hours, not weeks.</strong> Mitigate within the hour without touching the process: block the vulnerable service at the conduit (ACL or firewall rule), disable it on the switch (web UI, SNMP, Smart Install, an industrial protocol), or isolate the cell under your isolation plan. Then remediate in the earliest production window the asset owner and safety lead sign off, with the image pre-staged by SWIM and a pre-approved emergency change. If safety rules out the ISM deadline, record the deviation and keep the compensating controls until the fix is in. <a href="framework.html#e8">Essential Eight timeframes</a>. ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets (<a href="framework.html#e8">ISM-2183 to ISM-2186</a>).</li>
+<li id="patch-c3"><strong>Test each new image on a staging switch with your plant’s configuration first.</strong> Same model and image, with your PROFINET, CIP or Modbus, REP or PRP and PTP settings. ASD: set testing rigour, roll-out and roll-back for OT patching.</li>
+<li id="patch-c4"><strong>Run the recommended IOS XE release for each IE family.</strong> Suggested release on software.cisco.com, per family (IE3x00 and ESS3300, IE3500, IE9300). Fixed releases: <a href="current-threats-cisco.html#networking">Current threats</a>.</li>
+<li id="patch-c5"><strong>Legacy IE2000, IE4000, IE4010 and IE5000: run the latest IOS 15.2(8)E release until replaced.</strong> Security fixes end July 2027 (IE4010: July 2029). Cisco’s replacements: IE3100, IE3200, IE3400 and IE3500 (DIN rail), IE9300 (rack).</li>
+<li id="patch-c6"><strong>Upgrade a REP ring one switch at a time.</strong> A REP segment survives only one failed port; confirm <code>show rep topology</code> shows no segment failure before the next switch.</li>
+<li id="patch-c7"><strong>Upgrade a PRP network one LAN at a time.</strong> All LAN-A switches, then <code>show prp channel &lt;1|2&gt; detail</code> shows both members up, then LAN-B. Singly attached devices on the LAN being upgraded lose connectivity: schedule them with the asset owner.</li>
+<li id="patch-c8"><strong>Verify every image before staging it.</strong> Download only from software.cisco.com; <code>verify /md5 flash:&lt;image&gt;</code> against the published hash. ASD: firmware from a trusted location, cryptographically signed, signature checked.</li>
+<li id="patch-c9"><strong>Stage approved images and pre-loaded spares for remote sites.</strong> Image repository in the industrial DMZ, not on a corporate share; one spare per model on the approved image; SD card or Catalyst Center Plug and Play for fast replacement.</li>
+<li id="patch-c10"><strong>Back up configs automatically to an OT-side repository.</strong> <code>archive</code> with <code>path</code> and <code>write-memory</code>, or the Catalyst Center archive. ASD: keep OT configuration files out of the corporate document store. (E8: regular backups)</li>
+<li id="patch-c11"><strong>Keep a rollback path on every upgrade.</strong> IOS XE: <code>install add file flash:&lt;image&gt;</code>, <code>install activate auto-abort-timer &lt;minutes&gt;</code>, <code>install commit</code> only after checks pass; keep twice the image size free in flash. See <a href="patch-network-firmware.html">Network firmware and appliance updates</a>.</li>
+</ul>
+</div>
+<h2 id="harden">Harden</h2>
+<h3 id="management-access">Management access</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c1"><strong>AAA via TACACS+ (Cisco ISE) with MFA (Cisco Duo), from an OT-side identity store.</strong> ASD: separate OT administration from its IT counterparts; an OT domain in the corporate AD forest may not give that separation. Remove shared local logins. (E8: multi-factor authentication)</li>
+<li id="harden-c2"><strong>One local fallback account with a type 9 (scrypt) secret.</strong> <code>username &lt;name&gt; privilege 15 algorithm-type scrypt secret &lt;secret&gt;</code>. Use only when TACACS+ is unreachable; every use raises your highest-severity alert. (E8: restrict administrative privileges)</li>
+<li id="harden-c3"><strong>SSHv2 only, from the OT management network.</strong> <code>ip ssh version 2</code>; under <code>line vty 0 15</code>: <code>transport input ssh</code> and <code>access-class &lt;mgmt-acl&gt; in</code>. ASD: administer from privileged access workstations.</li>
+<li id="harden-c4"><strong>Disable the web UI and Telnet; on classic IOS, disable Smart Install.</strong> <code>no ip http server</code>, <code>no ip http secure-server</code>; <code>no vstack</code> on IE2000, IE4000, IE4010 and IE5000 (Cisco reported continued exploitation of Smart Install in 2025).</li>
+<li id="harden-c5"><strong>Clear insecure features, and don’t run insecure mode.</strong> <code>show system insecure configuration</code> (IOS XE 17.18.2+) lists them; from 26.1.1 an upgrade adds <code>system mode insecure</code> if old commands exist: fix them, then remove it.</li>
+<li id="harden-c6"><strong>SNMPv3 only, with the ACL on the SNMPv3 group.</strong> Remove v1/v2c communities. An ACL on the user can be dropped after a reload.</li>
+<li id="harden-c7"><strong>Broker all remote and vendor access; no inbound path to a switch.</strong> Jump host in the industrial DMZ, or Cisco Secure Equipment Access, outbound-initiated, on IE3100, IE3300, IE3400, IE3500 and IE9300. ASD: OT connections start from inside the OT environment.</li>
+</ul>
+</div>
+<h3 id="industrial-protocols-and-services">Industrial protocols and services</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c8"><strong>Turn off PROFINET where no PROFINET controller manages the switch.</strong> On by default; <code>no profinet</code>. Where it’s used: <code>profinet read-only</code> (IOS XE 26.1.1+) stops DCP changing the IP address, device name or factory settings.</li>
+<li id="harden-c9"><strong>Enable CIP only where EtherNet/IP management needs it, with a password.</strong> Off by default; one VLAN only: <code>cip security password &lt;password&gt;</code> (stored as type 8 from 26.2.1), then <code>cip enable</code> on that VLAN interface.</li>
+<li id="harden-c10"><strong>Keep the Modbus TCP server off.</strong> Off by default; <code>no scada modbus tcp server</code>. If needed, restrict clients with an ACL (Cisco warns of denial of service).</li>
+<li id="harden-c11"><strong>Run IOx only on switches that host an approved app.</strong> Cyber Vision sensor or Secure Equipment Access agent; turn IOx off elsewhere.</li>
+<li id="harden-c12"><strong>Keep industrial protocols inside their zone.</strong> No PROFINET, CIP or Modbus across the IT boundary; exchange data through the industrial DMZ.</li>
+</ul>
+</div>
+<h3 id="zones-and-conduits">Zones and conduits</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c13"><strong>Map every switch to an IEC 62443 zone and conduit.</strong> Cell/area zones (Purdue levels 0 to 2) as their own VLANs and subnets; an allowed-flow matrix per conduit. See <a href="harden-segmentation.html">Network segmentation and firewall rules</a>.</li>
+<li id="harden-c14"><strong>Enforce every conduit: ACLs at minimum, a firewall with industrial protocol inspection where you can (Cisco Secure Firewall).</strong> ASD: ACLs are the minimum control between OT zones.</li>
+<li id="harden-c15"><strong>Segment within a cell by group (Cisco ISE TrustSec, groups from Cisco Cyber Vision).</strong> Cyber Vision shares asset groups with ISE over pxGrid (Advantage); quarantine an unpatched device to a restricted SGT.</li>
+<li id="harden-c16"><strong>Keep switch management off IT networks.</strong> Dedicated OT management VLAN, reached only from the OT management network.</li>
+<li id="harden-c17"><strong>Use Meraki cloud management only for rugged switches outside process control.</strong> IE3500 (26.1.1+) and IE9300 (26.2.1+) need internet access in Meraki mode, and the console is disabled.</li>
+</ul>
+</div>
+<h3 id="ports-and-cabinets">Ports and cabinets</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c18"><strong>Lock cabinets; shut unused ports into an unused VLAN.</strong> Treat switches in unlocked or remote enclosures as lower trust.</li>
+<li id="harden-c19"><strong>802.1X or MAB with profiling on access ports (Cisco ISE).</strong> MAB for PLCs and I/O that can’t do 802.1X.</li>
+<li id="harden-c20"><strong>Port security on ports to fixed devices.</strong> Sticky or static MAC addresses; <code>switchport port-security violation restrict</code> on process-critical ports, so a violation alerts without cutting the process.</li>
+<li id="harden-c21"><strong>DHCP snooping and Dynamic ARP Inspection where devices use DHCP.</strong> <code>ip dhcp snooping vlan &lt;list&gt;</code>, <code>ip arp inspection vlan &lt;list&gt;</code>; trust uplinks and ring ports only.</li>
+<li id="harden-c22"><strong>BPDU guard on edge ports.</strong> <code>spanning-tree portfast bpduguard default</code>; REP ports drop STP BPDUs, so connect STP networks only at a segment edge.</li>
+</ul>
+</div>
+<h3 id="drift-and-posture">Drift and posture</h3>
+<div class="checklist">
+<ul>
+<li id="harden-c23"><strong>Watch for drift from a central platform: deploy Catalyst Center compliance.</strong> Startup versus Running, Software Image, Critical Security (PSIRT) and EoX, validated by Cisco on IE3100 to IE3400; Policy &gt; Compliance Overview. See <a href="harden-baselines.html">Microsoft, Cisco and Palo Alto hardening baselines</a>.</li>
+<li id="harden-c24"><strong>Compare the running config with the approved baseline on a schedule.</strong> <code>show archive config differences &lt;baseline-file&gt; system:running-config</code>.</li>
+<li id="harden-c25"><strong>Make every change a joint change with OT engineering.</strong> Planned window, asset owner and network engineer sign-off; alert on changes outside approved windows.</li>
+<li id="harden-c26"><strong>Alert on new devices, new flows and controller changes (Cisco Cyber Vision, Advantage).</strong> Behaviour baselines with deviation alerts; Cisco: alarms on unexpected variable changes or controller modifications.</li>
+<li id="harden-c27"><strong>Re-baseline after each IOS XE release you adopt.</strong> Resilient Infrastructure releases (17.18.2, 26.1.1, 26.2.1) change defaults and block insecure commands; update the baseline and compliance rules.</li>
+<li id="harden-c28"><strong>Give every baseline exception an owner, expiry date and compensating control.</strong> Unsupported switches that can’t be replaced yet: segmentation, boundary controls and monitoring until they are (ISM-1809).</li>
+</ul>
+</div>
+<h2 id="validate">Validate</h2>
+<div class="checklist">
+<ul>
+<li id="validate-c1"><strong>Authenticated NTP.</strong> <code>ntp authenticate</code>, <code>ntp authentication-key</code> and <code>ntp trusted-key</code>. Timestamps must correlate across devices.</li>
+<li id="validate-c2"><strong>Syslog and command accounting to an OT-side collector, forwarded to the SOC (Splunk).</strong> <code>logging host &lt;ip&gt;</code>; <code>aaa accounting commands 15 default start-stop group tacacs+</code>; forward through the industrial DMZ.</li>
+<li id="validate-c3"><strong>Alert on config changes, reloads, new admins, REP segment failures and PRP link loss.</strong> Tell the SOC about maintenance windows so alerts are re-enabled afterwards.</li>
+<li id="validate-c4"><strong>After each patch window, confirm every switch runs the fixed release and every ring is whole.</strong> Catalyst Center Software Image compliance (no device Outdated), or <code>show version</code> and <code>show install summary</code>; <code>show rep topology</code> and <code>show prp channel &lt;1|2&gt; detail</code>.</li>
+<li id="validate-c5"><strong>Test the isolation plan on a schedule.</strong> Cut each cell and site off from IT and remote access as planned; confirm the process keeps running. ASD: test it regularly; set and record a target.</li>
+<li id="validate-c6"><strong>Restore a switch from backup on a spare.</strong> Time it from failure to forwarding with the approved image and config; set and record a target.</li>
+<li id="validate-c7"><strong>Re-validate the security posture on a schedule (Catalyst Center, Cisco Cyber Vision).</strong> Re-run compliance (Provision &gt; Inventory: Actions &gt; Compliance &gt; Run Compliance) and review Cyber Vision risk scores and security posture reports (Advantage); set and record a review target; track open findings over time.</li>
+</ul>
+</div>
+<div class="sources">
+<p><strong>Sources:</strong> <a href="https://www.cyber.gov.au/publication/principles-of-operational-technology-cyber-security" rel="noopener noreferrer">ASD: Principles of operational technology cyber security</a> · <a href="https://www.cyber.gov.au/publication/secure-connectivity-principles-for-operational-technology" rel="noopener noreferrer">ASD: Secure connectivity principles for OT</a> · <a href="https://www.cyber.gov.au/publication/foundations-for-ot-cybersecurity-asset-inventory-guidance-for-owners-and-operators" rel="noopener noreferrer">ASD: Foundations for OT cyber security: asset inventory guidance</a> · <a href="https://www.cisa.gov/resources-tools/resources/primary-mitigations-reduce-cyber-threats-operational-technology" rel="noopener noreferrer">CISA: Primary mitigations to reduce cyber threats to OT</a> · <a href="https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management" rel="noopener noreferrer">ASD ISM (December 2026): Guidelines for System Management</a> · <a href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model" rel="noopener noreferrer">ASD: Essential Eight Maturity Model</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities Catalog</a> · <a href="https://www.cisco.com/site/us/en/products/networking/industrial-switches/index.html" rel="noopener noreferrer">Cisco industrial Ethernet switches</a> · <a href="https://www.cisco.com/c/en/us/products/switches/industrial-ethernet-4000-series-switches/industrial-ethernet-4000-series-switches-eol.html" rel="noopener noreferrer">End-of-life: IE4000</a> · <a href="https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-2000-series-switches/ind-ethernet-2000-2000u-ip67-poe-ser-switch-eol.html" rel="noopener noreferrer">End-of-life: IE2000</a> · <a href="https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/indus-ethernet-5000-series-switch-eol.html" rel="noopener noreferrer">End-of-life: IE5000</a> · <a href="https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-4010-series-switches/industrial-ethernet-4010-series-eol.html" rel="noopener noreferrer">End-of-life: IE4010</a> · <a href="https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-5000-series-switches/ios-release-15-2-8e-industrial-series-switches-eol.html" rel="noopener noreferrer">End-of-life: IOS 15.2(8)E for industrial switches</a> · <a href="https://www.cisco.com/c/en/us/support/cloud-systems-management/industrial-network-director/series.html" rel="noopener noreferrer">Industrial Network Director support</a> · <a href="https://www.cisco.com/c/en/us/td/docs/solutions/Verticals/Solution_Briefs/IA_Networking_Solution_Brief.html" rel="noopener noreferrer">Industrial Automation Networking Solution Brief</a> · <a href="https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/cisco-validated-solution-profiles/validated-profile-mfg-nonfabric.html" rel="noopener noreferrer">Catalyst Center validated profile: manufacturing (non-fabric)</a> · <a href="https://www.cisco.com/c/dam/en/us/td/docs/Website/enterprise/catalyst_center_compatibility_matrix/index.html" rel="noopener noreferrer">Catalyst Center compatibility matrix</a> · <a href="https://www.cisco.com/c/en/us/products/collateral/security/cyber-vision/cyber-vision-ds.html" rel="noopener noreferrer">Cisco Cyber Vision data sheet</a> · <a href="https://www.cisco.com/c/en/us/td/docs/security/cyber_vision/Release-Notes/Cisco-cyber-vision-release-notes-5-4-x.html" rel="noopener noreferrer">Cyber Vision 5.4.x release notes</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3X00/software/26-x/release-notes/26-1-x-rn-ie3x00-ess3300.html" rel="noopener noreferrer">IE3x00 and ESS3300 IOS XE 26.1.x release notes</a> · <a href="https://www.cisco.com/c/en/us/td/docs/IIOT/routers/technical-reference/1101/resilient-infra-playbook/Cisco-IIoT-Resilient-Infrastructure.html" rel="noopener noreferrer">IOS XE Resilient Infrastructure Playbook for Industrial IoT</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3X00/software/17_4/b_profinet_17-4_iot_switch_cg/m_profinet_iot_switch_cg.html" rel="noopener noreferrer">IE3x00: Configuring PROFINET</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3X00/software/17_4/b_profinet_17-4_iot_switch_cg/m-read-only-profinet.html" rel="noopener noreferrer">IE3x00: Read-only PROFINET</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3X00/software/17_3/b_cip-modbus_17-3_iot_switch_cg/m_1610_cip-cg.html" rel="noopener noreferrer">IE3x00: CIP</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3X00/software/17_3/b_cip-modbus_17-3_iot_switch_cg/m_modbus.html" rel="noopener noreferrer">IE3x00: Modbus</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3X00/software/17_4/b_redundancy_17-4_iot_switch_cg/m_1610-layer2-rep-cg.html" rel="noopener noreferrer">IE3x00: REP</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3X00/software/17_4/b_redundancy_17-4_iot_switch_cg/m_prp_17-4.html" rel="noopener noreferrer">IE3x00: PRP</a> · <a href="https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-ie3400-rugged-series/cat-ie3400-rugged-series-ds.html" rel="noopener noreferrer">IE3400 Rugged data sheet</a> · <a href="https://documentation.meraki.com/Switching/Cloud_Management_with_IOS_XE/Product_Information/Overviews_and_Datasheets/Cloud_Management_with_IOS_XE_Overview/Getting_Started_with_Cisco_Rugged_Switches_on_Dashboard" rel="noopener noreferrer">Getting started with Cisco rugged switches in Meraki Dashboard</a> · <a href="https://developer.cisco.com/docs/iotod/ie-device-configuration-and-initiating-connection-to-od-17-13-1" rel="noopener noreferrer">IoT Operations Dashboard: IE device configuration</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-smi2" rel="noopener noreferrer">Smart Install client vulnerability advisory</a> · <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/smart_install/configuration/guide/smart_install/supported_devices.html" rel="noopener noreferrer">Smart Install supported devices</a> · <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmpv3-qKEYvzsy" rel="noopener noreferrer">IOS and IOS XE SNMPv3 configuration restriction advisory</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening" rel="noopener noreferrer">IOS XE Software Hardening Guide</a> · <a href="https://www.cisco.com/site/us/en/about/trust-center/live-protect.html" rel="noopener noreferrer">Cisco Trust Center: Live Protect</a> · <a href="https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html" rel="noopener noreferrer">Cisco Security Vulnerability Policy</a></p>
+</div>
+
+</main>
+<footer class="print-foot">
+  <p>Security Hardening Checklists · December 2026 edition. General information, not advice for your specific environment. Check the linked sources and current advisories, and test changes before applying them in production.</p>
+</footer>
+<script src="assets/print.js?v=407c62bfcc"></script>
+</body>
+</html>

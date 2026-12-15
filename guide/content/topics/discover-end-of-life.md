@@ -55,7 +55,8 @@ Check every product version against vendor support dates, replace what is unsupp
 - [Windows 11](microsoft-windows-11.html#discover) — Windows version inventory and end-of-support tags
 - [SQL Server](microsoft-sql-server.html#discover) — Instance inventory with version and update level
 - [Exchange Server (on-premises)](microsoft-exchange-server.html#discover) — Exact build of every Exchange server
-- [Standalone Catalyst switches](cisco-catalyst-standalone.html#discover) — Switch release inventory and EoX support dates
+- [Catalyst switches](cisco-catalyst-standalone.html#discover) — Switch release inventory and EoX support dates
+- [Cisco industrial switches](cisco-industrial-switches.html#discover) — IE2000, IE4000, IE4010 and IE5000 security support end dates
 - [Catalyst Center](cisco-catalyst-center.html#discover) — EoX end-of-life tracking per device
 - [Next-generation firewalls](paloalto-ngfw.html#discover) — Model and PAN-OS version inventory
 - [Cortex XDR and Cortex XSIAM](paloalto-cortex-xdr.html#discover) — Agent versions grouped by release

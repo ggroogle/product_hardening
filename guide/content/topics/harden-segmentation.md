@@ -55,7 +55,8 @@ Zones by criticality, an isolated management network, default deny between and i
 - [Next-generation firewalls (PAN-OS on PA-Series and VM-Series)](paloalto-ngfw.html#harden) — App-ID rules, Zone Protection, management interface
 - [Panorama and Strata Cloud Manager](paloalto-panorama.html#harden) — Central policy and admin access for Palo Alto firewalls
 - [Prisma SD-WAN](paloalto-prisma-sdwan.html#harden) — Zone-based firewall and ION management access
-- [Standalone Catalyst switches](cisco-catalyst-standalone.html#harden) — Management subnet, unused ports, switch admin access
+- [Catalyst switches](cisco-catalyst-standalone.html#harden) — Management subnet, unused ports, switch admin access
+- [Cisco industrial switches](cisco-industrial-switches.html#harden) — IEC 62443 zones and conduits, OT management separation
 - [Standalone Nexus switches](cisco-nexus-standalone.html#harden) — Management VRF and data-centre switch admin access
 - [Nexus Dashboard and ACI](cisco-nexus-dashboard.html#harden) — Out-of-band management, fabric controller access and roles
 - [Meraki organisations](cisco-meraki.html#harden) — Dashboard admin access, 802.1X ports and SSIDs

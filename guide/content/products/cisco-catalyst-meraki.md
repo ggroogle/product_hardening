@@ -2,7 +2,7 @@
 title: Catalyst in Meraki Dashboard
 vendor: cisco
 practice: networking
-order: 3
+order: 4
 ---
 
 Cloud Config: Dashboard holds the config. Device config: the switch keeps its CLI config, so also apply the [standalone checklist](cisco-catalyst-standalone.html).
@@ -26,8 +26,8 @@ Cloud Config: Dashboard holds the config. Device config: the switch keeps its CL
 ## Patch
 
 ::: checklist
-- **Patch from a central platform: deploy Meraki Dashboard firmware upgrades for every switch.** Organization > Monitor > Firmware upgrades: every network's firmware and status (Good, Warning, Critical), bulk scheduling filtered by device type, version or status, upgrade now or later. Device config switches: Schedule upgrades with Configuration Source: Device. See [Patch and config automation](patch-automation.html).
 - **Shield first, then patch (Cisco Live Protect).** Cloud Config C9350 and C9550 Smart Switches on IOS XE 26.2.1+; beta in early access (turn on Security Advisories, below), included in Essentials; not available in device config mode; Security > Security Advisories > Live Protect Shields, ••• > Deploy available; Monitor then Enforce mode (Promote to Enforcing); no reboot; it buys time to patch in the planned window, not instead of patching; retire (deactivate) the shield once the fixed release is installed. Check with Cisco for current device support.
+- **Patch from a central platform: deploy Meraki Dashboard firmware upgrades for every switch.** Organization > Monitor > Firmware upgrades: every network's firmware and status (Good, Warning, Critical), bulk scheduling filtered by device type, version or status, upgrade now or later. Device config switches: Schedule upgrades with Configuration Source: Device. See [Patch and config automation](patch-automation.html).
 - **Patch exploited flaws in hours, not weeks.** Schedule Upgrades: upgrade now, on every affected network at once; Cloud Config Smart Switches: the Live Protect shield above as the interim mitigation, otherwise the advisory's workaround; a pre-approved emergency change. Internet-facing network devices: 48 hours. [Essential Eight timeframes](framework.html#e8). Check with Cisco for current device support. ISM: mitigate within 1 hour and remediate within 24 hours if exploitation against you is detected or suspected; 4 and 24 hours if a working exploit exists for an internet-facing asset; 24 and 48 hours for other assets ([ISM-2183 to ISM-2186](framework.html#e8)).
 - **Device config: schedule IOS XE upgrades in Dashboard, or patch on the CLI.** Install mode required. Max 50 switches per run; no ISSU, xFSU or automatic rollback.
 - **Migrate switches off legacy Cloud Monitoring.** It ended 31 Mar 2026. Move to device or cloud configuration.

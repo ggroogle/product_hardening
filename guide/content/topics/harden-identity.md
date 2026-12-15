@@ -55,7 +55,7 @@ Who can administer what, and how they prove it: phishing-resistant MFA, separate
 - [Azure subscriptions](microsoft-azure.html#harden) — Azure admin MFA, eligible roles, subscription owners
 - [Microsoft Intune](microsoft-intune.html#harden) — Scoped roles and just-in-time Intune admins
 - [Windows Server](microsoft-windows-server.html#harden) — LAPS, jump servers and Remote Credential Guard
-- [Standalone Catalyst switches](cisco-catalyst-standalone.html#harden) — TACACS+ with Duo and local fallback account
+- [Catalyst switches](cisco-catalyst-standalone.html#harden) — TACACS+ with Duo and local fallback account
 - [Standalone Nexus switches](cisco-nexus-standalone.html#harden) — TACACS+ with Duo and break-glass account
 - [Firewalls (Secure Firewall, ASA and Management Center)](cisco-firewall.html#harden) — Central admin authentication with MFA
 - [Remote access VPN](cisco-remote-access-vpn.html#harden) — MFA on every VPN connection

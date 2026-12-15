@@ -58,7 +58,7 @@ Backups an attacker can't delete and you have proven you can restore: servers, M
 - [Unified Communications Manager](cisco-unified-cm.html#patch) — DRS backups for Unified CM, Unity Connection, UCCX
 - [Catalyst Center](cisco-catalyst-center.html#patch) — Encrypted backups stored off the appliance
 - [Firewalls (Secure Firewall, ASA and Management Center)](cisco-firewall.html#patch) — Management Center backups and restore tests
-- [Standalone Catalyst switches](cisco-catalyst-standalone.html#patch) — Automatic config archive
+- [Catalyst switches](cisco-catalyst-standalone.html#patch) — Automatic config archive
 - [Panorama and Strata Cloud Manager](paloalto-panorama.html#patch) — Daily scheduled config export for every firewall
 
 ::: sources

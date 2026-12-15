@@ -57,7 +57,8 @@ Pick one hardening baseline per platform, apply it at build, measure drift conti
 
 ### Cisco
 
-- [Standalone Catalyst switches](cisco-catalyst-standalone.html#harden) — IOS XE management plane and access ports
+- [Catalyst switches](cisco-catalyst-standalone.html#harden) — IOS XE management plane and access ports
+- [Cisco industrial switches](cisco-industrial-switches.html#harden) — Industrial protocols, OT management access, zones and conduits
 - [Catalyst Center](cisco-catalyst-center.html#harden) — Controller admin access and stored device credentials
 - [Catalyst in Meraki Dashboard](cisco-catalyst-meraki.html#harden) — Dashboard SSO, scoped admins, access port protections
 - [Meraki organisations](cisco-meraki.html#harden) — Dashboard SSO, API keys, 802.1X, configuration templates

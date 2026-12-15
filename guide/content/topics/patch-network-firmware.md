@@ -55,7 +55,8 @@ Patch switches, routers, firewalls, wireless and data-centre fabrics at scale: r
 
 ## Product checklists
 
-- [Standalone Catalyst switches](cisco-catalyst-standalone.html#patch) — IOS XE fixes, integrity checks, Live Protect
+- [Catalyst switches](cisco-catalyst-standalone.html#patch) — IOS XE fixes, integrity checks, Live Protect
+- [Cisco industrial switches](cisco-industrial-switches.html#patch) — Production-window upgrades, REP and PRP order, legacy IOS
 - [Catalyst Center](cisco-catalyst-center.html#patch) — Appliance release, SWIM, backups
 - [Catalyst in Meraki Dashboard](cisco-catalyst-meraki.html#patch) — Dashboard-scheduled IOS XE upgrades
 - [Standalone Nexus switches](cisco-nexus-standalone.html#patch) — Recommended NX-OS releases and shields

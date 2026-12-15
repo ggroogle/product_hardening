@@ -2,7 +2,7 @@
 title: Meraki organisations
 vendor: cisco
 practice: networking
-order: 4
+order: 5
 ---
 
 Organisation-wide: admin sign-in, Dashboard API, MX/MR/MS. Apply to every organisation.
